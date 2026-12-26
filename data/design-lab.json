@@ -1017,6 +1017,34 @@
               0.8
             ],
             "provenance": "authored"
+          },
+          {
+            "id": "w-heat1",
+            "room": "w-bed",
+            "type": "heater",
+            "position_m": [
+              0.3,
+              -1.03
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.7,
+              0.22
+            ]
+          },
+          {
+            "id": "w-heat2",
+            "room": "w-kitchen",
+            "type": "heater",
+            "position_m": [
+              -0.55,
+              -1.03
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.75,
+              0.22
+            ]
           }
         ],
         "circulation": [
@@ -2487,7 +2515,7 @@
         "adaptable_kitchen": true,
         "circulation_width_m": 0.95,
         "path_connection": "Step-free route to the shared path is a design intent; the connection and grades are not surveyed.",
-        "vertical_access_strategy": "Internal stair to the upper floor. No lift is provided; no lift space is reserved in this concept.",
+        "vertical_access_strategy": "Internal stair to the upper floor, and an outside stair from the ground to the roof terrace. No lift is provided; no lift space is reserved in this concept.",
         "stair": {
           "present": true,
           "type": "straight-run",
@@ -3380,7 +3408,58 @@
               2.4,
               0.9
             ],
-            "provenance": "authored"
+            "provenance": "authored",
+            "down": "-x",
+            "guard": [
+              [
+                [
+                  -0.496,
+                  -0.24
+                ],
+                [
+                  1.904,
+                  -0.24
+                ]
+              ],
+              [
+                [
+                  -0.496,
+                  -1.14
+                ],
+                [
+                  -0.496,
+                  -0.24
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "b-heat1",
+            "room": "b-hall",
+            "type": "heater",
+            "position_m": [
+              2.9,
+              1.03
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.75,
+              0.22
+            ]
+          },
+          {
+            "id": "b-heat2",
+            "room": "b-living",
+            "type": "heater",
+            "position_m": [
+              5.2,
+              -1.03
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.75,
+              0.22
+            ]
           }
         ],
         "circulation": [
@@ -3592,7 +3671,7 @@
                 "kind": "ground",
                 "ground": {
                   "position_m": [
-                    -9.6,
+                    -12.0,
                     0.6
                   ],
                   "width_m": 5.4,
@@ -4627,7 +4706,43 @@
           },
           "notes": "Conceptual thermal model. Envelope areas are derived from the canonical module and opening geometry; U-values, airtightness, gains and solar factors are assumptions, not tested performance."
         }
-      }
+      },
+      "external_stairs": [
+        {
+          "id": "es1",
+          "name": "Outside stair",
+          "serves": "Roof terrace",
+          "width_m": 1.0,
+          "landings": [
+            {
+              "center_m": [
+                -6.846,
+                0.72
+              ],
+              "size_m": [
+                1.0,
+                1.0
+              ],
+              "top_m": 3.6
+            }
+          ],
+          "flights": [
+            {
+              "from_m": [
+                -6.846,
+                6.32,
+                0
+              ],
+              "to_m": [
+                -6.846,
+                1.22,
+                3.6
+              ]
+            }
+          ],
+          "note": "Weather-exposed. Treads, handrails, snow clearing, foundations and use as an exit are not designed or verified."
+        }
+      ]
     },
     {
       "schema": "containers-hamlet-design/v2.0",
@@ -5937,6 +6052,34 @@
               0.8
             ],
             "provenance": "authored"
+          },
+          {
+            "id": "c-heat1",
+            "room": "c-living",
+            "type": "heater",
+            "position_m": [
+              -2.72,
+              -1.03
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.75,
+              0.22
+            ]
+          },
+          {
+            "id": "c-heat2",
+            "room": "c-view",
+            "type": "heater",
+            "position_m": [
+              4.9,
+              -1.03
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.75,
+              0.22
+            ]
           }
         ],
         "circulation": [
@@ -7598,6 +7741,16 @@
               "width_m": 1.2,
               "height_m": 1.4,
               "sill_m": 0.8
+            },
+            {
+              "id": "m2-s3",
+              "name": "Outside stair door",
+              "face": "south",
+              "type": "door",
+              "position_m": 4.8,
+              "width_m": 0.9,
+              "height_m": 2.1,
+              "sill_m": 0
             }
           ],
           "zones": [
@@ -7678,7 +7831,7 @@
         "adaptable_kitchen": true,
         "circulation_width_m": 0.95,
         "path_connection": "Step-free route to the shared path is a design intent; the connection and grades are not surveyed.",
-        "vertical_access_strategy": "Internal stair. No lift is provided and no lift space is reserved.",
+        "vertical_access_strategy": "Internal stair, and an outside stair to the upper passage. No lift is provided and no lift space is reserved.",
         "stair": {
           "present": true,
           "type": "quarter-turn",
@@ -8145,7 +8298,9 @@
               ]
             ],
             "provenance": "authored",
-            "openingIds": [],
+            "openingIds": [
+              "m2-s3"
+            ],
             "accessibility": {
               "assessment": "not-verified",
               "notes": ""
@@ -8455,12 +8610,12 @@
             "room": "d-kitchen",
             "type": "counter",
             "position_m": [
-              0.504,
+              0.304,
               -0.83
             ],
             "rotation_deg": 0,
             "size_m": [
-              2.7,
+              2.3,
               0.6
             ],
             "provenance": "authored"
@@ -8658,7 +8813,20 @@
               1.4,
               0.85
             ],
-            "provenance": "authored"
+            "provenance": "authored",
+            "down": "+x",
+            "guard": [
+              [
+                [
+                  0.854,
+                  -0.295
+                ],
+                [
+                  2.254,
+                  -0.295
+                ]
+              ]
+            ]
           },
           {
             "id": "d-void2",
@@ -8673,7 +8841,68 @@
               0.9,
               1.44
             ],
-            "provenance": "authored"
+            "provenance": "authored",
+            "down": "+y",
+            "guard": [
+              [
+                [
+                  2.254,
+                  -0.295
+                ],
+                [
+                  2.254,
+                  0.295
+                ]
+              ],
+              [
+                [
+                  2.254,
+                  0.295
+                ],
+                [
+                  3.154,
+                  0.295
+                ]
+              ],
+              [
+                [
+                  3.154,
+                  -1.145
+                ],
+                [
+                  3.154,
+                  0.295
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "d-heat1",
+            "room": "d-kitchen",
+            "type": "heater",
+            "position_m": [
+              1.88,
+              -1.03
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.75,
+              0.22
+            ]
+          },
+          {
+            "id": "d-heat2",
+            "room": "d-meadow",
+            "type": "heater",
+            "position_m": [
+              4.3,
+              1.03
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.75,
+              0.22
+            ]
           }
         ],
         "circulation": [
@@ -9987,7 +10216,66 @@
           },
           "notes": "Conceptual thermal model. Envelope areas are derived from the canonical module and opening geometry; U-values, airtightness, gains and solar factors are assumptions, not tested performance."
         }
-      }
+      },
+      "external_stairs": [
+        {
+          "id": "es1",
+          "name": "Outside stair",
+          "serves": "Upper passage",
+          "width_m": 1.0,
+          "landings": [
+            {
+              "center_m": [
+                1.88,
+                -3.3
+              ],
+              "size_m": [
+                1.0,
+                1.1
+              ],
+              "top_m": 3.876
+            },
+            {
+              "center_m": [
+                1.33,
+                -7.2
+              ],
+              "size_m": [
+                2.1,
+                1.1
+              ],
+              "top_m": 1.938
+            }
+          ],
+          "flights": [
+            {
+              "from_m": [
+                0.78,
+                -3.8,
+                0
+              ],
+              "to_m": [
+                0.78,
+                -6.65,
+                1.938
+              ]
+            },
+            {
+              "from_m": [
+                1.88,
+                -6.65,
+                1.938
+              ],
+              "to_m": [
+                1.88,
+                -3.85,
+                3.876
+              ]
+            }
+          ],
+          "note": "Weather-exposed. Treads, handrails, snow clearing, foundations and use as an exit are not designed or verified."
+        }
+      ]
     },
     {
       "schema": "containers-hamlet-design/v2.0",
@@ -11003,6 +11291,34 @@
               0.7
             ],
             "provenance": "authored"
+          },
+          {
+            "id": "e-heat1",
+            "room": "e-living",
+            "type": "heater",
+            "position_m": [
+              1.57,
+              -1.03
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.75,
+              0.22
+            ]
+          },
+          {
+            "id": "e-heat2",
+            "room": "e-bed",
+            "type": "heater",
+            "position_m": [
+              -2.78,
+              -0.7
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.22,
+              0.75
+            ]
           }
         ],
         "circulation": [
@@ -12606,7 +12922,7 @@
         "adaptable_kitchen": true,
         "circulation_width_m": 0.9,
         "path_connection": "Step-free route to the shared path is a design intent; the connection and grades are not surveyed.",
-        "vertical_access_strategy": "Compact internal stair. No lift is provided and no lift space is reserved.",
+        "vertical_access_strategy": "Compact internal stair, and an ordinary outside stair to the roof terrace. No lift is provided and no lift space is reserved.",
         "stair": {
           "present": true,
           "type": "alternating-tread",
@@ -13151,7 +13467,58 @@
               1.6,
               0.75
             ],
-            "provenance": "authored"
+            "provenance": "authored",
+            "down": "-x",
+            "guard": [
+              [
+                [
+                  -0.279,
+                  -0.375
+                ],
+                [
+                  1.321,
+                  -0.375
+                ]
+              ],
+              [
+                [
+                  -0.279,
+                  -1.125
+                ],
+                [
+                  -0.279,
+                  -0.375
+                ]
+              ]
+            ]
+          },
+          {
+            "id": "f-heat1",
+            "room": "f-hall",
+            "type": "heater",
+            "position_m": [
+              1.97,
+              1.03
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.75,
+              0.22
+            ]
+          },
+          {
+            "id": "f-heat2",
+            "room": "f-studio",
+            "type": "heater",
+            "position_m": [
+              1.68,
+              -1.03
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.62,
+              0.22
+            ]
           }
         ],
         "circulation": [
@@ -13361,7 +13728,7 @@
               "id": "canopy-winter",
               "label": "Winter solar canopy",
               "position_m": [
-                -7.6,
+                -9.0,
                 0.9
               ],
               "rotation_deg": 0,
@@ -14431,7 +14798,43 @@
           },
           "notes": "Conceptual thermal model. Envelope areas are derived from the canonical module and opening geometry; U-values, airtightness, gains and solar factors are assumptions, not tested performance."
         }
-      }
+      },
+      "external_stairs": [
+        {
+          "id": "es1",
+          "name": "Outside stair",
+          "serves": "Roof terrace",
+          "width_m": 1.0,
+          "landings": [
+            {
+              "center_m": [
+                -3.779,
+                0.72
+              ],
+              "size_m": [
+                1.0,
+                1.0
+              ],
+              "top_m": 3.6
+            }
+          ],
+          "flights": [
+            {
+              "from_m": [
+                -3.779,
+                6.32,
+                0
+              ],
+              "to_m": [
+                -3.779,
+                1.22,
+                3.6
+              ]
+            }
+          ],
+          "note": "Weather-exposed. Treads, handrails, snow clearing, foundations and use as an exit are not designed or verified."
+        }
+      ]
     },
     {
       "id": "woodland-retreat",

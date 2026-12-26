@@ -129,6 +129,8 @@ A cycling penalty of 10% is applied when the daily demand is below the minimum m
 
 ## 5. Results at the design condition
 
+This table was made before the homes were re-planned in December 2026. The [heat-pump page](https://mgifford.github.io/Containers-Hamlet/design-lab/heat-pumps/) and the home pages are recalculated at each build and are the current figures.
+
 The table below summarises the six homes. “Additional panels” is the winter-critical count beyond the existing reference array, not an annual-average count.
 
 | Home | Conditioned m² | Design heat load at −30 °C | Annual heating kWh | Annual cooling kWh | ASHP heating kWh/yr | ASHP cooling kWh/yr | January HP kWh/day | Existing panels | Additional winter panels | Total required panels | Additional panel area | Additional battery 3 days | Total battery 3 days | Combined peak | Panels avoided by passive package |

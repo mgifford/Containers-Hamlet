@@ -15,7 +15,7 @@
 
   var SCHEMA = 'containers-hamlet-interior/v1';
   var ROOM_TYPES = ['sleeping', 'bathroom', 'kitchen', 'living', 'dining', 'work', 'storage', 'circulation', 'entry', 'utility'];
-  var FIXTURE_TYPES = ['wc', 'sink', 'shower', 'bath', 'vanity', 'counter', 'fridge', 'stove', 'bed', 'wardrobe', 'table', 'sofa', 'washer', 'water-heater', 'electrical-panel', 'wood-stove', 'desk', 'stair', 'stair-void'];
+  var FIXTURE_TYPES = ['wc', 'sink', 'shower', 'bath', 'vanity', 'counter', 'fridge', 'stove', 'bed', 'wardrobe', 'table', 'sofa', 'washer', 'water-heater', 'electrical-panel', 'wood-stove', 'desk', 'stair', 'stair-void', 'heater'];
   /* ways between rooms that have no door: open plan, a glazed connection between modules, or a stair */
   var LINK_TYPES = ['open', 'connection', 'stair'];
   var CLEARANCE_TYPES = ['turning-circle', 'work-zone', 'door-clearance', 'circulation'];

@@ -29,6 +29,22 @@ None of this is engineered. The stacks need a structural engineer for the load p
 - `data/cabin-a.json` and `data/cabin-20.json` are now labelled as the one-container study and the short-container study. They keep their drawings and downloads. No cabin on the map uses them.
 - `data/cabin-pair.json` is the earlier two-container explorer model. The site no longer uses it, but the static check still builds it.
 
+## Stairs
+
+The three two-storey homes each have two stairs. Both are concepts.
+
+| Home | Inside | Outside |
+|---|---|---|
+| Birch | straight, 0.9 m wide | ground to the west edge of the roof terrace |
+| Moss | quarter-turn, 0.85 m wide | two flights and a landing, up to a door in the upper passage |
+| Juniper | steep alternating-tread, 0.75 m wide | ground to the west edge of the roof terrace |
+
+Each concept records outside stairs in `external_stairs` as landings and flights in world metres. The home pictures, plans, elevations, axonometric drawings and site map all read them. Snow, ice, handrails, foundations and use as an escape route are not designed.
+
+## Heating
+
+Each container is one heating zone with one low heat-pump console, recorded as a `heater` fixture. The heating section on each home page takes its numbers from `site/js/design-thermal.js`. Deep-winter heat and power are not solved. See [`heat-pump-energy-assessment.md`](heat-pump-energy-assessment.md).
+
 ## Still open
 
 - The interiors are concept plans. Headroom on the stairs, clear widths, storage, plumbing and ventilation are not verified. The upper bathrooms in Birch and Moss have no window.

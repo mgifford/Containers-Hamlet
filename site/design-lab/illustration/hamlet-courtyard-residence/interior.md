@@ -3,7 +3,7 @@
 Use the accompanying interior floor plan as the authoritative room-layout reference. This is a conceptual interpretation of a modeled floor plan, not a spatially accurate perspective and not a construction drawing.
 
 Rooms:
-- Living (living, c-living): 8.57 m², m1, authored, fixtures: sofa.
+- Living (living, c-living): 8.57 m², m1, authored, fixtures: sofa, heater.
 - Dining and entry (dining, c-dining): 5.06 m², m1, authored, fixtures: table.
 - Bathroom (bathroom, c-bath): 3.08 m², m1, authored, fixtures: shower, wc, sink.
 - Passage (circulation, c-passage): 1.98 m², m1, authored.
@@ -12,11 +12,11 @@ Rooms:
 - Workspace (work, c-work): 8.73 m², m2, authored, fixtures: desk.
 - Storage (storage, c-store): 1.96 m², m2, authored, fixtures: counter.
 - Courtyard passage (circulation, c-passage2): 1.26 m², m2, authored.
-- View room (living, c-view): 8.09 m², m2, authored, fixtures: sofa.
+- View room (living, c-view): 8.09 m², m2, authored, fixtures: sofa, heater.
 
 Partitions and doors: 7 partitions and 5 doors are modeled. Preserve the room boundaries and door connections shown in the reference plan.
 The plan does not reconcile every recorded opening with a room. Do not move or resize an opening to make a room work; report the conflict instead.
-Fixtures: sofa in c-living; table in c-dining; shower in c-bath; wc in c-bath; sink in c-bath; bed in c-bed; wardrobe in c-bed; counter in c-kitchen; desk in c-work; counter in c-store; sofa in c-view. Show only these modeled fixtures. Do not add loose furniture, rugs, lamps, art or dishes.
+Fixtures: sofa in c-living; table in c-dining; shower in c-bath; wc in c-bath; sink in c-bath; bed in c-bed; wardrobe in c-bed; counter in c-kitchen; desk in c-work; counter in c-store; sofa in c-view; heater in c-living; heater in c-view. Show only these modeled fixtures. Do not add loose furniture, rugs, lamps, art or dishes.
 Windows: the room polygons reference the documented opening ids. Do not add windows or move them.
 
 Camera: no interior camera position is modeled. Choose a plausible eye-level view, but label the result as a conceptual interpretation, not a measured perspective.

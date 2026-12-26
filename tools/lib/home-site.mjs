@@ -21,6 +21,7 @@ export function homeSiteModel(concept) {
   });
   d.porches.forEach((p) => parts.push({ kind: 'porch', name: p.id, poly: Model.porchCorners(Model.moduleById(d, p.module), p) }));
   d.decks.forEach((k) => { const p = Model.porchById(d, k.porch), m = p && Model.moduleById(d, p.module); if (m) parts.push({ kind: 'porch', name: k.id, poly: Model.deckCorners(m, p, k) }); });
+  Model.externalStairParts(d).forEach((s) => parts.push({ kind: 'porch', name: s.stair.name, poly: s.poly }));
   const extent = (list) => {
     const xs = list.flatMap((p) => p.poly.map((q) => q[0])), ys = list.flatMap((p) => p.poly.map((q) => q[1]));
     return { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) };

@@ -1543,8 +1543,8 @@
             136
           ],
           [
-            256.6,
-            139.9
+            254.2,
+            140.6
           ]
         ],
         "note": "A dry route north of the wet meadow, outside the 30 m buffer. It approaches Cabin D from the north, away from its wetland view."
@@ -1726,7 +1726,7 @@
       "design_lab_note": "The map, view diagram, floor area, drawings and siting checks for this home all come from this Design Lab design.",
       "arrangement_note": "The upper container slides 3.6 m past the lower one. One end shelters a porch; the other becomes a roof terrace.",
       "trade_off": "The 3.6 m overhang needs engineered steel, and its exposed underside is an extra cold surface to insulate. A lift is not provided.",
-      "access_note": "Bedroom, bathroom, kitchen and dining table are on the ground floor. The upper living room and terrace are reached by stairs only."
+      "access_note": "Bedroom, bathroom, kitchen and dining table are on the ground floor. One stair is inside. A second runs outside, from the ground to the roof terrace. Nothing upstairs is step-free."
     },
     {
       "id": "c",
@@ -1822,7 +1822,7 @@
       "design_lab_note": "The map, view diagram, floor area, drawings and siting checks for this home all come from this Design Lab design.",
       "arrangement_note": "The upper container crosses the lower one, reaches out over the porch and lands on a store at the back.",
       "trade_off": "This is the most demanding structure of the six. Containers are strongest at their corners, so a crossing near the middle needs added steel, a support pier and its own foundation.",
-      "access_note": "Bedroom, bathroom, kitchen and dining table are on the ground floor. The upper meadow room is reached by stairs only."
+      "access_note": "Bedroom, bathroom, kitchen and dining table are on the ground floor. One stair is inside. A second runs outside, to a door in the upper passage. Nothing upstairs is step-free."
     },
     {
       "id": "e",
@@ -1917,7 +1917,7 @@
       "design_lab_note": "The map, view diagram, floor area, drawings and siting checks for this home all come from this Design Lab design.",
       "arrangement_note": "A small tower: the upper studio slides out over the entry and leaves a roof terrace behind it.",
       "trade_off": "A small two-storey home has a lot of wall for its floor area, and the stair takes space from every room.",
-      "access_note": "The bedroom and studio are reached by stairs only. This home is not suitable for someone who needs step-free access to a bedroom."
+      "access_note": "The inside stair is steep and saves space. The outside stair, up to the roof terrace, is an ordinary one. This home is not suitable for someone who needs step-free access to a bedroom."
     },
     {
       "id": "lodge",

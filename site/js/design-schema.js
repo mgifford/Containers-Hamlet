@@ -451,6 +451,11 @@
       if (FACES.indexOf(t.face) < 0) err('Trellis ' + t.id + ' has an unknown face.');
       if (![t.start_m, t.length_m, t.offset_m, t.height_m].every(isNum) || t.length_m <= 0 || t.height_m <= 0 || t.offset_m < 0) err('Trellis ' + t.id + ' has invalid dimensions.');
     });
+    (d.external_stairs || []).forEach(function (s) {
+      var bad = !isNum(s.width_m) || s.width_m <= 0 || !Array.isArray(s.flights) || !s.flights.length || !Array.isArray(s.landings);
+      if (bad) { err('External stair ' + s.id + ' needs a width, landings and at least one flight.'); return; }
+      s.flights.forEach(function (f) { if (!(f.to_m && f.from_m && f.to_m[2] > f.from_m[2])) err('External stair ' + s.id + ' has a flight that does not rise.'); });
+    });
     (d.connections || []).forEach(function (c) {
       if (!(d.modules || []).some(function (m) { return m.id === c.from; }) || !(d.modules || []).some(function (m) { return m.id === c.to; })) err('Connection ' + c.id + ' references an unknown module.');
       if (!Array.isArray(c.position_m) || c.position_m.length !== 2 || !c.position_m.every(isNum)) err('Connection ' + c.id + ' needs a position.');
@@ -532,7 +537,7 @@
       errors: errors,
       warnings: warnings,
       unknownKeys: Object.keys(d).filter(function (k) {
-        return ['schema','id','name','group','editable','visual_seed','tagline','description','primary_view_deg','modules','connections','porches','decks','foundation','features','materials','provenance','licence','authorship','status','units','professional_review_required','site','assessment','trellises','material_intent','thermal','envelope','vegetation','roof_form','solar_array','entry_shelter','paint','fire','levels','maxOccupiedStoreys','support','review','access','architecture','storeys','role','interior','energy','formerName'].indexOf(k) < 0;
+        return ['schema','id','name','group','editable','visual_seed','tagline','description','primary_view_deg','modules','connections','porches','decks','foundation','features','materials','provenance','licence','authorship','status','units','professional_review_required','site','assessment','trellises','material_intent','thermal','envelope','vegetation','roof_form','solar_array','entry_shelter','paint','fire','levels','maxOccupiedStoreys','support','review','access','architecture','storeys','role','interior','energy','formerName','external_stairs'].indexOf(k) < 0;
       })
     };
   }

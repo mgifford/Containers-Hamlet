@@ -238,7 +238,9 @@ New imports without an interior still get provisional rooms from their bands.
 Stairs are fixtures of type `stair` with `rise_m: [from, to]` and a `direction`
 such as `+x`. A `stair-void` fixture marks the opening in the floor above.
 Validation rejects upper rooms that no stair reaches, and the static check fails
-if the opening is not over the stair. Headroom, guards and egress are not
+if the opening is not over the stair. A `stair-void` also has `down`, the
+direction of descent, and `guard`, the edges that need a guard. A `heater` fixture
+is a low heat-pump console; every container in the six homes needs one. Headroom, guards and egress are not
 checked.
 
 ## Drawings and prompts

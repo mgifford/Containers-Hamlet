@@ -67,6 +67,20 @@
     var r = { south: [[-L, W], [L, W], [L, W + dep], [-L, W + dep]], north: [[-L, -W - dep], [L, -W - dep], [L, -W], [-L, -W]], east: [[L, -W], [L + dep, -W], [L + dep, W], [L, W]], west: [[-L - dep, -W], [-L, -W], [-L, W], [-L - dep, W]] }[l.face];
     return r.map(function (p) { var q = rotatePoint(p, c.rotation_deg || 0); return [c.position_m[0] + q[0], c.position_m[1] + q[1]]; });
   }
+  /* Outside stairs as flat pieces: level landings, and flights whose corners carry their own height. World metres. */
+  function externalStairParts(d) {
+    var out = [];
+    (d.external_stairs || []).forEach(function (s) {
+      (s.landings || []).forEach(function (l) {
+        out.push({ kind: 'landing', stair: s, poly: rectCorners(l.center_m[0], l.center_m[1], l.size_m[0], l.size_m[1], 0), z: [l.top_m, l.top_m, l.top_m, l.top_m] });
+      });
+      (s.flights || []).forEach(function (f, fi) {
+        var a = f.from_m, b = f.to_m, dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, w = s.width_m / 2, px = -dy / L * w, py = dx / L * w;
+        out.push({ kind: 'flight', stair: s, first: fi === 0, steps: Math.round((b[2] - a[2]) / 0.18), poly: [[a[0] + px, a[1] + py], [b[0] + px, b[1] + py], [b[0] - px, b[1] - py], [a[0] - px, a[1] - py]], z: [a[2], b[2], b[2], a[2]] });
+      });
+    });
+    return out;
+  }
   function trellisCorners(m, t) { return outdoorRect(m, t.face, t.start_m, t.length_m, 0.12, t.offset_m); }
   function vegetationDepth(v) { return v.type === 'edible-wall' ? 0.4 : v.type === 'privacy-screen' ? 0.28 : 0.18; }
   function vegetationCorners(m, v) { return outdoorRect(m, v.face, v.start_m, v.length_m, vegetationDepth(v), v.offset_m); }
@@ -682,6 +696,7 @@
     d.connections.forEach(function (c) { polys.push(connectionCorners(c)); (c.landings || []).forEach(function (l) { polys.push(landingCorners(c, l)); }); });
     d.porches.forEach(function (p) { var m = moduleById(d, p.module); if (m) polys.push(porchCorners(m, p)); });
     d.decks.forEach(function (dk) { var p = porchById(d, dk.porch); if (p) { var m = moduleById(d, p.module); if (m) polys.push(deckCorners(m, p, dk)); } });
+    externalStairParts(d).forEach(function (s) { polys.push(s.poly); });
     (d.trellises || []).forEach(function (t) { var m = moduleById(d, t.module); if (m) polys.push(trellisCorners(m, t)); });
     (d.vegetation || []).forEach(function (v) { var m = moduleById(d, v.module); if (m) polys.push(vegetationCorners(m, v)); });
     var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
@@ -1144,6 +1159,14 @@
       planLabels.push(text(cp[0] - 30, cp[1] + 4, c.name || (c.glazed ? 'glazed hall' : c.screened ? 'screened link' : 'timber link'), 10, ' fill="' + (c.glazed ? '#1f4f60' : '#5c4c34') + '" stroke="#faf8f2" stroke-width="2.4" paint-order="stroke"'));
       if (c.door_type && c.door_type !== 'none') planLabels.push(text(cp[0] - 30, cp[1] + 15, c.door_type.replace(/-/g, ' '), 8, ' fill="#1f4f60" stroke="#faf8f2" stroke-width="2.2" paint-order="stroke"'));
     });
+    externalStairParts(d).forEach(function (s) {
+      out.push('<path d="' + path(s.poly) + '" fill="#e3c99b" stroke="#8a6a44" stroke-width="1.2"/>');
+      if (s.kind !== 'flight') return;
+      var treads = '', q = s.poly.map(P);
+      for (var ti = 1; ti < s.steps; ti++) { var t = ti / s.steps; treads += 'M' + n(q[0][0] + (q[1][0] - q[0][0]) * t) + ' ' + n(q[0][1] + (q[1][1] - q[0][1]) * t) + 'L' + n(q[3][0] + (q[2][0] - q[3][0]) * t) + ' ' + n(q[3][1] + (q[2][1] - q[3][1]) * t); }
+      out.push('<path d="' + treads + '" stroke="#8a6a44" stroke-width="0.9"/>');
+      if (s.first) planLabels.push(text((q[0][0] + q[2][0]) / 2 - 34, (q[0][1] + q[2][1]) / 2 + 4, 'outside stair', 10, ' fill="#5c4c34" stroke="#faf8f2" stroke-width="2.4" paint-order="stroke"'));
+    });
     // decks
     d.decks.forEach(function (dk) {
       var p = porchById(d, dk.porch), m = p && moduleById(d, p.module);
@@ -1325,6 +1348,7 @@
       m.rotation_deg = round(((m.rotation_deg + a) % 360 + 360) % 360, 4);
     });
     if (a) d.view_deg = a;
+    delete d.external_stairs; /* the turned schematic shows containers only */
     d.connections.forEach(function (c) {
       var p = rot(c.position_m);
       c.position_m = [round(p[0], 4), round(p[1], 4)];
@@ -1670,6 +1694,14 @@
         objects.push({ kind: 'landing', depth: (lp[0][0] + lp[2][0] + lp[0][1] + lp[2][1]) / 2, draw: function () { return '<path d="M' + polyScreen(lp.map(function (q) { return [q[0], q[1], 0.24]; }), S) + 'Z" fill="#c3a276" stroke="#8a6a44" stroke-width="1"/>'; } });
       });
     });
+    externalStairParts(d).forEach(function (s) {
+      var p3 = s.poly.map(function (q, i) { return [q[0], q[1], s.z[i]]; });
+      objects.push({ kind: 'stair', depth: (p3[0][0] + p3[2][0] + p3[0][1] + p3[2][1]) / 2, draw: function () {
+        var o = '<path d="M' + polyScreen(p3, S) + 'Z" fill="#c3a276" stroke="#8a6a44" stroke-width="1"/>', t = '';
+        for (var i = 1; i < (s.steps || 0); i++) { var k = i / s.steps, e = [[0, 1], [3, 2]].map(function (v) { var a = p3[v[0]], b = p3[v[1]], q = S([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]); return n(q[0]) + ' ' + n(q[1]); }); t += 'M' + e.join('L'); }
+        return o + (t ? '<path d="' + t + '" stroke="#6b5233" stroke-width="0.8"/>' : '');
+      } });
+    });
     d.decks.forEach(function (dk) {
       var p = porchById(d, dk.porch), m = p && moduleById(d, p.module);
       if (!m) return;
@@ -1853,6 +1885,7 @@
     egBounds.panels.forEach(function (pan) {
       pan.corners.forEach(function (p) { uValues.push(side === 'east' || side === 'west' ? p[1] : p[0]); });
     });
+    externalStairParts(d).forEach(function (s) { s.poly.forEach(function (p) { uValues.push(side === 'east' || side === 'west' ? p[1] : p[0]); }); });
     if (!uValues.length) uValues = [0, 1];
     var uMin = Math.min.apply(null, uValues), uMax = Math.max.apply(null, uValues);
     if (side === 'east' || side === 'west') { uMin = Math.min(uMin, rg.minY); uMax = Math.max(uMax, rg.maxY); }
@@ -1891,6 +1924,26 @@
       });
     });
     out.push(connectionRects(connectionBands(d, rg, uOf), X, Y, scale));
+    /* A stair on the far side of a container it lines up with is drawn first, so the container hides it. */
+    var stairs = externalStairParts(d);
+    var nearness = function (p) { return side === 'south' ? p[1] : side === 'north' ? -p[1] : side === 'east' ? p[0] : -p[0]; };
+    var stairBehind = function (s) {
+      var mid = function (poly) { return poly.reduce(function (t, p) { return t + nearness(p) / poly.length; }, 0); }, us = s.poly.map(uOf);
+      return boxes.some(function (b) { var bu = b.corners.map(uOf); return Math.min.apply(null, us) < Math.max.apply(null, bu) - 0.1 && Math.max.apply(null, us) > Math.min.apply(null, bu) + 0.1 && mid(s.poly) < mid(b.corners); });
+    };
+    var drawStair = function (s) {
+      var us = s.poly.map(uOf), pts = s.poly.map(function (p, i) { return [us[i], s.z[i]]; }).sort(function (a, b) { return a[0] - b[0]; }), a = pts[0], b = pts[3];
+      var at = function (h) { return 'M' + n(X(a[0])) + ' ' + n(Y(a[1] + h)) + 'L' + n(X(b[0])) + ' ' + n(Y(b[1] + h)); };
+      if (s.kind === 'flight' && b[0] - a[0] < s.stair.width_m + 0.1) {
+        var top = Math.max.apply(null, s.z), low = Math.min.apply(null, s.z), rungs = '';
+        for (var ri = 0; ri <= s.steps; ri++) { var rz = low + (top - low) * ri / s.steps; rungs += 'M' + n(X(a[0])) + ' ' + n(Y(rz)) + 'H' + n(X(b[0])); }
+        out.push('<path d="' + rungs + '" stroke="#8a6a44" stroke-width="1.6"/>');
+        return;
+      }
+      out.push('<path d="' + at(-0.08) + '" stroke="#8a6a44" stroke-width="5"/><path d="' + at(0.95) + '" stroke="#39433f" stroke-width="1.6"/>');
+      if (s.kind === 'landing') out.push('<path d="M' + n(X(a[0] + 0.05)) + ' ' + n(Y(0)) + 'V' + n(Y(a[1])) + 'M' + n(X(b[0] - 0.05)) + ' ' + n(Y(0)) + 'V' + n(Y(a[1])) + '" stroke="#5d6f6a" stroke-width="2.4"/>');
+    };
+    stairs.filter(stairBehind).forEach(drawStair);
     // modules, lower storey first
     boxes.slice().sort(function (a, b) { return a.minZ - b.minZ; }).forEach(function (b) {
       var m = moduleById(d, b.id);
@@ -1931,6 +1984,7 @@
       out.push('<rect x="' + n(X(u0)) + '" y="' + n(Y(z0)) + '" width="' + n(Math.max(2, (u1 - u0) * scale)) + '" height="' + n(0.12 * scale) + '" fill="#c3a276" stroke="#8a6a44" stroke-width="1"/>');
     });
 
+    stairs.filter(function (s) { return !stairBehind(s); }).forEach(drawStair);
     // roof profile
     var axis = (side === 'south' || side === 'north') ? 'x' : 'y';
     roofParts(rg).forEach(function (part) {
@@ -2458,7 +2512,7 @@
   }
 
   return {
-    moduleById: moduleById, porchById: porchById, moduleCorners: moduleCorners, connectionCorners: connectionCorners, landingCorners: landingCorners, porchCorners: porchCorners, deckCorners: deckCorners,
+    moduleById: moduleById, porchById: porchById, moduleCorners: moduleCorners, connectionCorners: connectionCorners, landingCorners: landingCorners, externalStairParts: externalStairParts, porchCorners: porchCorners, deckCorners: deckCorners,
     openingSegment: openingSegment, faceNormalWorld: faceNormalWorld, faceLength: faceLength,
     polygonsOverlap: polygonsOverlap, overlapArea: overlapArea, bounds: bounds,
     moduleBase: moduleBase, moduleTop: moduleTop, moduleBox3D: moduleBox3D, boxOverlap3D: boxOverlap3D, verticalGap: verticalGap, transformModulePoint: transform,

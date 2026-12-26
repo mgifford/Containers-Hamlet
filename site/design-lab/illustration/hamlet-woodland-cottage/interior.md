@@ -3,15 +3,15 @@
 Use the accompanying interior floor plan as the authoritative room-layout reference. This is a conceptual interpretation of a modeled floor plan, not a spatially accurate perspective and not a construction drawing.
 
 Rooms:
-- Bedroom (sleeping, w-bed): 7.12 m², m1, authored, fixtures: bed.
+- Bedroom (sleeping, w-bed): 7.12 m², m1, authored, fixtures: bed, heater.
 - Bathroom (bathroom, w-bath): 6.43 m², m1, authored, fixtures: wc, sink, shower.
 - Entrance hall (entry, w-hall): 3.22 m², m2, authored.
-- Kitchen (kitchen, w-kitchen): 4.6 m², m2, authored, fixtures: counter.
+- Kitchen (kitchen, w-kitchen): 4.6 m², m2, authored, fixtures: counter, heater.
 - Living (living, w-living): 5.75 m², m2, authored, fixtures: sofa.
 
 Partitions and doors: 5 partitions and 5 doors are modeled. Preserve the room boundaries and door connections shown in the reference plan.
 The plan does not reconcile every recorded opening with a room. Do not move or resize an opening to make a room work; report the conflict instead.
-Fixtures: wc in w-bath; sink in w-bath; shower in w-bath; counter in w-kitchen; bed in w-bed; sofa in w-living. Show only these modeled fixtures. Do not add loose furniture, rugs, lamps, art or dishes.
+Fixtures: wc in w-bath; sink in w-bath; shower in w-bath; counter in w-kitchen; bed in w-bed; sofa in w-living; heater in w-bed; heater in w-kitchen. Show only these modeled fixtures. Do not add loose furniture, rugs, lamps, art or dishes.
 Windows: the room polygons reference the documented opening ids. Do not add windows or move them.
 
 Camera: no interior camera position is modeled. Choose a plausible eye-level view, but label the result as a conceptual interpretation, not a measured perspective.

@@ -109,7 +109,7 @@ ${nav('../../', 'home')}
   <p class="home-map-link"><a class="action" href="../../hamlet/?building=${encodeURIComponent(h.id)}">See ${esc(h.name)} on the hamlet map</a>${h.id === 'a' ? ` <a class="action secondary" href="../Cedar-Accessible/">Accessible layout study</a>` : ''}</p>
   <p class="home-share">Share this home: <code>homes/${esc(m.slug)}/</code> · <a href="#orientation">orientation</a> · <a href="#main-view">main view</a> · <a href="#siting">siting</a></p>
   <nav class="on-page" aria-label="On this page">
-    ${m.pictures ? '<a href="#arrangement">The arrangement</a>\n    <a href="#inside">Inside</a>\n    ' : ''}<a href="#orientation">Orientation</a>
+    ${m.pictures ? '<a href="#arrangement">The arrangement</a>\n    <a href="#inside">Inside</a>\n    <a href="#heating">Heating</a>\n    ' : ''}<a href="#orientation">Orientation</a>
     <a href="#main-view">Main view</a>
     <a href="#nearby">Nearby homes</a>
     <a href="#path">Path and entry</a>
@@ -209,6 +209,32 @@ function arrangementSections(h, m) {
       <thead><tr><th scope="col">Room</th>${m.levels > 1 ? '<th scope="col">Floor</th>' : ''}<th scope="col">Size</th><th scope="col">Area</th></tr></thead>
       <tbody>${rows}</tbody>
     </table></div>
+  </section>
+
+  ${heatingSection(h, m)}`;
+}
+
+function heatingSection(h, m) {
+  const q = m.heating, tall = m.levels > 1;
+  const rows = q.zones.map((z, i) => `<tr><th scope="row">${tall ? (z.storey ? 'Upper floor' : 'Ground floor') : `Container ${i + 1}`}</th><td>${esc(z.rooms.join(', '))}</td><td>${esc(z.unit)}</td></tr>`).join('\n');
+  return `<section aria-labelledby="heating">
+    ${heading('heating', 'Heating')}
+    <p>An electric heat pump outside feeds one low heater in each container. Each heater has its own thermostat, so the two containers are heated separately.</p>
+    <div class="table-wrap" role="region" aria-label="${esc(h.name)} heating zones" tabindex="0"><table>
+      <caption>Heating zones in ${esc(h.name)}</caption>
+      <thead><tr><th scope="col">Zone</th><th scope="col">Rooms</th><th scope="col">Heater is in</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
+    <ul>
+      <li><strong>Temperature.</strong> The model assumes ${q.setpoints.occupied_c} °C when someone is home and ${q.setpoints.unoccupied_c} °C when nobody is. Cooling starts at ${q.setpoints.cooling_c} °C.</li>
+      ${tall ? '<li><strong>Upstairs and downstairs.</strong> Warm air rises up the open stair. The ground-floor heater should do most of the work, with the upper thermostat set lower. A door at the stair would hold the heat better; none is drawn.</li>' : ''}${q.link ? '<li><strong>The glass link.</strong> It loses heat faster than the insulated rooms. It needs insulated doors that close it off on cold nights; none are drawn.</li>' : ''}
+      <li><strong>Closed rooms.</strong> Bathrooms and bedrooms with the door shut need a small electric heater of their own. These are not drawn.</li>
+      <li><strong>Steel walls.</strong> Steel carries heat out quickly. The insulation goes outside the steel, which keeps the steel warm and lowers the risk of damp inside the walls.</li>
+      <li><strong>Fresh air.</strong> A ventilator passes heat from the stale air going out to the fresh air coming in.</li>
+      <li><strong>Controls.</strong> Thermostats should be within reach from a seat, with buttons you can feel, and should work without a phone.</li>
+    </ul>
+    <p><strong>Not solved yet: deep winter.</strong> At −30 °C this home needs about ${q.need_kw} kW of heat, and the heat pump modelled can give about ${q.pump_kw} kW. In an average January it would use about ${q.january_kwh} kWh of electricity a day, more than the solar panels can spare after household use. The home needs a second heat source and a winter power supply. A wood stove is possible, but no safe place for one has been designed.</p>
+    <p class="small">These are estimates, not a heating design. <a href="../../design-lab/heat-pumps/">See the heat-pump study</a>.</p>
   </section>
 
   `;

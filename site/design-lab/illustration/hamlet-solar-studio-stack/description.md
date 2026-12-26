@@ -1,6 +1,6 @@
 # Solar Studio Stack — illustration reference
 
-Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 4444c30e
+Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 64074eea
 
 This description is generated from the canonical design model. The reference SVG is the authoritative geometric reference. The illustration prompt is an interpretation.
 
@@ -54,10 +54,10 @@ This description is generated from the canonical design model. The reference SVG
 ## Interior schedule
 - Bathroom (bathroom) — 3.06 m², m1, authored, fixtures: shower, wc, sink.
 - Living and kitchen (living) — 5.97 m², m1, authored, fixtures: counter, table.
-- Entry and stair (circulation) — 4.57 m², m1, authored, fixtures: stair.
+- Entry and stair (circulation) — 4.57 m², m1, authored, fixtures: stair, heater.
 - Sleeping (sleeping) — 5.58 m², m2, authored, fixtures: bed.
-- Studio (work) — 8.02 m², m2, authored, fixtures: desk, sofa, stair-void.
-- Partitions: 2 · doors: 2 · fixtures: 10.
+- Studio (work) — 8.02 m², m2, authored, fixtures: desk, sofa, stair-void, heater.
+- Partitions: 2 · doors: 2 · fixtures: 12.
 - Validation: 0 invalid, 0 unresolved, 6 review.
 
 ## Fire and water services

@@ -5,13 +5,13 @@ Use the accompanying interior floor plan as the authoritative room-layout refere
 Rooms:
 - Bathroom (bathroom, f-bath): 3.06 m², m1, authored, fixtures: shower, wc, sink.
 - Living and kitchen (living, f-living): 5.97 m², m1, authored, fixtures: counter, table.
-- Entry and stair (circulation, f-hall): 4.57 m², m1, authored, fixtures: stair.
+- Entry and stair (circulation, f-hall): 4.57 m², m1, authored, fixtures: stair, heater.
 - Sleeping (sleeping, f-bed): 5.58 m², m2, authored, fixtures: bed.
-- Studio (work, f-studio): 8.02 m², m2, authored, fixtures: desk, sofa, stair-void.
+- Studio (work, f-studio): 8.02 m², m2, authored, fixtures: desk, sofa, stair-void, heater.
 
 Partitions and doors: 2 partitions and 2 doors are modeled. Preserve the room boundaries and door connections shown in the reference plan.
 The plan does not reconcile every recorded opening with a room. Do not move or resize an opening to make a room work; report the conflict instead.
-Fixtures: shower in f-bath; wc in f-bath; sink in f-bath; counter in f-living; table in f-living; stair in f-hall; bed in f-bed; desk in f-studio; sofa in f-studio; stair-void in f-studio. Show only these modeled fixtures. Do not add loose furniture, rugs, lamps, art or dishes.
+Fixtures: shower in f-bath; wc in f-bath; sink in f-bath; counter in f-living; table in f-living; stair in f-hall; bed in f-bed; desk in f-studio; sofa in f-studio; stair-void in f-studio; heater in f-hall; heater in f-studio. Show only these modeled fixtures. Do not add loose furniture, rugs, lamps, art or dishes.
 Windows: the room polygons reference the documented opening ids. Do not add windows or move them.
 
 Camera: no interior camera position is modeled. Choose a plausible eye-level view, but label the result as a conceptual interpretation, not a measured perspective.
