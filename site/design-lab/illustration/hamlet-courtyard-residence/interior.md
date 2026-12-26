@@ -3,18 +3,21 @@
 Use the accompanying interior floor plan as the authoritative room-layout reference. This is a conceptual interpretation of a modeled floor plan, not a spatially accurate perspective and not a construction drawing.
 
 Rooms:
-- Living (living, room-m1-m1-z1): 8.41 m², m1, inferred-from-zone.
-- Dining and entry (dining, room-m1-m1-z2): 4.73 m², m1, inferred-from-zone.
-- Bathroom (bathroom, room-m1-m1-z3): 5.19 m², m1, inferred-from-zone.
-- Bedroom (sleeping, room-m1-m1-z4): 7.95 m², m1, inferred-from-zone.
-- Kitchen (kitchen, room-m2-m2-z1): 7.49 m², m2, inferred-from-zone.
-- Workspace (work, room-m2-m2-z2): 8.87 m², m2, inferred-from-zone.
-- Storage (storage, room-m2-m2-z3): 2.9 m², m2, inferred-from-zone.
-- View room (living, room-m2-m2-z4): 7.03 m², m2, inferred-from-zone.
+- Living (living, c-living): 8.57 m², m1, authored, fixtures: sofa.
+- Dining and entry (dining, c-dining): 5.06 m², m1, authored, fixtures: table.
+- Bathroom (bathroom, c-bath): 3.08 m², m1, authored, fixtures: shower, wc, sink.
+- Passage (circulation, c-passage): 1.98 m², m1, authored.
+- Bedroom (sleeping, c-bed): 9.01 m², m1, authored, fixtures: bed, wardrobe.
+- Kitchen (kitchen, c-kitchen): 7.65 m², m2, authored, fixtures: counter.
+- Workspace (work, c-work): 8.73 m², m2, authored, fixtures: desk.
+- Storage (storage, c-store): 1.96 m², m2, authored, fixtures: counter.
+- Courtyard passage (circulation, c-passage2): 1.26 m², m2, authored.
+- View room (living, c-view): 8.09 m², m2, authored, fixtures: sofa.
 
-The room bands are provisional: no partitions, doors or fixtures are modeled. Do not invent walls, doorways, furniture or room-specific uses. The zone labels describe areas, not rooms.
-Fixtures: none recorded. Show only these modeled fixtures. Do not add loose furniture, rugs, lamps, art or dishes.
-Windows: only the documented openings listed below exist. Do not add or move a window, and do not assign a window to a room by name.
+Partitions and doors: 7 partitions and 5 doors are modeled. Preserve the room boundaries and door connections shown in the reference plan.
+The plan does not reconcile every recorded opening with a room. Do not move or resize an opening to make a room work; report the conflict instead.
+Fixtures: sofa in c-living; table in c-dining; shower in c-bath; wc in c-bath; sink in c-bath; bed in c-bed; wardrobe in c-bed; counter in c-kitchen; desk in c-work; counter in c-store; sofa in c-view. Show only these modeled fixtures. Do not add loose furniture, rugs, lamps, art or dishes.
+Windows: the room polygons reference the documented opening ids. Do not add windows or move them.
 
 Camera: no interior camera position is modeled. Choose a plausible eye-level view, but label the result as a conceptual interpretation, not a measured perspective.
 Presentation: late summer, late afternoon, no people.
@@ -22,24 +25,16 @@ Presentation: late summer, late afternoon, no people.
 Restrictions: do not add or remove rooms, partitions, doors, windows, fixtures or level changes. Do not change room proportions. Do not imply that the view is spatially accurate or that the room-opening assignment is resolved.
 
 Unresolved interior matters:
-- provisional-interior: Interior geometry is provisional. Partitions, doors and fixtures may be incomplete.
-- inferred-room: Room room-m1-m1-z1 is inferred from a zone band, not an authored layout.
-- inferred-room: Room room-m1-m1-z2 is inferred from a zone band, not an authored layout.
-- inferred-room: Room room-m1-m1-z3 is inferred from a zone band, not an authored layout.
-- inferred-room: Room room-m1-m1-z4 is inferred from a zone band, not an authored layout.
-- inferred-room: Room room-m2-m2-z1 is inferred from a zone band, not an authored layout.
-- inferred-room: Room room-m2-m2-z2 is inferred from a zone band, not an authored layout.
-- inferred-room: Room room-m2-m2-z3 is inferred from a zone band, not an authored layout.
-- inferred-room: Room room-m2-m2-z4 is inferred from a zone band, not an authored layout.
-- doors-missing: No interior doors are modeled. Room connectivity cannot be assessed.
-- room-accessibility: Room room-m1-m1-z1 accessibility is not professionally verified.
-- room-accessibility: Room room-m1-m1-z2 accessibility is not professionally verified.
-- room-accessibility: Room room-m1-m1-z3 accessibility is not professionally verified.
-- room-accessibility: Room room-m1-m1-z4 accessibility is not professionally verified.
-- room-accessibility: Room room-m2-m2-z1 accessibility is not professionally verified.
-- room-accessibility: Room room-m2-m2-z2 accessibility is not professionally verified.
-- room-accessibility: Room room-m2-m2-z3 accessibility is not professionally verified.
-- room-accessibility: Room room-m2-m2-z4 accessibility is not professionally verified.
+- room-accessibility: Room c-living accessibility is not professionally verified.
+- room-accessibility: Room c-dining accessibility is not professionally verified.
+- room-accessibility: Room c-bath accessibility is not professionally verified.
+- room-accessibility: Room c-passage accessibility is not professionally verified.
+- room-accessibility: Room c-bed accessibility is not professionally verified.
+- room-accessibility: Room c-kitchen accessibility is not professionally verified.
+- room-accessibility: Room c-work accessibility is not professionally verified.
+- room-accessibility: Room c-store accessibility is not professionally verified.
+- room-accessibility: Room c-passage2 accessibility is not professionally verified.
+- room-accessibility: Room c-view accessibility is not professionally verified.
 
 No accessibility, code or construction claim is made.
 

@@ -20,7 +20,7 @@ function viewCaption(c, kind) {
   if (kind === 'container-layout') return `Proportional container block plan: ${c.modules.length} modules across ${levels} storey${levels === 1 ? '' : 's'}, with ground modules solid and upper modules dashed and hatched. Dimensions are nominal.`;
   if (kind === 'container-layout-elevation') return `Proportional container block elevation with ground and upper modules at their explicit elevations. This is a schematic, not a construction elevation.`;
   if (kind === 'roof-plan') return `Roof plan generated from the roof geometry: form, pitch, overhang, ridge/valley and slope direction. Roof drainage, snow, wind and structure still need review.`;
-  if (kind === 'interior-plan-upper') return `Concept upper-floor interior plan generated from the provisional room bands. It is not a construction drawing or a verified accessibility assessment.`;
+  if (kind === 'interior-plan-upper') return `Concept upper-floor interior plan generated from the authored interior model. It is not a construction drawing or a verified accessibility assessment.`;
   if (kind === 'interior-plan') return `Concept interior floor plan generated from the room polygons, partitions, doors, fixtures and clearances. Inferred rooms are hatched. The plan is a spatial model, not a construction drawing or a verified accessibility assessment.`;
   if (kind === 'exterior-opposite') return `Opposite exterior reference from the same geometry and a rotated camera. It is a concept reference, not a measured photograph.`;
   if (kind === 'approach') return `Approach reference. This is an orthographic elevation of the entrance facade; the world bearing in the prompt describes the site orientation.`;

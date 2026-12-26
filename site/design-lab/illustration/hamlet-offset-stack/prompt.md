@@ -10,7 +10,7 @@ Solar: exactly 10 installed 450 W panels (4.5 kWp, 20 m²) in total. This viewpo
 - pv-b: 4 panels in 1 row(s) x 4 column(s), 45° tilt, 180° from north, ground mount on the ground surface; group string-b.
 Panel snow: pv-a sheds to south with snow guards; pv-b sheds to south without snow guards. Do not draw snow discharging onto an entrance or accessible route.
 Openings:
-- m1: north window "Stair window" at 10.6 m, 0.9 x 1.2 m, sill 1 m; north window "Bathroom window" at 4.1 m, 0.8 x 1 m, sill 1.4 m; north window "Kitchen window" at 7.2 m, 1.4 x 1.2 m, sill 1.1 m; south sliding-door "Dining doors" at 7.3 m, 2.6 x 2.1 m, sill 0 m; south window "Bedroom window" at 1.6 m, 1.6 x 1.4 m, sill 0.8 m; east door "Entry door" at 1.219 m, 0.95 x 2.1 m, sill 0 m; west window "West window" at 1.219 m, 1 x 1.2 m, sill 1 m.
+- m1: north window "Stair window" at 10.6 m, 0.9 x 1.2 m, sill 1 m; north window "Bathroom window" at 4.1 m, 0.8 x 1 m, sill 1.4 m; north window "Kitchen window" at 7.2 m, 1.4 x 1.2 m, sill 1.1 m; south sliding-door "Dining doors" at 6.7 m, 2.4 x 2.1 m, sill 0 m; south window "Bedroom window" at 1.6 m, 1.6 x 1.4 m, sill 0.8 m; east door "Entry door" at 1.72 m, 0.95 x 2.1 m, sill 0 m; west window "West window" at 1.219 m, 1 x 1.2 m, sill 1 m.
 - m2: west door "Terrace door" at 1.219 m, 0.9 x 2.1 m, sill 0 m; north window "Bedroom window" at 2 m, 1.4 x 1.3 m, sill 0.9 m; north window "Landing window" at 7 m, 1.2 x 1.2 m, sill 1 m; south window "Studio window" at 5.8 m, 1.4 x 1.4 m, sill 0.8 m; south window "Living room window" at 10 m, 3 x 1.8 m, sill 0.4 m; east window "End window" at 1.219 m, 1.7 x 1.9 m, sill 0.3 m.
 Outdoor spaces:
 - p1: 2.438 m x 3.4 m covered porch on the east face of m1, open.
@@ -34,14 +34,4 @@ Unresolved matters to carry into the illustration notes:
 - Fire-service water access is not confirmed. Do not draw a working hydrant, cistern or draft point as if verified.
 - The deck/porch is not recorded as noncombustible. Combustible decking, stored firewood and under-floor storage are fire risks; do not present them as resolved.
 - Inter-storey and inter-module fire separation, protected egress and cavity barriers are not assessed. Do not imply a fire-resistance rating.
-- Interior geometry is provisional. Partitions, doors and fixtures may be incomplete.
-- Room room-m1-m1-z1 is inferred from a zone band, not an authored layout.
-- Room room-m1-m1-z2 is inferred from a zone band, not an authored layout.
-- Room room-m1-m1-z3 is inferred from a zone band, not an authored layout.
-- Room room-m1-m1-z4 is inferred from a zone band, not an authored layout.
-- Room room-m2-m2-z1 is inferred from a zone band, not an authored layout.
-- Room room-m2-m2-z2 is inferred from a zone band, not an authored layout.
-- Room room-m2-m2-z3 is inferred from a zone band, not an authored layout.
-- Room room-m2-m2-z4 is inferred from a zone band, not an authored layout.
-- No interior doors are modeled. Room connectivity cannot be assessed.
 This is an interpretation for communication. It is not a construction drawing and must not be used to verify dimensions, structure, accessibility or code compliance.

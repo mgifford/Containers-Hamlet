@@ -31,16 +31,19 @@ for (const item of result.unresolved) console.log('  unresolved: ' + item.messag
 
 ok(result.ok, 'image descriptions validate against the model');
 ok(result.summary.images === 17, 'six homes have twelve hero images and Woodland Cottage has five detail shots');
-ok(result.summary.ready === 15 && result.summary.blocked === 2, 'fifteen descriptions are ready and two authored interiors are blocked pending reconciliation');
+ok(result.summary.ready === 17 && result.summary.blocked === 0, 'all seventeen descriptions are ready to use');
 ok(!result.unresolved.some((u) => /opening-room-mismatch/.test(u.code)), 'no image claims a window or door in the wrong room');
 const wrongRoom = JSON.parse(JSON.stringify(designLab.concepts));
 const wrongHome = wrongRoom.find((c) => c.id === 'hamlet-offset-stack');
 const farOpening = wrongHome.modules[0].openings.find((o) => o.face === 'east').id;
 wrongHome.interior.rooms.forEach((r) => { r.openingIds = (r.openingIds || []).filter((o) => o !== farOpening); });
-wrongHome.interior.rooms.find((r) => r.id === 'room-m1-m1-z1').openingIds.push(farOpening);
+wrongHome.interior.rooms.find((r) => r.id === 'b-kitchen').openingIds.push(farOpening);
 const wrongResult = validateImageDescriptions(data, wrongRoom.filter((c) => c.role === 'hamlet-selected'), siteData, { patterns, checkFile: () => true });
 ok(wrongResult.errors.some((e) => e.indexOf(farOpening) >= 0 && /is claimed by/.test(e)), 'a door claimed by the wrong room is reported rather than hidden');
-ok(result.unresolved.some((u) => /blocked-image/.test(u.code)), 'blocked descriptions are listed as unresolved');
+const heldBack = JSON.parse(JSON.stringify(data));
+const held = heldBack.designs['hamlet-offset-stack'].images[0];
+held.status = 'blocked-pending-reconciliation'; held.defaultSet = false; held.blockedBy = ['test']; delete held.generation;
+ok(validateImageDescriptions(heldBack, designs, siteData, { patterns, checkFile: () => true }).unresolved.some((u) => /blocked-image/.test(u.code)), 'a blocked description is listed as unresolved');
 ok(result.summary.conceptual > 0 && result.summary.excluded > 0, 'conceptual service placements and exclusions are recorded');
 
 const rows = imageDescriptionSummary(data);
@@ -63,7 +66,7 @@ const water = ready.find((i) => i.id === 'woodland-cottage-water-edge');
 ok(/first-flush chamber/i.test(water.generation.prompt), 'water-edge prompt describes the first-flush device visually');
 const core = ready.find((i) => i.id === 'woodland-cottage-service-core');
 ok(/no chimney, no flue/i.test(core.generation.prompt), 'service-core prompt states no chimney or flue in the positive text');
-ok(ready.filter((i) => i.view === 'interior').every((i) => /No walls, no doors/i.test(i.generation.prompt)), 'provisional interior prompts repeat the no-walls guard');
+ok(ready.filter((i) => /interior-hero$/.test(i.id)).every((i) => i.interior.provenance === 'authored' && /Show only these modeled rooms, doors and fixtures/.test(i.generation.prompt)), 'interior prompts follow the authored plan and add nothing to it');
 ok(Object.values(data.designs).every((d) => d.envelope && d.envelope.addedExterior_mm === 205 && d.envelope.modules.every((m) => m.finished_m[0] > m.nominal_m[0])), 'every design records the 205 mm envelope and finished module dimensions');
 const env = ready.find((i) => i.id === 'woodland-cottage-envelope-reveal');
 ok(!!env && env.generation && env.generation.reference === 'section.svg', 'Woodland has an envelope-reveal detail tied to the wall section');
@@ -77,7 +80,7 @@ ok(ready.filter((i) => i.patternRole === 'primary').every((i) => (i.patterns || 
 ok([112, 127, 159, 163, 180].every((n) => (defaults.coverage[String(n)] || []).filter((id) => ready.some((i) => i.id === id)).length >= 3), 'each primary pattern is covered by at least three ready images');
 const serviceCore = ready.find((i) => i.id === 'woodland-cottage-service-core');
 ok(serviceCore && serviceCore.patternRole === 'supporting' && serviceCore.patterns.length === 0 && serviceCore.defaultSet === false, 'the service-core detail is explicitly supporting and outside the pattern-led default set');
-ok(ready.filter((i) => i.defaultSet).length === 14, 'the pattern-led default set has fourteen ready images');
+ok(ready.filter((i) => i.defaultSet).length === 16, 'the pattern-led default set has sixteen ready images');
 
 if (failed) {
   console.error('\n' + failed + ' image-description checks failed.');

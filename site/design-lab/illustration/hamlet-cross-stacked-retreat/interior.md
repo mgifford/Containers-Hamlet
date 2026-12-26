@@ -3,19 +3,22 @@
 Use the accompanying interior floor plan as the authoritative room-layout reference. This is a conceptual interpretation of a modeled floor plan, not a spatially accurate perspective and not a construction drawing.
 
 Rooms:
-- Bedroom (sleeping, room-m1-m1-z1): 6.57 m², m1, inferred-from-zone.
-- Bathroom (bathroom, room-m1-m1-z2): 5.19 m², m1, inferred-from-zone.
-- Kitchen and dining (kitchen, room-m1-m1-z3): 7.03 m², m1, inferred-from-zone.
-- Entry and stair (circulation, room-m1-m1-z4): 5.19 m², m1, inferred-from-zone.
-- Gear store (storage, room-m1-m1-z5): 1.98 m², m1, inferred-from-zone.
-- Second bedroom (sleeping, room-m2-m2-z1): 8.41 m², m2, inferred-from-zone.
-- Upper bathroom (bathroom, room-m2-m2-z2): 4.73 m², m2, inferred-from-zone.
-- Landing and studio (work, room-m2-m2-z3): 6.11 m², m2, inferred-from-zone.
-- Meadow room (living, room-m2-m2-z4): 7.03 m², m2, inferred-from-zone.
+- Bedroom (sleeping, d-bed): 6.73 m², m1, authored, fixtures: bed, wardrobe.
+- Bathroom (bathroom, d-bath): 2.8 m², m1, authored, fixtures: shower, wc, sink.
+- Passage (circulation, d-passage): 1.8 m², m1, authored.
+- Kitchen and dining (kitchen, d-kitchen): 7.81 m², m1, authored, fixtures: counter, table.
+- Entry and stair (circulation, d-hall): 5.86 m², m1, authored, fixtures: stair, stair, stair.
+- Gear store (storage, d-gear): 2.69 m², m1, authored.
+- Second bedroom (sleeping, d-bed2): 8.57 m², m2, authored, fixtures: bed, wardrobe.
+- Upper bathroom (bathroom, d-bath2): 2.8 m², m2, authored, fixtures: shower, wc, sink.
+- Upper passage (circulation, d-passage2): 1.8 m², m2, authored.
+- Landing and studio (work, d-landing): 8.04 m², m2, authored, fixtures: desk, stair-void, stair-void.
+- Meadow room (living, d-meadow): 6.48 m², m2, authored, fixtures: sofa.
 
-The room bands are provisional: no partitions, doors or fixtures are modeled. Do not invent walls, doorways, furniture or room-specific uses. The zone labels describe areas, not rooms.
-Fixtures: none recorded. Show only these modeled fixtures. Do not add loose furniture, rugs, lamps, art or dishes.
-Windows: only the documented openings listed below exist. Do not add or move a window, and do not assign a window to a room by name.
+Partitions and doors: 7 partitions and 4 doors are modeled. Preserve the room boundaries and door connections shown in the reference plan.
+The plan does not reconcile every recorded opening with a room. Do not move or resize an opening to make a room work; report the conflict instead.
+Fixtures: bed in d-bed; wardrobe in d-bed; shower in d-bath; wc in d-bath; sink in d-bath; counter in d-kitchen; table in d-kitchen; stair in d-hall; stair in d-hall; stair in d-hall; bed in d-bed2; wardrobe in d-bed2; shower in d-bath2; wc in d-bath2; sink in d-bath2; desk in d-landing; sofa in d-meadow; stair-void in d-landing; stair-void in d-landing. Show only these modeled fixtures. Do not add loose furniture, rugs, lamps, art or dishes.
+Windows: the room polygons reference the documented opening ids. Do not add windows or move them.
 
 Camera: no interior camera position is modeled. Choose a plausible eye-level view, but label the result as a conceptual interpretation, not a measured perspective.
 Presentation: late summer, late afternoon, no people.
@@ -23,26 +26,17 @@ Presentation: late summer, late afternoon, no people.
 Restrictions: do not add or remove rooms, partitions, doors, windows, fixtures or level changes. Do not change room proportions. Do not imply that the view is spatially accurate or that the room-opening assignment is resolved.
 
 Unresolved interior matters:
-- provisional-interior: Interior geometry is provisional. Partitions, doors and fixtures may be incomplete.
-- inferred-room: Room room-m1-m1-z1 is inferred from a zone band, not an authored layout.
-- inferred-room: Room room-m1-m1-z2 is inferred from a zone band, not an authored layout.
-- inferred-room: Room room-m1-m1-z3 is inferred from a zone band, not an authored layout.
-- inferred-room: Room room-m1-m1-z4 is inferred from a zone band, not an authored layout.
-- inferred-room: Room room-m1-m1-z5 is inferred from a zone band, not an authored layout.
-- inferred-room: Room room-m2-m2-z1 is inferred from a zone band, not an authored layout.
-- inferred-room: Room room-m2-m2-z2 is inferred from a zone band, not an authored layout.
-- inferred-room: Room room-m2-m2-z3 is inferred from a zone band, not an authored layout.
-- inferred-room: Room room-m2-m2-z4 is inferred from a zone band, not an authored layout.
-- doors-missing: No interior doors are modeled. Room connectivity cannot be assessed.
-- room-accessibility: Room room-m1-m1-z1 accessibility is not professionally verified.
-- room-accessibility: Room room-m1-m1-z2 accessibility is not professionally verified.
-- room-accessibility: Room room-m1-m1-z3 accessibility is not professionally verified.
-- room-accessibility: Room room-m1-m1-z4 accessibility is not professionally verified.
-- room-accessibility: Room room-m1-m1-z5 accessibility is not professionally verified.
-- room-accessibility: Room room-m2-m2-z1 accessibility is not professionally verified.
-- room-accessibility: Room room-m2-m2-z2 accessibility is not professionally verified.
-- room-accessibility: Room room-m2-m2-z3 accessibility is not professionally verified.
-- room-accessibility: Room room-m2-m2-z4 accessibility is not professionally verified.
+- room-accessibility: Room d-bed accessibility is not professionally verified.
+- room-accessibility: Room d-bath accessibility is not professionally verified.
+- room-accessibility: Room d-passage accessibility is not professionally verified.
+- room-accessibility: Room d-kitchen accessibility is not professionally verified.
+- room-accessibility: Room d-hall accessibility is not professionally verified.
+- room-accessibility: Room d-gear accessibility is not professionally verified.
+- room-accessibility: Room d-bed2 accessibility is not professionally verified.
+- room-accessibility: Room d-bath2 accessibility is not professionally verified.
+- room-accessibility: Room d-passage2 accessibility is not professionally verified.
+- room-accessibility: Room d-landing accessibility is not professionally verified.
+- room-accessibility: Room d-meadow accessibility is not professionally verified.
 
 No accessibility, code or construction claim is made.
 

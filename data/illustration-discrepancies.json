@@ -156,7 +156,7 @@
       "modelSays": "Rooms are longitudinal zones with start/end distances. Partitions, fixtures, door swings and camera geometry are not modeled.",
       "decision": "limit-generated-output",
       "resolution": "The pipeline does not claim a spatially accurate interior perspective. It can generate a room-zone plan and a descriptive prompt labelled as a conceptual interpretation, or refuse the interior view when geometry is insufficient.",
-      "phase3Status": "Woodland Cottage and Accessible Garden Home have authored interiors, re-planned with the redesign. The other four have provisional room bands. Interior perspective remains unavailable. All v2 image descriptions are blocked until they are rewritten for the redesigned homes."
+      "phase3Status": "All six homes have authored concept interiors with partitions, doors and fixtures, and all interior descriptions follow them. An accurate interior perspective remains unavailable, because no interior camera is modeled."
     }
   ]
 }

@@ -222,8 +222,9 @@ try {
   await page.focus('button[data-room="w-bath"]');
   await page.keyboard.press('Enter');
   ok(await page.getAttribute('button[data-room="w-bath"]', 'aria-pressed') === 'true', 'Enter highlights the bathroom');
-  ok(/Bathroom: ~\d/.test(await page.textContent('#room-status')), 'room selection is announced with approximate dimensions');
-  ok(/#w-bath$/.test((await picture()).src) && /Bathroom highlighted/.test((await picture()).alt + await page.textContent('#explorer-caption')), 'the drawing and its description follow the selection');
+  ok(/Bathroom: about \d/.test(await page.textContent('#room-status')), 'room selection is announced with approximate dimensions');
+  ok(/#w-bath$/.test((await picture()).src) && /Bathroom highlighted/.test((await picture()).alt) && /Bathroom highlighted/.test(await page.textContent('#explorer-caption')), 'the drawing, its description and its caption follow the selection');
+  ok((await picture()).alt !== (await page.textContent('#explorer-caption')).trim(), 'the caption does not repeat the text alternative word for word');
   await page.focus('input[name="ex-picture"]:checked');
   await page.keyboard.press('ArrowRight');
   await page.waitForTimeout(250);
@@ -241,7 +242,7 @@ try {
   await shot(page, 'desktop-explorer-lodge');
   const exHomes = await page.evaluate(() => [...document.querySelectorAll('input[name="ex-building"]')].map((r) => r.value));
   ok(exHomes.length === 7 && ['a','b','c','d','e','f','lodge'].every((id) => exHomes.indexOf(id) >= 0), 'Look inside lists all seven buildings');
-  for (const [id, room] of [['b', 'm2-z4'], ['c', 'm2-z4'], ['d', 'm2-z4'], ['e', 'e-bath'], ['f', 'm2-z2']]) {
+  for (const [id, room] of [['b', 'b-living'], ['c', 'c-view'], ['d', 'd-meadow'], ['e', 'e-bath'], ['f', 'f-studio']]) {
     await page.check(`input[name="ex-building"][value="${id}"]`);
     await page.click(`button[data-room="${room}"]`);
     await page.waitForTimeout(300);

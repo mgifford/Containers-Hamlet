@@ -11,7 +11,7 @@ Solar: exactly 10 installed 450 W panels (4.5 kWp, 20 m²) in total. This viewpo
 - Solar canopy canopy-winter: 6 × 1.8 m at 2.2 m, panels at 65°.
 Panel snow: pv-a sheds to south with snow guards; pv-b sheds to south without snow guards. Do not draw snow discharging onto an entrance or accessible route.
 Openings:
-- m1: south sliding-door "Living doors" at 1.7 m, 2.2 x 2.1 m, sill 0 m; south window "Kitchen window" at 3.7 m, 0.8 x 1.2 m, sill 1 m; north window "Kitchen north window" at 3.4 m, 1 x 1 m, sill 1.2 m; west window "West window" at 1.219 m, 1.2 x 1.4 m, sill 0.7 m; east door "Entry door" at 1.219 m, 0.95 x 2.1 m, sill 0 m.
+- m1: south sliding-door "Living doors" at 2.7 m, 2.2 x 2.1 m, sill 0 m; south window "Kitchen window" at 5 m, 0.8 x 1.2 m, sill 1 m; north window "Kitchen north window" at 2.6 m, 1 x 1 m, sill 1.2 m; west window "West window" at 1.219 m, 0.8 x 1.4 m, sill 0.7 m; east door "Entry door" at 1.72 m, 0.95 x 2.1 m, sill 0 m.
 - m2: south window "Studio glazing" at 4.2 m, 2.8 x 1.8 m, sill 0.5 m; east window "Studio end window" at 1.219 m, 1.7 x 1.8 m, sill 0.5 m; north window "Bedroom window" at 1.4 m, 1 x 1 m, sill 1.1 m; west door "Terrace door" at 1.219 m, 0.9 x 2.1 m, sill 0 m.
 Outdoor spaces:
 - p1: 5.4 m x 2.4 m covered porch on the south face of m1, open.
@@ -35,12 +35,4 @@ Unresolved matters to carry into the illustration notes:
 - Fire-service water access is not confirmed. Do not draw a working hydrant, cistern or draft point as if verified.
 - The deck/porch is not recorded as noncombustible. Combustible decking, stored firewood and under-floor storage are fire risks; do not present them as resolved.
 - Inter-storey and inter-module fire separation, protected egress and cavity barriers are not assessed. Do not imply a fire-resistance rating.
-- Interior geometry is provisional. Partitions, doors and fixtures may be incomplete.
-- Room room-m1-m1-z1 is inferred from a zone band, not an authored layout.
-- Room room-m1-m1-z2 is inferred from a zone band, not an authored layout.
-- Room room-m1-m1-z3 is inferred from a zone band, not an authored layout.
-- Room room-m1-m1-z4 is inferred from a zone band, not an authored layout.
-- Room room-m2-m2-z1 is inferred from a zone band, not an authored layout.
-- Room room-m2-m2-z2 is inferred from a zone band, not an authored layout.
-- No interior doors are modeled. Room connectivity cannot be assessed.
 This is an interpretation for communication. It is not a construction drawing and must not be used to verify dimensions, structure, accessibility or code compliance.

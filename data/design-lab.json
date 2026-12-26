@@ -2214,8 +2214,8 @@
               "name": "Dining doors",
               "face": "south",
               "type": "sliding-door",
-              "position_m": 7.3,
-              "width_m": 2.6,
+              "position_m": 6.7,
+              "width_m": 2.4,
               "height_m": 2.1,
               "sill_m": 0
             },
@@ -2234,7 +2234,7 @@
               "name": "Entry door",
               "face": "east",
               "type": "door",
-              "position_m": 1.219,
+              "position_m": 1.72,
               "width_m": 0.95,
               "height_m": 2.1,
               "sill_m": 0
@@ -2257,31 +2257,31 @@
               "type": "sleeping",
               "start_m": 0,
               "end_m": 3.0,
-              "accessibility": "Ground-floor bedroom, so daily living does not depend on the stair."
+              "accessibility": "Ground floor, no steps. Clear widths are concept values."
             },
             {
               "id": "m1-z2",
               "name": "Bathroom",
               "type": "bathroom",
               "start_m": 3.0,
-              "end_m": 5.4,
-              "accessibility": "Ground-floor bathroom; adaptable layout target."
+              "end_m": 5.0,
+              "accessibility": "Ground floor, no steps. Clear widths are concept values."
             },
             {
               "id": "m1-z3",
               "name": "Kitchen and dining",
               "type": "kitchen",
-              "start_m": 5.4,
-              "end_m": 9.2,
-              "accessibility": "Ground-floor kitchen and sitting; verify clear approach."
+              "start_m": 5.0,
+              "end_m": 8.3,
+              "accessibility": "Ground floor, no steps. Clear widths are concept values."
             },
             {
               "id": "m1-z4",
               "name": "Entry and stair",
               "type": "circulation",
-              "start_m": 9.2,
+              "start_m": 8.3,
               "end_m": 12,
-              "accessibility": "Step-free entry. The internal stair to the upper floor is not step-free."
+              "accessibility": "Ground floor, no steps. Clear widths are concept values."
             }
           ],
           "nominal": {
@@ -2405,7 +2405,7 @@
               "type": "sleeping",
               "start_m": 0,
               "end_m": 3.4,
-              "accessibility": "Upper floor reached by stair only."
+              "accessibility": "Upper floor, reached by stairs only."
             },
             {
               "id": "m2-z2",
@@ -2413,7 +2413,7 @@
               "type": "bathroom",
               "start_m": 3.4,
               "end_m": 5.4,
-              "accessibility": "Upper bathroom; not accessible without a lift."
+              "accessibility": "Upper floor, reached by stairs only."
             },
             {
               "id": "m2-z3",
@@ -2421,7 +2421,7 @@
               "type": "work",
               "start_m": 5.4,
               "end_m": 8.4,
-              "accessibility": "Stair arrival; stair access only."
+              "accessibility": "Upper floor, reached by stairs only."
             },
             {
               "id": "m2-z4",
@@ -2429,7 +2429,7 @@
               "type": "living",
               "start_m": 8.4,
               "end_m": 12,
-              "accessibility": "Stair access only; the ground floor has its own sitting area."
+              "accessibility": "Upper floor, reached by stairs only."
             }
           ],
           "nominal": {
@@ -2492,7 +2492,7 @@
           "present": true,
           "type": "straight-run",
           "module": "m1",
-          "location": "east end",
+          "location": "north wall, rising east",
           "width_m": 0.9,
           "run_m": 3.2,
           "rise_m": 2.9,
@@ -2517,7 +2517,7 @@
           "Studio"
         ],
         "outdoor": "Porch sheltered by the upper module, open deck and a roof terrace",
-        "accessibility": "Bedroom, bathroom, kitchen and sitting area are on the ground floor with a step-free entrance. The upper living room, second bedroom and terrace are stair-only and are not accessible."
+        "accessibility": "Bedroom, bathroom, kitchen and dining table are on the ground floor with a step-free entrance. The upper living room, second bedroom and terrace are stair-only and are not accessible."
       },
       "material_intent": {
         "reclaimed_containers": true,
@@ -2647,11 +2647,26 @@
       "professional_review_required": true,
       "interior": {
         "schema": "containers-hamlet-interior/v1",
-        "status": "provisional",
-        "clearances": [],
+        "status": "authored",
+        "clearances": [
+          {
+            "id": "b-work",
+            "room": "b-kitchen",
+            "type": "work-zone",
+            "center_m": [
+              0.404,
+              -0.2
+            ],
+            "size_m": [
+              2.4,
+              0.6
+            ],
+            "status": "not-verified"
+          }
+        ],
         "rooms": [
           {
-            "id": "room-m1-m1-z1",
+            "id": "b-bed",
             "name": "Bedroom",
             "type": "sleeping",
             "module": "m1",
@@ -2662,11 +2677,11 @@
                 -1.149
               ],
               [
-                -3.166,
+                -3.096,
                 -1.149
               ],
               [
-                -3.166,
+                -3.096,
                 1.149
               ],
               [
@@ -2674,121 +2689,150 @@
                 1.149
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m1-z1",
+            "provenance": "authored",
             "openingIds": [
+              "m1-w1",
               "m1-s2"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Ground-floor bedroom, so daily living does not depend on the stair."
+              "notes": ""
             }
           },
           {
-            "id": "room-m1-m1-z2",
+            "id": "b-bath",
             "name": "Bathroom",
             "type": "bathroom",
             "module": "m1",
             "level": 0,
             "polygon": [
               [
-                -3.0260000000000002,
+                -3.096,
                 -1.149
               ],
               [
-                -0.7659999999999998,
+                -1.096,
                 -1.149
               ],
               [
-                -0.7659999999999998,
-                1.149
+                -1.096,
+                0.249
               ],
               [
-                -3.0260000000000002,
-                1.149
+                -3.096,
+                0.249
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m1-z2",
+            "provenance": "authored",
             "openingIds": [
               "m1-n2"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Ground-floor bathroom; adaptable layout target."
+              "notes": ""
             }
           },
           {
-            "id": "room-m1-m1-z3",
+            "id": "b-passage",
+            "name": "Passage",
+            "type": "circulation",
+            "module": "m1",
+            "level": 0,
+            "polygon": [
+              [
+                -3.096,
+                0.249
+              ],
+              [
+                -1.096,
+                0.249
+              ],
+              [
+                -1.096,
+                1.149
+              ],
+              [
+                -3.096,
+                1.149
+              ]
+            ],
+            "provenance": "authored",
+            "openingIds": [],
+            "accessibility": {
+              "assessment": "not-verified",
+              "notes": ""
+            }
+          },
+          {
+            "id": "b-kitchen",
             "name": "Kitchen and dining",
             "type": "kitchen",
             "module": "m1",
             "level": 0,
             "polygon": [
               [
-                -0.6259999999999997,
+                -1.096,
                 -1.149
               ],
               [
-                3.0339999999999994,
+                2.204,
                 -1.149
               ],
               [
-                3.0339999999999994,
+                2.204,
                 1.149
               ],
               [
-                -0.6259999999999997,
+                -1.096,
                 1.149
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m1-z3",
+            "provenance": "authored",
             "openingIds": [
-              "m1-n3",
-              "m1-s1"
+              "m1-s1",
+              "m1-n3"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Ground-floor kitchen and sitting; verify clear approach."
+              "notes": ""
             }
           },
           {
-            "id": "room-m1-m1-z4",
+            "id": "b-hall",
             "name": "Entry and stair",
             "type": "circulation",
             "module": "m1",
             "level": 0,
             "polygon": [
               [
-                3.173999999999999,
+                2.204,
                 -1.149
               ],
               [
-                5.834,
+                6.026,
                 -1.149
               ],
               [
-                5.834,
+                6.026,
                 1.149
               ],
               [
-                3.173999999999999,
+                2.204,
                 1.149
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m1-z4",
+            "provenance": "authored",
             "openingIds": [
+              "m1-e1",
               "m1-n1"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Step-free entry. The internal stair to the upper floor is not step-free."
+              "notes": ""
             }
           },
           {
-            "id": "room-m2-m2-z1",
+            "id": "b-bed2",
             "name": "Second bedroom",
             "type": "sleeping",
             "module": "m2",
@@ -2799,11 +2843,11 @@
                 -1.149
               ],
               [
-                -2.766,
+                -2.696,
                 -1.149
               ],
               [
-                -2.766,
+                -2.696,
                 1.149
               ],
               [
@@ -2811,127 +2855,608 @@
                 1.149
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m2-z1",
+            "provenance": "authored",
             "openingIds": [
+              "m2-w1",
               "m2-n1"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Upper floor reached by stair only."
+              "notes": ""
             }
           },
           {
-            "id": "room-m2-m2-z2",
+            "id": "b-bath2",
             "name": "Upper bathroom",
             "type": "bathroom",
             "module": "m2",
             "level": 1,
             "polygon": [
               [
-                -2.6260000000000003,
+                -2.696,
                 -1.149
               ],
               [
-                -0.7659999999999998,
+                -0.696,
                 -1.149
               ],
               [
-                -0.7659999999999998,
-                1.149
+                -0.696,
+                0.249
               ],
               [
-                -2.6260000000000003,
-                1.149
+                -2.696,
+                0.249
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m2-z2",
+            "provenance": "authored",
             "openingIds": [],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Upper bathroom; not accessible without a lift."
+              "notes": ""
             }
           },
           {
-            "id": "room-m2-m2-z3",
+            "id": "b-passage2",
+            "name": "Upper passage",
+            "type": "circulation",
+            "module": "m2",
+            "level": 1,
+            "polygon": [
+              [
+                -2.696,
+                0.249
+              ],
+              [
+                -0.696,
+                0.249
+              ],
+              [
+                -0.696,
+                1.149
+              ],
+              [
+                -2.696,
+                1.149
+              ]
+            ],
+            "provenance": "authored",
+            "openingIds": [],
+            "accessibility": {
+              "assessment": "not-verified",
+              "notes": ""
+            }
+          },
+          {
+            "id": "b-landing",
             "name": "Landing and desk",
             "type": "work",
             "module": "m2",
             "level": 1,
             "polygon": [
               [
-                -0.6259999999999997,
+                -0.696,
                 -1.149
               ],
               [
-                2.2340000000000004,
+                2.304,
                 -1.149
               ],
               [
-                2.2340000000000004,
+                2.304,
                 1.149
               ],
               [
-                -0.6259999999999997,
+                -0.696,
                 1.149
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m2-z3",
+            "provenance": "authored",
             "openingIds": [
               "m2-n2",
               "m2-s1"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Stair arrival; stair access only."
+              "notes": ""
             }
           },
           {
-            "id": "room-m2-m2-z4",
+            "id": "b-living",
             "name": "Upper living room",
             "type": "living",
             "module": "m2",
             "level": 1,
             "polygon": [
               [
-                2.374,
+                2.304,
                 -1.149
               ],
               [
-                5.834,
+                6.026,
                 -1.149
               ],
               [
-                5.834,
+                6.026,
                 1.149
               ],
               [
-                2.374,
+                2.304,
                 1.149
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m2-z4",
+            "provenance": "authored",
             "openingIds": [
-              "m2-s2"
+              "m2-s2",
+              "m2-e1"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Stair access only; the ground floor has its own sitting area."
+              "notes": ""
             }
           }
         ],
-        "partitions": [],
-        "doors": [],
-        "fixtures": [],
-        "circulation": [],
+        "partitions": [
+          {
+            "id": "b-m1-p1",
+            "module": "m1",
+            "from": [
+              -3.096,
+              -1.149
+            ],
+            "to": [
+              -3.096,
+              1.149
+            ],
+            "thickness_m": 0.1,
+            "type": "partition"
+          },
+          {
+            "id": "b-m1-p2",
+            "module": "m1",
+            "from": [
+              -3.096,
+              0.249
+            ],
+            "to": [
+              -1.096,
+              0.249
+            ],
+            "thickness_m": 0.1,
+            "type": "partition"
+          },
+          {
+            "id": "b-m1-p3",
+            "module": "m1",
+            "from": [
+              -1.096,
+              -1.149
+            ],
+            "to": [
+              -1.096,
+              0.249
+            ],
+            "thickness_m": 0.1,
+            "type": "partition"
+          },
+          {
+            "id": "b-m2-p1",
+            "module": "m2",
+            "from": [
+              -2.696,
+              -1.149
+            ],
+            "to": [
+              -2.696,
+              1.149
+            ],
+            "thickness_m": 0.1,
+            "type": "partition"
+          },
+          {
+            "id": "b-m2-p2",
+            "module": "m2",
+            "from": [
+              -2.696,
+              0.249
+            ],
+            "to": [
+              -0.696,
+              0.249
+            ],
+            "thickness_m": 0.1,
+            "type": "partition"
+          },
+          {
+            "id": "b-m2-p3",
+            "module": "m2",
+            "from": [
+              -0.696,
+              -1.149
+            ],
+            "to": [
+              -0.696,
+              0.249
+            ],
+            "thickness_m": 0.1,
+            "type": "partition"
+          }
+        ],
+        "doors": [
+          {
+            "id": "b-m1-d1",
+            "partition": "b-m1-p1",
+            "type": "swing",
+            "width_m": 0.9,
+            "position_m": 0.805,
+            "connects": [
+              "b-bed",
+              "b-passage"
+            ],
+            "swing": "in",
+            "provenance": "authored"
+          },
+          {
+            "id": "b-m1-d2",
+            "partition": "b-m1-p2",
+            "type": "swing",
+            "width_m": 0.86,
+            "position_m": 0.7,
+            "connects": [
+              "b-bath",
+              "b-passage"
+            ],
+            "swing": "in",
+            "provenance": "authored"
+          },
+          {
+            "id": "b-m2-d1",
+            "partition": "b-m2-p1",
+            "type": "swing",
+            "width_m": 0.9,
+            "position_m": 0.805,
+            "connects": [
+              "b-bed2",
+              "b-passage2"
+            ],
+            "swing": "in",
+            "provenance": "authored"
+          },
+          {
+            "id": "b-m2-d2",
+            "partition": "b-m2-p2",
+            "type": "swing",
+            "width_m": 0.86,
+            "position_m": 0.7,
+            "connects": [
+              "b-bath2",
+              "b-passage2"
+            ],
+            "swing": "in",
+            "provenance": "authored"
+          }
+        ],
+        "fixtures": [
+          {
+            "id": "b-bedf",
+            "room": "b-bed",
+            "type": "bed",
+            "position_m": [
+              -4.746,
+              -0.35
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              2.0,
+              1.4
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "b-ward",
+            "room": "b-bed",
+            "type": "wardrobe",
+            "position_m": [
+              -3.496,
+              -0.75
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.55,
+              0.7
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "b-shower",
+            "room": "b-bath",
+            "type": "shower",
+            "position_m": [
+              -2.596,
+              -0.55
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.8,
+              1.0
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "b-wc",
+            "room": "b-bath",
+            "type": "wc",
+            "position_m": [
+              -1.896,
+              -0.8
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.4,
+              0.6
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "b-basin",
+            "room": "b-bath",
+            "type": "sink",
+            "position_m": [
+              -1.396,
+              -0.93
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.45,
+              0.35
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "b-counter",
+            "room": "b-kitchen",
+            "type": "counter",
+            "position_m": [
+              0.404,
+              -0.83
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              2.7,
+              0.6
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "b-table",
+            "room": "b-kitchen",
+            "type": "table",
+            "position_m": [
+              1.104,
+              0.55
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              1.2,
+              0.75
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "b-stair",
+            "room": "b-hall",
+            "type": "stair",
+            "position_m": [
+              3.954,
+              -0.69
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              3.2,
+              0.9
+            ],
+            "provenance": "authored",
+            "rise_m": [
+              0,
+              2.9
+            ],
+            "direction": "+x"
+          },
+          {
+            "id": "b-bed2f",
+            "room": "b-bed2",
+            "type": "bed",
+            "position_m": [
+              -3.896,
+              -0.35
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              2.0,
+              1.4
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "b-2shower",
+            "room": "b-bath2",
+            "type": "shower",
+            "position_m": [
+              -2.196,
+              -0.55
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.8,
+              1.0
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "b-2wc",
+            "room": "b-bath2",
+            "type": "wc",
+            "position_m": [
+              -1.496,
+              -0.8
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.4,
+              0.6
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "b-2basin",
+            "room": "b-bath2",
+            "type": "sink",
+            "position_m": [
+              -0.996,
+              -0.93
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.45,
+              0.35
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "b-desk",
+            "room": "b-landing",
+            "type": "desk",
+            "position_m": [
+              0.304,
+              0.86
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              1.2,
+              0.5
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "b-sofa",
+            "room": "b-living",
+            "type": "sofa",
+            "position_m": [
+              3.504,
+              -0.7
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              2.0,
+              0.8
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "b-low",
+            "room": "b-living",
+            "type": "table",
+            "position_m": [
+              3.704,
+              0.4
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.8,
+              0.5
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "b-void",
+            "room": "b-landing",
+            "type": "stair-void",
+            "position_m": [
+              0.704,
+              -0.69
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              2.4,
+              0.9
+            ],
+            "provenance": "authored"
+          }
+        ],
+        "circulation": [
+          {
+            "id": "b-circ",
+            "rooms": [
+              "b-passage",
+              "b-hall"
+            ],
+            "width_m": 0.9,
+            "path": [
+              [
+                -3.096,
+                0.699
+              ],
+              [
+                -1.096,
+                0.699
+              ]
+            ],
+            "status": "not-verified",
+            "note": "Narrowest modeled route. Concept width; doors, turning and thresholds are not surveyed."
+          }
+        ],
         "service": [],
+        "links": [
+          {
+            "id": "b-link-1",
+            "type": "open",
+            "connects": [
+              "b-passage",
+              "b-kitchen"
+            ],
+            "note": "Open end of the passage."
+          },
+          {
+            "id": "b-link-2",
+            "type": "open",
+            "connects": [
+              "b-kitchen",
+              "b-hall"
+            ],
+            "note": "Open plan."
+          },
+          {
+            "id": "b-link-3",
+            "type": "stair",
+            "connects": [
+              "b-hall",
+              "b-landing"
+            ],
+            "note": "Straight stair."
+          },
+          {
+            "id": "b-link-4",
+            "type": "open",
+            "connects": [
+              "b-passage2",
+              "b-landing"
+            ],
+            "note": "Open end of the passage."
+          },
+          {
+            "id": "b-link-5",
+            "type": "open",
+            "connects": [
+              "b-landing",
+              "b-living"
+            ],
+            "note": "Open plan."
+          }
+        ],
         "provenance": {
-          "method": "Inferred from longitudinal room bands. No partition or door positions were invented.",
-          "source": "design-lab room zones",
-          "verification": "None. Provisional geometry."
+          "method": "Authored concept interior. The wet rooms share the north side with a 0.9 m passage beside them, and the stair lands under the offset where the two modules overlap.",
+          "source": "design-lab",
+          "verification": "None. Conceptual; not a professional accessibility, structural or code assessment."
         }
       },
       "water": {
@@ -4351,7 +4876,7 @@
               "type": "living",
               "start_m": 0,
               "end_m": 3.8,
-              "accessibility": "Step-free doors to the courtyard."
+              "accessibility": "Ground floor, no steps. Clear widths are concept values."
             },
             {
               "id": "m1-z2",
@@ -4359,23 +4884,23 @@
               "type": "dining",
               "start_m": 3.8,
               "end_m": 6.0,
-              "accessibility": "Step-free entry on the path side."
+              "accessibility": "Ground floor, no steps. Clear widths are concept values."
             },
             {
               "id": "m1-z3",
               "name": "Bathroom",
               "type": "bathroom",
               "start_m": 6.0,
-              "end_m": 8.4,
-              "accessibility": "Ground-floor bathroom; adaptable layout target."
+              "end_m": 8.2,
+              "accessibility": "Ground floor, no steps. Clear widths are concept values."
             },
             {
               "id": "m1-z4",
               "name": "Bedroom",
               "type": "sleeping",
-              "start_m": 8.4,
+              "start_m": 8.2,
               "end_m": 12,
-              "accessibility": "Ground-floor bedroom."
+              "accessibility": "Ground floor, no steps. Clear widths are concept values."
             }
           ],
           "nominal": {
@@ -4507,31 +5032,31 @@
               "type": "kitchen",
               "start_m": 0,
               "end_m": 3.4,
-              "accessibility": "Verify clear approach and work heights."
+              "accessibility": "Ground floor, no steps. Clear widths are concept values."
             },
             {
               "id": "m2-z2",
               "name": "Workspace",
               "type": "work",
               "start_m": 3.4,
-              "end_m": 7.4,
-              "accessibility": "Step-free doors to the courtyard."
+              "end_m": 7.2,
+              "accessibility": "Ground floor, no steps. Clear widths are concept values."
             },
             {
               "id": "m2-z3",
               "name": "Storage",
               "type": "storage",
-              "start_m": 7.4,
-              "end_m": 8.8,
-              "accessibility": "Storage and utility."
+              "start_m": 7.2,
+              "end_m": 8.6,
+              "accessibility": "Ground floor, no steps. Clear widths are concept values."
             },
             {
               "id": "m2-z4",
               "name": "View room",
               "type": "living",
-              "start_m": 8.8,
+              "start_m": 8.6,
               "end_m": 12,
-              "accessibility": "Quiet sitting or guest room at the view end."
+              "accessibility": "Ground floor, no steps. Clear widths are concept values."
             }
           ],
           "nominal": {
@@ -4729,11 +5254,26 @@
       "professional_review_required": true,
       "interior": {
         "schema": "containers-hamlet-interior/v1",
-        "status": "provisional",
-        "clearances": [],
+        "status": "authored",
+        "clearances": [
+          {
+            "id": "c-workz",
+            "room": "c-kitchen",
+            "type": "work-zone",
+            "center_m": [
+              -4.196,
+              0.2
+            ],
+            "size_m": [
+              2.4,
+              0.6
+            ],
+            "status": "not-verified"
+          }
+        ],
         "rooms": [
           {
-            "id": "room-m1-m1-z1",
+            "id": "c-living",
             "name": "Living",
             "type": "living",
             "module": "m1",
@@ -4744,11 +5284,11 @@
                 -1.149
               ],
               [
-                -2.366,
+                -2.296,
                 -1.149
               ],
               [
-                -2.366,
+                -2.296,
                 1.149
               ],
               [
@@ -4756,121 +5296,151 @@
                 1.149
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m1-z1",
+            "provenance": "authored",
             "openingIds": [
-              "m1-s1",
-              "m1-n2"
+              "m1-n2",
+              "m1-w1",
+              "m1-s1"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Step-free doors to the courtyard."
+              "notes": ""
             }
           },
           {
-            "id": "room-m1-m1-z2",
+            "id": "c-dining",
             "name": "Dining and entry",
             "type": "dining",
             "module": "m1",
             "level": 0,
             "polygon": [
               [
-                -2.2260000000000004,
+                -2.296,
                 -1.149
               ],
               [
-                -0.1660000000000001,
+                -0.096,
                 -1.149
               ],
               [
-                -0.1660000000000001,
+                -0.096,
                 1.149
               ],
               [
-                -2.2260000000000004,
+                -2.296,
                 1.149
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m1-z2",
+            "provenance": "authored",
             "openingIds": [
-              "m1-n1"
+              "m1-n1",
+              "m1-s1"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Step-free entry on the path side."
+              "notes": ""
             }
           },
           {
-            "id": "room-m1-m1-z3",
+            "id": "c-bath",
             "name": "Bathroom",
             "type": "bathroom",
             "module": "m1",
             "level": 0,
             "polygon": [
               [
-                -0.02600000000000008,
+                -0.096,
                 -1.149
               ],
               [
-                2.2340000000000004,
+                2.104,
                 -1.149
               ],
               [
-                2.2340000000000004,
-                1.149
+                2.104,
+                0.249
               ],
               [
-                -0.02600000000000008,
-                1.149
+                -0.096,
+                0.249
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m1-z3",
+            "provenance": "authored",
             "openingIds": [
               "m1-n3"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Ground-floor bathroom; adaptable layout target."
+              "notes": ""
             }
           },
           {
-            "id": "room-m1-m1-z4",
+            "id": "c-passage",
+            "name": "Passage",
+            "type": "circulation",
+            "module": "m1",
+            "level": 0,
+            "polygon": [
+              [
+                -0.096,
+                0.249
+              ],
+              [
+                2.104,
+                0.249
+              ],
+              [
+                2.104,
+                1.149
+              ],
+              [
+                -0.096,
+                1.149
+              ]
+            ],
+            "provenance": "authored",
+            "openingIds": [],
+            "accessibility": {
+              "assessment": "not-verified",
+              "notes": ""
+            }
+          },
+          {
+            "id": "c-bed",
             "name": "Bedroom",
             "type": "sleeping",
             "module": "m1",
             "level": 0,
             "polygon": [
               [
-                2.374,
+                2.104,
                 -1.149
               ],
               [
-                5.834,
+                6.026,
                 -1.149
               ],
               [
-                5.834,
+                6.026,
                 1.149
               ],
               [
-                2.374,
+                2.104,
                 1.149
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m1-z4",
+            "provenance": "authored",
             "openingIds": [
-              "m1-s2"
+              "m1-s2",
+              "m1-e1"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Ground-floor bedroom."
+              "notes": ""
             }
           },
           {
-            "id": "room-m2-m2-z1",
+            "id": "c-kitchen",
             "name": "Kitchen",
             "type": "kitchen",
             "module": "m2",
@@ -4881,11 +5451,11 @@
                 -1.149
               ],
               [
-                -2.766,
+                -2.696,
                 -1.149
               ],
               [
-                -2.766,
+                -2.696,
                 1.149
               ],
               [
@@ -4893,128 +5463,546 @@
                 1.149
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m2-z1",
+            "provenance": "authored",
             "openingIds": [
+              "m2-w1",
               "m2-n1",
               "m2-s1"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Verify clear approach and work heights."
+              "notes": ""
             }
           },
           {
-            "id": "room-m2-m2-z2",
+            "id": "c-work",
             "name": "Workspace",
             "type": "work",
             "module": "m2",
             "level": 0,
             "polygon": [
               [
-                -2.6260000000000003,
+                -2.696,
                 -1.149
               ],
               [
-                1.2340000000000002,
+                1.104,
                 -1.149
               ],
               [
-                1.2340000000000002,
+                1.104,
                 1.149
               ],
               [
-                -2.6260000000000003,
+                -2.696,
                 1.149
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m2-z2",
+            "provenance": "authored",
             "openingIds": [
               "m2-n2",
               "m2-s2"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Step-free doors to the courtyard."
+              "notes": ""
             }
           },
           {
-            "id": "room-m2-m2-z3",
+            "id": "c-store",
             "name": "Storage",
             "type": "storage",
             "module": "m2",
             "level": 0,
             "polygon": [
               [
-                1.3740000000000003,
-                -1.149
+                1.104,
+                -0.249
               ],
               [
-                2.634000000000001,
-                -1.149
+                2.504,
+                -0.249
               ],
               [
-                2.634000000000001,
+                2.504,
                 1.149
               ],
               [
-                1.3740000000000003,
+                1.104,
                 1.149
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m2-z3",
+            "provenance": "authored",
             "openingIds": [],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Storage and utility."
+              "notes": ""
             }
           },
           {
-            "id": "room-m2-m2-z4",
+            "id": "c-passage2",
+            "name": "Courtyard passage",
+            "type": "circulation",
+            "module": "m2",
+            "level": 0,
+            "polygon": [
+              [
+                1.104,
+                -1.149
+              ],
+              [
+                2.504,
+                -1.149
+              ],
+              [
+                2.504,
+                -0.249
+              ],
+              [
+                1.104,
+                -0.249
+              ]
+            ],
+            "provenance": "authored",
+            "openingIds": [],
+            "accessibility": {
+              "assessment": "not-verified",
+              "notes": ""
+            }
+          },
+          {
+            "id": "c-view",
             "name": "View room",
             "type": "living",
             "module": "m2",
             "level": 0,
             "polygon": [
               [
-                2.7740000000000005,
+                2.504,
                 -1.149
               ],
               [
-                5.834,
+                6.026,
                 -1.149
               ],
               [
-                5.834,
+                6.026,
                 1.149
               ],
               [
-                2.7740000000000005,
+                2.504,
                 1.149
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m2-z4",
+            "provenance": "authored",
             "openingIds": [
-              "m2-n3"
+              "m2-n3",
+              "m2-e1"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Quiet sitting or guest room at the view end."
+              "notes": ""
             }
           }
         ],
-        "partitions": [],
-        "doors": [],
-        "fixtures": [],
-        "circulation": [],
+        "partitions": [
+          {
+            "id": "c-m1-p1",
+            "module": "m1",
+            "from": [
+              -0.096,
+              -1.149
+            ],
+            "to": [
+              -0.096,
+              0.249
+            ],
+            "thickness_m": 0.1,
+            "type": "partition"
+          },
+          {
+            "id": "c-m1-p2",
+            "module": "m1",
+            "from": [
+              -0.096,
+              0.249
+            ],
+            "to": [
+              2.104,
+              0.249
+            ],
+            "thickness_m": 0.1,
+            "type": "partition"
+          },
+          {
+            "id": "c-m1-p3",
+            "module": "m1",
+            "from": [
+              2.104,
+              -1.149
+            ],
+            "to": [
+              2.104,
+              1.149
+            ],
+            "thickness_m": 0.1,
+            "type": "partition"
+          },
+          {
+            "id": "c-m2-p1",
+            "module": "m2",
+            "from": [
+              -2.696,
+              -1.149
+            ],
+            "to": [
+              -2.696,
+              1.149
+            ],
+            "thickness_m": 0.1,
+            "type": "partition"
+          },
+          {
+            "id": "c-m2-p2",
+            "module": "m2",
+            "from": [
+              1.104,
+              -0.249
+            ],
+            "to": [
+              1.104,
+              1.149
+            ],
+            "thickness_m": 0.1,
+            "type": "partition"
+          },
+          {
+            "id": "c-m2-p3",
+            "module": "m2",
+            "from": [
+              1.104,
+              -0.249
+            ],
+            "to": [
+              2.504,
+              -0.249
+            ],
+            "thickness_m": 0.1,
+            "type": "partition"
+          },
+          {
+            "id": "c-m2-p4",
+            "module": "m2",
+            "from": [
+              2.504,
+              -1.149
+            ],
+            "to": [
+              2.504,
+              1.149
+            ],
+            "thickness_m": 0.1,
+            "type": "partition"
+          }
+        ],
+        "doors": [
+          {
+            "id": "c-m1-d2",
+            "partition": "c-m1-p2",
+            "type": "swing",
+            "width_m": 0.86,
+            "position_m": 0.727,
+            "connects": [
+              "c-bath",
+              "c-passage"
+            ],
+            "swing": "in",
+            "provenance": "authored"
+          },
+          {
+            "id": "c-m1-d3",
+            "partition": "c-m1-p3",
+            "type": "swing",
+            "width_m": 0.9,
+            "position_m": 0.805,
+            "connects": [
+              "c-passage",
+              "c-bed"
+            ],
+            "swing": "in",
+            "provenance": "authored"
+          },
+          {
+            "id": "c-m2-d1",
+            "partition": "c-m2-p1",
+            "type": "swing",
+            "width_m": 0.9,
+            "position_m": 0.217,
+            "connects": [
+              "c-kitchen",
+              "c-work"
+            ],
+            "swing": "in",
+            "provenance": "authored"
+          },
+          {
+            "id": "c-m2-d3",
+            "partition": "c-m2-p3",
+            "type": "swing",
+            "width_m": 0.86,
+            "position_m": 0.5,
+            "connects": [
+              "c-store",
+              "c-passage2"
+            ],
+            "swing": "in",
+            "provenance": "authored"
+          },
+          {
+            "id": "c-m2-d4",
+            "partition": "c-m2-p4",
+            "type": "swing",
+            "width_m": 0.86,
+            "position_m": 0.208,
+            "connects": [
+              "c-passage2",
+              "c-view"
+            ],
+            "swing": "in",
+            "provenance": "authored"
+          }
+        ],
+        "fixtures": [
+          {
+            "id": "c-sofa",
+            "room": "c-living",
+            "type": "sofa",
+            "position_m": [
+              -4.196,
+              -0.7
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              2.0,
+              0.8
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "c-table",
+            "room": "c-dining",
+            "type": "table",
+            "position_m": [
+              -1.096,
+              0.45
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.9,
+              0.75
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "c-shower",
+            "room": "c-bath",
+            "type": "shower",
+            "position_m": [
+              0.404,
+              -0.55
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.8,
+              1.0
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "c-wc",
+            "room": "c-bath",
+            "type": "wc",
+            "position_m": [
+              1.104,
+              -0.8
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.4,
+              0.6
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "c-basin",
+            "room": "c-bath",
+            "type": "sink",
+            "position_m": [
+              1.604,
+              -0.93
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.45,
+              0.35
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "c-bedf",
+            "room": "c-bed",
+            "type": "bed",
+            "position_m": [
+              4.104,
+              -0.35
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              2.0,
+              1.4
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "c-ward",
+            "room": "c-bed",
+            "type": "wardrobe",
+            "position_m": [
+              5.704,
+              -0.7
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.5,
+              0.8
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "c-counter",
+            "room": "c-kitchen",
+            "type": "counter",
+            "position_m": [
+              -4.196,
+              0.83
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              2.6,
+              0.6
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "c-desk",
+            "room": "c-work",
+            "type": "desk",
+            "position_m": [
+              -0.696,
+              0.85
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              1.8,
+              0.55
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "c-shelf",
+            "room": "c-store",
+            "type": "counter",
+            "position_m": [
+              1.804,
+              0.9
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              1.2,
+              0.4
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "c-reading",
+            "room": "c-view",
+            "type": "sofa",
+            "position_m": [
+              3.904,
+              0.7
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              1.8,
+              0.8
+            ],
+            "provenance": "authored"
+          }
+        ],
+        "circulation": [
+          {
+            "id": "c-circ",
+            "rooms": [
+              "c-passage"
+            ],
+            "width_m": 0.9,
+            "path": [
+              [
+                -0.096,
+                0.699
+              ],
+              [
+                2.104,
+                0.699
+              ]
+            ],
+            "status": "not-verified",
+            "note": "Narrowest modeled route. Concept width; doors, turning and thresholds are not surveyed."
+          }
+        ],
         "service": [],
+        "links": [
+          {
+            "id": "c-link-1",
+            "type": "open",
+            "connects": [
+              "c-living",
+              "c-dining"
+            ],
+            "note": "Open plan."
+          },
+          {
+            "id": "c-link-2",
+            "type": "open",
+            "connects": [
+              "c-dining",
+              "c-passage"
+            ],
+            "note": "Open end of the passage."
+          },
+          {
+            "id": "c-link-3",
+            "type": "connection",
+            "connects": [
+              "c-living",
+              "c-kitchen"
+            ],
+            "note": "Through the glazed corner."
+          },
+          {
+            "id": "c-link-4",
+            "type": "open",
+            "connects": [
+              "c-work",
+              "c-passage2"
+            ],
+            "note": "Open end of the passage."
+          }
+        ],
         "provenance": {
-          "method": "Inferred from longitudinal room bands. No partition or door positions were invented.",
-          "source": "design-lab room zones",
-          "verification": "None. Provisional geometry."
+          "method": "Authored concept interior. Each arm keeps its storage or wet room on the outer side, so the route past it stays beside or toward the courtyard.",
+          "source": "design-lab",
+          "verification": "None. Conceptual; not a professional accessibility, structural or code assessment."
         }
       },
       "water": {
@@ -6400,7 +7388,7 @@
               "name": "Entry door",
               "face": "north",
               "type": "door",
-              "position_m": 9.7,
+              "position_m": 9.25,
               "width_m": 0.95,
               "height_m": 2.1,
               "sill_m": 0
@@ -6463,39 +7451,39 @@
               "type": "sleeping",
               "start_m": 0,
               "end_m": 3.0,
-              "accessibility": "Ground-floor bedroom, so daily living does not depend on the stair."
+              "accessibility": "Ground floor, no steps. Clear widths are concept values."
             },
             {
               "id": "m1-z2",
               "name": "Bathroom",
               "type": "bathroom",
               "start_m": 3.0,
-              "end_m": 5.4,
-              "accessibility": "Ground-floor bathroom; adaptable layout target."
+              "end_m": 5.0,
+              "accessibility": "Ground floor, no steps. Clear widths are concept values."
             },
             {
               "id": "m1-z3",
               "name": "Kitchen and dining",
               "type": "kitchen",
-              "start_m": 5.4,
-              "end_m": 8.6,
-              "accessibility": "Ground-floor kitchen and sitting; verify clear approach."
+              "start_m": 5.0,
+              "end_m": 8.4,
+              "accessibility": "Ground floor, no steps. Clear widths are concept values."
             },
             {
               "id": "m1-z4",
               "name": "Entry and stair",
               "type": "circulation",
-              "start_m": 8.6,
-              "end_m": 11,
-              "accessibility": "Step-free entry. The stair to the upper floor is not step-free."
+              "start_m": 8.4,
+              "end_m": 10.9,
+              "accessibility": "Ground floor, no steps. Clear widths are concept values."
             },
             {
               "id": "m1-z5",
               "name": "Gear store",
               "type": "storage",
-              "start_m": 11,
+              "start_m": 10.9,
               "end_m": 12,
-              "accessibility": "Outdoor gear and utility."
+              "accessibility": "Entered from outside only. The stair closes off this end of the container."
             }
           ],
           "nominal": {
@@ -6619,31 +7607,31 @@
               "type": "sleeping",
               "start_m": 0,
               "end_m": 3.8,
-              "accessibility": "Upper floor reached by stair only."
+              "accessibility": "Upper floor, reached by stairs only."
             },
             {
               "id": "m2-z2",
               "name": "Upper bathroom",
               "type": "bathroom",
               "start_m": 3.8,
-              "end_m": 6.0,
-              "accessibility": "Upper bathroom; not accessible without a lift."
+              "end_m": 5.8,
+              "accessibility": "Upper floor, reached by stairs only."
             },
             {
               "id": "m2-z3",
               "name": "Landing and studio",
               "type": "work",
-              "start_m": 6.0,
-              "end_m": 8.8,
-              "accessibility": "Stair arrival; stair access only."
+              "start_m": 5.8,
+              "end_m": 9.3,
+              "accessibility": "Upper floor, reached by stairs only."
             },
             {
               "id": "m2-z4",
               "name": "Meadow room",
               "type": "living",
-              "start_m": 8.8,
+              "start_m": 9.3,
               "end_m": 12,
-              "accessibility": "Stair access only; the ground floor has its own sitting area."
+              "accessibility": "Upper floor, reached by stairs only."
             }
           ],
           "nominal": {
@@ -6693,15 +7681,15 @@
         "vertical_access_strategy": "Internal stair. No lift is provided and no lift space is reserved.",
         "stair": {
           "present": true,
-          "type": "dog-leg",
+          "type": "quarter-turn",
           "module": "m1",
-          "location": "under the crossing",
-          "width_m": 0.9,
-          "run_m": 3,
+          "location": "inside the crossing",
+          "width_m": 0.85,
+          "run_m": 2.8,
           "rise_m": 2.9,
           "landing": true,
           "lift_reserve": false,
-          "note": "Stair dimensions are conceptual; verify headroom, handrails, guarding and egress."
+          "note": "The stair fits inside the square where the two containers cross. It closes off the gear store from the inside. Headroom, handrails, guards and egress are not verified."
         },
         "classification": "accessibility-not-required",
         "standards": "Project targets informed by the Ontario Building Code and CSA B651. No code compliance, licence or professional accessibility review is claimed.",
@@ -6720,7 +7708,7 @@
           "Studio"
         ],
         "outdoor": "Covered outdoor room between the pier and the entry, and a porch sheltered by the crossing",
-        "accessibility": "Bedroom, bathroom, kitchen and sitting area are on the ground floor with a step-free entrance. The upper floor is stair-only and is not accessible."
+        "accessibility": "Bedroom, bathroom, kitchen and dining table are on the ground floor with a step-free entrance. The upper floor is stair-only and is not accessible."
       },
       "material_intent": {
         "reclaimed_containers": true,
@@ -6850,11 +7838,26 @@
       "professional_review_required": true,
       "interior": {
         "schema": "containers-hamlet-interior/v1",
-        "status": "provisional",
-        "clearances": [],
+        "status": "authored",
+        "clearances": [
+          {
+            "id": "d-work",
+            "room": "d-kitchen",
+            "type": "work-zone",
+            "center_m": [
+              0.504,
+              -0.2
+            ],
+            "size_m": [
+              2.4,
+              0.6
+            ],
+            "status": "not-verified"
+          }
+        ],
         "rooms": [
           {
-            "id": "room-m1-m1-z1",
+            "id": "d-bed",
             "name": "Bedroom",
             "type": "sleeping",
             "module": "m1",
@@ -6865,11 +7868,11 @@
                 -1.149
               ],
               [
-                -3.166,
+                -3.096,
                 -1.149
               ],
               [
-                -3.166,
+                -3.096,
                 1.149
               ],
               [
@@ -6877,154 +7880,183 @@
                 1.149
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m1-z1",
+            "provenance": "authored",
             "openingIds": [
+              "m1-w1",
               "m1-s2"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Ground-floor bedroom, so daily living does not depend on the stair."
+              "notes": ""
             }
           },
           {
-            "id": "room-m1-m1-z2",
+            "id": "d-bath",
             "name": "Bathroom",
             "type": "bathroom",
             "module": "m1",
             "level": 0,
             "polygon": [
               [
-                -3.0260000000000002,
+                -3.096,
                 -1.149
               ],
               [
-                -0.7659999999999998,
+                -1.096,
                 -1.149
               ],
               [
-                -0.7659999999999998,
-                1.149
+                -1.096,
+                0.249
               ],
               [
-                -3.0260000000000002,
-                1.149
+                -3.096,
+                0.249
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m1-z2",
+            "provenance": "authored",
             "openingIds": [
               "m1-n1"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Ground-floor bathroom; adaptable layout target."
+              "notes": ""
             }
           },
           {
-            "id": "room-m1-m1-z3",
+            "id": "d-passage",
+            "name": "Passage",
+            "type": "circulation",
+            "module": "m1",
+            "level": 0,
+            "polygon": [
+              [
+                -3.096,
+                0.249
+              ],
+              [
+                -1.096,
+                0.249
+              ],
+              [
+                -1.096,
+                1.149
+              ],
+              [
+                -3.096,
+                1.149
+              ]
+            ],
+            "provenance": "authored",
+            "openingIds": [],
+            "accessibility": {
+              "assessment": "not-verified",
+              "notes": ""
+            }
+          },
+          {
+            "id": "d-kitchen",
             "name": "Kitchen and dining",
             "type": "kitchen",
             "module": "m1",
             "level": 0,
             "polygon": [
               [
-                -0.6259999999999997,
+                -1.096,
                 -1.149
               ],
               [
-                2.4339999999999997,
+                2.304,
                 -1.149
               ],
               [
-                2.4339999999999997,
+                2.304,
                 1.149
               ],
               [
-                -0.6259999999999997,
+                -1.096,
                 1.149
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m1-z3",
+            "provenance": "authored",
             "openingIds": [
-              "m1-n2",
-              "m1-s1"
+              "m1-s1",
+              "m1-n2"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Ground-floor kitchen and sitting; verify clear approach."
+              "notes": ""
             }
           },
           {
-            "id": "room-m1-m1-z4",
+            "id": "d-hall",
             "name": "Entry and stair",
             "type": "circulation",
             "module": "m1",
             "level": 0,
             "polygon": [
               [
-                2.5739999999999994,
+                2.304,
                 -1.149
               ],
               [
-                4.834,
+                4.854,
                 -1.149
               ],
               [
-                4.834,
+                4.854,
                 1.149
               ],
               [
-                2.5739999999999994,
+                2.304,
                 1.149
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m1-z4",
+            "provenance": "authored",
             "openingIds": [
               "m1-n3",
               "m1-s3"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Step-free entry. The stair to the upper floor is not step-free."
+              "notes": ""
             }
           },
           {
-            "id": "room-m1-m1-z5",
+            "id": "d-gear",
             "name": "Gear store",
             "type": "storage",
             "module": "m1",
             "level": 0,
             "polygon": [
               [
-                4.974,
+                4.854,
                 -1.149
               ],
               [
-                5.834,
+                6.026,
                 -1.149
               ],
               [
-                5.834,
+                6.026,
                 1.149
               ],
               [
-                4.974,
+                4.854,
                 1.149
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m1-z5",
-            "openingIds": [],
+            "provenance": "authored",
+            "openingIds": [
+              "m1-e1"
+            ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Outdoor gear and utility."
+              "notes": ""
             }
           },
           {
-            "id": "room-m2-m2-z1",
+            "id": "d-bed2",
             "name": "Second bedroom",
             "type": "sleeping",
             "module": "m2",
@@ -7035,11 +8067,11 @@
                 -1.149
               ],
               [
-                -2.366,
+                -2.296,
                 -1.149
               ],
               [
-                -2.366,
+                -2.296,
                 1.149
               ],
               [
@@ -7047,127 +8079,677 @@
                 1.149
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m2-z1",
+            "provenance": "authored",
             "openingIds": [
+              "m2-w1",
               "m2-n2"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Upper floor reached by stair only."
+              "notes": ""
             }
           },
           {
-            "id": "room-m2-m2-z2",
+            "id": "d-bath2",
             "name": "Upper bathroom",
             "type": "bathroom",
             "module": "m2",
             "level": 1,
             "polygon": [
               [
-                -2.2260000000000004,
+                -2.296,
                 -1.149
               ],
               [
-                -0.1660000000000001,
+                -0.296,
                 -1.149
               ],
               [
-                -0.1660000000000001,
-                1.149
+                -0.296,
+                0.249
               ],
               [
-                -2.2260000000000004,
-                1.149
+                -2.296,
+                0.249
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m2-z2",
+            "provenance": "authored",
             "openingIds": [],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Upper bathroom; not accessible without a lift."
+              "notes": ""
             }
           },
           {
-            "id": "room-m2-m2-z3",
+            "id": "d-passage2",
+            "name": "Upper passage",
+            "type": "circulation",
+            "module": "m2",
+            "level": 1,
+            "polygon": [
+              [
+                -2.296,
+                0.249
+              ],
+              [
+                -0.296,
+                0.249
+              ],
+              [
+                -0.296,
+                1.149
+              ],
+              [
+                -2.296,
+                1.149
+              ]
+            ],
+            "provenance": "authored",
+            "openingIds": [],
+            "accessibility": {
+              "assessment": "not-verified",
+              "notes": ""
+            }
+          },
+          {
+            "id": "d-landing",
             "name": "Landing and studio",
             "type": "work",
             "module": "m2",
             "level": 1,
             "polygon": [
               [
-                -0.02600000000000008,
+                -0.296,
                 -1.149
               ],
               [
-                2.634000000000001,
+                3.204,
                 -1.149
               ],
               [
-                2.634000000000001,
+                3.204,
                 1.149
               ],
               [
-                -0.02600000000000008,
+                -0.296,
                 1.149
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m2-z3",
+            "provenance": "authored",
             "openingIds": [
               "m2-s2"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Stair arrival; stair access only."
+              "notes": ""
             }
           },
           {
-            "id": "room-m2-m2-z4",
+            "id": "d-meadow",
             "name": "Meadow room",
             "type": "living",
             "module": "m2",
             "level": 1,
             "polygon": [
               [
-                2.7740000000000005,
+                3.204,
                 -1.149
               ],
               [
-                5.834,
+                6.026,
                 -1.149
               ],
               [
-                5.834,
+                6.026,
                 1.149
               ],
               [
-                2.7740000000000005,
+                3.204,
                 1.149
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m2-z4",
+            "provenance": "authored",
             "openingIds": [
+              "m2-e1",
               "m2-n1",
               "m2-s1"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Stair access only; the ground floor has its own sitting area."
+              "notes": ""
             }
           }
         ],
-        "partitions": [],
-        "doors": [],
-        "fixtures": [],
-        "circulation": [],
+        "partitions": [
+          {
+            "id": "d-m1-p1",
+            "module": "m1",
+            "from": [
+              -3.096,
+              -1.149
+            ],
+            "to": [
+              -3.096,
+              1.149
+            ],
+            "thickness_m": 0.1,
+            "type": "partition"
+          },
+          {
+            "id": "d-m1-p2",
+            "module": "m1",
+            "from": [
+              -3.096,
+              0.249
+            ],
+            "to": [
+              -1.096,
+              0.249
+            ],
+            "thickness_m": 0.1,
+            "type": "partition"
+          },
+          {
+            "id": "d-m1-p3",
+            "module": "m1",
+            "from": [
+              -1.096,
+              -1.149
+            ],
+            "to": [
+              -1.096,
+              0.249
+            ],
+            "thickness_m": 0.1,
+            "type": "partition"
+          },
+          {
+            "id": "d-m1-p4",
+            "module": "m1",
+            "from": [
+              4.854,
+              -1.149
+            ],
+            "to": [
+              4.854,
+              1.149
+            ],
+            "thickness_m": 0.1,
+            "type": "partition"
+          },
+          {
+            "id": "d-m2-p1",
+            "module": "m2",
+            "from": [
+              -2.296,
+              -1.149
+            ],
+            "to": [
+              -2.296,
+              1.149
+            ],
+            "thickness_m": 0.1,
+            "type": "partition"
+          },
+          {
+            "id": "d-m2-p2",
+            "module": "m2",
+            "from": [
+              -2.296,
+              0.249
+            ],
+            "to": [
+              -0.296,
+              0.249
+            ],
+            "thickness_m": 0.1,
+            "type": "partition"
+          },
+          {
+            "id": "d-m2-p3",
+            "module": "m2",
+            "from": [
+              -0.296,
+              -1.149
+            ],
+            "to": [
+              -0.296,
+              0.249
+            ],
+            "thickness_m": 0.1,
+            "type": "partition"
+          }
+        ],
+        "doors": [
+          {
+            "id": "d-m1-d1",
+            "partition": "d-m1-p1",
+            "type": "swing",
+            "width_m": 0.9,
+            "position_m": 0.805,
+            "connects": [
+              "d-bed",
+              "d-passage"
+            ],
+            "swing": "in",
+            "provenance": "authored"
+          },
+          {
+            "id": "d-m1-d2",
+            "partition": "d-m1-p2",
+            "type": "swing",
+            "width_m": 0.86,
+            "position_m": 0.7,
+            "connects": [
+              "d-bath",
+              "d-passage"
+            ],
+            "swing": "in",
+            "provenance": "authored"
+          },
+          {
+            "id": "d-m2-d1",
+            "partition": "d-m2-p1",
+            "type": "swing",
+            "width_m": 0.9,
+            "position_m": 0.805,
+            "connects": [
+              "d-bed2",
+              "d-passage2"
+            ],
+            "swing": "in",
+            "provenance": "authored"
+          },
+          {
+            "id": "d-m2-d2",
+            "partition": "d-m2-p2",
+            "type": "swing",
+            "width_m": 0.86,
+            "position_m": 0.7,
+            "connects": [
+              "d-bath2",
+              "d-passage2"
+            ],
+            "swing": "in",
+            "provenance": "authored"
+          }
+        ],
+        "fixtures": [
+          {
+            "id": "d-bedf",
+            "room": "d-bed",
+            "type": "bed",
+            "position_m": [
+              -4.746,
+              -0.35
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              2.0,
+              1.4
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "d-ward",
+            "room": "d-bed",
+            "type": "wardrobe",
+            "position_m": [
+              -3.496,
+              -0.75
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.55,
+              0.7
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "d-shower",
+            "room": "d-bath",
+            "type": "shower",
+            "position_m": [
+              -2.596,
+              -0.55
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.8,
+              1.0
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "d-wc",
+            "room": "d-bath",
+            "type": "wc",
+            "position_m": [
+              -1.896,
+              -0.8
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.4,
+              0.6
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "d-basin",
+            "room": "d-bath",
+            "type": "sink",
+            "position_m": [
+              -1.396,
+              -0.93
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.45,
+              0.35
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "d-counter",
+            "room": "d-kitchen",
+            "type": "counter",
+            "position_m": [
+              0.504,
+              -0.83
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              2.7,
+              0.6
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "d-table",
+            "room": "d-kitchen",
+            "type": "table",
+            "position_m": [
+              0.704,
+              0.5
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              1.2,
+              0.75
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "d-stair1",
+            "room": "d-hall",
+            "type": "stair",
+            "position_m": [
+              3.224,
+              0.71
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              1.35,
+              0.85
+            ],
+            "provenance": "authored",
+            "rise_m": [
+              0,
+              1.35
+            ],
+            "direction": "+x"
+          },
+          {
+            "id": "d-stair2",
+            "room": "d-hall",
+            "type": "stair",
+            "position_m": [
+              4.324,
+              0.71
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.85,
+              0.85
+            ],
+            "provenance": "authored",
+            "rise_m": [
+              1.35,
+              1.45
+            ],
+            "direction": "+x"
+          },
+          {
+            "id": "d-stair3",
+            "room": "d-hall",
+            "type": "stair",
+            "position_m": [
+              4.324,
+              -0.43
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.85,
+              1.42
+            ],
+            "provenance": "authored",
+            "rise_m": [
+              1.45,
+              2.9
+            ],
+            "direction": "-y"
+          },
+          {
+            "id": "d-bed2f",
+            "room": "d-bed2",
+            "type": "bed",
+            "position_m": [
+              -4.496,
+              -0.35
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              2.0,
+              1.4
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "d-ward2",
+            "room": "d-bed2",
+            "type": "wardrobe",
+            "position_m": [
+              -2.696,
+              -0.7
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.6,
+              0.8
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "d-2shower",
+            "room": "d-bath2",
+            "type": "shower",
+            "position_m": [
+              -1.796,
+              -0.55
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.8,
+              1.0
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "d-2wc",
+            "room": "d-bath2",
+            "type": "wc",
+            "position_m": [
+              -1.096,
+              -0.8
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.4,
+              0.6
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "d-2basin",
+            "room": "d-bath2",
+            "type": "sink",
+            "position_m": [
+              -0.596,
+              -0.93
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.45,
+              0.35
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "d-desk",
+            "room": "d-landing",
+            "type": "desk",
+            "position_m": [
+              0.304,
+              -0.85
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.95,
+              0.5
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "d-sofa",
+            "room": "d-meadow",
+            "type": "sofa",
+            "position_m": [
+              4.204,
+              -0.7
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              1.6,
+              0.8
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "d-void1",
+            "room": "d-landing",
+            "type": "stair-void",
+            "position_m": [
+              1.554,
+              -0.72
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              1.4,
+              0.85
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "d-void2",
+            "room": "d-landing",
+            "type": "stair-void",
+            "position_m": [
+              2.704,
+              -0.425
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.9,
+              1.44
+            ],
+            "provenance": "authored"
+          }
+        ],
+        "circulation": [
+          {
+            "id": "d-circ",
+            "rooms": [
+              "d-passage",
+              "d-hall"
+            ],
+            "width_m": 0.9,
+            "path": [
+              [
+                -3.096,
+                0.699
+              ],
+              [
+                -1.096,
+                0.699
+              ]
+            ],
+            "status": "not-verified",
+            "note": "Narrowest modeled route. Concept width; doors, turning and thresholds are not surveyed."
+          }
+        ],
         "service": [],
+        "links": [
+          {
+            "id": "d-link-1",
+            "type": "open",
+            "connects": [
+              "d-passage",
+              "d-kitchen"
+            ],
+            "note": "Open end of the passage."
+          },
+          {
+            "id": "d-link-2",
+            "type": "open",
+            "connects": [
+              "d-kitchen",
+              "d-hall"
+            ],
+            "note": "Open plan."
+          },
+          {
+            "id": "d-link-3",
+            "type": "stair",
+            "connects": [
+              "d-hall",
+              "d-landing"
+            ],
+            "note": "L-shaped stair inside the crossing."
+          },
+          {
+            "id": "d-link-4",
+            "type": "open",
+            "connects": [
+              "d-passage2",
+              "d-landing"
+            ],
+            "note": "Open end of the passage."
+          },
+          {
+            "id": "d-link-5",
+            "type": "open",
+            "connects": [
+              "d-landing",
+              "d-meadow"
+            ],
+            "note": "Open plan, past the stair opening."
+          }
+        ],
         "provenance": {
-          "method": "Inferred from longitudinal room bands. No partition or door positions were invented.",
-          "source": "design-lab room zones",
-          "verification": "None. Provisional geometry."
+          "method": "Authored concept interior. The stair has to sit inside the square where the two containers cross, which makes the end of the lower container a store entered from outside.",
+          "source": "design-lab",
+          "verification": "None. Conceptual; not a professional accessibility, structural or code assessment."
         }
       },
       "water": {
@@ -10785,7 +12367,7 @@
               "name": "Living doors",
               "face": "south",
               "type": "sliding-door",
-              "position_m": 1.7,
+              "position_m": 2.7,
               "width_m": 2.2,
               "height_m": 2.1,
               "sill_m": 0
@@ -10795,7 +12377,7 @@
               "name": "Kitchen window",
               "face": "south",
               "type": "window",
-              "position_m": 3.7,
+              "position_m": 5.0,
               "width_m": 0.8,
               "height_m": 1.2,
               "sill_m": 1.0
@@ -10805,7 +12387,7 @@
               "name": "Kitchen north window",
               "face": "north",
               "type": "window",
-              "position_m": 3.4,
+              "position_m": 2.6,
               "width_m": 1.0,
               "height_m": 1.0,
               "sill_m": 1.2
@@ -10816,7 +12398,7 @@
               "face": "west",
               "type": "window",
               "position_m": 1.219,
-              "width_m": 1.2,
+              "width_m": 0.8,
               "height_m": 1.4,
               "sill_m": 0.7
             },
@@ -10825,7 +12407,7 @@
               "name": "Entry door",
               "face": "east",
               "type": "door",
-              "position_m": 1.219,
+              "position_m": 1.72,
               "width_m": 0.95,
               "height_m": 2.1,
               "sill_m": 0
@@ -10834,35 +12416,27 @@
           "zones": [
             {
               "id": "m1-z1",
-              "name": "Living",
-              "type": "living",
+              "name": "Bathroom",
+              "type": "bathroom",
               "start_m": 0,
-              "end_m": 2.8,
-              "accessibility": "Compact ground-floor living; verify a 1.5 m turning space."
+              "end_m": 1.4,
+              "accessibility": "Ground floor, no steps. Clear widths are concept values."
             },
             {
               "id": "m1-z2",
-              "name": "Kitchen",
-              "type": "kitchen",
-              "start_m": 2.8,
-              "end_m": 4.2,
-              "accessibility": "Compact kitchen; verify clear approach."
+              "name": "Living and kitchen",
+              "type": "living",
+              "start_m": 1.4,
+              "end_m": 4.0,
+              "accessibility": "Ground floor, no steps. Clear widths are concept values."
             },
             {
               "id": "m1-z3",
-              "name": "Bathroom",
-              "type": "bathroom",
-              "start_m": 4.2,
-              "end_m": 5.2,
-              "accessibility": "Ground-floor bathroom; adaptable layout target."
-            },
-            {
-              "id": "m1-z4",
-              "name": "Stair",
+              "name": "Entry and stair",
               "type": "circulation",
-              "start_m": 5.2,
+              "start_m": 4.0,
               "end_m": 6,
-              "accessibility": "Compact stair; not step-free to the upper studio."
+              "accessibility": "Ground floor, no steps. Clear widths are concept values."
             }
           ],
           "nominal": {
@@ -10966,7 +12540,7 @@
               "type": "sleeping",
               "start_m": 0,
               "end_m": 2.5,
-              "accessibility": "Upper floor reached by stair only."
+              "accessibility": "Upper floor, reached by stairs only."
             },
             {
               "id": "m2-z2",
@@ -10974,7 +12548,7 @@
               "type": "work",
               "start_m": 2.5,
               "end_m": 6,
-              "accessibility": "Stair arrival and studio; stair access only."
+              "accessibility": "Upper floor, reached by stairs only."
             }
           ],
           "nominal": {
@@ -11037,9 +12611,9 @@
           "present": true,
           "type": "alternating-tread",
           "module": "m1",
-          "location": "east end",
-          "width_m": 0.9,
-          "run_m": 2.6,
+          "location": "north wall, rising east",
+          "width_m": 0.75,
+          "run_m": 1.9,
           "rise_m": 2.9,
           "landing": false,
           "lift_reserve": false,
@@ -11192,144 +12766,112 @@
       "professional_review_required": true,
       "interior": {
         "schema": "containers-hamlet-interior/v1",
-        "status": "provisional",
+        "status": "authored",
         "clearances": [],
         "rooms": [
           {
-            "id": "room-m1-m1-z1",
-            "name": "Living",
-            "type": "living",
-            "module": "m1",
-            "level": 0,
-            "polygon": [
-              [
-                -2.959,
-                -1.149
-              ],
-              [
-                -0.2990000000000001,
-                -1.149
-              ],
-              [
-                -0.2990000000000001,
-                1.149
-              ],
-              [
-                -2.959,
-                1.149
-              ]
-            ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m1-z1",
-            "openingIds": [
-              "m1-s1"
-            ],
-            "accessibility": {
-              "assessment": "not-verified",
-              "notes": "Compact ground-floor living; verify a 1.5 m turning space."
-            }
-          },
-          {
-            "id": "room-m1-m1-z2",
-            "name": "Kitchen",
-            "type": "kitchen",
-            "module": "m1",
-            "level": 0,
-            "polygon": [
-              [
-                -0.15900000000000009,
-                -1.149
-              ],
-              [
-                1.1010000000000002,
-                -1.149
-              ],
-              [
-                1.1010000000000002,
-                1.149
-              ],
-              [
-                -0.15900000000000009,
-                1.149
-              ]
-            ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m1-z2",
-            "openingIds": [
-              "m1-s2",
-              "m1-n1"
-            ],
-            "accessibility": {
-              "assessment": "not-verified",
-              "notes": "Compact kitchen; verify clear approach."
-            }
-          },
-          {
-            "id": "room-m1-m1-z3",
+            "id": "f-bath",
             "name": "Bathroom",
             "type": "bathroom",
             "module": "m1",
             "level": 0,
             "polygon": [
               [
-                1.2410000000000003,
+                -2.959,
                 -1.149
               ],
               [
-                2.1010000000000004,
+                -1.629,
                 -1.149
               ],
               [
-                2.1010000000000004,
+                -1.629,
                 1.149
               ],
               [
-                1.2410000000000003,
+                -2.959,
                 1.149
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m1-z3",
-            "openingIds": [],
+            "provenance": "authored",
+            "openingIds": [
+              "m1-w1"
+            ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Ground-floor bathroom; adaptable layout target."
+              "notes": ""
             }
           },
           {
-            "id": "room-m1-m1-z4",
-            "name": "Stair",
+            "id": "f-living",
+            "name": "Living and kitchen",
+            "type": "living",
+            "module": "m1",
+            "level": 0,
+            "polygon": [
+              [
+                -1.629,
+                -1.149
+              ],
+              [
+                0.971,
+                -1.149
+              ],
+              [
+                0.971,
+                1.149
+              ],
+              [
+                -1.629,
+                1.149
+              ]
+            ],
+            "provenance": "authored",
+            "openingIds": [
+              "m1-s1",
+              "m1-n1"
+            ],
+            "accessibility": {
+              "assessment": "not-verified",
+              "notes": ""
+            }
+          },
+          {
+            "id": "f-hall",
+            "name": "Entry and stair",
             "type": "circulation",
             "module": "m1",
             "level": 0,
             "polygon": [
               [
-                2.241,
+                0.971,
                 -1.149
               ],
               [
-                2.9010000000000002,
+                2.959,
                 -1.149
               ],
               [
-                2.9010000000000002,
+                2.959,
                 1.149
               ],
               [
-                2.241,
+                0.971,
                 1.149
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m1-z4",
-            "openingIds": [],
+            "provenance": "authored",
+            "openingIds": [
+              "m1-e1",
+              "m1-s2"
+            ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Compact stair; not step-free to the upper studio."
+              "notes": ""
             }
           },
           {
-            "id": "room-m2-m2-z1",
+            "id": "f-bed",
             "name": "Sleeping",
             "type": "sleeping",
             "module": "m2",
@@ -11340,11 +12882,11 @@
                 -1.149
               ],
               [
-                -0.599,
+                -0.529,
                 -1.149
               ],
               [
-                -0.599,
+                -0.529,
                 1.149
               ],
               [
@@ -11352,60 +12894,312 @@
                 1.149
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m2-z1",
+            "provenance": "authored",
             "openingIds": [
+              "m2-w1",
               "m2-n1"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Upper floor reached by stair only."
+              "notes": ""
             }
           },
           {
-            "id": "room-m2-m2-z2",
+            "id": "f-studio",
             "name": "Studio",
             "type": "work",
             "module": "m2",
             "level": 1,
             "polygon": [
               [
-                -0.4589999999999999,
+                -0.529,
                 -1.149
               ],
               [
-                2.9010000000000002,
+                2.959,
                 -1.149
               ],
               [
-                2.9010000000000002,
+                2.959,
                 1.149
               ],
               [
-                -0.4589999999999999,
+                -0.529,
                 1.149
               ]
             ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m2-z2",
+            "provenance": "authored",
             "openingIds": [
-              "m2-s1"
+              "m2-s1",
+              "m2-e1"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Stair arrival and studio; stair access only."
+              "notes": ""
             }
           }
         ],
-        "partitions": [],
-        "doors": [],
-        "fixtures": [],
-        "circulation": [],
+        "partitions": [
+          {
+            "id": "f-m1-p1",
+            "module": "m1",
+            "from": [
+              -1.629,
+              -1.149
+            ],
+            "to": [
+              -1.629,
+              1.149
+            ],
+            "thickness_m": 0.1,
+            "type": "partition"
+          },
+          {
+            "id": "f-m2-p1",
+            "module": "m2",
+            "from": [
+              -0.529,
+              -1.149
+            ],
+            "to": [
+              -0.529,
+              1.149
+            ],
+            "thickness_m": 0.1,
+            "type": "partition"
+          }
+        ],
+        "doors": [
+          {
+            "id": "f-m1-d1",
+            "partition": "f-m1-p1",
+            "type": "swing",
+            "width_m": 0.86,
+            "position_m": 0.761,
+            "connects": [
+              "f-bath",
+              "f-living"
+            ],
+            "swing": "in",
+            "provenance": "authored"
+          },
+          {
+            "id": "f-m2-d1",
+            "partition": "f-m2-p1",
+            "type": "swing",
+            "width_m": 0.86,
+            "position_m": 0.783,
+            "connects": [
+              "f-bed",
+              "f-studio"
+            ],
+            "swing": "in",
+            "provenance": "authored"
+          }
+        ],
+        "fixtures": [
+          {
+            "id": "f-shower",
+            "room": "f-bath",
+            "type": "shower",
+            "position_m": [
+              -2.409,
+              -0.7
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.9,
+              0.8
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "f-wc",
+            "room": "f-bath",
+            "type": "wc",
+            "position_m": [
+              -2.629,
+              0.2
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.6,
+              0.4
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "f-basin",
+            "room": "f-bath",
+            "type": "sink",
+            "position_m": [
+              -2.679,
+              0.85
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.45,
+              0.4
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "f-counter",
+            "room": "f-living",
+            "type": "counter",
+            "position_m": [
+              -0.429,
+              -0.85
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              1.9,
+              0.55
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "f-table",
+            "room": "f-living",
+            "type": "table",
+            "position_m": [
+              0.271,
+              0.55
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.7,
+              0.7
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "f-stair",
+            "room": "f-hall",
+            "type": "stair",
+            "position_m": [
+              1.971,
+              -0.75
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              1.9,
+              0.75
+            ],
+            "provenance": "authored",
+            "rise_m": [
+              0,
+              2.9
+            ],
+            "direction": "+x"
+          },
+          {
+            "id": "f-bedf",
+            "room": "f-bed",
+            "type": "bed",
+            "position_m": [
+              -1.579,
+              -0.4
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              1.9,
+              1.35
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "f-desk",
+            "room": "f-studio",
+            "type": "desk",
+            "position_m": [
+              1.271,
+              0.86
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              1.6,
+              0.5
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "f-chair",
+            "room": "f-studio",
+            "type": "sofa",
+            "position_m": [
+              2.421,
+              -0.55
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.8,
+              1.0
+            ],
+            "provenance": "authored"
+          },
+          {
+            "id": "f-void",
+            "room": "f-studio",
+            "type": "stair-void",
+            "position_m": [
+              0.521,
+              -0.75
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              1.6,
+              0.75
+            ],
+            "provenance": "authored"
+          }
+        ],
+        "circulation": [
+          {
+            "id": "f-circ",
+            "rooms": [
+              "f-hall"
+            ],
+            "width_m": 0.86,
+            "path": [
+              [
+                0.971,
+                0.0
+              ],
+              [
+                2.959,
+                0.0
+              ]
+            ],
+            "status": "not-verified",
+            "note": "Narrowest modeled route. Concept width; doors, turning and thresholds are not surveyed."
+          }
+        ],
         "service": [],
+        "links": [
+          {
+            "id": "f-link-1",
+            "type": "open",
+            "connects": [
+              "f-living",
+              "f-hall"
+            ],
+            "note": "Open plan."
+          },
+          {
+            "id": "f-link-2",
+            "type": "stair",
+            "connects": [
+              "f-hall",
+              "f-studio"
+            ],
+            "note": "Steep alternating-tread stair."
+          }
+        ],
         "provenance": {
-          "method": "Inferred from longitudinal room bands. No partition or door positions were invented.",
-          "source": "design-lab room zones",
-          "verification": "None. Provisional geometry."
+          "method": "Authored concept interior. The kitchen is one short counter in the living room, and the steep stair rises beside the entry into the studio.",
+          "source": "design-lab",
+          "verification": "None. Conceptual; not a professional accessibility, structural or code assessment."
         }
       },
       "water": {

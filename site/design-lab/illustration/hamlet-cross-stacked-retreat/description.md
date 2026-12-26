@@ -1,6 +1,6 @@
 # Cross-Stacked Retreat — illustration reference
 
-Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 74e3f8fa
+Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash dbadfd8d
 
 This description is generated from the canonical design model. The reference SVG is the authoritative geometric reference. The illustration prompt is an interpretation.
 
@@ -38,15 +38,15 @@ This description is generated from the canonical design model. The reference SVG
 - m2 / Forest window — west window, 1.2 × 1.4 m, sill 0.8 m.
 
 ## Rooms and zones
-- m1 / Bedroom — sleeping, 0–3 m. Ground-floor bedroom, so daily living does not depend on the stair.
-- m1 / Bathroom — bathroom, 3–5.4 m. Ground-floor bathroom; adaptable layout target.
-- m1 / Kitchen and dining — kitchen, 5.4–8.6 m. Ground-floor kitchen and sitting; verify clear approach.
-- m1 / Entry and stair — circulation, 8.6–11 m. Step-free entry. The stair to the upper floor is not step-free.
-- m1 / Gear store — storage, 11–12 m. Outdoor gear and utility.
-- m2 / Second bedroom — sleeping, 0–3.8 m. Upper floor reached by stair only.
-- m2 / Upper bathroom — bathroom, 3.8–6 m. Upper bathroom; not accessible without a lift.
-- m2 / Landing and studio — work, 6–8.8 m. Stair arrival; stair access only.
-- m2 / Meadow room — living, 8.8–12 m. Stair access only; the ground floor has its own sitting area.
+- m1 / Bedroom — sleeping, 0–3 m. Ground floor, no steps. Clear widths are concept values.
+- m1 / Bathroom — bathroom, 3–5 m. Ground floor, no steps. Clear widths are concept values.
+- m1 / Kitchen and dining — kitchen, 5–8.4 m. Ground floor, no steps. Clear widths are concept values.
+- m1 / Entry and stair — circulation, 8.4–10.9 m. Ground floor, no steps. Clear widths are concept values.
+- m1 / Gear store — storage, 10.9–12 m. Entered from outside only. The stair closes off this end of the container.
+- m2 / Second bedroom — sleeping, 0–3.8 m. Upper floor, reached by stairs only.
+- m2 / Upper bathroom — bathroom, 3.8–5.8 m. Upper floor, reached by stairs only.
+- m2 / Landing and studio — work, 5.8–9.3 m. Upper floor, reached by stairs only.
+- m2 / Meadow room — living, 9.3–12 m. Upper floor, reached by stairs only.
 
 ## Outdoor spaces
 - p1: 5.6 × 2.8 m covered porch on the south face of m1.
@@ -59,17 +59,19 @@ This description is generated from the canonical design model. The reference SVG
 - Camera: exterior three-quarter view, 1.6 m, 35 mm, bearing 231°.
 
 ## Interior schedule
-- Bedroom (sleeping) — 6.57 m², m1, inferred-from-zone.
-- Bathroom (bathroom) — 5.19 m², m1, inferred-from-zone.
-- Kitchen and dining (kitchen) — 7.03 m², m1, inferred-from-zone.
-- Entry and stair (circulation) — 5.19 m², m1, inferred-from-zone.
-- Gear store (storage) — 1.98 m², m1, inferred-from-zone.
-- Second bedroom (sleeping) — 8.41 m², m2, inferred-from-zone.
-- Upper bathroom (bathroom) — 4.73 m², m2, inferred-from-zone.
-- Landing and studio (work) — 6.11 m², m2, inferred-from-zone.
-- Meadow room (living) — 7.03 m², m2, inferred-from-zone.
-- Partitions: 0 · doors: 0 · fixtures: 0.
-- Validation: 0 invalid, 11 unresolved, 9 review.
+- Bedroom (sleeping) — 6.73 m², m1, authored, fixtures: bed, wardrobe.
+- Bathroom (bathroom) — 2.8 m², m1, authored, fixtures: shower, wc, sink.
+- Passage (circulation) — 1.8 m², m1, authored.
+- Kitchen and dining (kitchen) — 7.81 m², m1, authored, fixtures: counter, table.
+- Entry and stair (circulation) — 5.86 m², m1, authored, fixtures: stair, stair, stair.
+- Gear store (storage) — 2.69 m², m1, authored.
+- Second bedroom (sleeping) — 8.57 m², m2, authored, fixtures: bed, wardrobe.
+- Upper bathroom (bathroom) — 2.8 m², m2, authored, fixtures: shower, wc, sink.
+- Upper passage (circulation) — 1.8 m², m2, authored.
+- Landing and studio (work) — 8.04 m², m2, authored, fixtures: desk, stair-void, stair-void.
+- Meadow room (living) — 6.48 m², m2, authored, fixtures: sofa.
+- Partitions: 7 · doors: 4 · fixtures: 19.
+- Validation: 0 invalid, 0 unresolved, 11 review.
 
 ## Fire and water services
 - Fire intent: roof class A; noncombustible deck: false; fire-water access confirmed: false; defensible space: 10 m (conceptual).
@@ -92,17 +94,6 @@ This description is generated from the canonical design model. The reference SVG
 - **fire-water-access-unconfirmed**: Fire-service water access is not confirmed. Do not draw a working hydrant, cistern or draft point as if verified.
 - **combustible-deck**: The deck/porch is not recorded as noncombustible. Combustible decking, stored firewood and under-floor storage are fire risks; do not present them as resolved.
 - **fire-separation-not-assessed**: Inter-storey and inter-module fire separation, protected egress and cavity barriers are not assessed. Do not imply a fire-resistance rating.
-- **provisional-interior**: Interior geometry is provisional. Partitions, doors and fixtures may be incomplete.
-- **inferred-room**: Room room-m1-m1-z1 is inferred from a zone band, not an authored layout.
-- **inferred-room**: Room room-m1-m1-z2 is inferred from a zone band, not an authored layout.
-- **inferred-room**: Room room-m1-m1-z3 is inferred from a zone band, not an authored layout.
-- **inferred-room**: Room room-m1-m1-z4 is inferred from a zone band, not an authored layout.
-- **inferred-room**: Room room-m1-m1-z5 is inferred from a zone band, not an authored layout.
-- **inferred-room**: Room room-m2-m2-z1 is inferred from a zone band, not an authored layout.
-- **inferred-room**: Room room-m2-m2-z2 is inferred from a zone band, not an authored layout.
-- **inferred-room**: Room room-m2-m2-z3 is inferred from a zone band, not an authored layout.
-- **inferred-room**: Room room-m2-m2-z4 is inferred from a zone band, not an authored layout.
-- **doors-missing**: No interior doors are modeled. Room connectivity cannot be assessed.
 
 ## Capability notes
 - Exterior reference: available
