@@ -2,19 +2,20 @@ Create a photorealistic architectural illustration of the Accessible Garden Home
 Use the accompanying architectural reference SVG as the authoritative source for building geometry. This is a conceptual architectural illustration, not a photograph of an existing building.
 The building has 1 occupied storey and 2 container modules.
 Module geometry:
-- m1: 1 storey, 6.06 m x 2.44 m, base elevation 0.6 m, rotation 0 degrees, timber cladding.
-- m2: 1 storey, 6.06 m x 2.44 m, base elevation 0.6 m, rotation 0 degrees, timber cladding.
-Roof: canopy at 0 degrees, 1.2 m overhang.
+- m1: 1 storey, 6.06 m x 2.44 m, base elevation 0.6 m, rotation 338 degrees, timber cladding.
+- m2: 1 storey, 6.06 m x 2.44 m, base elevation 0.6 m, rotation 22 degrees, timber cladding.
+Roof: canopy at 0 degrees, 1 m overhang.
 Solar: exactly 12 installed 450 W panels (5.4 kWp, 24 m²) in total. This viewpoint shows 0 of them. Do not add, remove, merge or rearrange panels.
-- pv-a: 8 panels in 2 row(s) x 4 column(s), 20° tilt, 180° from north, roof ballasted on the roof surface; group string-a.
-- pv-b: 4 panels in 2 row(s) x 2 column(s), 15° tilt, 180° from north, porch canopy on the porch surface; group string-b.
+- pv-a: 8 panels in 2 row(s) x 4 column(s), 20° tilt, 158° from north, roof ballasted on the roof surface; group string-a.
+- pv-b: 4 panels in 2 row(s) x 2 column(s), 15° tilt, 202° from north, porch canopy on the porch surface; group string-b.
 Panel snow: pv-a sheds to south with snow guards; pv-b sheds to south with snow guards. Do not draw snow discharging onto an entrance or accessible route.
 Openings:
-- m1: south opening "Internal opening to bedroom module" at 3 m, 1.4 x 2.1 m, sill 0 m; north window "Living window" at 1.6 m, 1.4 x 1.3 m, sill 0.8 m; north window "Kitchen window" at 4.6 m, 1 x 1.2 m, sill 1.1 m; west window "West window" at 1 m, 1 x 1.3 m, sill 0.9 m.
-- m2: north opening "Internal opening to living module" at 3 m, 1.4 x 2.1 m, sill 0 m; south door "Step-free entrance" at 1.6 m, 1 x 2.1 m, sill 0 m; south sliding-door "Garden doors" at 4.4 m, 2.4 x 2.1 m, sill 0 m; west window "Bathroom window" at 1 m, 0.8 x 1 m, sill 1.4 m; east door "Utility door" at 1 m, 0.95 x 2.1 m, sill 0 m.
+- m1: east opening "Opening to garden room" at 1.219 m, 1.4 x 2.1 m, sill 0 m; north window "Living window" at 4.6 m, 1.4 x 1.3 m, sill 0.8 m; north window "Kitchen window" at 2.18 m, 1.2 x 1.2 m, sill 1.1 m; south door "Terrace door" at 5.2 m, 1 x 2.1 m, sill 0 m; south window "Living view window" at 3.7 m, 1.4 x 1.4 m, sill 0.7 m; west window "Store window" at 1.219 m, 0.8 x 0.8 m, sill 1.5 m.
+- m2: west opening "Opening to garden room" at 1.6 m, 1.2 x 2.1 m, sill 0 m; south sliding-door "Bedroom garden doors" at 1.6 m, 2.2 x 2.1 m, sill 0 m; south window "Bathroom window" at 4.6 m, 0.8 x 1 m, sill 1.4 m; north window "Bedroom window" at 1.5 m, 1.4 x 0.9 m, sill 1.3 m; east window "Bathroom end window" at 1.219 m, 0.8 x 0.8 m, sill 1.5 m.
 Outdoor spaces:
 - p1: 4.6 m x 2.8 m covered porch on the south face of m2, roofed.
-- d1: deck beyond p1, projecting 1.2 m.
+- p2: 4.6 m x 2.8 m covered porch on the south face of m1, roofed.
+- c1: glazed connection between m1 and m2.
 Site: Cabin E. Principal view: Fern, hemlock and a distant plane of lake light. The view is more forest than water. Path approach recorded as east.
 Camera: exterior three-quarter view, 1.6 m eye height, 35 mm lens, world bearing 315 degrees.
 Presentation: late summer, late afternoon, clear, no people.

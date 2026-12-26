@@ -4,8 +4,8 @@ Every drawing, model, map, view diagram and table on the site comes from three J
 
 | File | Describes |
 |---|---|
-| `data/cabin-a.json` | Cabin A: one container module, screened porch and graded trail |
-| `data/cabin-pair.json` | Two-container explorer variant used by Cabin B and D; no site-plan change |
+| `data/cabin-a.json` | One-container study: one container module, screened porch and graded trail |
+| `data/cabin-pair.json` | Earlier two-container explorer model; no longer used by the site |
 | `data/lodge.json` | Common lodge: two container modules and a timber hall |
 | `data/site.json` | Fictional terrain, water, wetland, drainage, woodland, rock, clearings, access, views and building placements |
 
@@ -91,7 +91,7 @@ Change `x_m`, `y_m` or `rotation_deg` in a `buildings` entry. The map, porch and
 3. Reference it from a homesite: `"model": "my-cabin"`.
 4. Run the build. The drawings, OBJ, MTL, explorer data and downloads are generated from the new file.
 
-The landscape system does not assume a single footprint. The current page uses Cabin A for all six homes as a placeholder and says so.
+Each of the six cabins takes its footprint, floor area and pictures from its own Design Lab home (`design_lab_home` in `data/site.json`). See [home variation](home-variation.md).
 
 ## Outputs
 

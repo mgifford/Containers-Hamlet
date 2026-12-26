@@ -7,6 +7,7 @@ import {
   mulberry32, centroid,
 } from './geo.mjs';
 import { esc, fmt } from './svg.mjs';
+import { placeHome } from './home-site.mjs';
 
 const ACRE_M2 = 4046.8564224;
 const DEG = 180 / Math.PI;
@@ -212,6 +213,7 @@ export function describeCanopy(v) {
 
 /** Place a building model on the site: footprint parts in site coordinates. */
 export function placeBuilding(model, b) {
+  if (model.home) return placeHome(model, b, { side: 'south', azimuth: faceBearing('south', b.rotation_deg || 0) });
   const M = model.meta;
   const cx = (M.overall.x0 + M.overall.x1) / 2;
   const cy = (M.overall.y0 + M.overall.y1) / 2;
@@ -225,12 +227,6 @@ export function placeBuilding(model, b) {
   };
   const rect = (x0, y0, x1, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(to);
   const parts = [{ kind: 'building', poly: rect(M.overall.x0, M.overall.y0, M.overall.x1, M.overall.y1) }];
-  if (b.configuration === 'pair') {
-    // Two-container study shown as an offset pair, not one long rectangle.
-    const dx = (b.pair_offset && b.pair_offset[0]) || 1.9;
-    const dy = (b.pair_offset && b.pair_offset[1]) || (M.Wt + 1.15);
-    parts.push({ kind: 'building', poly: rect(M.overall.x0 + dx, M.overall.y0 + dy, M.overall.x1 + dx, M.overall.y1 + dy) });
-  }
   model.porches.forEach((p) => {
     const roof = model.prims.find((q) => q.porch === p.id && q.cat === 'porch-roof');
     const r = roof ? [roof.min[0], roof.min[1], roof.max[0], roof.max[1]] : [p.x0, p.y0, p.x1, p.y1];
@@ -365,7 +361,7 @@ export function analyseSite(site, models) {
     const drain = minDistanceToDrainage(site, pl.parts);
     const naturalSlope = Math.max(
       slopePct(baseElev, b.x_m, b.y_m),
-      ...polys[0].map(([x, y]) => slopePct(baseElev, x, y)),
+      ...pl.parts.filter((p) => p.kind === 'building' && !p.storey).flatMap((p) => p.poly).map(([x, y]) => slopePct(baseElev, x, y)),
     );
     const pad = padCutFill(site, b, model);
     const crane = b.crane_pad ? Math.hypot(b.crane_pad[0] - b.x_m, b.crane_pad[1] - b.y_m) : null;
@@ -377,9 +373,9 @@ export function analyseSite(site, models) {
     const r = {
       id: b.id, name: b.name, short_name: b.short_name || b.name, use: b.use, model: b.model,
       x_m: b.x_m, y_m: b.y_m, rotation_deg: b.rotation_deg || 0,
-      footprint_m2: b.configuration === 'pair' ? 66.3 : model.meta.footprint_m2,
-      clear_floor_area_m2: b.configuration === 'pair' ? 50 : model.meta.clear_floor_area_m2,
-      configuration: b.configuration || 'single',
+      footprint_m2: model.meta.footprint_m2,
+      clear_floor_area_m2: model.meta.clear_floor_area_m2,
+      configuration: b.configuration || null,
       ground_elevation_m: +elev(b.x_m, b.y_m).toFixed(1),
       natural_slope_pct: +naturalSlope.toFixed(1),
       pad,
@@ -408,9 +404,9 @@ export function analyseSite(site, models) {
     check(r.natural_slope_pct <= site.terrain.max_building_slope_pct, `Natural ground slope ${r.natural_slope_pct}% (limit ${site.terrain.max_building_slope_pct}%)`);
     check(pad.max_m <= (pads.max_cut_fill_m || 1.6), `Building bench cut/fill ${pad.max_m} m (limit ${pads.max_cut_fill_m || 1.6} m)`);
     if (crane != null) check(crane <= site.crane.max_reach_m, `Crane reach ${r.crane_reach_m} m (limit ${site.crane.max_reach_m} m)`);
-    if (rampToLane != null) check(rampToLane <= site.circulation.max_entrance_to_lane_m, `Ramp foot ${r.entrance_to_lane_m} m from an emergency or access lane (limit ${site.circulation.max_entrance_to_lane_m} m)`);
+    if (rampToLane != null) check(rampToLane <= site.circulation.max_entrance_to_lane_m, `${pl.arrivalLabel || 'Ramp foot'} ${r.entrance_to_lane_m} m from an emergency or access lane (limit ${site.circulation.max_entrance_to_lane_m} m)`);
     if (doorToTrail != null) check(doorToTrail <= 18, `Entry ${r.door_to_trail_m} m from a walking path (limit 18 m)`);
-    if (rampToTrail != null) check(rampToTrail <= 18, `Ramp foot ${r.ramp_to_trail_m} m from a walking path (limit 18 m)`);
+    if (rampToTrail != null) check(rampToTrail <= 18, `${pl.arrivalLabel || 'Ramp foot'} ${r.ramp_to_trail_m} m from a walking path (limit 18 m)`);
 
     const v = b.views || {};
     const main = v.main || {};
@@ -608,6 +604,17 @@ function mix(a, b, t) {
   return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join('');
 }
 
+/* Neighbouring cells in a row become one rectangle: the same picture in far fewer bytes. */
+function mergeCells(cells, cell) {
+  const runs = [];
+  cells.slice().sort((a, b) => a[1] - b[1] || a[0] - b[0]).forEach(([x, y]) => {
+    const last = runs[runs.length - 1];
+    if (last && last.y === y && last.x + last.w === x) last.w += cell;
+    else runs.push({ x, y, w: cell });
+  });
+  return runs.map((r) => `M${r.x} ${r.y}h${r.w}v${cell}h-${r.w}z`).join('');
+}
+
 export function siteLayers(site, models, analysis) {
   const W = site.map.width_m;
   const H = site.map.height_m;
@@ -650,7 +657,7 @@ export function siteLayers(site, models, analysis) {
   }
   const reliefPaths = [...relief.entries()].map(([colour, cells]) => ({
     colour,
-    d: cells.map(([x, y]) => `M${x} ${y}h${cell}v${cell}h-${cell}z`).join(''),
+    d: mergeCells(cells, cell),
   }));
 
   /* buffers */
@@ -925,13 +932,9 @@ export function renderSitePlan(site, models, analysis, layers, opts = {}) {
     out.push(`<g id="${pre}building-${b.id}" class="building" data-building="${b.id}">`);
     const fills = { building: b.id === 'lodge' ? '#8a694d' : '#b58a62', porch: '#d9c7a5', ramp: '#cdb48e', trellis: '#6e5a3d' };
     pl.parts.forEach((p) => {
-      out.push(`<path class="part part-${p.kind}" d="${PZ(p.poly)}" fill="${fills[p.kind]}" stroke="#274c3b" stroke-width="${p.kind === 'building' ? 0.7 : 0.4}"/>`);
+      out.push(`<path class="part part-${p.kind}" d="${PZ(p.poly)}" fill="${p.link ? '#a9d3dc' : p.storey ? '#7f5636' : fills[p.kind]}" stroke="#274c3b" stroke-width="${p.kind === 'building' ? 0.7 : 0.4}"/>`);
     });
-    // roof ridge line, to read the building's long axis
-    const main = pl.parts[0].poly;
-    const a = main[0];
-    const c = main[2];
-    out.push(`<path d="M${fmt(a[0], 1)} ${fmt(a[1], 1)}L${fmt(c[0], 1)} ${fmt(c[1], 1)}" stroke="#6f4c2c" stroke-width="0.4" stroke-opacity="0.6"/>`);
+    const main = pl.parts.filter((p) => p.kind === 'building').flatMap((p) => p.poly);
     const label = b.id === 'lodge' ? 'LODGE' : `${b.id.toUpperCase()} ${(b.short_name || '').toUpperCase()}`.trim();
     const top = Math.min(...main.map((p) => p[1]));
     out.push(`<text x="${fmt(b.x_m, 1)}" y="${fmt(top - 2.4, 1)}" text-anchor="middle" font-family="system-ui, sans-serif" font-size="${b.id === 'lodge' ? 5.4 : 5}" font-weight="700" fill="#1d392c" stroke="#f6f5ee" stroke-width="1.3" paint-order="stroke">${esc(label)}</text>`);
@@ -980,6 +983,7 @@ export function renderSitePlan(site, models, analysis, layers, opts = {}) {
       ['#f0e6cc', 'Walking path'],
       ['#f6e2cf', 'Temporary crane mat + reach'],
       ['#b58a62', 'Home (true scale)'],
+      ['#7f5636', 'Upper floor of a home'],
       ['#8a694d', 'Common lodge'],
       ['#3f5f8a', 'Principal view direction'],
     ];

@@ -216,6 +216,9 @@
     (design.connections || []).forEach(function (c) {
       out.push({ type: 'connection', id: c.id, from: c.from, to: c.to, glazed: !!c.glazed, width_m: c.width_m, length_m: c.length_m, note: c.note || '' });
     });
+    ((design.roof_form && design.roof_form.terraces) || []).forEach(function (id) {
+      out.push({ type: 'terrace', id: id + '-terrace', module: id, storey: 1, guarded: true, note: 'Guarded roof terrace on the part of ' + id + ' that the upper module leaves uncovered. Stair access only; guards, waterproofing and loading are not engineered.' });
+    });
     return out;
   }
   function zoneRows(design) {
@@ -460,6 +463,7 @@
     else scene.outdoor.forEach(function (o) {
       if (o.type === 'porch') lines.push('- ' + o.id + ': ' + o.length_m + ' m x ' + o.depth_m + ' m ' + (o.screened ? 'screened' : 'covered') + ' porch on the ' + o.face + ' face of ' + o.module + ', ' + (o.roof ? 'roofed' : 'open') + '.');
       else if (o.type === 'deck') lines.push('- ' + o.id + ': deck beyond ' + o.porch + ', projecting ' + o.projection_m + ' m.');
+      else if (o.type === 'terrace') lines.push('- ' + o.id + ': ' + o.note);
       else lines.push('- ' + o.id + ': ' + (o.glazed ? 'glazed ' : '') + 'connection between ' + o.from + ' and ' + o.to + '.');
     });
     lines.push('Site: ' + scene.environment.siteName + '. Principal view: ' + scene.environment.principalView + ' Path approach recorded as ' + scene.environment.pathApproach + '.');
@@ -577,6 +581,7 @@
     scene.outdoor.forEach(function (o) {
       if (o.type === 'porch') lines.push('- ' + o.id + ': ' + o.length_m + ' × ' + o.depth_m + ' m ' + (o.screened ? 'screened' : 'covered') + ' porch on the ' + o.face + ' face of ' + o.module + '.');
       else if (o.type === 'deck') lines.push('- ' + o.id + ': deck beyond ' + o.porch + ', ' + o.projection_m + ' m.');
+      else if (o.type === 'terrace') lines.push('- ' + o.id + ': ' + o.note);
       else lines.push('- ' + o.id + ': ' + (o.glazed ? 'glazed ' : '') + ' connection between ' + o.from + ' and ' + o.to + '.');
     });
     lines.push('');

@@ -244,7 +244,10 @@
        extra loss. The number is recorded on the array rather than invented in
        the renderer. */
     var f = num(array.self_shade_factor, 0);
-    if (array.surface && array.surface.slope === 'north') return 0.5;
+    /* 'slope' names the half of the roof. The north half of a butterfly roof
+       rises away from the valley, so it faces south. */
+    var butterfly = design.roof_form && design.roof_form.type === 'butterfly';
+    if (array.surface && array.surface.slope === (butterfly ? 'south' : 'north')) return f || 0.5;
     return f;
   }
 
@@ -398,8 +401,99 @@
   function moduleBase(m) { return num(m.elevation_m, 0); }
   function moduleTop(m) { return moduleBase(m) + num(m.nominal && m.nominal.height_m, 2.896); }
 
+  /* One roof per exposed container top. Used when roof_form.coverage is
+     'per-module', so a courtyard stays open to the sky, a lower roof stays
+     visible beside a stacked module and a crossing reads as a crossing. Slopes
+     run north-south in the design, or across a module that is set at an angle.
+     view_deg is set when the whole design is turned for a reference view; the
+     roofs must turn with it instead of growing to a new bounding box. */
+  function roofFrame(m, view) {
+    var r = num(m.rotation_deg, 0) - view;
+    var quarter = Math.round(r / 90), rest = r - quarter * 90;
+    if (Math.abs(rest) < 0.01) rest = 0;
+    return { deg: view + rest, swap: Math.abs(quarter) % 2 === 1 };
+  }
+  function roofSegments(design) {
+    var rf = design.roof_form || {}, view = num(design.view_deg, 0);
+    if (rf.coverage !== 'per-module') {
+      if (!view || !(design.modules || []).length) return null;
+      return [wholeRoofTurned(design, view)];
+    }
+    var oh = num(rf.overhang_m, 0.6), pitch = clamp(num(rf.pitch_deg, 0), 0, 45);
+    var out = [];
+    (design.modules || []).forEach(function (m) {
+      var frame = roofFrame(m, view);
+      var L = m.nominal.length_m / 2, W = m.nominal.width_m / 2;
+      var hx = frame.swap ? W : L, hy = frame.swap ? L : W;
+      var cx = m.position_m[0], cy = m.position_m[1];
+      var pieces = [{ x0: cx - hx, x1: cx + hx, y0: cy - hy, y1: cy + hy, cut: {} }];
+      var covered = false;
+      (design.modules || []).forEach(function (u) {
+        if (u.id === m.id || moduleBase(u) < moduleTop(m) - 0.01) return;
+        var c = moduleCorners(u).map(function (p) { return turnAbout(p, [cx, cy], -frame.deg); }), xs = c.map(function (p) { return p[0]; }), ys = c.map(function (p) { return p[1]; });
+        var o = { x0: Math.min.apply(null, xs), x1: Math.max.apply(null, xs), y0: Math.min.apply(null, ys), y1: Math.max.apply(null, ys) };
+        var next = [];
+        pieces.forEach(function (r) {
+          if (o.x0 >= r.x1 - 0.01 || o.x1 <= r.x0 + 0.01 || o.y0 >= r.y1 - 0.01 || o.y1 <= r.y0 + 0.01) { next.push(r); return; }
+          covered = true;
+          var piece = function (x0, x1, y0, y1, side) { if (x1 - x0 > 0.4 && y1 - y0 > 0.4) { var cut = Object.assign({}, r.cut); cut[side] = true; next.push({ x0: x0, x1: x1, y0: y0, y1: y1, cut: cut }); } };
+          var mx0 = Math.max(r.x0, o.x0), mx1 = Math.min(r.x1, o.x1);
+          piece(r.x0, o.x0, r.y0, r.y1, 'x1'); piece(o.x1, r.x1, r.y0, r.y1, 'x0');
+          piece(mx0, mx1, r.y0, o.y0, 'y1'); piece(mx0, mx1, o.y1, r.y1, 'y0');
+        });
+        pieces = next;
+      });
+      pieces.forEach(function (box) {
+      var eave = covered ? Math.min(oh, 0.25) : oh;
+      var type = covered ? 'flat' : rf.type, p = covered ? 0 : pitch;
+      var minX = box.x0 - (box.cut.x0 ? 0 : eave), maxX = box.x1 + (box.cut.x1 ? 0 : eave), minY = box.y0 - (box.cut.y0 ? 0 : eave), maxY = box.y1 + (box.cut.y1 ? 0 : eave);
+      var width = maxX - minX, depth = maxY - minY, base = moduleTop(m), rise = Math.tan(p * DEG);
+      var top = type === 'gable' || type === 'butterfly' ? base + (depth / 2) * rise : type === 'shed' || type === 'solar-ready' ? base + depth * rise : base + (type === 'flat' ? 0.3 : type === 'green' ? 0.4 : 0.25);
+      var plan = width * depth, isFlat = type === 'flat' || type === 'canopy' || type === 'green';
+      out.push({
+        module: m.id, terrace: covered, type: type, pitch_deg: p, overhang_m: oh,
+        minX: minX, maxX: maxX, minY: minY, maxY: maxY, width: width, depth: depth, ridgeY: (minY + maxY) / 2,
+        base_m: base, eave_m: base, top_m: top, ridge_m: top,
+        rotation_deg: frame.deg, pivot: [cx, cy],
+        roofArea_m2: isFlat ? plan : plan / Math.max(0.3, Math.cos(p * DEG)),
+        solarArea_m2: isFlat ? plan * 0.55 : (type === 'gable' || type === 'butterfly' ? depth / 2 : depth) * width
+      });
+      });
+    });
+    return out;
+  }
+  function wholeRoofTurned(design, view) {
+    var pivot = design.modules[0].position_m;
+    var plain = JSON.parse(JSON.stringify(design));
+    delete plain.view_deg;
+    plain.modules.forEach(function (m) { m.position_m = turnAbout(m.position_m, pivot, -view); m.rotation_deg = num(m.rotation_deg, 0) - view; });
+    return Object.assign(roofInfo(plain), { module: design.modules[0].id, rotation_deg: view, pivot: pivot });
+  }
+  function turnAbout(p, pivot, deg) {
+    var a = deg * DEG, dx = p[0] - pivot[0], dy = p[1] - pivot[1];
+    return [pivot[0] + dx * Math.cos(a) - dy * Math.sin(a), pivot[1] + dx * Math.sin(a) + dy * Math.cos(a)].concat(p.slice(2));
+  }
+  function segmentCorners(g) {
+    return [[g.minX, g.minY], [g.maxX, g.minY], [g.maxX, g.maxY], [g.minX, g.maxY]].map(function (p) { return g.rotation_deg ? turnAbout(p, g.pivot, g.rotation_deg) : p; });
+  }
+  /* Summary for a segmented roof: outer extent, highest point and summed areas. */
+  function segmentedInfo(design, segments) {
+    var rf = design.roof_form, xs = [], ys = [];
+    segments.forEach(function (g) { segmentCorners(g).forEach(function (p) { xs.push(p[0]); ys.push(p[1]); }); });
+    var minX = Math.min.apply(null, xs), maxX = Math.max.apply(null, xs), minY = Math.min.apply(null, ys), maxY = Math.max.apply(null, ys);
+    var high = segments.slice().sort(function (a, b) { return b.top_m - a.top_m; })[0];
+    return {
+      type: rf.type, pitch_deg: high.pitch_deg, overhang_m: high.overhang_m, minX: minX, maxX: maxX, minY: minY, maxY: maxY,
+      width: maxX - minX, depth: maxY - minY, ridgeY: (minY + maxY) / 2, base_m: high.base_m, eave_m: high.base_m, top_m: high.top_m, ridge_m: high.top_m,
+      roofArea_m2: sum(segments, function (g) { return g.roofArea_m2; }), solarArea_m2: sum(segments, function (g) { return g.solarArea_m2; }),
+      segments: segments
+    };
+  }
+
   function roofInfo(design) {
     var d = design;
+    var parts = roofSegments(d);
+    if (parts && parts.length) return segmentedInfo(d, parts);
     var rf = d.roof_form || { type: 'gable', pitch_deg: 24, overhang_m: 0.6 };
     var polys = (d.modules || []).map(moduleCorners);
     if (!polys.length) return { type: rf.type, top_m: 0, base_m: 0, pitch_deg: num(rf.pitch_deg, 0), minX: 0, maxX: 0, minY: 0, maxY: 0, width: 0, depth: 0, ridgeY: 0, solarArea_m2: 0 };
@@ -434,9 +528,8 @@
       return info.base_m + Math.max(0, fromEave) * Math.tan(info.pitch_deg * DEG);
     }
     if (t === 'butterfly') {
-      var h = Math.max(0.01, info.depth / 2);
-      var rise = Math.tan(info.pitch_deg * DEG);
-      return y >= info.ridgeY ? info.top_m - (y - info.ridgeY) * rise : info.top_m - (info.ridgeY - y) * rise;
+      /* Lowest at the central valley, rising to both ends. */
+      return info.base_m + Math.abs(y - info.ridgeY) * Math.tan(info.pitch_deg * DEG);
     }
     if (t === 'shed' || t === 'solar-ready') {
       return info.top_m - (y - info.minY) * Math.tan(info.pitch_deg * DEG);
@@ -501,11 +594,22 @@
     var design = designInput && designInput.energy ? normalizeEnergy(designInput) : designInput;
     var energy = design && design.energy;
     if (!energy) return { arrays: [], panels: [], total_panels: 0, capacity_kwp: 0, area_m2: 0, warnings: [] };
-    var info = roofOverride || roofInfo(design);
+    var roof = roofOverride || roofInfo(design);
     var warnings = [];
     var arraysOut = [], allPanels = [];
     (energy.solar.arrays || []).forEach(function (array, ai) {
+      /* A segmented roof carries each array on the module it names. */
+      var info = roof.segments && array.surface && array.surface.kind === 'roof' ? (roof.segments.filter(function (g) { return g.module === array.surface.module; })[0] || roof) : roof;
       var rect = surfaceRect(design, array, info);
+      var turn = null;
+      if (rect && rect.kind === 'roof' && info.rotation_deg) turn = { pivot: info.pivot, deg: info.rotation_deg };
+      if (rect && rect.kind === 'porch') {
+        var host = (design.modules || []).filter(function (m) { return m.id === rect.module; })[0];
+        if (host && num(host.rotation_deg, 0) % 90 !== 0) {
+          turn = { pivot: host.position_m, deg: host.rotation_deg };
+          rect = polyRect(rect.points.map(function (p) { return turnAbout(p, turn.pivot, -turn.deg); }), { kind: 'porch', height_m: rect.height_m, porch: rect.porch, module: rect.module });
+        }
+      }
       var dims = panelDimensions(array);
       var tilt = array.tilt_deg;
       var flush = array.mounting === 'roof-flush';
@@ -546,10 +650,12 @@
           }
           var id = array.id + '-p' + (idx + 1);
           var corners = [[x0, yBottom, zBottom], [x1, yBottom, zBottom], [x1, yTop, zTop], [x0, yTop, zTop]];
+          if (turn) corners = corners.map(function (q) { return turnAbout(q, turn.pivot, turn.deg); });
+          var panelMid = [(x0 + x1) / 2, (yBottom + yTop) / 2, (zBottom + zTop) / 2];
           var panel = {
             id: id, array: array.id, index: idx + 1, row: r + 1, column: c + 1,
             corners: corners,
-            centre: [(x0 + x1) / 2, (yBottom + yTop) / 2, (zBottom + zTop) / 2],
+            centre: turn ? turnAbout(panelMid, turn.pivot, turn.deg) : panelMid,
             tilt_deg: round(effTilt, 1), azimuth_deg: array.azimuth_deg,
             watts: num((array.module || REFERENCE_MODULE).watts, 450),
             area_m2: round(num((array.module || REFERENCE_MODULE).area_m2, 1.997), 3),
@@ -563,6 +669,7 @@
           idx++;
         }
       }
+      if (turn) arrayOut.turn = turn;
       if (idx !== array.module_count) warnings.push({ code: 'panel-count-mismatch', array: array.id, message: array.label + ' declares ' + array.module_count + ' panels but its row and column layout holds ' + idx + '.' });
       arraysOut.push(arrayOut);
     });
@@ -576,20 +683,21 @@
     };
   }
 
+  /* Overlap area of two convex plan outlines, at any angle. */
   function polygonsOverlap(a, b) {
-    /* Axis-aligned bounding boxes of the projected panel footprints. Panels in
-       a row/column layout are rectangles; reject any positive-area overlap. */
-    var ax0 = Math.min.apply(null, a.map(function (p) { return p[0]; }));
-    var ax1 = Math.max.apply(null, a.map(function (p) { return p[0]; }));
-    var ay0 = Math.min.apply(null, a.map(function (p) { return p[1]; }));
-    var ay1 = Math.max.apply(null, a.map(function (p) { return p[1]; }));
-    var bx0 = Math.min.apply(null, b.map(function (p) { return p[0]; }));
-    var bx1 = Math.max.apply(null, b.map(function (p) { return p[0]; }));
-    var by0 = Math.min.apply(null, b.map(function (p) { return p[1]; }));
-    var by1 = Math.max.apply(null, b.map(function (p) { return p[1]; }));
-    var w = Math.min(ax1, bx1) - Math.max(ax0, bx0);
-    var h = Math.min(ay1, by1) - Math.max(ay0, by0);
-    return w > 0.005 && h > 0.005 ? round(w * h, 3) : 0;
+    var area = function (poly) { var t = 0; for (var i = 0; i < poly.length; i++) { var p = poly[i], q = poly[(i + 1) % poly.length]; t += p[0] * q[1] - q[0] * p[1]; } return t / 2; };
+    var clip = area(b) < 0 ? b.slice().reverse() : b, out = a.slice();
+    for (var e = 0; e < clip.length && out.length; e++) {
+      var p0 = clip[e], p1 = clip[(e + 1) % clip.length], input = out;
+      var side = function (q) { return (p1[0] - p0[0]) * (q[1] - p0[1]) - (p1[1] - p0[1]) * (q[0] - p0[0]); };
+      out = [];
+      for (var i = 0; i < input.length; i++) {
+        var c = input[i], d = input[(i + 1) % input.length], sc = side(c), sd = side(d);
+        if (sc >= 0) out.push(c);
+        if ((sc > 0 && sd < 0) || (sc < 0 && sd > 0)) { var t = sc / (sc - sd); out.push([c[0] + (d[0] - c[0]) * t, c[1] + (d[1] - c[1]) * t]); }
+      }
+    }
+    return out.length < 3 ? 0 : round(Math.abs(area(out)), 3);
   }
 
   /* ---------------- load model ---------------- */
@@ -986,9 +1094,10 @@
     var panels = geo.panels;
     for (var i = 0; i < panels.length; i++) {
       var p = panels[i];
-      var rect = (geo.arrays.filter(function (a) { return a.id === p.array; })[0] || {}).rect;
+      var owner = geo.arrays.filter(function (a) { return a.id === p.array; })[0] || {}, rect = owner.rect;
       if (!rect) { add('invalid-geometry', 'unsupported-panel', 'Panel ' + p.id + ' has no mounting surface.'); continue; }
-      var xs = p.corners.map(function (c) { return c[0]; }), ys = p.corners.map(function (c) { return c[1]; });
+      var flat = owner.turn ? p.corners.map(function (c) { return turnAbout(c, owner.turn.pivot, -owner.turn.deg); }) : p.corners;
+      var xs = flat.map(function (c) { return c[0]; }), ys = flat.map(function (c) { return c[1]; });
       if (Math.min.apply(null, xs) < rect.minX - 0.01 || Math.max.apply(null, xs) > rect.maxX + 0.01 || Math.min.apply(null, ys) < rect.minY - 0.01 || Math.max.apply(null, ys) > rect.maxY + 0.01) {
         add('invalid-geometry', 'panel-outside-surface', 'Panel ' + p.id + ' extends beyond its mounting surface.');
       }
@@ -1240,6 +1349,10 @@
     normalizeEnergy: normalizeEnergy,
     panelGeometry: panelGeometry,
     roofInfo: roofInfo,
+    roofSegments: roofSegments,
+    segmentedInfo: segmentedInfo,
+    segmentCorners: segmentCorners,
+    turnAbout: turnAbout,
     roofHeightAt: roofHeightAt,
     moduleCorners: moduleCorners,
     panelDimensions: panelDimensions,

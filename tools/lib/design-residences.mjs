@@ -140,12 +140,11 @@ ${designShellNav(2, 'residences')}
     <label>Arrangement
       <select id="filter-arrangement">
         <option value="all">All arrangements</option>
-        <option value="single">Single module</option>
-        <option value="parallel-pair">Parallel pair</option>
-        <option value="l-shape">L-shape</option>
+        <option value="breezeway-pair">Breezeway pair</option>
+        <option value="l-shape">Courtyard L</option>
+        <option value="angled-wings">Angled wings</option>
         <option value="offset-stack">Offset stack</option>
         <option value="perpendicular-stack">Perpendicular stack</option>
-        <option value="aligned-stack">Aligned stack</option>
       </select>
     </label>
     <button type="button" id="apply-residences">Apply</button>

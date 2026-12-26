@@ -44,7 +44,38 @@
           "disclosure": "Roof structure, drainage, snow, wind uplift and PV fixing need engineering review."
         }
       ],
-      "connections": [],
+      "connections": [
+        {
+          "id": "c1",
+          "from": "m1",
+          "to": "m2",
+          "type": "glazed-breezeway",
+          "name": "Breezeway",
+          "position_m": [
+            0,
+            0
+          ],
+          "length_m": 3.1,
+          "width_m": 2.4,
+          "rotation_deg": 0,
+          "roof": true,
+          "screened": true,
+          "glazed": true,
+          "door_type": "insulated-sliding",
+          "glazing_area_m2": 11,
+          "landings": [
+            {
+              "face": "north",
+              "depth_m": 1.6
+            },
+            {
+              "face": "south",
+              "depth_m": 2.8
+            }
+          ],
+          "note": "Glazed breezeway: insulated sliding doors on both long sides, level with both floors. Conceptual; the junction with the container frames needs a movement joint, drainage and thermal breaks."
+        }
+      ],
       "trellises": [],
       "vegetation": [],
       "decks": [
@@ -94,20 +125,20 @@
       "site": {
         "homesite": "a",
         "rotation_deg": 0,
-        "note": "Illustrative placement only; not part of the published community layout."
+        "note": "Used for the building footprint on the community map. Siting is illustrative and not surveyed."
       },
       "id": "hamlet-woodland-cottage",
       "name": "Woodland Cottage",
       "group": "Single storey",
-      "tagline": "A compact, step-free cottage under a pitched roof, with a covered porch and direct garden access.",
-      "description": "A single-storey 40-foot container cottage with an accessible internal route and washroom. The plan is deliberately simple: bedroom, bathroom, entrance hall, kitchen and living. The 2.8 m bathroom contains a modeled 1.5 m turning circle; the shared-path grades and professional accessibility review remain outstanding.",
+      "tagline": "Two 20-foot modules under one long roof, with a glazed breezeway between them that frames the lake.",
+      "description": "A single-storey cottage made by pulling two 20-foot containers apart and roofing over the gap. The sleeping wing and the living wing face each other across a glazed breezeway: screened and open in summer, closed in winter, and level with both floors. You arrive on the uphill side, see straight through to the view, and turn one way to rest or the other way to cook and sit. The 2.8 m bathroom contains a modeled 1.5 m turning circle; the shared-path grades and professional accessibility review remain outstanding.",
       "primary_view_deg": 180,
       "visual_seed": 41,
       "architecture": {
         "family": "Woodland Cottage",
-        "intent": "Single-storey baseline with a pitched roof and a covered garden porch.",
-        "arrangement": "single",
-        "footprint_type": "rectangular"
+        "intent": "Single-storey home split by a glazed breezeway under one continuous pitched roof.",
+        "arrangement": "breezeway-pair",
+        "footprint_type": "linear"
       },
       "roof_form": {
         "type": "gable",
@@ -119,22 +150,23 @@
         "snow": "Snow slides from a 24° roof; snow guards and entry protection need review.",
         "wind": "Gable ends and overhangs need wind-uplift review.",
         "maintenance": "Roof and gutter access needs a safe plan.",
-        "note": "Roof geometry is conceptual and independent of the container geometry. It does not create an occupied storey."
+        "note": "One continuous roof spans both modules and the breezeway. It is conceptual and does not create an occupied storey.",
+        "coverage": "whole"
       },
       "modules": [
         {
           "id": "m1",
-          "type": "40ft",
+          "type": "20ft",
           "storey": 0,
           "elevation_m": 0.6,
           "position_m": [
-            0,
+            -4.6,
             0
           ],
           "rotation_deg": 0,
           "cladding": {
             "type": "timber",
-            "colour": "#8a6a4a"
+            "colour": "#a8744a"
           },
           "roof": {
             "type": "solar",
@@ -143,108 +175,220 @@
           },
           "structure": {
             "openings_reinforced": true,
-            "wall_removal": "none",
+            "wall_removal": "partial",
             "cantilever_m": 0,
-            "notes": "Single-storey module; openings still need framing review."
+            "notes": "The end wall facing the breezeway is opened; the frame around the opening needs engineering review."
           },
           "openings": [
+            {
+              "id": "m1-e1",
+              "name": "Opening to breezeway",
+              "face": "east",
+              "type": "opening",
+              "position_m": 0.72,
+              "width_m": 1.0,
+              "height_m": 2.1,
+              "sill_m": 0
+            },
             {
               "id": "m1-n1",
               "name": "Bedroom window",
               "face": "north",
               "type": "window",
-              "position_m": 1.8,
-              "width_m": 1.4,
-              "height_m": 1.3,
-              "sill_m": 0.9
-            },
-            {
-              "id": "m1-n2",
-              "name": "Kitchen window",
-              "face": "north",
-              "type": "window",
-              "position_m": 6.2,
-              "width_m": 1,
-              "height_m": 1.2,
-              "sill_m": 1.1
+              "position_m": 4.4,
+              "width_m": 1.2,
+              "height_m": 1.0,
+              "sill_m": 1.2
             },
             {
               "id": "m1-s1",
               "name": "Bathroom window",
               "face": "south",
               "type": "window",
-              "position_m": 4.4,
+              "position_m": 1.4,
               "width_m": 0.8,
-              "height_m": 1,
+              "height_m": 1.0,
               "sill_m": 1.4
             },
             {
               "id": "m1-s2",
-              "name": "Garden doors",
+              "name": "Bedroom view window",
               "face": "south",
-              "type": "sliding-door",
-              "position_m": 8.4,
-              "width_m": 2.4,
-              "height_m": 2.1,
-              "sill_m": 0
-            },
-            {
-              "id": "m1-s3",
-              "name": "Step-free entrance",
-              "face": "south",
-              "type": "door",
-              "position_m": 6.1,
-              "width_m": 0.95,
-              "height_m": 2.1,
-              "sill_m": 0
+              "type": "window",
+              "position_m": 4.5,
+              "width_m": 1.6,
+              "height_m": 1.3,
+              "sill_m": 0.9
             },
             {
               "id": "m1-w1",
-              "name": "Living window",
+              "name": "Bathroom end window",
               "face": "west",
               "type": "window",
-              "position_m": 1.2,
-              "width_m": 1,
-              "height_m": 1.3,
-              "sill_m": 0.9
+              "position_m": 1.219,
+              "width_m": 0.6,
+              "height_m": 0.8,
+              "sill_m": 1.5
             }
           ],
           "zones": [
             {
               "id": "m1-z1",
-              "name": "Sleeping",
-              "type": "sleeping",
+              "name": "Bathroom",
+              "type": "bathroom",
               "start_m": 0,
-              "end_m": 3.4,
-              "accessibility": "Ground-floor bedroom; verify a 1.5 m turning circle and a 0.9 m route."
+              "end_m": 2.88,
+              "accessibility": "Adaptable bathroom intent with a modeled 1.5 m turning circle; verify transfer space, grab-bar blocking and door clearance."
             },
             {
               "id": "m1-z2",
-              "name": "Bathroom",
-              "type": "bathroom",
-              "start_m": 3.4,
-              "end_m": 5.4,
-              "accessibility": "Adaptable bathroom intent; verify transfer space, grab-bar blocking and door clearance."
+              "name": "Bedroom",
+              "type": "sleeping",
+              "start_m": 2.88,
+              "end_m": 6,
+              "accessibility": "Ground-floor bedroom. With a double bed the route past it is about 0.9 m; a single bed gives more turning space."
+            }
+          ],
+          "nominal": {
+            "length_m": 6.058,
+            "width_m": 2.438,
+            "height_m": 2.896
+          },
+          "insulation": {
+            "thickness_mm": 150,
+            "type": "wood-fibre or documented reclaimed board"
+          },
+          "solar": {
+            "enabled": true,
+            "tilt_deg": 39,
+            "azimuth_deg": 180,
+            "season_mode": "year-round",
+            "mounting": "fixed tilt, due south; snow-shedding; roof structure and wind uplift need review",
+            "source": "SolarCalculator.CA Ottawa: 39° optimal fixed tilt; brief range 36–39° year-round, winter ~60°, summer ~30°, due south.",
+            "note": "True south; confirm magnetic declination, shading, snow shedding and structural fixing."
+          },
+          "support": {
+            "type": "ground",
+            "references": [],
+            "verified": false,
+            "note": "Single-storey ground-bearing design intent."
+          }
+        },
+        {
+          "id": "m2",
+          "type": "20ft",
+          "storey": 0,
+          "elevation_m": 0.6,
+          "position_m": [
+            4.6,
+            0
+          ],
+          "rotation_deg": 0,
+          "cladding": {
+            "type": "timber",
+            "colour": "#a8744a"
+          },
+          "roof": {
+            "type": "solar",
+            "solar": true,
+            "green": false
+          },
+          "structure": {
+            "openings_reinforced": true,
+            "wall_removal": "partial",
+            "cantilever_m": 0,
+            "notes": "The end wall facing the breezeway is opened; the frame around the opening needs engineering review."
+          },
+          "openings": [
+            {
+              "id": "m2-w1",
+              "name": "Opening to breezeway",
+              "face": "west",
+              "type": "opening",
+              "position_m": 1.219,
+              "width_m": 1.2,
+              "height_m": 2.1,
+              "sill_m": 0
             },
             {
-              "id": "m1-z3",
+              "id": "m2-n1",
+              "name": "Kitchen window",
+              "face": "north",
+              "type": "window",
+              "position_m": 2.48,
+              "width_m": 1.2,
+              "height_m": 1.2,
+              "sill_m": 1.1
+            },
+            {
+              "id": "m2-s1",
+              "name": "Kitchen view window",
+              "face": "south",
+              "type": "window",
+              "position_m": 2.3,
+              "width_m": 1.2,
+              "height_m": 1.2,
+              "sill_m": 1.0
+            },
+            {
+              "id": "m2-s2",
+              "name": "Garden doors",
+              "face": "south",
+              "type": "sliding-door",
+              "position_m": 4.6,
+              "width_m": 2.0,
+              "height_m": 2.1,
+              "sill_m": 0
+            },
+            {
+              "id": "m2-s3",
+              "name": "Porch door",
+              "face": "south",
+              "type": "door",
+              "position_m": 0.85,
+              "width_m": 0.95,
+              "height_m": 2.1,
+              "sill_m": 0
+            },
+            {
+              "id": "m2-e1",
+              "name": "Living window",
+              "face": "east",
+              "type": "window",
+              "position_m": 1.219,
+              "width_m": 1.4,
+              "height_m": 1.4,
+              "sill_m": 0.7
+            }
+          ],
+          "zones": [
+            {
+              "id": "m2-z1",
+              "name": "Entrance hall",
+              "type": "circulation",
+              "start_m": 0,
+              "end_m": 1.48,
+              "accessibility": "Level with the breezeway floor."
+            },
+            {
+              "id": "m2-z2",
               "name": "Kitchen",
               "type": "kitchen",
-              "start_m": 5.4,
-              "end_m": 8,
+              "start_m": 1.48,
+              "end_m": 3.48,
               "accessibility": "Provide a lowered work section and clear approach."
             },
             {
-              "id": "m1-z4",
+              "id": "m2-z3",
               "name": "Living",
               "type": "living",
-              "start_m": 8,
-              "end_m": 12,
+              "start_m": 3.48,
+              "end_m": 6,
               "accessibility": "Direct step-free garden doors."
             }
           ],
           "nominal": {
-            "length_m": 12.192,
+            "length_m": 6.058,
             "width_m": 2.438,
             "height_m": 2.896
           },
@@ -272,14 +416,14 @@
       "porches": [
         {
           "id": "p1",
-          "module": "m1",
+          "module": "m2",
           "face": "south",
-          "start_m": 5.1,
+          "start_m": 0.0,
           "length_m": 5.4,
           "depth_m": 2.8,
           "screened": false,
           "roof": true,
-          "note": "Covered, step-free garden porch."
+          "note": "Covered, step-free garden porch, continuous with the breezeway deck."
         }
       ],
       "access": {
@@ -292,7 +436,7 @@
         "adaptable_bathroom": true,
         "adaptable_kitchen": true,
         "circulation_width_m": 1.2,
-        "path_connection": "Step-free route to the shared path is a design intent; the connection and grades are not surveyed.",
+        "path_connection": "The breezeway deck meets the path side at grade as a design intent; the connection and grades are not surveyed.",
         "vertical_access_strategy": "Single occupied storey; no internal stair.",
         "stair": {
           "present": false,
@@ -318,11 +462,12 @@
         "interior_uses": [
           "Sleeping",
           "Bathroom",
+          "Breezeway",
           "Kitchen",
           "Living"
         ],
-        "outdoor": "5.4 × 2.8 m covered porch and a level garden deck",
-        "accessibility": "Ground-floor living with a step-free entrance and an adaptable bathroom target. Not a compliance assessment."
+        "outdoor": "Glazed breezeway with a level deck on both sides, and a 5.4 × 2.8 m covered porch",
+        "accessibility": "One level throughout, with a step-free entrance through the breezeway and an adaptable bathroom target. Not a compliance assessment."
       },
       "material_intent": {
         "reclaimed_containers": true,
@@ -422,7 +567,8 @@
           "name": "Ground floor",
           "elevation_m": 0.6,
           "moduleIds": [
-            "m1"
+            "m1",
+            "m2"
           ],
           "top_m": 3.496,
           "split_elevations": false
@@ -448,7 +594,7 @@
             "room": "w-kitchen",
             "type": "work-zone",
             "center_m": [
-              2.4,
+              -0.55,
               0
             ],
             "size_m": [
@@ -462,7 +608,7 @@
             "room": "w-bath",
             "type": "turning-circle",
             "center_m": [
-              -1.4,
+              -1.55,
               0
             ],
             "diameter_m": 1.5,
@@ -478,25 +624,27 @@
             "level": 0,
             "polygon": [
               [
-                -5.9,
+                -0.15,
                 -1.149
               ],
               [
-                -2.8,
+                2.95,
                 -1.149
               ],
               [
-                -2.8,
+                2.95,
                 1.149
               ],
               [
-                -5.9,
+                -0.15,
                 1.149
               ]
             ],
             "provenance": "authored",
             "openingIds": [
-              "m1-n1"
+              "m1-n1",
+              "m1-s2",
+              "m1-e1"
             ],
             "accessibility": {
               "assessment": "not-verified",
@@ -511,25 +659,26 @@
             "level": 0,
             "polygon": [
               [
-                -2.8,
+                -2.95,
                 -1.149
               ],
               [
-                0,
+                -0.15,
                 -1.149
               ],
               [
-                0,
+                -0.15,
                 1.149
               ],
               [
-                -2.8,
+                -2.95,
                 1.149
               ]
             ],
             "provenance": "authored",
             "openingIds": [
-              "m1-s1"
+              "m1-s1",
+              "m1-w1"
             ],
             "accessibility": {
               "assessment": "not-verified",
@@ -540,29 +689,30 @@
             "id": "w-hall",
             "name": "Entrance hall",
             "type": "entry",
-            "module": "m1",
+            "module": "m2",
             "level": 0,
             "polygon": [
               [
-                0,
+                -2.95,
                 -1.149
               ],
               [
-                1.4,
+                -1.55,
                 -1.149
               ],
               [
-                1.4,
+                -1.55,
                 1.149
               ],
               [
-                0,
+                -2.95,
                 1.149
               ]
             ],
             "provenance": "authored",
             "openingIds": [
-              "m1-s3"
+              "m2-w1",
+              "m2-s3"
             ],
             "accessibility": {
               "assessment": "not-verified",
@@ -573,29 +723,30 @@
             "id": "w-kitchen",
             "name": "Kitchen",
             "type": "kitchen",
-            "module": "m1",
+            "module": "m2",
             "level": 0,
             "polygon": [
               [
-                1.4,
+                -1.55,
                 -1.149
               ],
               [
-                3.4,
+                0.45,
                 -1.149
               ],
               [
-                3.4,
+                0.45,
                 1.149
               ],
               [
-                1.4,
+                -1.55,
                 1.149
               ]
             ],
             "provenance": "authored",
             "openingIds": [
-              "m1-n2"
+              "m2-n1",
+              "m2-s1"
             ],
             "accessibility": {
               "assessment": "not-verified",
@@ -606,30 +757,30 @@
             "id": "w-living",
             "name": "Living",
             "type": "living",
-            "module": "m1",
+            "module": "m2",
             "level": 0,
             "polygon": [
               [
-                3.4,
+                0.45,
                 -1.149
               ],
               [
-                5.9,
+                2.95,
                 -1.149
               ],
               [
-                5.9,
+                2.95,
                 1.149
               ],
               [
-                3.4,
+                0.45,
                 1.149
               ]
             ],
             "provenance": "authored",
             "openingIds": [
-              "m1-s2",
-              "m1-w1"
+              "m2-s2",
+              "m2-e1"
             ],
             "accessibility": {
               "assessment": "not-verified",
@@ -642,25 +793,39 @@
             "id": "w-p1",
             "module": "m1",
             "from": [
-              -2.8,
+              -0.15,
               -1.149
             ],
             "to": [
-              -2.8,
+              -0.15,
               1.149
             ],
             "thickness_m": 0.1,
             "type": "partition"
           },
           {
-            "id": "w-p2",
+            "id": "w-link",
             "module": "m1",
             "from": [
-              0,
+              2.95,
               -1.149
             ],
             "to": [
-              0,
+              2.95,
+              1.149
+            ],
+            "thickness_m": 0.1,
+            "type": "partition"
+          },
+          {
+            "id": "w-link2",
+            "module": "m2",
+            "from": [
+              -2.95,
+              -1.149
+            ],
+            "to": [
+              -2.95,
               1.149
             ],
             "thickness_m": 0.1,
@@ -668,13 +833,13 @@
           },
           {
             "id": "w-p3",
-            "module": "m1",
+            "module": "m2",
             "from": [
-              1.4,
+              -1.55,
               -1.149
             ],
             "to": [
-              1.4,
+              -1.55,
               1.149
             ],
             "thickness_m": 0.1,
@@ -682,13 +847,13 @@
           },
           {
             "id": "w-p4",
-            "module": "m1",
+            "module": "m2",
             "from": [
-              3.4,
+              0.45,
               -1.149
             ],
             "to": [
-              3.4,
+              0.45,
               1.149
             ],
             "thickness_m": 0.1,
@@ -701,7 +866,7 @@
             "partition": "w-p1",
             "type": "swing",
             "width_m": 0.9,
-            "position_m": 0.5,
+            "position_m": 0.25,
             "connects": [
               "w-bed",
               "w-bath"
@@ -711,13 +876,26 @@
           },
           {
             "id": "w-d2",
-            "partition": "w-p2",
+            "partition": "w-link",
             "type": "swing",
-            "width_m": 0.9,
+            "width_m": 1.0,
+            "position_m": 0.25,
+            "connects": [
+              "w-bed",
+              "w-hall"
+            ],
+            "swing": "in",
+            "provenance": "authored"
+          },
+          {
+            "id": "w-d5",
+            "partition": "w-link2",
+            "type": "swing",
+            "width_m": 1.0,
             "position_m": 0.5,
             "connects": [
-              "w-bath",
-              "w-hall"
+              "w-hall",
+              "w-bed"
             ],
             "swing": "in",
             "provenance": "authored"
@@ -726,8 +904,8 @@
             "id": "w-d3",
             "partition": "w-p3",
             "type": "swing",
-            "width_m": 1,
-            "position_m": 0.5,
+            "width_m": 1.0,
+            "position_m": 0.35,
             "connects": [
               "w-hall",
               "w-kitchen"
@@ -739,8 +917,8 @@
             "id": "w-d4",
             "partition": "w-p4",
             "type": "swing",
-            "width_m": 1,
-            "position_m": 0.5,
+            "width_m": 1.0,
+            "position_m": 0.35,
             "connects": [
               "w-kitchen",
               "w-living"
@@ -755,7 +933,7 @@
             "room": "w-bath",
             "type": "wc",
             "position_m": [
-              -0.35,
+              -0.5,
               0.85
             ],
             "rotation_deg": 0,
@@ -770,7 +948,7 @@
             "room": "w-bath",
             "type": "sink",
             "position_m": [
-              -2.55,
+              -2.7,
               0.95
             ],
             "rotation_deg": 0,
@@ -785,7 +963,7 @@
             "room": "w-bath",
             "type": "shower",
             "position_m": [
-              -2.55,
+              -2.7,
               -0.55
             ],
             "rotation_deg": 0,
@@ -800,7 +978,7 @@
             "room": "w-kitchen",
             "type": "counter",
             "position_m": [
-              2.4,
+              -0.55,
               0.85
             ],
             "rotation_deg": 0,
@@ -815,13 +993,13 @@
             "room": "w-bed",
             "type": "bed",
             "position_m": [
-              -4.3,
-              0
+              1.6,
+              0.45
             ],
             "rotation_deg": 0,
             "size_m": [
-              1.4,
-              1.9
+              1.9,
+              1.35
             ],
             "provenance": "authored"
           },
@@ -830,12 +1008,12 @@
             "room": "w-living",
             "type": "sofa",
             "position_m": [
-              5,
-              0
+              1.9,
+              -0.7
             ],
             "rotation_deg": 0,
             "size_m": [
-              1.5,
+              1.7,
               0.8
             ],
             "provenance": "authored"
@@ -852,11 +1030,11 @@
             "width_m": 1.2,
             "path": [
               [
-                0.7,
+                -2.25,
                 0
               ],
               [
-                5.4,
+                2.45,
                 0
               ]
             ],
@@ -873,7 +1051,7 @@
           }
         ],
         "provenance": {
-          "method": "Authored accessible concept interior for Phase 3.",
+          "method": "Authored accessible concept interior, re-planned for two modules and a breezeway.",
           "source": "design-lab",
           "verification": "None. Conceptual; not a professional accessibility assessment."
         }
@@ -1939,18 +2117,18 @@
       "site": {
         "homesite": "b",
         "rotation_deg": 0,
-        "note": "Illustrative placement only; not part of the published community layout."
+        "note": "Used for the building footprint on the community map. Siting is illustrative and not surveyed."
       },
       "id": "hamlet-offset-stack",
       "name": "Offset Stack",
       "group": "Two storeys",
-      "tagline": "Two 40-foot modules stacked with a deliberate offset, creating a covered ground-floor room and a distinct upper volume.",
-      "description": "A ground-floor living module carries a second 40-foot module shifted 2.6 m east. The offset creates a covered outdoor room and a strong upper volume. Part of the upper floor has no module below it, so the design depends on an engineered transfer or cantilever that is not resolved here. An internal stair serves the upper bedroom and studio.",
+      "tagline": "Two 40-foot modules slid 3.6 m past each other: the upper end shelters a porch, the lower end becomes a roof terrace.",
+      "description": "The upper container slides 3.6 m east of the one below. At one end its overhang shelters an outdoor room and the entry; at the other, the uncovered roof of the lower container becomes a terrace off the upper bedroom. Bedroom, bathroom, kitchen and dining are all on the ground floor, and the upstairs living room looks out from the overhang. The overhanging end has no container below it, so the design depends on an engineered transfer or cantilever that is not resolved here.",
       "primary_view_deg": 180,
       "visual_seed": 42,
       "architecture": {
         "family": "Offset Stack",
-        "intent": "Offset two-storey stack with a covered ground-floor room and a structurally explicit overhang."
+        "intent": "Offset two-storey stack: overhang to shelter the porch, exposed lower roof as a terrace."
       },
       "roof_form": {
         "type": "shed",
@@ -1962,7 +2140,11 @@
         "snow": "Snow drift against the offset upper volume needs review.",
         "wind": "Tall, light volumes need lateral and uplift review.",
         "maintenance": "Upper roof access needs a safe plan.",
-        "note": "Roof geometry is conceptual and independent of the container geometry. It does not create an occupied storey."
+        "note": "Roof geometry is conceptual and independent of the container geometry. It does not create an occupied storey.",
+        "coverage": "per-module",
+        "terraces": [
+          "m1"
+        ]
       },
       "modules": [
         {
@@ -1977,7 +2159,7 @@
           "rotation_deg": 0,
           "cladding": {
             "type": "timber",
-            "colour": "#6f6a5d"
+            "colour": "#8f6d4b"
           },
           "roof": {
             "type": "membrane",
@@ -2002,37 +2184,57 @@
               "name": "Stair window",
               "face": "north",
               "type": "window",
-              "position_m": 9.6,
+              "position_m": 10.6,
               "width_m": 0.9,
               "height_m": 1.2,
-              "sill_m": 1
+              "sill_m": 1.0
+            },
+            {
+              "id": "m1-n2",
+              "name": "Bathroom window",
+              "face": "north",
+              "type": "window",
+              "position_m": 4.1,
+              "width_m": 0.8,
+              "height_m": 1.0,
+              "sill_m": 1.4
+            },
+            {
+              "id": "m1-n3",
+              "name": "Kitchen window",
+              "face": "north",
+              "type": "window",
+              "position_m": 7.2,
+              "width_m": 1.4,
+              "height_m": 1.2,
+              "sill_m": 1.1
             },
             {
               "id": "m1-s1",
-              "name": "Living doors",
+              "name": "Dining doors",
               "face": "south",
               "type": "sliding-door",
-              "position_m": 3.2,
-              "width_m": 2.4,
+              "position_m": 7.3,
+              "width_m": 2.6,
               "height_m": 2.1,
               "sill_m": 0
             },
             {
               "id": "m1-s2",
-              "name": "Kitchen window",
+              "name": "Bedroom window",
               "face": "south",
               "type": "window",
-              "position_m": 8.4,
-              "width_m": 1.2,
-              "height_m": 1.2,
-              "sill_m": 1
+              "position_m": 1.6,
+              "width_m": 1.6,
+              "height_m": 1.4,
+              "sill_m": 0.8
             },
             {
               "id": "m1-e1",
               "name": "Entry door",
               "face": "east",
               "type": "door",
-              "position_m": 1.2,
+              "position_m": 1.219,
               "width_m": 0.95,
               "height_m": 2.1,
               "sill_m": 0
@@ -2042,44 +2244,44 @@
               "name": "West window",
               "face": "west",
               "type": "window",
-              "position_m": 1.4,
-              "width_m": 1,
+              "position_m": 1.219,
+              "width_m": 1.0,
               "height_m": 1.2,
-              "sill_m": 1
+              "sill_m": 1.0
             }
           ],
           "zones": [
             {
               "id": "m1-z1",
-              "name": "Living",
-              "type": "living",
+              "name": "Bedroom",
+              "type": "sleeping",
               "start_m": 0,
-              "end_m": 4.6,
-              "accessibility": "Ground-floor essential living function."
+              "end_m": 3.0,
+              "accessibility": "Ground-floor bedroom, so daily living does not depend on the stair."
             },
             {
               "id": "m1-z2",
-              "name": "Kitchen",
-              "type": "kitchen",
-              "start_m": 4.6,
-              "end_m": 7.4,
-              "accessibility": "Ground-floor kitchen; verify clear approach."
-            },
-            {
-              "id": "m1-z3",
               "name": "Bathroom",
               "type": "bathroom",
-              "start_m": 7.4,
-              "end_m": 9.2,
+              "start_m": 3.0,
+              "end_m": 5.4,
               "accessibility": "Ground-floor bathroom; adaptable layout target."
             },
             {
+              "id": "m1-z3",
+              "name": "Kitchen and dining",
+              "type": "kitchen",
+              "start_m": 5.4,
+              "end_m": 9.2,
+              "accessibility": "Ground-floor kitchen and sitting; verify clear approach."
+            },
+            {
               "id": "m1-z4",
-              "name": "Stair",
+              "name": "Entry and stair",
               "type": "circulation",
               "start_m": 9.2,
               "end_m": 12,
-              "accessibility": "Internal stair to the upper floor; not step-free."
+              "accessibility": "Step-free entry. The internal stair to the upper floor is not step-free."
             }
           ],
           "nominal": {
@@ -2107,13 +2309,13 @@
           "storey": 1,
           "elevation_m": 3.896,
           "position_m": [
-            2.6,
+            3.6,
             0
           ],
           "rotation_deg": 0,
           "cladding": {
             "type": "metal",
-            "colour": "#7d8587"
+            "colour": "#4d6a72"
           },
           "roof": {
             "type": "solar",
@@ -2123,8 +2325,8 @@
           "structure": {
             "openings_reinforced": true,
             "wall_removal": "none",
-            "cantilever_m": 2.6,
-            "notes": "Conceptual offset overhang; transfer structure, tie-down and deflection need engineering."
+            "cantilever_m": 3.6,
+            "notes": "Conceptual 3.6 m overhang; transfer structure, tie-down and deflection need engineering."
           },
           "support": {
             "type": "module",
@@ -2132,82 +2334,102 @@
               "m1"
             ],
             "verified": false,
-            "note": "Bearing intent only. The 2.6 m offset portion is unsupported and requires an engineered transfer or cantilever."
+            "note": "Bearing intent only. The 3.6 m offset portion is unsupported and requires an engineered transfer or cantilever."
           },
           "openings": [
+            {
+              "id": "m2-w1",
+              "name": "Terrace door",
+              "face": "west",
+              "type": "door",
+              "position_m": 1.219,
+              "width_m": 0.9,
+              "height_m": 2.1,
+              "sill_m": 0
+            },
             {
               "id": "m2-n1",
               "name": "Bedroom window",
               "face": "north",
               "type": "window",
-              "position_m": 2.4,
+              "position_m": 2.0,
               "width_m": 1.4,
               "height_m": 1.3,
               "sill_m": 0.9
+            },
+            {
+              "id": "m2-n2",
+              "name": "Landing window",
+              "face": "north",
+              "type": "window",
+              "position_m": 7.0,
+              "width_m": 1.2,
+              "height_m": 1.2,
+              "sill_m": 1.0
             },
             {
               "id": "m2-s1",
               "name": "Studio window",
               "face": "south",
               "type": "window",
-              "position_m": 7,
-              "width_m": 1.6,
+              "position_m": 5.8,
+              "width_m": 1.4,
               "height_m": 1.4,
               "sill_m": 0.8
             },
             {
-              "id": "m2-e1",
-              "name": "Balcony door",
-              "face": "east",
-              "type": "door",
-              "position_m": 1.6,
-              "width_m": 0.9,
-              "height_m": 2.1,
-              "sill_m": 0
+              "id": "m2-s2",
+              "name": "Living room window",
+              "face": "south",
+              "type": "window",
+              "position_m": 10.0,
+              "width_m": 3.0,
+              "height_m": 1.8,
+              "sill_m": 0.4
             },
             {
-              "id": "m2-w1",
-              "name": "Stair window",
-              "face": "west",
+              "id": "m2-e1",
+              "name": "End window",
+              "face": "east",
               "type": "window",
-              "position_m": 1.2,
-              "width_m": 0.8,
-              "height_m": 1.2,
-              "sill_m": 1.2
+              "position_m": 1.219,
+              "width_m": 1.7,
+              "height_m": 1.9,
+              "sill_m": 0.3
             }
           ],
           "zones": [
             {
               "id": "m2-z1",
-              "name": "Sleeping",
+              "name": "Second bedroom",
               "type": "sleeping",
               "start_m": 0,
-              "end_m": 4.2,
+              "end_m": 3.4,
               "accessibility": "Upper floor reached by stair only."
             },
             {
               "id": "m2-z2",
-              "name": "Bathroom",
+              "name": "Upper bathroom",
               "type": "bathroom",
-              "start_m": 4.2,
-              "end_m": 6.2,
+              "start_m": 3.4,
+              "end_m": 5.4,
               "accessibility": "Upper bathroom; not accessible without a lift."
             },
             {
               "id": "m2-z3",
-              "name": "Studio",
+              "name": "Landing and desk",
               "type": "work",
-              "start_m": 6.2,
-              "end_m": 10.2,
-              "accessibility": "Upper studio; stair access only."
+              "start_m": 5.4,
+              "end_m": 8.4,
+              "accessibility": "Stair arrival; stair access only."
             },
             {
               "id": "m2-z4",
-              "name": "Storage",
-              "type": "storage",
-              "start_m": 10.2,
+              "name": "Upper living room",
+              "type": "living",
+              "start_m": 8.4,
               "end_m": 12,
-              "accessibility": "Upper storage."
+              "accessibility": "Stair access only; the ground floor has its own sitting area."
             }
           ],
           "nominal": {
@@ -2234,24 +2456,24 @@
         {
           "id": "p1",
           "module": "m1",
-          "face": "south",
-          "start_m": 0.6,
-          "length_m": 4,
-          "depth_m": 2.6,
+          "face": "east",
+          "start_m": 0,
+          "length_m": 2.438,
+          "depth_m": 3.4,
           "screened": false,
-          "roof": true,
-          "note": "Covered outdoor room created by the upper offset."
+          "roof": false,
+          "note": "Outdoor room and entry sheltered by the upper module."
         },
         {
           "id": "p2",
-          "module": "m2",
+          "module": "m1",
           "face": "south",
-          "start_m": 8.6,
-          "length_m": 2.4,
-          "depth_m": 1.4,
+          "start_m": 5.6,
+          "length_m": 5.4,
+          "depth_m": 2.2,
           "screened": false,
           "roof": false,
-          "note": "Conceptual upper balcony; guarding and connection need review."
+          "note": "Open sitting deck outside the dining doors."
         }
       ],
       "access": {
@@ -2259,7 +2481,7 @@
         "entrance_door_width_m": 0.95,
         "entrance_threshold_m": 0,
         "ground_floor_essential_functions": true,
-        "ground_floor_bedroom": false,
+        "ground_floor_bedroom": true,
         "ground_floor_bathroom": true,
         "adaptable_bathroom": true,
         "adaptable_kitchen": true,
@@ -2288,14 +2510,14 @@
         "green_roof": "Green roof not included unless explicitly recorded.",
         "environment": "Small footprint, external insulation and a replaceable rainscreen; no carbon or energy result is claimed.",
         "interior_uses": [
-          "Living",
-          "Kitchen",
-          "Bathroom",
           "Sleeping",
+          "Bathroom",
+          "Kitchen",
+          "Living",
           "Studio"
         ],
-        "outdoor": "Covered ground-floor porch under the offset and a small upper balcony",
-        "accessibility": "Ground-floor living arrangement with a step-free entrance and a ground bathroom. Upper bedroom is stair-only and is not accessible."
+        "outdoor": "Porch sheltered by the upper module, open deck and a roof terrace",
+        "accessibility": "Bedroom, bathroom, kitchen and sitting area are on the ground floor with a step-free entrance. The upper living room, second bedroom and terrace are stair-only and are not accessible."
       },
       "material_intent": {
         "reclaimed_containers": true,
@@ -2430,8 +2652,8 @@
         "rooms": [
           {
             "id": "room-m1-m1-z1",
-            "name": "Living",
-            "type": "living",
+            "name": "Bedroom",
+            "type": "sleeping",
             "module": "m1",
             "level": 0,
             "polygon": [
@@ -2440,11 +2662,11 @@
                 -1.149
               ],
               [
-                -1.5660000000000005,
+                -3.166,
                 -1.149
               ],
               [
-                -1.5660000000000005,
+                -3.166,
                 1.149
               ],
               [
@@ -2455,73 +2677,41 @@
             "provenance": "inferred-from-zone",
             "sourceZoneId": "m1-z1",
             "openingIds": [
-              "m1-s1"
+              "m1-s2"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Ground-floor essential living function."
+              "notes": "Ground-floor bedroom, so daily living does not depend on the stair."
             }
           },
           {
             "id": "room-m1-m1-z2",
-            "name": "Kitchen",
-            "type": "kitchen",
-            "module": "m1",
-            "level": 0,
-            "polygon": [
-              [
-                -1.4260000000000004,
-                -1.149
-              ],
-              [
-                1.2340000000000002,
-                -1.149
-              ],
-              [
-                1.2340000000000002,
-                1.149
-              ],
-              [
-                -1.4260000000000004,
-                1.149
-              ]
-            ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m1-z2",
-            "openingIds": [],
-            "accessibility": {
-              "assessment": "not-verified",
-              "notes": "Ground-floor kitchen; verify clear approach."
-            }
-          },
-          {
-            "id": "room-m1-m1-z3",
             "name": "Bathroom",
             "type": "bathroom",
             "module": "m1",
             "level": 0,
             "polygon": [
               [
-                1.3740000000000003,
+                -3.0260000000000002,
                 -1.149
               ],
               [
-                3.0339999999999994,
+                -0.7659999999999998,
                 -1.149
               ],
               [
-                3.0339999999999994,
+                -0.7659999999999998,
                 1.149
               ],
               [
-                1.3740000000000003,
+                -3.0260000000000002,
                 1.149
               ]
             ],
             "provenance": "inferred-from-zone",
-            "sourceZoneId": "m1-z3",
+            "sourceZoneId": "m1-z2",
             "openingIds": [
-              "m1-s2"
+              "m1-n2"
             ],
             "accessibility": {
               "assessment": "not-verified",
@@ -2529,8 +2719,43 @@
             }
           },
           {
+            "id": "room-m1-m1-z3",
+            "name": "Kitchen and dining",
+            "type": "kitchen",
+            "module": "m1",
+            "level": 0,
+            "polygon": [
+              [
+                -0.6259999999999997,
+                -1.149
+              ],
+              [
+                3.0339999999999994,
+                -1.149
+              ],
+              [
+                3.0339999999999994,
+                1.149
+              ],
+              [
+                -0.6259999999999997,
+                1.149
+              ]
+            ],
+            "provenance": "inferred-from-zone",
+            "sourceZoneId": "m1-z3",
+            "openingIds": [
+              "m1-n3",
+              "m1-s1"
+            ],
+            "accessibility": {
+              "assessment": "not-verified",
+              "notes": "Ground-floor kitchen and sitting; verify clear approach."
+            }
+          },
+          {
             "id": "room-m1-m1-z4",
-            "name": "Stair",
+            "name": "Entry and stair",
             "type": "circulation",
             "module": "m1",
             "level": 0,
@@ -2559,12 +2784,12 @@
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Internal stair to the upper floor; not step-free."
+              "notes": "Step-free entry. The internal stair to the upper floor is not step-free."
             }
           },
           {
             "id": "room-m2-m2-z1",
-            "name": "Sleeping",
+            "name": "Second bedroom",
             "type": "sleeping",
             "module": "m2",
             "level": 1,
@@ -2574,11 +2799,11 @@
                 -1.149
               ],
               [
-                -1.966,
+                -2.766,
                 -1.149
               ],
               [
-                -1.966,
+                -2.766,
                 1.149
               ],
               [
@@ -2598,25 +2823,25 @@
           },
           {
             "id": "room-m2-m2-z2",
-            "name": "Bathroom",
+            "name": "Upper bathroom",
             "type": "bathroom",
             "module": "m2",
             "level": 1,
             "polygon": [
               [
-                -1.8259999999999998,
+                -2.6260000000000003,
                 -1.149
               ],
               [
-                0.034000000000000086,
+                -0.7659999999999998,
                 -1.149
               ],
               [
-                0.034000000000000086,
+                -0.7659999999999998,
                 1.149
               ],
               [
-                -1.8259999999999998,
+                -2.6260000000000003,
                 1.149
               ]
             ],
@@ -2630,47 +2855,48 @@
           },
           {
             "id": "room-m2-m2-z3",
-            "name": "Studio",
+            "name": "Landing and desk",
             "type": "work",
             "module": "m2",
             "level": 1,
             "polygon": [
               [
-                0.1740000000000001,
+                -0.6259999999999997,
                 -1.149
               ],
               [
-                4.033999999999999,
+                2.2340000000000004,
                 -1.149
               ],
               [
-                4.033999999999999,
+                2.2340000000000004,
                 1.149
               ],
               [
-                0.1740000000000001,
+                -0.6259999999999997,
                 1.149
               ]
             ],
             "provenance": "inferred-from-zone",
             "sourceZoneId": "m2-z3",
             "openingIds": [
+              "m2-n2",
               "m2-s1"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Upper studio; stair access only."
+              "notes": "Stair arrival; stair access only."
             }
           },
           {
             "id": "room-m2-m2-z4",
-            "name": "Storage",
-            "type": "storage",
+            "name": "Upper living room",
+            "type": "living",
             "module": "m2",
             "level": 1,
             "polygon": [
               [
-                4.1739999999999995,
+                2.374,
                 -1.149
               ],
               [
@@ -2682,16 +2908,18 @@
                 1.149
               ],
               [
-                4.1739999999999995,
+                2.374,
                 1.149
               ]
             ],
             "provenance": "inferred-from-zone",
             "sourceZoneId": "m2-z4",
-            "openingIds": [],
+            "openingIds": [
+              "m2-s2"
+            ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Upper storage."
+              "notes": "Stair access only; the ground floor has its own sitting area."
             }
           }
         ],
@@ -2839,8 +3067,8 @@
                 "kind": "ground",
                 "ground": {
                   "position_m": [
-                    8.6,
-                    3.2
+                    -9.6,
+                    0.6
                   ],
                   "width_m": 5.4,
                   "depth_m": 2.4,
@@ -3917,20 +4145,22 @@
           "id": "c1",
           "from": "m1",
           "to": "m2",
-          "type": "timber-link",
+          "type": "glazed-corner",
           "position_m": [
-            -4.2,
-            4.4
+            -7.35,
+            0
           ],
           "length_m": 2.4,
-          "width_m": 1.6,
-          "rotation_deg": 45,
+          "width_m": 2.4,
+          "rotation_deg": 0,
           "roof": true,
           "screened": false,
           "glazed": true,
           "door_type": "insulated-sliding",
-          "glazing_area_m2": 4,
-          "note": "Glazed corner link; thermal breaks and condensation need review."
+          "glazing_area_m2": 8,
+          "note": "Square glazed corner room joining both modules on one level. Conceptual; the junction with the container frames needs a movement joint, drainage and thermal breaks.",
+          "name": "Glazed corner",
+          "landings": []
         }
       ],
       "trellises": [],
@@ -3982,18 +4212,18 @@
       "site": {
         "homesite": "c",
         "rotation_deg": 0,
-        "note": "Illustrative placement only; not part of the published community layout."
+        "note": "Used for the building footprint on the community map. Siting is illustrative and not surveyed."
       },
       "id": "hamlet-courtyard-residence",
       "name": "Courtyard Residence",
       "group": "Single storey",
-      "tagline": "Two single-storey modules form an L around a sheltered garden courtyard, with rooms opening in several directions.",
-      "description": "A long 40-foot module and a perpendicular 40-foot module enclose a private courtyard. Living, dining, kitchen, bathroom, bedroom and workspace open onto the courtyard and the surrounding woodland. The footprint is larger than the cottage, but the home remains single-storey and step-free. A flat green roof is shown as a concept only, with unresolved drainage and load questions.",
+      "tagline": "Two 40-foot modules turn a glazed corner to shelter a private courtyard that is open to the sky.",
+      "description": "One container runs along the back of the site and the other turns toward the view, joined by a square glass room at the corner. Together they shelter a private courtyard from the path and the north wind, while the open sides keep the sun and the long view. Living, dining, kitchen, workspace and bedroom all look into it. The footprint is larger than the cottage, but the home remains single-storey and step-free. A flat green roof is shown as a concept only, with unresolved drainage and load questions.",
       "primary_view_deg": 135,
       "visual_seed": 43,
       "architecture": {
         "family": "Courtyard Residence",
-        "intent": "Single-storey L-shaped courtyard home with multiple orientations.",
+        "intent": "Single-storey L around a courtyard open to the sky, with a glazed corner.",
         "arrangement": "l-shape",
         "footprint_type": "l-shaped"
       },
@@ -4007,7 +4237,8 @@
         "snow": "Snow accumulation and drift around parapets need review.",
         "wind": "Corner uplift and parapet loading need review.",
         "maintenance": "Plant, drain and roof access need a maintenance plan.",
-        "note": "Roof geometry is conceptual and independent of the container geometry. It does not create an occupied storey."
+        "note": "Each module has its own roof, so the courtyard is open to the sky. Roof geometry is conceptual and does not create an occupied storey.",
+        "coverage": "per-module"
       },
       "modules": [
         {
@@ -4022,7 +4253,7 @@
           "rotation_deg": 0,
           "cladding": {
             "type": "timber",
-            "colour": "#7a5a3d"
+            "colour": "#9c7248"
           },
           "roof": {
             "type": "green",
@@ -4043,98 +4274,108 @@
           },
           "openings": [
             {
-              "id": "m1-n1",
+              "id": "m1-s1",
               "name": "Courtyard doors",
-              "face": "north",
+              "face": "south",
               "type": "sliding-door",
-              "position_m": 6.2,
-              "width_m": 2.6,
+              "position_m": 3.4,
+              "width_m": 2.8,
               "height_m": 2.1,
               "sill_m": 0
             },
             {
-              "id": "m1-n2",
-              "name": "Dining window",
-              "face": "north",
+              "id": "m1-s2",
+              "name": "Bedroom courtyard window",
+              "face": "south",
               "type": "window",
-              "position_m": 3,
-              "width_m": 1.4,
+              "position_m": 10.0,
+              "width_m": 1.6,
               "height_m": 1.4,
               "sill_m": 0.8
             },
             {
-              "id": "m1-s1",
-              "name": "Bedroom window",
-              "face": "south",
-              "type": "window",
-              "position_m": 2,
-              "width_m": 1.4,
-              "height_m": 1.3,
-              "sill_m": 0.9
-            },
-            {
-              "id": "m1-s2",
-              "name": "Bathroom window",
-              "face": "south",
-              "type": "window",
-              "position_m": 9.6,
-              "width_m": 0.8,
-              "height_m": 1,
-              "sill_m": 1.4
-            },
-            {
-              "id": "m1-e1",
+              "id": "m1-n1",
               "name": "Entry door",
-              "face": "east",
+              "face": "north",
               "type": "door",
-              "position_m": 1.2,
+              "position_m": 5.0,
               "width_m": 0.95,
               "height_m": 2.1,
               "sill_m": 0
             },
             {
-              "id": "m1-w1",
-              "name": "Garden window",
-              "face": "west",
+              "id": "m1-n2",
+              "name": "Living window",
+              "face": "north",
               "type": "window",
-              "position_m": 1.4,
+              "position_m": 2.0,
+              "width_m": 1.4,
+              "height_m": 1.0,
+              "sill_m": 1.2
+            },
+            {
+              "id": "m1-n3",
+              "name": "Bathroom window",
+              "face": "north",
+              "type": "window",
+              "position_m": 7.2,
+              "width_m": 0.8,
+              "height_m": 1.0,
+              "sill_m": 1.4
+            },
+            {
+              "id": "m1-e1",
+              "name": "Bedroom end window",
+              "face": "east",
+              "type": "window",
+              "position_m": 1.219,
               "width_m": 1.2,
               "height_m": 1.4,
               "sill_m": 0.8
+            },
+            {
+              "id": "m1-w1",
+              "name": "Opening to glazed corner",
+              "face": "west",
+              "type": "opening",
+              "position_m": 1.219,
+              "width_m": 1.4,
+              "height_m": 2.1,
+              "sill_m": 0
             }
           ],
           "zones": [
             {
               "id": "m1-z1",
-              "name": "Sleeping",
-              "type": "sleeping",
+              "name": "Living",
+              "type": "living",
               "start_m": 0,
               "end_m": 3.8,
-              "accessibility": "Ground-floor bedroom."
+              "accessibility": "Step-free doors to the courtyard."
             },
             {
               "id": "m1-z2",
-              "name": "Bathroom",
-              "type": "bathroom",
+              "name": "Dining and entry",
+              "type": "dining",
               "start_m": 3.8,
-              "end_m": 6,
-              "accessibility": "Adaptable bathroom target."
+              "end_m": 6.0,
+              "accessibility": "Step-free entry on the path side."
             },
             {
               "id": "m1-z3",
-              "name": "Dining",
-              "type": "dining",
-              "start_m": 6,
-              "end_m": 8.6,
-              "accessibility": "Courtyard doors; step-free."
+              "name": "Bathroom",
+              "type": "bathroom",
+              "start_m": 6.0,
+              "end_m": 8.4,
+              "accessibility": "Ground-floor bathroom; adaptable layout target."
             },
             {
               "id": "m1-z4",
-              "name": "Living",
-              "type": "living",
-              "start_m": 8.6,
+              "name": "Bedroom",
+              "type": "sleeping",
+              "start_m": 8.4,
               "end_m": 12,
-              "accessibility": "Partial wall opening to the courtyard; framing review required."
+              "accessibility": "Ground-floor bedroom."
             }
           ],
           "nominal": {
@@ -4162,13 +4403,13 @@
           "storey": 0,
           "elevation_m": 0.6,
           "position_m": [
-            -7.4,
-            6.1
+            -7.37,
+            7.4
           ],
           "rotation_deg": 90,
           "cladding": {
             "type": "timber",
-            "colour": "#6f5a41"
+            "colour": "#6f7d62"
           },
           "roof": {
             "type": "green",
@@ -4189,54 +4430,74 @@
           },
           "openings": [
             {
-              "id": "m2-n1",
-              "name": "Kitchen window",
-              "face": "north",
-              "type": "window",
-              "position_m": 2.2,
-              "width_m": 1.2,
-              "height_m": 1.2,
-              "sill_m": 1.1
-            },
-            {
-              "id": "m2-n2",
-              "name": "Courtyard window",
-              "face": "north",
-              "type": "window",
-              "position_m": 4.8,
-              "width_m": 1.6,
-              "height_m": 1.4,
-              "sill_m": 0.8
-            },
-            {
-              "id": "m2-n3",
-              "name": "Studio doors",
-              "face": "north",
-              "type": "sliding-door",
-              "position_m": 8.2,
-              "width_m": 2,
+              "id": "m2-w1",
+              "name": "Opening to glazed corner",
+              "face": "west",
+              "type": "opening",
+              "position_m": 1.219,
+              "width_m": 1.4,
               "height_m": 2.1,
               "sill_m": 0
             },
             {
+              "id": "m2-n1",
+              "name": "Kitchen courtyard window",
+              "face": "north",
+              "type": "window",
+              "position_m": 2.0,
+              "width_m": 1.6,
+              "height_m": 1.2,
+              "sill_m": 1.0
+            },
+            {
+              "id": "m2-n2",
+              "name": "Workspace doors",
+              "face": "north",
+              "type": "sliding-door",
+              "position_m": 5.4,
+              "width_m": 2.4,
+              "height_m": 2.1,
+              "sill_m": 0
+            },
+            {
+              "id": "m2-n3",
+              "name": "Studio courtyard window",
+              "face": "north",
+              "type": "window",
+              "position_m": 9.6,
+              "width_m": 1.8,
+              "height_m": 1.4,
+              "sill_m": 0.7
+            },
+            {
               "id": "m2-s1",
+              "name": "Kitchen window",
+              "face": "south",
+              "type": "window",
+              "position_m": 1.8,
+              "width_m": 1.0,
+              "height_m": 1.0,
+              "sill_m": 1.2
+            },
+            {
+              "id": "m2-s2",
               "name": "Workspace window",
               "face": "south",
               "type": "window",
-              "position_m": 2.4,
-              "width_m": 1.2,
+              "position_m": 5.4,
+              "width_m": 1.4,
               "height_m": 1.3,
               "sill_m": 0.9
             },
             {
-              "id": "m2-s2",
-              "name": "Garden window",
-              "face": "south",
+              "id": "m2-e1",
+              "name": "View window",
+              "face": "east",
               "type": "window",
-              "position_m": 7.6,
-              "width_m": 1.4,
-              "height_m": 1.3,
-              "sill_m": 0.9
+              "position_m": 1.219,
+              "width_m": 1.7,
+              "height_m": 1.9,
+              "sill_m": 0.3
             }
           ],
           "zones": [
@@ -4246,7 +4507,7 @@
               "type": "kitchen",
               "start_m": 0,
               "end_m": 3.4,
-              "accessibility": "Kitchen with a courtyard window."
+              "accessibility": "Verify clear approach and work heights."
             },
             {
               "id": "m2-z2",
@@ -4254,23 +4515,23 @@
               "type": "work",
               "start_m": 3.4,
               "end_m": 7.4,
-              "accessibility": "Flexible workspace or accessible bedroom."
+              "accessibility": "Step-free doors to the courtyard."
             },
             {
               "id": "m2-z3",
               "name": "Storage",
               "type": "storage",
               "start_m": 7.4,
-              "end_m": 9.4,
-              "accessibility": "Storage."
+              "end_m": 8.8,
+              "accessibility": "Storage and utility."
             },
             {
               "id": "m2-z4",
-              "name": "Circulation",
-              "type": "circulation",
-              "start_m": 9.4,
+              "name": "View room",
+              "type": "living",
+              "start_m": 8.8,
               "end_m": 12,
-              "accessibility": "Covered link to the courtyard and main module."
+              "accessibility": "Quiet sitting or guest room at the view end."
             }
           ],
           "nominal": {
@@ -4297,10 +4558,10 @@
         {
           "id": "p1",
           "module": "m1",
-          "face": "north",
+          "face": "south",
           "start_m": 1.2,
-          "length_m": 6.4,
-          "depth_m": 2.8,
+          "length_m": 6.0,
+          "depth_m": 2.4,
           "screened": false,
           "roof": true,
           "note": "Covered edge of the courtyard."
@@ -4340,14 +4601,14 @@
         "green_roof": "A flat green roof is shown as a concept only; saturated load, drainage, fire and maintenance are unresolved.",
         "environment": "Small footprint, external insulation and a replaceable rainscreen; no carbon or energy result is claimed.",
         "interior_uses": [
-          "Sleeping",
-          "Bathroom",
-          "Dining",
           "Living",
+          "Dining",
+          "Bathroom",
+          "Sleeping",
           "Kitchen",
           "Workspace"
         ],
-        "outdoor": "Sheltered courtyard, covered porch and a courtyard deck",
+        "outdoor": "Private courtyard open to the sky, with a covered edge and a deck",
         "accessibility": "Single-storey with a step-free entrance and ground-floor essential functions. Courtyard thresholds need detailing."
       },
       "material_intent": {
@@ -4473,8 +4734,8 @@
         "rooms": [
           {
             "id": "room-m1-m1-z1",
-            "name": "Sleeping",
-            "type": "sleeping",
+            "name": "Living",
+            "type": "living",
             "module": "m1",
             "level": 0,
             "polygon": [
@@ -4498,18 +4759,18 @@
             "provenance": "inferred-from-zone",
             "sourceZoneId": "m1-z1",
             "openingIds": [
-              "m1-n2",
-              "m1-s1"
+              "m1-s1",
+              "m1-n2"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Ground-floor bedroom."
+              "notes": "Step-free doors to the courtyard."
             }
           },
           {
             "id": "room-m1-m1-z2",
-            "name": "Bathroom",
-            "type": "bathroom",
+            "name": "Dining and entry",
+            "type": "dining",
             "module": "m1",
             "level": 0,
             "polygon": [
@@ -4532,16 +4793,18 @@
             ],
             "provenance": "inferred-from-zone",
             "sourceZoneId": "m1-z2",
-            "openingIds": [],
+            "openingIds": [
+              "m1-n1"
+            ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Adaptable bathroom target."
+              "notes": "Step-free entry on the path side."
             }
           },
           {
             "id": "room-m1-m1-z3",
-            "name": "Dining",
-            "type": "dining",
+            "name": "Bathroom",
+            "type": "bathroom",
             "module": "m1",
             "level": 0,
             "polygon": [
@@ -4550,11 +4813,11 @@
                 -1.149
               ],
               [
-                2.4339999999999997,
+                2.2340000000000004,
                 -1.149
               ],
               [
-                2.4339999999999997,
+                2.2340000000000004,
                 1.149
               ],
               [
@@ -4565,22 +4828,22 @@
             "provenance": "inferred-from-zone",
             "sourceZoneId": "m1-z3",
             "openingIds": [
-              "m1-n1"
+              "m1-n3"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Courtyard doors; step-free."
+              "notes": "Ground-floor bathroom; adaptable layout target."
             }
           },
           {
             "id": "room-m1-m1-z4",
-            "name": "Living",
-            "type": "living",
+            "name": "Bedroom",
+            "type": "sleeping",
             "module": "m1",
             "level": 0,
             "polygon": [
               [
-                2.5739999999999994,
+                2.374,
                 -1.149
               ],
               [
@@ -4592,7 +4855,7 @@
                 1.149
               ],
               [
-                2.5739999999999994,
+                2.374,
                 1.149
               ]
             ],
@@ -4603,7 +4866,7 @@
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Partial wall opening to the courtyard; framing review required."
+              "notes": "Ground-floor bedroom."
             }
           },
           {
@@ -4638,7 +4901,7 @@
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Kitchen with a courtyard window."
+              "notes": "Verify clear approach and work heights."
             }
           },
           {
@@ -4668,11 +4931,12 @@
             "provenance": "inferred-from-zone",
             "sourceZoneId": "m2-z2",
             "openingIds": [
-              "m2-n2"
+              "m2-n2",
+              "m2-s2"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Flexible workspace or accessible bedroom."
+              "notes": "Step-free doors to the courtyard."
             }
           },
           {
@@ -4687,11 +4951,11 @@
                 -1.149
               ],
               [
-                3.2340000000000004,
+                2.634000000000001,
                 -1.149
               ],
               [
-                3.2340000000000004,
+                2.634000000000001,
                 1.149
               ],
               [
@@ -4701,24 +4965,21 @@
             ],
             "provenance": "inferred-from-zone",
             "sourceZoneId": "m2-z3",
-            "openingIds": [
-              "m2-n3",
-              "m2-s2"
-            ],
+            "openingIds": [],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Storage."
+              "notes": "Storage and utility."
             }
           },
           {
             "id": "room-m2-m2-z4",
-            "name": "Circulation",
-            "type": "circulation",
+            "name": "View room",
+            "type": "living",
             "module": "m2",
             "level": 0,
             "polygon": [
               [
-                3.374,
+                2.7740000000000005,
                 -1.149
               ],
               [
@@ -4730,16 +4991,18 @@
                 1.149
               ],
               [
-                3.374,
+                2.7740000000000005,
                 1.149
               ]
             ],
             "provenance": "inferred-from-zone",
             "sourceZoneId": "m2-z4",
-            "openingIds": [],
+            "openingIds": [
+              "m2-n3"
+            ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Covered link to the courtyard and main module."
+              "notes": "Quiet sitting or guest room at the view end."
             }
           }
         ],
@@ -5988,7 +6251,29 @@
           "disclosure": "Roof structure, drainage, snow, wind uplift and PV fixing need engineering review."
         }
       ],
-      "connections": [],
+      "connections": [
+        {
+          "id": "c1",
+          "from": "m1",
+          "to": "m2",
+          "type": "support-pier",
+          "name": "Store and support pier",
+          "position_m": [
+            3.6,
+            -6.6
+          ],
+          "length_m": 2.4,
+          "width_m": 2.2,
+          "rotation_deg": 0,
+          "top_m": 3.896,
+          "roof": false,
+          "screened": false,
+          "glazed": false,
+          "door_type": "none",
+          "glazing_area_m2": 0,
+          "note": "Outdoor store built around a support pier for the north end of the upper module. Size, foundation and bracing are not engineered."
+        }
+      ],
       "trellises": [],
       "vegetation": [],
       "decks": [],
@@ -6031,30 +6316,31 @@
       "site": {
         "homesite": "d",
         "rotation_deg": 0,
-        "note": "Illustrative placement only; not part of the published community layout."
+        "note": "Used for the building footprint on the community map. Siting is illustrative and not surveyed."
       },
       "id": "hamlet-cross-stacked-retreat",
       "name": "Cross-Stacked Retreat",
       "group": "Two storeys",
-      "tagline": "A ground-floor living bar crossed by a perpendicular upper volume, producing a strong silhouette and a shaded outdoor room.",
-      "description": "A 40-foot ground module runs east-west; a second 40-foot module crosses it at 90 degrees on the upper floor. The cross gives the home a distinctive profile and a shaded ground-floor living area. The upper module bears on only the small crossing area, so most of it is unsupported in this concept. The structural warnings are deliberately explicit.",
+      "tagline": "The upper container crosses the lower one at right angles, looks out over the meadow and shelters the entry behind.",
+      "description": "A 40-foot ground module runs east-west; a second crosses it at 90 degrees above. The upper module is pushed toward the path, so it reaches about 2.9 m out over the porch on the view side and lands on a store and support pier on the other. The space between the pier and the house is a covered outdoor room at the entry. Bedroom, bathroom, kitchen and dining are on the ground floor. The containers touch only at the crossing, so the pier, the overhang and the crossing itself all need structural engineering; the warnings are deliberately explicit.",
       "primary_view_deg": 180,
       "visual_seed": 44,
       "architecture": {
         "family": "Cross-Stacked Retreat",
-        "intent": "Perpendicular two-storey cross with a large structural review requirement."
+        "intent": "Perpendicular two-storey cross with a view overhang, a support pier and a covered entry room."
       },
       "roof_form": {
         "type": "butterfly",
         "pitch_deg": 12,
-        "overhang_m": 0.8,
+        "overhang_m": 0.9,
         "solar_side": "south",
         "green_roof": false,
         "drainage": "Butterfly roof concentrates water at a central valley; drainage, overflow and ponding are unresolved.",
         "snow": "Snow drift into the valley and against the cross volume needs review.",
         "wind": "Tall cross-shaped volume needs lateral and uplift review.",
         "maintenance": "Valley and roof access need a safe maintenance plan.",
-        "note": "Roof geometry is conceptual and independent of the container geometry. It does not create an occupied storey."
+        "note": "Roof geometry is conceptual and independent of the container geometry. It does not create an occupied storey.",
+        "coverage": "per-module"
       },
       "modules": [
         {
@@ -6069,7 +6355,7 @@
           "rotation_deg": 0,
           "cladding": {
             "type": "metal",
-            "colour": "#6f6a5d"
+            "colour": "#56605c"
           },
           "roof": {
             "type": "membrane",
@@ -6091,30 +6377,70 @@
           "openings": [
             {
               "id": "m1-n1",
-              "name": "North window",
+              "name": "Bathroom window",
               "face": "north",
               "type": "window",
-              "position_m": 2,
-              "width_m": 1.2,
+              "position_m": 4.1,
+              "width_m": 0.8,
+              "height_m": 1.0,
+              "sill_m": 1.4
+            },
+            {
+              "id": "m1-n2",
+              "name": "Kitchen window",
+              "face": "north",
+              "type": "window",
+              "position_m": 6.8,
+              "width_m": 1.4,
               "height_m": 1.2,
-              "sill_m": 1
+              "sill_m": 1.1
+            },
+            {
+              "id": "m1-n3",
+              "name": "Entry door",
+              "face": "north",
+              "type": "door",
+              "position_m": 9.7,
+              "width_m": 0.95,
+              "height_m": 2.1,
+              "sill_m": 0
             },
             {
               "id": "m1-s1",
-              "name": "Living doors",
+              "name": "Dining doors",
               "face": "south",
               "type": "sliding-door",
-              "position_m": 6,
+              "position_m": 7.0,
               "width_m": 2.8,
               "height_m": 2.1,
               "sill_m": 0
             },
             {
+              "id": "m1-s2",
+              "name": "Bedroom window",
+              "face": "south",
+              "type": "window",
+              "position_m": 1.6,
+              "width_m": 1.6,
+              "height_m": 1.4,
+              "sill_m": 0.8
+            },
+            {
+              "id": "m1-s3",
+              "name": "Stair window",
+              "face": "south",
+              "type": "window",
+              "position_m": 9.8,
+              "width_m": 1.0,
+              "height_m": 1.6,
+              "sill_m": 0.6
+            },
+            {
               "id": "m1-e1",
-              "name": "Entry door",
+              "name": "Store door",
               "face": "east",
               "type": "door",
-              "position_m": 1.2,
+              "position_m": 1.219,
               "width_m": 0.95,
               "height_m": 2.1,
               "sill_m": 0
@@ -6124,7 +6450,7 @@
               "name": "West window",
               "face": "west",
               "type": "window",
-              "position_m": 1.4,
+              "position_m": 1.219,
               "width_m": 1.2,
               "height_m": 1.3,
               "sill_m": 0.9
@@ -6133,35 +6459,43 @@
           "zones": [
             {
               "id": "m1-z1",
-              "name": "Living",
-              "type": "living",
+              "name": "Bedroom",
+              "type": "sleeping",
               "start_m": 0,
-              "end_m": 5,
-              "accessibility": "Ground-floor essential living."
+              "end_m": 3.0,
+              "accessibility": "Ground-floor bedroom, so daily living does not depend on the stair."
             },
             {
               "id": "m1-z2",
-              "name": "Kitchen",
-              "type": "kitchen",
-              "start_m": 5,
-              "end_m": 7.8,
-              "accessibility": "Ground-floor kitchen."
+              "name": "Bathroom",
+              "type": "bathroom",
+              "start_m": 3.0,
+              "end_m": 5.4,
+              "accessibility": "Ground-floor bathroom; adaptable layout target."
             },
             {
               "id": "m1-z3",
-              "name": "Bathroom",
-              "type": "bathroom",
-              "start_m": 7.8,
-              "end_m": 9.6,
-              "accessibility": "Ground-floor bathroom."
+              "name": "Kitchen and dining",
+              "type": "kitchen",
+              "start_m": 5.4,
+              "end_m": 8.6,
+              "accessibility": "Ground-floor kitchen and sitting; verify clear approach."
             },
             {
               "id": "m1-z4",
-              "name": "Stair",
+              "name": "Entry and stair",
               "type": "circulation",
-              "start_m": 9.6,
+              "start_m": 8.6,
+              "end_m": 11,
+              "accessibility": "Step-free entry. The stair to the upper floor is not step-free."
+            },
+            {
+              "id": "m1-z5",
+              "name": "Gear store",
+              "type": "storage",
+              "start_m": 11,
               "end_m": 12,
-              "accessibility": "Internal stair; no lift or lift space."
+              "accessibility": "Outdoor gear and utility."
             }
           ],
           "nominal": {
@@ -6189,13 +6523,13 @@
           "storey": 1,
           "elevation_m": 3.896,
           "position_m": [
-            0,
-            0
+            3.6,
+            -2.0
           ],
           "rotation_deg": 90,
           "cladding": {
             "type": "timber",
-            "colour": "#8c8578"
+            "colour": "#b57b4a"
           },
           "roof": {
             "type": "solar",
@@ -6205,8 +6539,8 @@
           "structure": {
             "openings_reinforced": true,
             "wall_removal": "none",
-            "cantilever_m": 1.2,
-            "notes": "Perpendicular upper module bears on a small crossing area; transfer, torsional and uplift behaviour need engineering."
+            "cantilever_m": 2.9,
+            "notes": "The upper module bears on the crossing and on a support pier, and overhangs the porch by about 2.9 m; transfer, torsion and uplift need engineering."
           },
           "support": {
             "type": "module",
@@ -6218,78 +6552,98 @@
           },
           "openings": [
             {
+              "id": "m2-e1",
+              "name": "Meadow window",
+              "face": "east",
+              "type": "window",
+              "position_m": 1.219,
+              "width_m": 1.9,
+              "height_m": 2.0,
+              "sill_m": 0.2
+            },
+            {
               "id": "m2-n1",
-              "name": "Upper studio window",
+              "name": "Living room window",
               "face": "north",
               "type": "window",
-              "position_m": 2.4,
+              "position_m": 10.4,
+              "width_m": 2.0,
+              "height_m": 1.6,
+              "sill_m": 0.6
+            },
+            {
+              "id": "m2-n2",
+              "name": "Upper bedroom window",
+              "face": "north",
+              "type": "window",
+              "position_m": 2.0,
               "width_m": 1.6,
               "height_m": 1.4,
               "sill_m": 0.8
             },
             {
               "id": "m2-s1",
-              "name": "Upper bedroom window",
+              "name": "West window",
               "face": "south",
               "type": "window",
-              "position_m": 7.2,
-              "width_m": 1.6,
-              "height_m": 1.4,
-              "sill_m": 0.8
+              "position_m": 10.4,
+              "width_m": 2.0,
+              "height_m": 1.6,
+              "sill_m": 0.6
             },
             {
-              "id": "m2-e1",
-              "name": "Upper balcony door",
-              "face": "east",
-              "type": "door",
-              "position_m": 1.6,
-              "width_m": 0.9,
-              "height_m": 2.1,
-              "sill_m": 0
+              "id": "m2-s2",
+              "name": "Landing window",
+              "face": "south",
+              "type": "window",
+              "position_m": 7.4,
+              "width_m": 1.2,
+              "height_m": 1.2,
+              "sill_m": 1.0
             },
             {
               "id": "m2-w1",
-              "name": "Upper window",
+              "name": "Forest window",
               "face": "west",
               "type": "window",
-              "position_m": 1,
+              "position_m": 1.219,
               "width_m": 1.2,
-              "height_m": 1.2,
-              "sill_m": 1
+              "height_m": 1.4,
+              "sill_m": 0.8
             }
           ],
           "zones": [
             {
               "id": "m2-z1",
-              "name": "Sleeping",
+              "name": "Second bedroom",
               "type": "sleeping",
               "start_m": 0,
-              "end_m": 4.4,
-              "accessibility": "Upper bedroom; stair only."
+              "end_m": 3.8,
+              "accessibility": "Upper floor reached by stair only."
             },
             {
               "id": "m2-z2",
-              "name": "Bathroom",
+              "name": "Upper bathroom",
               "type": "bathroom",
-              "start_m": 4.4,
-              "end_m": 6.4,
-              "accessibility": "Upper bathroom; stair only."
+              "start_m": 3.8,
+              "end_m": 6.0,
+              "accessibility": "Upper bathroom; not accessible without a lift."
             },
             {
               "id": "m2-z3",
-              "name": "Studio",
+              "name": "Landing and studio",
               "type": "work",
-              "start_m": 6.4,
-              "end_m": 10.4,
-              "accessibility": "Upper studio; stair only."
+              "start_m": 6.0,
+              "end_m": 8.8,
+              "accessibility": "Stair arrival; stair access only."
             },
             {
               "id": "m2-z4",
-              "name": "Storage",
-              "type": "storage",
-              "start_m": 10.4,
+              "name": "Meadow room",
+              "type": "living",
+              "start_m": 8.8,
               "end_m": 12,
-              "accessibility": "Upper storage."
+              "accessibility": "Stair access only; the ground floor has its own sitting area."
             }
           ],
           "nominal": {
@@ -6317,12 +6671,12 @@
           "id": "p1",
           "module": "m1",
           "face": "south",
-          "start_m": 4.4,
-          "length_m": 4.2,
+          "start_m": 5.6,
+          "length_m": 5.6,
           "depth_m": 2.8,
           "screened": false,
-          "roof": true,
-          "note": "Shaded outdoor room beneath the cross volume."
+          "roof": false,
+          "note": "Porch partly sheltered by the crossing upper module."
         }
       ],
       "access": {
@@ -6330,7 +6684,7 @@
         "entrance_door_width_m": 0.95,
         "entrance_threshold_m": 0,
         "ground_floor_essential_functions": true,
-        "ground_floor_bedroom": false,
+        "ground_floor_bedroom": true,
         "ground_floor_bathroom": true,
         "adaptable_bathroom": true,
         "adaptable_kitchen": true,
@@ -6341,7 +6695,7 @@
           "present": true,
           "type": "dog-leg",
           "module": "m1",
-          "location": "east end",
+          "location": "under the crossing",
           "width_m": 0.9,
           "run_m": 3,
           "rise_m": 2.9,
@@ -6359,14 +6713,14 @@
         "green_roof": "Green roof not included unless explicitly recorded.",
         "environment": "Small footprint, external insulation and a replaceable rainscreen; no carbon or energy result is claimed.",
         "interior_uses": [
-          "Living",
-          "Kitchen",
-          "Bathroom",
           "Sleeping",
+          "Bathroom",
+          "Kitchen",
+          "Living",
           "Studio"
         ],
-        "outdoor": "Shaded covered outdoor room beneath the cross volume and a small upper balcony",
-        "accessibility": "Ground-floor living arrangement with a step-free entrance and ground bathroom. Upper floor is stair-only and is not accessible."
+        "outdoor": "Covered outdoor room between the pier and the entry, and a porch sheltered by the crossing",
+        "accessibility": "Bedroom, bathroom, kitchen and sitting area are on the ground floor with a step-free entrance. The upper floor is stair-only and is not accessible."
       },
       "material_intent": {
         "reclaimed_containers": true,
@@ -6501,8 +6855,8 @@
         "rooms": [
           {
             "id": "room-m1-m1-z1",
-            "name": "Living",
-            "type": "living",
+            "name": "Bedroom",
+            "type": "sleeping",
             "module": "m1",
             "level": 0,
             "polygon": [
@@ -6511,11 +6865,11 @@
                 -1.149
               ],
               [
-                -1.1660000000000001,
+                -3.166,
                 -1.149
               ],
               [
-                -1.1660000000000001,
+                -3.166,
                 1.149
               ],
               [
@@ -6526,114 +6880,152 @@
             "provenance": "inferred-from-zone",
             "sourceZoneId": "m1-z1",
             "openingIds": [
-              "m1-n1"
+              "m1-s2"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Ground-floor essential living."
+              "notes": "Ground-floor bedroom, so daily living does not depend on the stair."
             }
           },
           {
             "id": "room-m1-m1-z2",
-            "name": "Kitchen",
-            "type": "kitchen",
-            "module": "m1",
-            "level": 0,
-            "polygon": [
-              [
-                -1.026,
-                -1.149
-              ],
-              [
-                1.6339999999999997,
-                -1.149
-              ],
-              [
-                1.6339999999999997,
-                1.149
-              ],
-              [
-                -1.026,
-                1.149
-              ]
-            ],
-            "provenance": "inferred-from-zone",
-            "sourceZoneId": "m1-z2",
-            "openingIds": [
-              "m1-s1"
-            ],
-            "accessibility": {
-              "assessment": "not-verified",
-              "notes": "Ground-floor kitchen."
-            }
-          },
-          {
-            "id": "room-m1-m1-z3",
             "name": "Bathroom",
             "type": "bathroom",
             "module": "m1",
             "level": 0,
             "polygon": [
               [
-                1.7739999999999998,
+                -3.0260000000000002,
                 -1.149
               ],
               [
-                3.4339999999999997,
+                -0.7659999999999998,
                 -1.149
               ],
               [
-                3.4339999999999997,
+                -0.7659999999999998,
                 1.149
               ],
               [
-                1.7739999999999998,
+                -3.0260000000000002,
+                1.149
+              ]
+            ],
+            "provenance": "inferred-from-zone",
+            "sourceZoneId": "m1-z2",
+            "openingIds": [
+              "m1-n1"
+            ],
+            "accessibility": {
+              "assessment": "not-verified",
+              "notes": "Ground-floor bathroom; adaptable layout target."
+            }
+          },
+          {
+            "id": "room-m1-m1-z3",
+            "name": "Kitchen and dining",
+            "type": "kitchen",
+            "module": "m1",
+            "level": 0,
+            "polygon": [
+              [
+                -0.6259999999999997,
+                -1.149
+              ],
+              [
+                2.4339999999999997,
+                -1.149
+              ],
+              [
+                2.4339999999999997,
+                1.149
+              ],
+              [
+                -0.6259999999999997,
                 1.149
               ]
             ],
             "provenance": "inferred-from-zone",
             "sourceZoneId": "m1-z3",
-            "openingIds": [],
+            "openingIds": [
+              "m1-n2",
+              "m1-s1"
+            ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Ground-floor bathroom."
+              "notes": "Ground-floor kitchen and sitting; verify clear approach."
             }
           },
           {
             "id": "room-m1-m1-z4",
-            "name": "Stair",
+            "name": "Entry and stair",
             "type": "circulation",
             "module": "m1",
             "level": 0,
             "polygon": [
               [
-                3.5739999999999994,
+                2.5739999999999994,
                 -1.149
               ],
               [
-                5.834,
+                4.834,
                 -1.149
               ],
               [
-                5.834,
+                4.834,
                 1.149
               ],
               [
-                3.5739999999999994,
+                2.5739999999999994,
                 1.149
               ]
             ],
             "provenance": "inferred-from-zone",
             "sourceZoneId": "m1-z4",
+            "openingIds": [
+              "m1-n3",
+              "m1-s3"
+            ],
+            "accessibility": {
+              "assessment": "not-verified",
+              "notes": "Step-free entry. The stair to the upper floor is not step-free."
+            }
+          },
+          {
+            "id": "room-m1-m1-z5",
+            "name": "Gear store",
+            "type": "storage",
+            "module": "m1",
+            "level": 0,
+            "polygon": [
+              [
+                4.974,
+                -1.149
+              ],
+              [
+                5.834,
+                -1.149
+              ],
+              [
+                5.834,
+                1.149
+              ],
+              [
+                4.974,
+                1.149
+              ]
+            ],
+            "provenance": "inferred-from-zone",
+            "sourceZoneId": "m1-z5",
             "openingIds": [],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Internal stair; no lift or lift space."
+              "notes": "Outdoor gear and utility."
             }
           },
           {
             "id": "room-m2-m2-z1",
-            "name": "Sleeping",
+            "name": "Second bedroom",
             "type": "sleeping",
             "module": "m2",
             "level": 1,
@@ -6643,11 +7035,11 @@
                 -1.149
               ],
               [
-                -1.7659999999999998,
+                -2.366,
                 -1.149
               ],
               [
-                -1.7659999999999998,
+                -2.366,
                 1.149
               ],
               [
@@ -6658,34 +7050,34 @@
             "provenance": "inferred-from-zone",
             "sourceZoneId": "m2-z1",
             "openingIds": [
-              "m2-n1"
+              "m2-n2"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Upper bedroom; stair only."
+              "notes": "Upper floor reached by stair only."
             }
           },
           {
             "id": "room-m2-m2-z2",
-            "name": "Bathroom",
+            "name": "Upper bathroom",
             "type": "bathroom",
             "module": "m2",
             "level": 1,
             "polygon": [
               [
-                -1.6259999999999997,
+                -2.2260000000000004,
                 -1.149
               ],
               [
-                0.23400000000000026,
+                -0.1660000000000001,
                 -1.149
               ],
               [
-                0.23400000000000026,
+                -0.1660000000000001,
                 1.149
               ],
               [
-                -1.6259999999999997,
+                -2.2260000000000004,
                 1.149
               ]
             ],
@@ -6694,52 +7086,52 @@
             "openingIds": [],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Upper bathroom; stair only."
+              "notes": "Upper bathroom; not accessible without a lift."
             }
           },
           {
             "id": "room-m2-m2-z3",
-            "name": "Studio",
+            "name": "Landing and studio",
             "type": "work",
             "module": "m2",
             "level": 1,
             "polygon": [
               [
-                0.3740000000000003,
+                -0.02600000000000008,
                 -1.149
               ],
               [
-                4.234,
+                2.634000000000001,
                 -1.149
               ],
               [
-                4.234,
+                2.634000000000001,
                 1.149
               ],
               [
-                0.3740000000000003,
+                -0.02600000000000008,
                 1.149
               ]
             ],
             "provenance": "inferred-from-zone",
             "sourceZoneId": "m2-z3",
             "openingIds": [
-              "m2-s1"
+              "m2-s2"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Upper studio; stair only."
+              "notes": "Stair arrival; stair access only."
             }
           },
           {
             "id": "room-m2-m2-z4",
-            "name": "Storage",
-            "type": "storage",
+            "name": "Meadow room",
+            "type": "living",
             "module": "m2",
             "level": 1,
             "polygon": [
               [
-                4.3740000000000006,
+                2.7740000000000005,
                 -1.149
               ],
               [
@@ -6751,16 +7143,19 @@
                 1.149
               ],
               [
-                4.3740000000000006,
+                2.7740000000000005,
                 1.149
               ]
             ],
             "provenance": "inferred-from-zone",
             "sourceZoneId": "m2-z4",
-            "openingIds": [],
+            "openingIds": [
+              "m2-n1",
+              "m2-s1"
+            ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Upper storage."
+              "notes": "Stair access only; the ground floor has its own sitting area."
             }
           }
         ],
@@ -6855,10 +7250,10 @@
                 "area_m2": 1.997
               },
               "id": "pv-a",
-              "label": "East roof group",
-              "module_count": 8,
-              "rows": 2,
-              "columns": 4,
+              "label": "Upper roof main array",
+              "module_count": 12,
+              "rows": 4,
+              "columns": 3,
               "orientation": "portrait",
               "tilt_deg": 39,
               "azimuth_deg": 180,
@@ -6866,7 +7261,7 @@
               "surface": {
                 "kind": "roof",
                 "module": "m2",
-                "slope": "south"
+                "slope": "north"
               },
               "offset_m": 0,
               "edge_clearance_m": 0.35,
@@ -6898,10 +7293,10 @@
                 "area_m2": 1.997
               },
               "id": "pv-b",
-              "label": "West roof group",
-              "module_count": 8,
+              "label": "Upper roof view-end array",
+              "module_count": 4,
               "rows": 2,
-              "columns": 4,
+              "columns": 2,
               "orientation": "portrait",
               "tilt_deg": 39,
               "azimuth_deg": 180,
@@ -6911,7 +7306,7 @@
                 "module": "m2",
                 "slope": "south"
               },
-              "offset_m": 3.1,
+              "offset_m": 1.2,
               "edge_clearance_m": 0.35,
               "standoff_m": 0.2,
               "electrical_group": "string-b",
@@ -8048,17 +8443,41 @@
           "disclosure": "Roof structure, drainage, snow, wind uplift and PV fixing need engineering review."
         }
       ],
-      "connections": [],
-      "trellises": [],
-      "vegetation": [],
-      "decks": [
+      "connections": [
         {
-          "id": "d1",
-          "porch": "p1",
-          "projection_m": 1.2,
-          "note": "Level terrace with no step to the garden."
+          "id": "c1",
+          "from": "m1",
+          "to": "m2",
+          "type": "garden-room",
+          "name": "Garden room",
+          "position_m": [
+            0,
+            0.6
+          ],
+          "length_m": 3.2,
+          "width_m": 3.0,
+          "rotation_deg": 0,
+          "roof": true,
+          "screened": false,
+          "glazed": true,
+          "door_type": "insulated-sliding",
+          "glazing_area_m2": 11.5,
+          "landings": [
+            {
+              "face": "north",
+              "depth_m": 1.6
+            },
+            {
+              "face": "south",
+              "depth_m": 2.4
+            }
+          ],
+          "note": "Glazed garden room and entrance, level with both wings. Conceptual; the junction with the container frames needs a movement joint, drainage and thermal breaks."
         }
       ],
+      "trellises": [],
+      "vegetation": [],
+      "decks": [],
       "solar_array": {
         "enabled": false,
         "tilt_deg": 39,
@@ -8098,32 +8517,33 @@
       "site": {
         "homesite": "e",
         "rotation_deg": 0,
-        "note": "Illustrative placement only; not part of the published community layout."
+        "note": "Used for the building footprint on the community map. Siting is illustrative and not surveyed."
       },
       "id": "hamlet-accessible-garden-home",
       "name": "Accessible Garden Home",
       "group": "Single storey",
-      "tagline": "Two compact modules side by side, designed around a step-free route, generous circulation and an adaptable bathroom and kitchen.",
-      "description": "A wide, low single-storey home made of two 20-foot container modules placed side by side to create a double-width plan. The extra width supports a step-free entrance, a 1.2 m circulation route and a bathroom with a 1.5 m turning circle. The bathroom and kitchen remain concept layouts; the shared-path grades have not been surveyed.",
+      "tagline": "Two 20-foot wings open like a book around a glazed garden room, all on one level.",
+      "description": "Two 20-foot containers are turned 22 degrees away from each other, with a glazed garden room at the hinge. Living and kitchen are in one wing, bedroom and bathroom in the other, and both terraces wrap the same sheltered garden. Every room is on one level: a step-free entrance, a 1.2 m circulation target and a bathroom with a modeled 1.5 m turning circle. The bathroom and kitchen remain concept layouts; the shared-path grades have not been surveyed.",
       "primary_view_deg": 180,
       "visual_seed": 45,
       "architecture": {
         "family": "Accessible Garden Home",
-        "intent": "Compact single-storey home organised around step-free circulation and adaptability.",
-        "arrangement": "parallel-pair",
-        "footprint_type": "double-width"
+        "intent": "Single-storey home of two angled wings around a glazed garden room, organised around step-free circulation.",
+        "arrangement": "angled-wings",
+        "footprint_type": "v-shaped"
       },
       "roof_form": {
         "type": "canopy",
         "pitch_deg": 0,
-        "overhang_m": 1.2,
+        "overhang_m": 1.0,
         "solar_side": "south",
         "green_roof": false,
         "drainage": "Canopy roof drains to the garden edge; gutter, overflow and snow shedding need detailing.",
         "snow": "Snow shedding onto the accessible route needs review.",
         "wind": "Large canopy overhang needs uplift review.",
         "maintenance": "Canopy and gutter access need a safe plan.",
-        "note": "Roof geometry is conceptual and independent of the container geometry. It does not create an occupied storey."
+        "note": "Each wing has its own canopy roof and the garden room has a glazed roof. Roof geometry is conceptual and does not create an occupied storey.",
+        "coverage": "per-module"
       },
       "modules": [
         {
@@ -8132,13 +8552,13 @@
           "storey": 0,
           "elevation_m": 0.6,
           "position_m": [
-            0,
-            0
+            -4.76,
+            1.92
           ],
-          "rotation_deg": 0,
+          "rotation_deg": 338,
           "cladding": {
             "type": "timber",
-            "colour": "#9a8a72"
+            "colour": "#b0854f"
           },
           "roof": {
             "type": "membrane",
@@ -8147,9 +8567,9 @@
           },
           "structure": {
             "openings_reinforced": true,
-            "wall_removal": "none",
+            "wall_removal": "partial",
             "cantilever_m": 0,
-            "notes": "Wide openings still need framing review."
+            "notes": "The end wall facing the garden room is opened; the frame around the opening needs engineering review."
           },
           "support": {
             "type": "ground",
@@ -8159,11 +8579,11 @@
           },
           "openings": [
             {
-              "id": "m1-s1",
-              "name": "Internal opening to bedroom module",
-              "face": "south",
+              "id": "m1-e1",
+              "name": "Opening to garden room",
+              "face": "east",
               "type": "opening",
-              "position_m": 3,
+              "position_m": 1.219,
               "width_m": 1.4,
               "height_m": 2.1,
               "sill_m": 0
@@ -8173,7 +8593,7 @@
               "name": "Living window",
               "face": "north",
               "type": "window",
-              "position_m": 1.6,
+              "position_m": 4.6,
               "width_m": 1.4,
               "height_m": 1.3,
               "sill_m": 0.8
@@ -8183,38 +8603,66 @@
               "name": "Kitchen window",
               "face": "north",
               "type": "window",
-              "position_m": 4.6,
-              "width_m": 1,
+              "position_m": 2.18,
+              "width_m": 1.2,
               "height_m": 1.2,
               "sill_m": 1.1
             },
             {
+              "id": "m1-s1",
+              "name": "Terrace door",
+              "face": "south",
+              "type": "door",
+              "position_m": 5.2,
+              "width_m": 1.0,
+              "height_m": 2.1,
+              "sill_m": 0
+            },
+            {
+              "id": "m1-s2",
+              "name": "Living view window",
+              "face": "south",
+              "type": "window",
+              "position_m": 3.7,
+              "width_m": 1.4,
+              "height_m": 1.4,
+              "sill_m": 0.7
+            },
+            {
               "id": "m1-w1",
-              "name": "West window",
+              "name": "Store window",
               "face": "west",
               "type": "window",
-              "position_m": 1,
-              "width_m": 1,
-              "height_m": 1.3,
-              "sill_m": 0.9
+              "position_m": 1.219,
+              "width_m": 0.8,
+              "height_m": 0.8,
+              "sill_m": 1.5
             }
           ],
           "zones": [
             {
               "id": "m1-z1",
-              "name": "Living",
-              "type": "living",
+              "name": "Storage",
+              "type": "storage",
               "start_m": 0,
-              "end_m": 3.2,
-              "accessibility": "1.5 m turning space target; step-free garden doors."
+              "end_m": 1.13,
+              "accessibility": "Storage and utility."
             },
             {
               "id": "m1-z2",
               "name": "Kitchen",
               "type": "kitchen",
-              "start_m": 3.2,
-              "end_m": 6,
+              "start_m": 1.13,
+              "end_m": 3.23,
               "accessibility": "Adaptable kitchen: knee space, varied work heights and a clear approach."
+            },
+            {
+              "id": "m1-z3",
+              "name": "Living",
+              "type": "living",
+              "start_m": 3.23,
+              "end_m": 6,
+              "accessibility": "1.5 m turning space target; step-free terrace door."
             }
           ],
           "nominal": {
@@ -8242,13 +8690,13 @@
           "storey": 0,
           "elevation_m": 0.6,
           "position_m": [
-            0,
-            2.438
+            4.76,
+            1.92
           ],
-          "rotation_deg": 0,
+          "rotation_deg": 22,
           "cladding": {
             "type": "timber",
-            "colour": "#8a7a62"
+            "colour": "#7f8f80"
           },
           "roof": {
             "type": "membrane",
@@ -8257,9 +8705,9 @@
           },
           "structure": {
             "openings_reinforced": true,
-            "wall_removal": "none",
+            "wall_removal": "partial",
             "cantilever_m": 0,
-            "notes": "Shared wall connection needs review."
+            "notes": "The end wall facing the garden room is opened; the frame around the opening needs engineering review."
           },
           "support": {
             "type": "ground",
@@ -8269,80 +8717,72 @@
           },
           "openings": [
             {
-              "id": "m2-n1",
-              "name": "Internal opening to living module",
-              "face": "north",
+              "id": "m2-w1",
+              "name": "Opening to garden room",
+              "face": "west",
               "type": "opening",
-              "position_m": 3,
-              "width_m": 1.4,
-              "height_m": 2.1,
-              "sill_m": 0
-            },
-            {
-              "id": "m2-s1",
-              "name": "Step-free entrance",
-              "face": "south",
-              "type": "door",
               "position_m": 1.6,
-              "width_m": 1,
+              "width_m": 1.2,
               "height_m": 2.1,
               "sill_m": 0
             },
             {
               "id": "m2-s2",
-              "name": "Garden doors",
+              "name": "Bedroom garden doors",
               "face": "south",
               "type": "sliding-door",
-              "position_m": 4.4,
-              "width_m": 2.4,
+              "position_m": 1.6,
+              "width_m": 2.2,
               "height_m": 2.1,
               "sill_m": 0
             },
             {
-              "id": "m2-w1",
+              "id": "m2-s1",
               "name": "Bathroom window",
-              "face": "west",
+              "face": "south",
               "type": "window",
-              "position_m": 1,
+              "position_m": 4.6,
               "width_m": 0.8,
-              "height_m": 1,
+              "height_m": 1.0,
               "sill_m": 1.4
             },
             {
+              "id": "m2-n1",
+              "name": "Bedroom window",
+              "face": "north",
+              "type": "window",
+              "position_m": 1.5,
+              "width_m": 1.4,
+              "height_m": 0.9,
+              "sill_m": 1.3
+            },
+            {
               "id": "m2-e1",
-              "name": "Utility door",
+              "name": "Bathroom end window",
               "face": "east",
-              "type": "door",
-              "position_m": 1,
-              "width_m": 0.95,
-              "height_m": 2.1,
-              "sill_m": 0
+              "type": "window",
+              "position_m": 1.219,
+              "width_m": 0.8,
+              "height_m": 0.8,
+              "sill_m": 1.5
             }
           ],
           "zones": [
             {
               "id": "m2-z1",
-              "name": "Sleeping",
+              "name": "Bedroom",
               "type": "sleeping",
               "start_m": 0,
-              "end_m": 2.8,
-              "accessibility": "Ground-floor bedroom with a 1.5 m turning circle target."
+              "end_m": 2.83,
+              "accessibility": "Ground-floor bedroom beside the garden room. With a double bed the route past it is about 0.9 m."
             },
             {
               "id": "m2-z2",
               "name": "Bathroom",
               "type": "bathroom",
-              "start_m": 2.8,
-              "end_m": 4.6,
-              "accessibility": "Adaptable bathroom: transfer space, grab-bar blocking and a 0.9 m door."
-            },
-            {
-              "id": "m2-z3",
-              "name": "Storage",
-              "type": "storage",
-              "start_m": 4.6,
+              "start_m": 2.83,
               "end_m": 6,
-              "accessibility": "Storage and utility."
+              "accessibility": "Adaptable bathroom with a modeled 1.5 m turning circle, transfer space and grab-bar blocking."
             }
           ],
           "nominal": {
@@ -8370,12 +8810,23 @@
           "id": "p1",
           "module": "m2",
           "face": "south",
-          "start_m": 0.7,
+          "start_m": 0.4,
           "length_m": 4.6,
           "depth_m": 2.8,
           "screened": false,
           "roof": true,
-          "note": "Covered, step-free garden terrace under the roof canopy."
+          "note": "Covered, step-free terrace on the bedroom wing."
+        },
+        {
+          "id": "p2",
+          "module": "m1",
+          "face": "south",
+          "start_m": 1.058,
+          "length_m": 4.6,
+          "depth_m": 2.8,
+          "screened": false,
+          "roof": true,
+          "note": "Covered, step-free terrace on the living wing."
         }
       ],
       "access": {
@@ -8414,11 +8865,12 @@
         "interior_uses": [
           "Living",
           "Kitchen",
+          "Garden room",
           "Sleeping",
           "Bathroom",
           "Storage"
         ],
-        "outdoor": "Covered, step-free garden terrace with a level deck",
+        "outdoor": "Two covered, step-free terraces around one sheltered garden",
         "accessibility": "Step-free entrance, ground-floor bedroom, adaptable bathroom and kitchen, 1.2 m circulation target. A design target, not a compliance assessment."
       },
       "material_intent": {
@@ -8546,7 +8998,7 @@
             "room": "e-kitchen",
             "type": "work-zone",
             "center_m": [
-              0.85,
+              -0.85,
               0
             ],
             "size_m": [
@@ -8576,25 +9028,28 @@
             "level": 0,
             "polygon": [
               [
-                -2.9,
+                0.2,
                 -1.149
               ],
               [
-                -0.2,
+                2.9,
                 -1.149
               ],
               [
-                -0.2,
+                2.9,
                 1.149
               ],
               [
-                -2.9,
+                0.2,
                 1.149
               ]
             ],
             "provenance": "authored",
             "openingIds": [
-              "m1-n1"
+              "m1-n1",
+              "m1-s1",
+              "m1-s2",
+              "m1-e1"
             ],
             "accessibility": {
               "assessment": "not-verified",
@@ -8609,19 +9064,19 @@
             "level": 0,
             "polygon": [
               [
-                -0.2,
+                -1.9,
                 -1.149
               ],
               [
-                1.9,
+                0.2,
                 -1.149
               ],
               [
-                1.9,
+                0.2,
                 1.149
               ],
               [
-                -0.2,
+                -1.9,
                 1.149
               ]
             ],
@@ -8642,24 +9097,26 @@
             "level": 0,
             "polygon": [
               [
-                1.9,
+                -2.9,
                 -1.149
               ],
               [
-                2.9,
+                -1.9,
                 -1.149
               ],
               [
-                2.9,
+                -1.9,
                 1.149
               ],
               [
-                1.9,
+                -2.9,
                 1.149
               ]
             ],
             "provenance": "authored",
-            "openingIds": [],
+            "openingIds": [
+              "m1-w1"
+            ],
             "accessibility": {
               "assessment": "not-verified",
               "notes": ""
@@ -8691,6 +9148,8 @@
             ],
             "provenance": "authored",
             "openingIds": [
+              "m2-w1",
+              "m2-s2",
               "m2-n1"
             ],
             "accessibility": {
@@ -8724,11 +9183,12 @@
             ],
             "provenance": "authored",
             "openingIds": [
-              "m2-w1"
+              "m2-s1",
+              "m2-e1"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Double-width bathroom with a modeled 1.5 m turning circle. Fixtures and transfers still require professional review."
+              "notes": "Full-width bathroom with a modeled 1.5 m turning circle. Fixtures and transfers still require professional review."
             }
           }
         ],
@@ -8737,11 +9197,11 @@
             "id": "e-p1",
             "module": "m1",
             "from": [
-              -0.2,
+              0.2,
               -1.149
             ],
             "to": [
-              -0.2,
+              0.2,
               1.149
             ],
             "thickness_m": 0.1,
@@ -8765,11 +9225,11 @@
             "id": "e-p3",
             "module": "m1",
             "from": [
-              1.9,
+              -1.9,
               -1.149
             ],
             "to": [
-              1.9,
+              -1.9,
               1.149
             ],
             "thickness_m": 0.1,
@@ -8779,11 +9239,25 @@
             "id": "e-link",
             "module": "m1",
             "from": [
-              -2.959,
-              1.149
+              2.95,
+              -1.149
             ],
             "to": [
-              2.959,
+              2.95,
+              1.149
+            ],
+            "thickness_m": 0.1,
+            "type": "partition"
+          },
+          {
+            "id": "e-link2",
+            "module": "m2",
+            "from": [
+              -2.95,
+              -1.149
+            ],
+            "to": [
+              -2.95,
               1.149
             ],
             "thickness_m": 0.1,
@@ -8809,7 +9283,7 @@
             "partition": "e-p2",
             "type": "swing",
             "width_m": 0.9,
-            "position_m": 0.5,
+            "position_m": 0.75,
             "connects": [
               "e-bed",
               "e-bath"
@@ -8834,11 +9308,24 @@
             "id": "e-d4",
             "partition": "e-link",
             "type": "swing",
-            "width_m": 1,
+            "width_m": 1.0,
             "position_m": 0.5,
             "connects": [
-              "e-kitchen",
+              "e-living",
               "e-bed"
+            ],
+            "swing": "in",
+            "provenance": "authored"
+          },
+          {
+            "id": "e-d5",
+            "partition": "e-link2",
+            "type": "swing",
+            "width_m": 1.0,
+            "position_m": 0.75,
+            "connects": [
+              "e-bed",
+              "e-living"
             ],
             "swing": "in",
             "provenance": "authored"
@@ -8865,7 +9352,7 @@
             "room": "e-bath",
             "type": "sink",
             "position_m": [
-              0.25,
+              0.62,
               0.95
             ],
             "rotation_deg": 0,
@@ -8895,7 +9382,7 @@
             "room": "e-kitchen",
             "type": "counter",
             "position_m": [
-              0.85,
+              -0.85,
               0.85
             ],
             "rotation_deg": 0,
@@ -8910,13 +9397,13 @@
             "room": "e-bed",
             "type": "bed",
             "position_m": [
-              -1.5,
-              0
+              -1.45,
+              -0.45
             ],
             "rotation_deg": 0,
             "size_m": [
-              1.4,
-              1.9
+              1.9,
+              1.35
             ],
             "provenance": "authored"
           },
@@ -8925,8 +9412,8 @@
             "room": "e-living",
             "type": "table",
             "position_m": [
-              -2.2,
-              0
+              1.0,
+              0.0
             ],
             "rotation_deg": 0,
             "size_m": [
@@ -8967,7 +9454,7 @@
           }
         ],
         "provenance": {
-          "method": "Authored concept interior for Phase 3 demonstration.",
+          "method": "Authored concept interior, re-planned for two angled wings and a garden room.",
           "source": "design-lab",
           "verification": "None. Conceptual; not a professional accessibility assessment."
         }
@@ -9051,17 +9538,17 @@
                 "area_m2": 1.997
               },
               "id": "pv-a",
-              "label": "Canopy roof array",
+              "label": "Living wing roof array",
               "module_count": 8,
               "rows": 2,
               "columns": 4,
               "orientation": "portrait",
               "tilt_deg": 20,
-              "azimuth_deg": 180,
+              "azimuth_deg": 158,
               "mounting": "roof-ballasted",
               "surface": {
                 "kind": "roof",
-                "module": "m2",
+                "module": "m1",
                 "slope": "south"
               },
               "edge_clearance_m": 0.3,
@@ -9093,13 +9580,13 @@
                 "area_m2": 1.997
               },
               "id": "pv-b",
-              "label": "Accessible porch canopy array",
+              "label": "Bedroom wing porch array",
               "module_count": 4,
               "rows": 2,
               "columns": 2,
               "orientation": "landscape",
               "tilt_deg": 15,
-              "azimuth_deg": 180,
+              "azimuth_deg": 202,
               "mounting": "porch-canopy",
               "surface": {
                 "kind": "porch",
@@ -10231,18 +10718,18 @@
       "site": {
         "homesite": "f",
         "rotation_deg": 0,
-        "note": "Illustrative placement only; not part of the published community layout."
+        "note": "Used for the building footprint on the community map. Siting is illustrative and not surveyed."
       },
       "id": "hamlet-solar-studio-stack",
       "name": "Solar Studio Stack",
       "group": "Two storeys",
-      "tagline": "Two 20-foot modules stacked with a slight offset, giving a compact footprint, a solar-ready roof and an upper studio.",
-      "description": "A compact 20-foot ground module holds essential living, a bathroom and a stair. A second 20-foot module sits above with a slight offset, providing a studio and sleeping space. The shed roof is solar-ready and the south facade is shaded by an overhang. The small footprint reduces ground coverage but adds stairs, structure and a more complex envelope.",
+      "tagline": "Two 20-foot modules make a small tower: a studio reaching toward the cove above, a roof terrace behind it.",
+      "description": "The smallest footprint in the hamlet. A 20-foot ground module holds living, kitchen, bathroom and a compact stair. A second 20-foot module sits above it, slid 1.6 m sideways, so the studio reaches out over the entry and the uncovered roof becomes a small terrace. The single-slope roof carries the solar panels. The small footprint reduces ground coverage but adds stairs, structure and a more complex envelope, and there is no room for a ground-floor bedroom.",
       "primary_view_deg": 180,
       "visual_seed": 46,
       "architecture": {
         "family": "Solar Studio Stack",
-        "intent": "Compact two-storey stack with a solar-ready shed roof and an upper studio."
+        "intent": "Compact two-storey tower with an upper studio, a roof terrace and a single-slope solar roof."
       },
       "roof_form": {
         "type": "solar-ready",
@@ -10254,7 +10741,11 @@
         "snow": "Snow sliding from the metal roof needs guards over the entry and terrace.",
         "wind": "Solar array and overhang need uplift review.",
         "maintenance": "PV and roof access need a safe maintenance plan.",
-        "note": "Roof geometry is conceptual and independent of the container geometry. It does not create an occupied storey."
+        "note": "Roof geometry is conceptual and independent of the container geometry. It does not create an occupied storey.",
+        "coverage": "per-module",
+        "terraces": [
+          "m1"
+        ]
       },
       "modules": [
         {
@@ -10269,7 +10760,7 @@
           "rotation_deg": 0,
           "cladding": {
             "type": "timber",
-            "colour": "#7c6a4f"
+            "colour": "#8a7350"
           },
           "roof": {
             "type": "membrane",
@@ -10294,40 +10785,50 @@
               "name": "Living doors",
               "face": "south",
               "type": "sliding-door",
-              "position_m": 2,
-              "width_m": 2,
+              "position_m": 1.7,
+              "width_m": 2.2,
               "height_m": 2.1,
               "sill_m": 0
             },
             {
               "id": "m1-s2",
-              "name": "Entry door",
+              "name": "Kitchen window",
               "face": "south",
-              "type": "door",
-              "position_m": 4.4,
-              "width_m": 0.95,
-              "height_m": 2.1,
-              "sill_m": 0
+              "type": "window",
+              "position_m": 3.7,
+              "width_m": 0.8,
+              "height_m": 1.2,
+              "sill_m": 1.0
             },
             {
               "id": "m1-n1",
-              "name": "Kitchen window",
+              "name": "Kitchen north window",
               "face": "north",
               "type": "window",
-              "position_m": 1.8,
-              "width_m": 1.2,
-              "height_m": 1.2,
-              "sill_m": 1.1
+              "position_m": 3.4,
+              "width_m": 1.0,
+              "height_m": 1.0,
+              "sill_m": 1.2
             },
             {
               "id": "m1-w1",
-              "name": "Bathroom window",
+              "name": "West window",
               "face": "west",
               "type": "window",
-              "position_m": 1.2,
-              "width_m": 0.8,
-              "height_m": 1,
-              "sill_m": 1.4
+              "position_m": 1.219,
+              "width_m": 1.2,
+              "height_m": 1.4,
+              "sill_m": 0.7
+            },
+            {
+              "id": "m1-e1",
+              "name": "Entry door",
+              "face": "east",
+              "type": "door",
+              "position_m": 1.219,
+              "width_m": 0.95,
+              "height_m": 2.1,
+              "sill_m": 0
             }
           ],
           "zones": [
@@ -10389,13 +10890,13 @@
           "storey": 1,
           "elevation_m": 3.896,
           "position_m": [
-            0.8,
+            1.6,
             0
           ],
           "rotation_deg": 0,
           "cladding": {
             "type": "metal",
-            "colour": "#8c8578"
+            "colour": "#9a5038"
           },
           "roof": {
             "type": "solar",
@@ -10405,8 +10906,8 @@
           "structure": {
             "openings_reinforced": true,
             "wall_removal": "none",
-            "cantilever_m": 0.8,
-            "notes": "Slight offset; support and uplift need engineering."
+            "cantilever_m": 1.6,
+            "notes": "Offset of 1.6 m; support, tie-down and uplift need engineering."
           },
           "support": {
             "type": "module",
@@ -10422,27 +10923,37 @@
               "name": "Studio glazing",
               "face": "south",
               "type": "window",
-              "position_m": 3,
-              "width_m": 2.4,
-              "height_m": 1.6,
-              "sill_m": 0.6
-            },
-            {
-              "id": "m2-n1",
-              "name": "Studio window",
-              "face": "north",
-              "type": "window",
-              "position_m": 2,
-              "width_m": 1.2,
-              "height_m": 1.2,
-              "sill_m": 0.9
+              "position_m": 4.2,
+              "width_m": 2.8,
+              "height_m": 1.8,
+              "sill_m": 0.5
             },
             {
               "id": "m2-e1",
-              "name": "Balcony door",
+              "name": "Studio end window",
               "face": "east",
+              "type": "window",
+              "position_m": 1.219,
+              "width_m": 1.7,
+              "height_m": 1.8,
+              "sill_m": 0.5
+            },
+            {
+              "id": "m2-n1",
+              "name": "Bedroom window",
+              "face": "north",
+              "type": "window",
+              "position_m": 1.4,
+              "width_m": 1.0,
+              "height_m": 1.0,
+              "sill_m": 1.1
+            },
+            {
+              "id": "m2-w1",
+              "name": "Terrace door",
+              "face": "west",
               "type": "door",
-              "position_m": 1.2,
+              "position_m": 1.219,
               "width_m": 0.9,
               "height_m": 2.1,
               "sill_m": 0
@@ -10451,19 +10962,19 @@
           "zones": [
             {
               "id": "m2-z1",
-              "name": "Studio",
-              "type": "work",
+              "name": "Sleeping",
+              "type": "sleeping",
               "start_m": 0,
-              "end_m": 3.4,
-              "accessibility": "Upper studio; stair only."
+              "end_m": 2.5,
+              "accessibility": "Upper floor reached by stair only."
             },
             {
               "id": "m2-z2",
-              "name": "Sleeping",
-              "type": "sleeping",
-              "start_m": 3.4,
+              "name": "Studio",
+              "type": "work",
+              "start_m": 2.5,
               "end_m": 6,
-              "accessibility": "Upper sleeping; stair only."
+              "accessibility": "Stair arrival and studio; stair access only."
             }
           ],
           "nominal": {
@@ -10491,12 +11002,23 @@
           "id": "p1",
           "module": "m1",
           "face": "south",
-          "start_m": 0.4,
-          "length_m": 4.4,
+          "start_m": 0.3,
+          "length_m": 5.4,
           "depth_m": 2.4,
           "screened": false,
-          "roof": true,
-          "note": "Covered terrace shaded by the upper offset and roof overhang."
+          "roof": false,
+          "note": "Open south terrace."
+        },
+        {
+          "id": "p2",
+          "module": "m1",
+          "face": "east",
+          "start_m": 0,
+          "length_m": 2.438,
+          "depth_m": 1.6,
+          "screened": false,
+          "roof": false,
+          "note": "Entry sheltered by the upper module."
         }
       ],
       "access": {
@@ -10539,7 +11061,7 @@
           "Studio",
           "Sleeping"
         ],
-        "outdoor": "Covered south terrace and a small upper balcony",
+        "outdoor": "South terrace, sheltered entry and a small roof terrace",
         "accessibility": "Ground-floor essential living and bathroom, but the upper studio is stair-only. A compact stair is not an accessible vertical-access strategy."
       },
       "material_intent": {
@@ -10700,8 +11222,7 @@
             "provenance": "inferred-from-zone",
             "sourceZoneId": "m1-z1",
             "openingIds": [
-              "m1-s1",
-              "m1-n1"
+              "m1-s1"
             ],
             "accessibility": {
               "assessment": "not-verified",
@@ -10734,7 +11255,10 @@
             ],
             "provenance": "inferred-from-zone",
             "sourceZoneId": "m1-z2",
-            "openingIds": [],
+            "openingIds": [
+              "m1-s2",
+              "m1-n1"
+            ],
             "accessibility": {
               "assessment": "not-verified",
               "notes": "Compact kitchen; verify clear approach."
@@ -10766,9 +11290,7 @@
             ],
             "provenance": "inferred-from-zone",
             "sourceZoneId": "m1-z3",
-            "openingIds": [
-              "m1-s2"
-            ],
+            "openingIds": [],
             "accessibility": {
               "assessment": "not-verified",
               "notes": "Ground-floor bathroom; adaptable layout target."
@@ -10808,8 +11330,8 @@
           },
           {
             "id": "room-m2-m2-z1",
-            "name": "Studio",
-            "type": "work",
+            "name": "Sleeping",
+            "type": "sleeping",
             "module": "m2",
             "level": 1,
             "polygon": [
@@ -10818,11 +11340,11 @@
                 -1.149
               ],
               [
-                0.301,
+                -0.599,
                 -1.149
               ],
               [
-                0.301,
+                -0.599,
                 1.149
               ],
               [
@@ -10833,23 +11355,22 @@
             "provenance": "inferred-from-zone",
             "sourceZoneId": "m2-z1",
             "openingIds": [
-              "m2-s1",
               "m2-n1"
             ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Upper studio; stair only."
+              "notes": "Upper floor reached by stair only."
             }
           },
           {
             "id": "room-m2-m2-z2",
-            "name": "Sleeping",
-            "type": "sleeping",
+            "name": "Studio",
+            "type": "work",
             "module": "m2",
             "level": 1,
             "polygon": [
               [
-                0.441,
+                -0.4589999999999999,
                 -1.149
               ],
               [
@@ -10861,16 +11382,18 @@
                 1.149
               ],
               [
-                0.441,
+                -0.4589999999999999,
                 1.149
               ]
             ],
             "provenance": "inferred-from-zone",
             "sourceZoneId": "m2-z2",
-            "openingIds": [],
+            "openingIds": [
+              "m2-s1"
+            ],
             "accessibility": {
               "assessment": "not-verified",
-              "notes": "Upper sleeping; stair only."
+              "notes": "Stair arrival and studio; stair access only."
             }
           }
         ],
@@ -11044,8 +11567,8 @@
               "id": "canopy-winter",
               "label": "Winter solar canopy",
               "position_m": [
-                7.4,
-                3
+                -7.6,
+                0.9
               ],
               "rotation_deg": 0,
               "length_m": 6,
@@ -11054,7 +11577,7 @@
               "tilt_deg": 65,
               "azimuth_deg": 180,
               "accessible_route_clear": true,
-              "note": "A steep, winter-oriented canopy beside the east path. It is a solar screen as much as a shelter; structure and wind uplift need review."
+              "note": "A steep, winter-oriented canopy on the open west side, clear of the entry path. It is a solar screen and rain shelter, not an enclosed room."
             }
           ],
           "obstacles": [

@@ -1,7 +1,8 @@
 /*
  * Containers Hamlet page behaviour. Progressive enhancement only: without this
  * script every drawing, home brief, table and download is still present.
- * No tracking, storage, cookies or network requests. MIT licence.
+ * No tracking, storage or cookies. The only requests are for this site's own
+ * drawings, when a visitor asks to see one. MIT licence.
  */
 (function () {
   'use strict';
@@ -66,7 +67,7 @@
     if (!b || !details) return;
     details.textContent = '';
     details.appendChild(el('h3', {}, b.name + (b.short_name ? ' · ' + b.short_name : '')));
-    details.appendChild(el('p', {}, useLabel(b.use) + ' using the ' + (b.model === 'lodge' ? 'common lodge' : 'Cabin A') + ' concept. ' + approx(b.clear_floor_area_m2, 0) + ' m² clear floor area, ' + approx(b.footprint_m2, 0) + ' m² footprint.'));
+    details.appendChild(el('p', {}, useLabel(b.use) + '. ' + (b.arrangement_note ? b.arrangement_note + ' ' : '') + approx(b.clear_floor_area_m2, 0) + ' m² of floor inside, ' + approx(b.footprint_m2, 0) + ' m² of ground covered.'));
     var dl = el('dl', { class: 'detail-facts' });
     function row(k, v) {
       var d = el('div');
@@ -87,7 +88,7 @@
     var homeSlug = (DATA.homeSlugs && DATA.homeSlugs[b.id]) || b.id;
   var brief = el('a', { href: 'homes/' + homeSlug + '/' }, 'Read the full home brief');
     var inside = el('a', { href: '#inside', 'data-explore': b.id }, 'Look inside');
-    var drawings = el('a', { href: b.model === 'lodge' ? '#lodge' : '#cabin' }, b.model === 'lodge' ? 'Lodge drawings' : 'Cabin drawings');
+    var drawings = el('a', b.model === 'lodge' ? { href: 'lodge/' } : { href: 'design-lab/architecture/' + b.model + '/' }, b.model === 'lodge' ? 'Lodge drawings' : 'Plans and sections');
     p.appendChild(brief); p.appendChild(doc.createTextNode(' • ')); p.appendChild(inside); p.appendChild(doc.createTextNode(' • ')); p.appendChild(drawings);
     details.appendChild(p);
   }
@@ -178,33 +179,52 @@
   var roomStatus = $('#room-status');
   if (!canvas || !Model || !Render || !DATA) return;
 
-  var state = { building: 'a', mode: 'cut', view: 'sw', roof: 'pv', hide: {}, room: null };
+  var HOMES = DATA.interiors || {};
+  var params = new URLSearchParams(window.location.search);
+  var state = { building: 'a', picture: 'inside-0', mode: 'cut', view: 'sw', roof: 'pv', hide: {}, room: null };
   var cache = {};
 
+  function home() { return HOMES[state.building] || null; }
   function model() {
-    var key = state.building + ':' + state.roof;
-    var modelId = (DATA.buildingModels && DATA.buildingModels[state.building]) || state.building;
-    if (!cache[key]) cache[key] = Model.buildModel(DATA.buildings[modelId], { roof: state.roof });
-    return cache[key];
+    if (!cache[state.roof]) cache[state.roof] = Model.buildModel(DATA.buildings.lodge, { roof: state.roof });
+    return cache[state.roof];
   }
-  function spec() { return DATA.buildings[(DATA.buildingModels && DATA.buildingModels[state.building]) || state.building]; }
+  function rooms() {
+    var h = home();
+    return h ? h.rooms.map(function (r) {
+      return { id: r.id, name: r.name, storey: r.storey, clear_length_m: r.length_m, clear_width_m: r.width_m, area_m2: r.area_m2, use: r.note };
+    }) : model().rooms;
+  }
+  function room() { return rooms().filter(function (r) { return r.id === state.room; })[0] || null; }
+  function floorName(h, r) { return h && h.levels > 1 ? (r.storey ? 'upper floor' : 'ground floor') : ''; }
 
-  function draw() {
+  function drawLodge() {
     var m = model();
-    var opts = {
-      view: state.view, mode: state.mode, hide: state.hide, highlight: state.room,
-      labels: state.room ? 'highlight' : 'all', scale: (state.building === 'lodge' || state.building === 'b' || state.building === 'd') ? 24 : 32
-    };
-    var out = Render.renderAxo(m, opts);
-    canvas.innerHTML = out.svg;
+    var opts = { view: state.view, mode: state.mode, hide: state.hide, highlight: state.room, labels: state.room ? 'highlight' : 'all', scale: 24 };
+    canvas.innerHTML = Render.renderAxo(m, opts).svg;
+    var text = 'Common lodge: ' + Render.describe(m, opts);
     var svg = $('svg', canvas);
-    var sb = (DATA.site && DATA.site.buildings || []).filter(function (x) { return x.id === state.building; })[0];
-    var text = ((sb && sb.name) || spec().name) + ': ' + Render.describe(m, opts);
     svg.setAttribute('role', 'img');
     svg.setAttribute('aria-label', text);
     svg.setAttribute('focusable', 'false');
     caption.textContent = text;
   }
+
+  /* Each inside drawing marks the floor named in the address fragment, so
+     highlighting a room needs no second download and no script in the drawing. */
+  function drawHome() {
+    var h = home();
+    var p = h.pictures.filter(function (x) { return x.id === state.picture; })[0] || h.pictures[0];
+    var r = room();
+    var text = h.name + '. ' + p.alt + (r ? ' ' + r.name + ' highlighted.' : '');
+    canvas.textContent = '';
+    canvas.appendChild(el('img', {
+      src: 'assets/homes/' + state.building + '/' + p.id + '.svg' + (r ? '#' + r.id : ''),
+      width: p.width, height: p.height, alt: text
+    }));
+    caption.textContent = text;
+  }
+  function draw() { if (home()) drawHome(); else drawLodge(); }
 
   function roomText(r) {
     return r.name + ': ~' + r1(r.clear_length_m) + ' by ' + r1(r.clear_width_m) + ' m clear, ~' + r1(r.area_m2) + ' m²';
@@ -213,15 +233,16 @@
   function showRoom() {
     $$('button', roomList).forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-room') === state.room)); });
     roomInfo.textContent = '';
-    var r = model().rooms.filter(function (x) { return x.id === state.room; })[0];
+    var h = home();
+    var r = room();
     if (!r) {
       roomInfo.appendChild(el('p', {}, 'Choose a room to highlight it and read about its size, use and accessibility.'));
       return;
     }
     roomInfo.appendChild(el('h4', {}, r.name));
-    roomInfo.appendChild(el('p', {}, '~' + r1(r.clear_length_m) + ' × ' + r1(r.clear_width_m) + ' m clear (~' + r1(r.area_m2) + ' m²), ceiling height ~' + r1(r.clear_height_m) + ' m.'));
+    roomInfo.appendChild(el('p', {}, '~' + r1(r.clear_length_m) + ' × ' + r1(r.clear_width_m) + ' m clear (~' + r1(r.area_m2) + ' m²)' + (h ? (floorName(h, r) ? ', ' + floorName(h, r) : '') : ', ceiling height ~' + r1(r.clear_height_m) + ' m') + '.'));
     if (r.use) roomInfo.appendChild(el('p', {}, r.use));
-    var fixtures = model().prims.filter(function (p) { return p.cat === 'fixture' && p.room === r.id; }).map(function (p) { return p.name; });
+    var fixtures = h ? [] : model().prims.filter(function (p) { return p.cat === 'fixture' && p.room === r.id; }).map(function (p) { return p.name; });
     if (fixtures.length) roomInfo.appendChild(el('p', {}, 'Fixtures: ' + fixtures.join(', ') + '.'));
     if (r.accessibility) {
       var p = el('p');
@@ -233,14 +254,20 @@
 
   function buildRooms() {
     roomList.textContent = '';
-    model().rooms.forEach(function (r) {
+    var h = home();
+    rooms().forEach(function (r) {
       var li = el('li');
-      var b = el('button', { type: 'button', 'aria-pressed': 'false', 'data-room': r.id }, r.name);
+      var b = el('button', { type: 'button', 'aria-pressed': 'false', 'data-room': r.id }, r.name + (h && r.storey ? ' (upper floor)' : ''));
       b.addEventListener('click', function () {
         var on = state.room !== r.id;
         state.room = on ? r.id : null;
         var note = '';
-        if (on && (state.mode === 'exterior' || state.mode === 'roof')) {
+        if (on && h) {
+          if (state.picture !== 'inside-' + r.storey) {
+            setPicture('inside-' + r.storey);
+            note = ' View changed to ' + (floorName(h, r) || 'the inside') + '.';
+          }
+        } else if (on && (state.mode === 'exterior' || state.mode === 'roof')) {
           state.mode = 'cut';
           var radio = $('input[name="ex-mode"][value="cut"]');
           if (radio) radio.checked = true;
@@ -256,13 +283,50 @@
     showRoom();
   }
 
+  function setPicture(id) {
+    state.picture = id;
+    var radio = $('input[name="ex-picture"][value="' + id + '"]');
+    if (radio) radio.checked = true;
+  }
+
+  function buildPictures() {
+    var h = home();
+    $$('[data-for]', controls).forEach(function (n) { n.hidden = (n.getAttribute('data-for') === 'lodge') === Boolean(h); });
+    if (!h) return;
+    var box = $('#ex-pictures');
+    $$('label', box).forEach(function (l) { box.removeChild(l); });
+    h.pictures.forEach(function (p) {
+      var label = el('label');
+      var input = el('input', { type: 'radio', name: 'ex-picture', value: p.id });
+      input.checked = p.id === state.picture;
+      input.addEventListener('change', function () {
+        if (!input.checked) return;
+        state.picture = p.id;
+        var r = room();
+        if (r && p.storey !== r.storey) {
+          state.room = null;
+          showRoom();
+          roomStatus.textContent = r.name + ' no longer highlighted.';
+        }
+        draw();
+      });
+      label.appendChild(input);
+      label.appendChild(doc.createTextNode(' ' + p.label));
+      box.appendChild(label);
+    });
+    var link = $('#ex-home-link');
+    link.textContent = '';
+    link.appendChild(el('a', { href: 'homes/' + DATA.homeSlugs[state.building] + '/' }, 'Everything about ' + h.name));
+  }
+
   function setBuilding(id) {
-    var modelId = (DATA.buildingModels && DATA.buildingModels[id]) || id;
-    if (!DATA.buildings[modelId]) return;
+    if (!HOMES[id] && !DATA.buildings[id]) return;
     state.building = id;
     state.room = null;
+    state.picture = 'inside-0';
     var radio = $('input[name="ex-building"][value="' + id + '"]');
     if (radio) radio.checked = true;
+    buildPictures();
     draw();
     buildRooms();
   }
@@ -280,8 +344,10 @@
   });
 
   try {
-    draw();
-    buildRooms();
+    /* Radios can survive a reload, so start from what is checked unless the link names a home. */
+    var asked = params.get('inside');
+    var kept = $('input[name="ex-building"]:checked');
+    setBuilding(HOMES[asked] || asked === 'lodge' ? asked : kept ? kept.value : 'a');
     reveal($('#inside'));
   } catch (err) {
     /* Keep the static cutaway image if anything goes wrong. */

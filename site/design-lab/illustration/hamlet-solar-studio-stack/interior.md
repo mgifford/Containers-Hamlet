@@ -7,8 +7,8 @@ Rooms:
 - Kitchen (kitchen, room-m1-m1-z2): 2.9 m², m1, inferred-from-zone.
 - Bathroom (bathroom, room-m1-m1-z3): 1.98 m², m1, inferred-from-zone.
 - Stair (circulation, room-m1-m1-z4): 1.52 m², m1, inferred-from-zone.
-- Studio (work, room-m2-m2-z1): 7.49 m², m2, inferred-from-zone.
-- Sleeping (sleeping, room-m2-m2-z2): 5.65 m², m2, inferred-from-zone.
+- Sleeping (sleeping, room-m2-m2-z1): 5.42 m², m2, inferred-from-zone.
+- Studio (work, room-m2-m2-z2): 7.72 m², m2, inferred-from-zone.
 
 The room bands are provisional: no partitions, doors or fixtures are modeled. Do not invent walls, doorways, furniture or room-specific uses. The zone labels describe areas, not rooms.
 Fixtures: none recorded. Show only these modeled fixtures. Do not add loose furniture, rugs, lamps, art or dishes.

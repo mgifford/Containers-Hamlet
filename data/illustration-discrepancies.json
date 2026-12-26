@@ -13,10 +13,10 @@
         "A6"
       ],
       "promptSays": "Front-on perspective from the main south approach.",
-      "modelSays": "The site path approach is east; the design entrance is on the local south face; the principal view is 245 degrees (south-west).",
+      "modelSays": "The site path approach is east; the breezeway has a landing on its north and south sides; the principal view is 245 degrees (south-west).",
       "decision": "unresolved-design-decision",
       "resolution": "Generated prompts use the south garden/entrance side and state that the site path approach is east. They do not call it the main approach. The site approach remains a design decision for the hamlet layout.",
-      "phase3Status": "Still unresolved at site level: the design entrance is south and the recorded path approach is east. The selected prompt states both."
+      "phase3Status": "Partly resolved by the redesign: the breezeway can be entered from the path side or the lake side."
     },
     {
       "id": "offset-upper-balcony-face",
@@ -28,10 +28,10 @@
         "B12"
       ],
       "promptSays": "The upper balcony is at the east end.",
-      "modelSays": "Upper porch p2 is on the south face of m2; the upper east opening is a door.",
+      "modelSays": "The upper balcony is removed. The upper west door opens to a guarded roof terrace on m1.",
       "decision": "correct-prompt",
       "resolution": "Generated prompts place the upper balcony on the south face. The east upper door remains a door, not a balcony.",
-      "phase3Status": "The selected Offset Stack remains two-storey. Upper porch p2 is on the south face and has no door on that face; the upper east door has no modeled balcony. Access, guarding and support remain unresolved, and the generated prompt reports both conflicts."
+      "phase3Status": "Resolved by the redesign: the upper door has a terrace. Guards, waterproofing and loading are not engineered."
     },
     {
       "id": "courtyard-module-length",
@@ -47,7 +47,7 @@
       "modelSays": "Both modules are 40-foot (12.192 m) containers; the glazed link c1 connects them.",
       "decision": "correct-prompt",
       "resolution": "Generated prompts say two 40-foot modules, one rotated 90 degrees, with a glazed link.",
-      "phase3Status": "Resolved in the selected model and generated prompt: both modules are 40 ft."
+      "phase3Status": "Resolved: both modules are 40 ft and meet at a glazed corner."
     },
     {
       "id": "cross-upper-balcony",
@@ -59,10 +59,10 @@
         "D6"
       ],
       "promptSays": "An upper balcony at the east end.",
-      "modelSays": "There is an upper east door (m2-e1) but no balcony, porch or deck object attached to the upper module.",
+      "modelSays": "The upper module has windows only. There is no upper door and no balcony.",
       "decision": "correct-prompt-and-record-unresolved",
       "resolution": "Generated prompts describe the upper east door and explicitly say the balcony is not modeled. Do not show a balcony until the model defines a deck/porch, guarding and support.",
-      "phase3Status": "The selected Cross-Stacked Retreat remains two-storey. The upper east door has no modeled balcony, deck or guarding; the generated prompt reports the limitation."
+      "phase3Status": "Resolved by the redesign: the upper door is removed."
     },
     {
       "id": "cross-butterfly-ceiling",
@@ -120,10 +120,10 @@
         "F10"
       ],
       "promptSays": "An upper balcony at the east end.",
-      "modelSays": "There is an upper east door (m2-e1) but no balcony, porch or deck object attached to the upper module.",
+      "modelSays": "The upper west door opens to a guarded roof terrace on m1.",
       "decision": "correct-prompt-and-record-unresolved",
       "resolution": "Generated prompts describe the upper east door and explicitly say the balcony is not modeled.",
-      "phase3Status": "The selected Solar Studio Stack remains two-storey. The upper east door has no modeled balcony; the generated prompt reports the limitation."
+      "phase3Status": "Resolved by the redesign: the upper door has a terrace. Guards, waterproofing and loading are not engineered."
     },
     {
       "id": "solar-alternating-stair",
@@ -156,7 +156,7 @@
       "modelSays": "Rooms are longitudinal zones with start/end distances. Partitions, fixtures, door swings and camera geometry are not modeled.",
       "decision": "limit-generated-output",
       "resolution": "The pipeline does not claim a spatially accurate interior perspective. It can generate a room-zone plan and a descriptive prompt labelled as a conceptual interpretation, or refuse the interior view when geometry is insufficient.",
-      "phase3Status": "Phase 3 adds authored interiors for Woodland Cottage and Accessible Garden Home and provisional room bands for the other four. Interior perspective remains unavailable. The v2 image descriptions mark the two authored interiors blocked pending reconciliation of their room polygons and opening positions."
+      "phase3Status": "Woodland Cottage and Accessible Garden Home have authored interiors, re-planned with the redesign. The other four have provisional room bands. Interior perspective remains unavailable. All v2 image descriptions are blocked until they are rewritten for the redesigned homes."
     }
   ]
 }

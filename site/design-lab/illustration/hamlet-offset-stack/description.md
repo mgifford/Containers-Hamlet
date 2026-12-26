@@ -1,6 +1,6 @@
 # Offset Stack — illustration reference
 
-Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash f6d39685
+Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash b1a2a1e7
 
 This description is generated from the canonical design model. The reference SVG is the authoritative geometric reference. The illustration prompt is an interpretation.
 
@@ -9,12 +9,12 @@ This description is generated from the canonical design model. The reference SVG
 - 2 container modules (40ft, 40ft)
 - shed roof at 8 degrees
 - 59.5 m2 gross floor area
-- 36.1 m2 ground coverage
+- 38.5 m2 ground coverage
 - 7.33 m to the roof
 
 ## Modules
 - **m1** — storey 1, 12.192 × 2.438 m, base 0.6 m, rotation 0°, timber cladding.
-- **m2** — storey 2, 12.192 × 2.438 m, base 3.896 m, rotation 0°, metal cladding. m2 is offset 2.6 m east relative to m1.
+- **m2** — storey 2, 12.192 × 2.438 m, base 3.896 m, rotation 0°, metal cladding. m2 is offset 3.6 m east relative to m1.
 
 ## Solar array
 - Installed: 10 × 450 W = 4.5 kWp; 20 m² of module surface; 10 visible from this viewpoint.
@@ -23,28 +23,33 @@ This description is generated from the canonical design model. The reference SVG
 
 ## Openings
 - m1 / Stair window — north window, 0.9 × 1.2 m, sill 1 m.
-- m1 / Living doors — south sliding-door, 2.4 × 2.1 m, sill 0 m.
-- m1 / Kitchen window — south window, 1.2 × 1.2 m, sill 1 m.
+- m1 / Bathroom window — north window, 0.8 × 1 m, sill 1.4 m.
+- m1 / Kitchen window — north window, 1.4 × 1.2 m, sill 1.1 m.
+- m1 / Dining doors — south sliding-door, 2.6 × 2.1 m, sill 0 m.
+- m1 / Bedroom window — south window, 1.6 × 1.4 m, sill 0.8 m.
 - m1 / Entry door — east door, 0.95 × 2.1 m, sill 0 m.
 - m1 / West window — west window, 1 × 1.2 m, sill 1 m.
+- m2 / Terrace door — west door, 0.9 × 2.1 m, sill 0 m.
 - m2 / Bedroom window — north window, 1.4 × 1.3 m, sill 0.9 m.
-- m2 / Studio window — south window, 1.6 × 1.4 m, sill 0.8 m.
-- m2 / Balcony door — east door, 0.9 × 2.1 m, sill 0 m.
-- m2 / Stair window — west window, 0.8 × 1.2 m, sill 1.2 m.
+- m2 / Landing window — north window, 1.2 × 1.2 m, sill 1 m.
+- m2 / Studio window — south window, 1.4 × 1.4 m, sill 0.8 m.
+- m2 / Living room window — south window, 3 × 1.8 m, sill 0.4 m.
+- m2 / End window — east window, 1.7 × 1.9 m, sill 0.3 m.
 
 ## Rooms and zones
-- m1 / Living — living, 0–4.6 m. Ground-floor essential living function.
-- m1 / Kitchen — kitchen, 4.6–7.4 m. Ground-floor kitchen; verify clear approach.
-- m1 / Bathroom — bathroom, 7.4–9.2 m. Ground-floor bathroom; adaptable layout target.
-- m1 / Stair — circulation, 9.2–12 m. Internal stair to the upper floor; not step-free.
-- m2 / Sleeping — sleeping, 0–4.2 m. Upper floor reached by stair only.
-- m2 / Bathroom — bathroom, 4.2–6.2 m. Upper bathroom; not accessible without a lift.
-- m2 / Studio — work, 6.2–10.2 m. Upper studio; stair access only.
-- m2 / Storage — storage, 10.2–12 m. Upper storage.
+- m1 / Bedroom — sleeping, 0–3 m. Ground-floor bedroom, so daily living does not depend on the stair.
+- m1 / Bathroom — bathroom, 3–5.4 m. Ground-floor bathroom; adaptable layout target.
+- m1 / Kitchen and dining — kitchen, 5.4–9.2 m. Ground-floor kitchen and sitting; verify clear approach.
+- m1 / Entry and stair — circulation, 9.2–12 m. Step-free entry. The internal stair to the upper floor is not step-free.
+- m2 / Second bedroom — sleeping, 0–3.4 m. Upper floor reached by stair only.
+- m2 / Upper bathroom — bathroom, 3.4–5.4 m. Upper bathroom; not accessible without a lift.
+- m2 / Landing and desk — work, 5.4–8.4 m. Stair arrival; stair access only.
+- m2 / Upper living room — living, 8.4–12 m. Stair access only; the ground floor has its own sitting area.
 
 ## Outdoor spaces
-- p1: 4 × 2.6 m covered porch on the south face of m1.
-- p2: 2.4 × 1.4 m covered porch on the south face of m2.
+- p1: 2.438 × 3.4 m covered porch on the east face of m1.
+- p2: 5.4 × 2.2 m covered porch on the south face of m1.
+- m1-terrace: Guarded roof terrace on the part of m1 that the upper module leaves uncovered. Stair access only; guards, waterproofing and loading are not engineered.
 
 ## Site and camera
 - Assigned site: Cabin B (site rotation -42°).
@@ -53,14 +58,14 @@ This description is generated from the canonical design model. The reference SVG
 - Camera: exterior three-quarter view, 1.6 m, 35 mm, bearing 173°.
 
 ## Interior schedule
-- Living (living) — 10.25 m², m1, inferred-from-zone.
-- Kitchen (kitchen) — 6.11 m², m1, inferred-from-zone.
-- Bathroom (bathroom) — 3.81 m², m1, inferred-from-zone.
-- Stair (circulation) — 6.11 m², m1, inferred-from-zone.
-- Sleeping (sleeping) — 9.33 m², m2, inferred-from-zone.
-- Bathroom (bathroom) — 4.27 m², m2, inferred-from-zone.
-- Studio (work) — 8.87 m², m2, inferred-from-zone.
-- Storage (storage) — 3.81 m², m2, inferred-from-zone.
+- Bedroom (sleeping) — 6.57 m², m1, inferred-from-zone.
+- Bathroom (bathroom) — 5.19 m², m1, inferred-from-zone.
+- Kitchen and dining (kitchen) — 8.41 m², m1, inferred-from-zone.
+- Entry and stair (circulation) — 6.11 m², m1, inferred-from-zone.
+- Second bedroom (sleeping) — 7.49 m², m2, inferred-from-zone.
+- Upper bathroom (bathroom) — 4.27 m², m2, inferred-from-zone.
+- Landing and desk (work) — 6.57 m², m2, inferred-from-zone.
+- Upper living room (living) — 7.95 m², m2, inferred-from-zone.
 - Partitions: 0 · doors: 0 · fixtures: 0.
 - Validation: 0 invalid, 10 unresolved, 8 review.
 
@@ -77,8 +82,6 @@ This description is generated from the canonical design model. The reference SVG
 
 ## Unresolved matters
 - **interior-partitions**: Interior partitions, fixtures and camera geometry are conceptual or provisional. Do not claim a spatially accurate perspective or verified clearance.
-- **unmodeled-balcony**: The upper east door is not accompanied by a modeled balcony, porch or deck on the same face. Do not draw an accessible balcony; guarding, support and egress are unresolved.
-- **balcony-access**: The upper porch p2 has no recorded door on the same south face. Do not show it as an accessible balcony; access is unresolved.
 - **site-approach**: The site path approach is south-west while the design entrance is east. The generated prompt does not call any side the main approach without qualification.
 - **water-system-conceptual**: Rainwater collection is a conceptual intent only. Tank size, location, yield, freeze protection, overflow, filtration and treatment are not designed.
 - **fire-water-not-verified**: The fire reserve is separate in intent but no volume, connection or fire-service verification is recorded. Do not show a confirmed hydrant or cistern.

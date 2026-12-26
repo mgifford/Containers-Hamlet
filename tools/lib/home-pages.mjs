@@ -23,28 +23,33 @@ function footer(prefix) {
   return `<footer class="site-footer"><p><a href="${prefix}index.html">Containers Hamlet</a> · <a href="${prefix}homes/">Homes</a> · <a href="${prefix}index.html#downloads">Downloads</a> · CC BY 4.0 content · MIT software</p></footer>`;
 }
 
-export function homesIndexPage(homes, meta) {
-  const cards = homes.map((h) => {
-    const a = h.analysis;
-    const m = (meta && meta[h.id]) || { slug: h.id, configuration: '' };
-    return `<article class="home-index-card" id="home-${esc(h.id)}">
-      <p class="eyebrow">${esc(useLabel(h.use))} · ${esc(m.configuration)}</p>
-      <h2><a href="${esc(m.slug)}/">${esc(h.name)} <span>· ${esc(h.short_name || '')}</span></a></h2>
-      <p>${esc(h.character || '')}</p>
-      <dl>
-        <div><dt>Main view</dt><dd>${esc(h.views && h.views.main ? h.views.main.description : '')}</dd></div>
-        <div><dt>Orientation</dt><dd>${esc(h.orientation && h.orientation.reason ? h.orientation.reason : '')}</dd></div>
-        <div><dt>Approximate</dt><dd>${approx(a.clear_floor_area_m2, 0)} m² clear · ${approx(a.footprint_m2, 0)} m² footprint</dd></div>
-      </dl>
-      <p class="home-index-links"><a href="${esc(m.slug)}/">Open ${esc(h.name)} page</a> <a href="${esc(m.slug)}/#main-view">Main view</a> <a href="${esc(m.slug)}/#siting">Siting</a>${h.design_lab_home ? ` <a href="../design-lab/architecture/${esc(h.design_lab_home)}/">Architectural concept</a>` : ''}</p>
+export const ARRANGEMENT_COST = 'More interesting shapes are not free. Compared with one plain box of the same floor area, an offset, crossed, angled or courtyard plan has more outside wall and roof to insulate, more joints to keep dry and more steel to reinforce where the containers no longer sit corner on corner. Every stacked home here needs a structural engineer before anything else. A single container or a compact timber building may use less material for the same space.';
+
+/* One card for the landing page and the homes index: the building first, then what makes it different. */
+function homeCard(h, m, root, level, eager) {
+  const a = h.analysis;
+  const href = `${root}homes/${esc(m.slug)}/`;
+  const pic = m.pictures ? { src: `assets/homes/${h.id}/front.svg`, ...m.pictures[0] } : { src: 'models/lodge/axonometric.svg', ...m.picture };
+  const floors = m.levels ? ` · ${m.levels === 1 ? 'one level' : 'two storeys'}` : '';
+  return `<article class="home-index-card" id="home-${esc(h.id)}">
+      <img class="home-card-image" src="${root}${pic.src}" width="${pic.width}" height="${pic.height}" alt="${esc(pic.alt)}"${eager ? '' : ' loading="lazy"'} decoding="async">
+      <div class="home-card-body">
+        <h${level}><a href="${href}">${esc(h.name)} <span>· ${esc(h.short_name || '')}</span></a></h${level}>
+        <p class="home-card-kind">${esc(m.configuration)}</p>
+        <p>${esc(h.arrangement_note || h.character || '')}</p>
+        <p class="small">${esc(useLabel(h.use))}${floors} · ${approx(a.clear_floor_area_m2, 0)} m² inside · ${approx(a.footprint_m2, 0)} m² on the ground</p>
+      </div>
     </article>`;
-  }).join('\n');
+}
+
+export function homesIndexPage(homes, meta) {
+  const cards = homes.map((h, i) => homeCard(h, meta[h.id], '../', 2, i < 2)).join('\n');
   return `<!doctype html>
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Six individual cabins and the common lodge at Containers Hamlet, each with its own shareable page and anchor links.">
+<meta name="description" content="Six individual cabins and the common lodge at Containers Hamlet, each with a different container arrangement and its own page.">
 <title>Homes · Containers Hamlet</title>
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="homes.css">
@@ -55,10 +60,12 @@ export function homesIndexPage(homes, meta) {
 ${nav('../', 'homes')}
 <main id="main" tabindex="-1">
   <p class="eyebrow">The homes</p>
-  <h1>Six cabins, one lodge, seven shareable pages</h1>
-  <p class="lede">The map is a shared overview. Each home has its own page for the orientation, main view, path, winter notes and siting checks, with anchors so a particular section can be shared directly.</p>
+  <h1>Six ways to arrange containers, and one lodge</h1>
+  <p class="lede">Each home uses two containers and leaves space between, beside, under or on top of them: a breezeway, a sheltered porch, a courtyard, a lookout, a garden room, a roof terrace.</p>
   <p class="notice"><strong>Fictional concepts.</strong> Placements, views and checks are illustrative. No land rights, building permission or privacy guarantee is implied.</p>
   <div class="home-index-grid">${cards}</div>
+  <h2>What these shapes cost</h2>
+  <p>${ARRANGEMENT_COST}</p>
   <p><a class="action" href="../hamlet/">Open the hamlet map</a> <a class="action secondary" href="../design-lab/">Design Lab</a></p>
 </main>
 ${footer('../')}
@@ -78,14 +85,13 @@ export function homePage(h, site, meta) {
   const m = meta || { slug: h.id, configuration: 'Home concept' };
   const isLodge = h.id === 'lodge';
   const concept = isLodge ? 'lodge' : 'cabin';
-  const conceptLabel = isLodge ? 'Lodge drawings' : 'Base Cabin A drawings';
-  const modelLabel = isLodge ? 'common lodge concept' : h.model === 'cabin-pair' ? 'two-container pair concept' : h.model === 'cabin-20' ? '20-ft compact concept' : '40-ft single-container concept';
+  const conceptLabel = isLodge ? 'Lodge drawings' : 'One-container base module drawings';
   return `<!doctype html>
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="${esc(h.name)} ${esc(h.short_name || '')} at Containers Hamlet: orientation, main view, path, winter notes and siting checks.">
+<meta name="description" content="${esc(h.name)} ${esc(h.short_name || '')} at Containers Hamlet: ${esc(h.arrangement_note || h.character)}">
 <title>${esc(h.name)} · ${esc(h.short_name || '')} · Containers Hamlet</title>
 <link rel="stylesheet" href="../../style.css">
 <link rel="stylesheet" href="../homes.css">
@@ -96,14 +102,14 @@ export function homePage(h, site, meta) {
 ${nav('../../', 'home')}
 <main id="main" class="home-page" tabindex="-1">
   <nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../index.html">Containers Hamlet</a> / <a href="../">Homes</a> / ${esc(h.name)}</nav>
-  <p class="eyebrow">${esc(useLabel(h.use))} · ${esc(m.configuration)} · ${esc(modelLabel)}</p>
+  <p class="eyebrow">${esc(useLabel(h.use))} · ${esc(m.configuration)}</p>
   <h1>${esc(h.name)} <span class="home-name">· ${esc(h.short_name || '')}</span></h1>
   <p class="lede">${esc(h.character || '')}</p>
-  <figure class="home-config-figure"><img src="../../assets/configurations/${esc(h.id)}.svg" width="520" height="190" alt="${esc(h.name)} configuration diagram: ${esc(m.configuration)}. Concept massing only." loading="eager" decoding="async"><figcaption>${esc(m.configuration)}. The view diagram below shows the 50 m context; this shows the module arrangement.</figcaption></figure>
+  ${m.pictures ? homePicture(h, { ...m.pictures[0], label: `${m.configuration}. Concept drawing, not a photograph or a construction drawing.` }, 'eager') : `<figure class="home-picture"><img src="../../models/lodge/axonometric.svg" width="${m.picture.width}" height="${m.picture.height}" alt="${esc(m.picture.alt)}" decoding="async"><figcaption>${esc(m.configuration)}. Concept drawing.</figcaption></figure>`}
   <p class="home-map-link"><a class="action" href="../../hamlet/?building=${encodeURIComponent(h.id)}">See ${esc(h.name)} on the hamlet map</a>${h.id === 'a' ? ` <a class="action secondary" href="../Cedar-Accessible/">Accessible layout study</a>` : ''}</p>
   <p class="home-share">Share this home: <code>homes/${esc(m.slug)}/</code> · <a href="#orientation">orientation</a> · <a href="#main-view">main view</a> · <a href="#siting">siting</a></p>
   <nav class="on-page" aria-label="On this page">
-    <a href="#orientation">Orientation</a>
+    ${m.pictures ? '<a href="#arrangement">The arrangement</a>\n    <a href="#inside">Inside</a>\n    ' : ''}<a href="#orientation">Orientation</a>
     <a href="#main-view">Main view</a>
     <a href="#nearby">Nearby homes</a>
     <a href="#path">Path and entry</a>
@@ -112,14 +118,14 @@ ${nav('../../', 'home')}
     <a href="#design-note">Design note</a>
   </nav>
 
-  <div class="home-detail-grid">
+  ${arrangementSections(h, m)}<div class="home-detail-grid">
     <figure class="view-diagram">
-      <img src="../../assets/views/${esc(h.id)}.svg" width="280" height="280" alt="${esc(h.name)} view diagram: the principal porch faces ${Math.round(a.principal_azimuth_deg)} degrees toward ${esc(mainTarget)}, ${Math.round(a.views.main_distance_m)} metres away. North is up; the shaded wedge is illustrative." loading="lazy" decoding="async">
+      <img src="../../assets/views/${esc(h.id)}.svg" width="280" height="280" alt="${esc(h.name)} view diagram: the view side faces ${Math.round(a.principal_azimuth_deg)} degrees toward ${esc(mainTarget)}, ${Math.round(a.views.main_distance_m)} metres away. North is up; the shaded wedge is illustrative." loading="lazy" decoding="async">
       <figcaption>View diagram for ${esc(h.name)}. North is up; the wedge is illustrative, not a sightline or privacy assessment.</figcaption>
     </figure>
     <dl class="facts">
       <div><dt>Use</dt><dd>${esc(useLabel(h.use))}</dd></div>
-      <div><dt>Approximate size</dt><dd>${approx(a.clear_floor_area_m2, 0)} m² clear floor area · ${approx(a.footprint_m2, 0)} m² footprint</dd></div>
+      <div><dt>Approximate size</dt><dd>${approx(a.clear_floor_area_m2, 0)} m² of floor inside · ${approx(a.footprint_m2, 0)} m² of ground covered</dd></div>
       <div><dt>Principal facade</dt><dd>${esc(a.principal_facade)} · ${approx(a.principal_azimuth_deg, 0)}°</dd></div>
       <div><dt>Placed</dt><dd>${esc(h.x_m)} m east, ${esc(h.y_m)} m south of the fictional map origin</dd></div>
       <div><dt>Shoreline</dt><dd>${approx(a.shoreline_m, 0)} m</dd></div>
@@ -166,7 +172,7 @@ ${nav('../../', 'home')}
 
   <section aria-labelledby="drawings">
     ${heading('drawings', 'Drawings and next steps')}
-    <p><a href="../../${concept === 'cabin' ? 'cabin-a' : 'lodge'}/">${esc(conceptLabel)}</a> · <a href="../../index.html#inside">Look inside ${esc(h.name)}</a> · <a href="../../hamlet/">Show ${esc(h.name)} on the hamlet map</a> · <a href="../../design-lab/">Design Lab</a>${h.design_lab_home ? ` · <a href="../../design-lab/architecture/${esc(h.design_lab_home)}/">Illustrative architectural concept</a>` : ''}</p>
+    <p><a href="../../${concept === 'cabin' ? 'cabin-a' : 'lodge'}/">${esc(conceptLabel)}</a> · <a href="../../index.html?inside=${esc(h.id)}#inside">Look inside ${esc(h.name)}</a> · <a href="../../hamlet/">Show ${esc(h.name)} on the hamlet map</a> · <a href="../../design-lab/">Design Lab</a>${h.design_lab_home ? ` · <a href="../../design-lab/architecture/${esc(h.design_lab_home)}/">Full design: plans, sections and energy</a>` : ''}</p>
     <p class="small">This page is a brief, not a construction drawing. No photograph, stock image or proprietary design is reproduced.</p>
   </section>
 </main>
@@ -176,22 +182,37 @@ ${footer('../../')}
 }
 
 export function homeCards(homes, meta) {
-  return `<div class="home-index-grid">${homes.map((h) => {
-    const a = h.analysis;
-    const m = (meta && meta[h.id]) || { slug: h.id, configuration: '' };
-    return `<article class="home-index-card" id="home-${esc(h.id)}">
-      <a class="home-card-image" href="homes/${esc(m.slug)}/"><img src="assets/views/${esc(h.id)}.svg" width="280" height="280" alt="${esc(h.name)} view diagram" loading="lazy" decoding="async"></a>
-      <div class="home-card-body">
-        <p class="eyebrow">${esc(useLabel(h.use))} · ${esc(m.configuration)}</p>
-        <h3><a href="homes/${esc(m.slug)}/">${esc(h.name)} <span>· ${esc(h.short_name || '')}</span></a></h3>
-        <p>${esc(h.character || '')}</p>
-        <p class="small">${approx(a.clear_floor_area_m2, 0)} m² clear · ${approx(a.footprint_m2, 0)} m² footprint</p>
-        <p class="home-card-links"><a href="homes/${esc(m.slug)}/">Open page</a> <a href="homes/${esc(m.slug)}/#main-view">Main view</a> <a href="homes/${esc(m.slug)}/#siting">Siting</a></p>
-      </div>
-    </article>`;
-  }).join('\n')}</div>`;
+  return `<div class="home-index-grid">${homes.map((h) => homeCard(h, meta[h.id], '', 3, false)).join('\n')}</div>`;
 }
 
+const homePicture = (h, p, loading) => `<figure class="home-picture"><img src="../../assets/homes/${esc(h.id)}/${p.id}.svg" width="${p.width}" height="${p.height}" alt="${esc(p.alt)}" loading="${loading}" decoding="async"><figcaption>${esc(p.label)}</figcaption></figure>`;
+
+function arrangementSections(h, m) {
+  if (!m.pictures) return '';
+  const rows = m.rooms.map((r) => `<tr><th scope="row">${esc(r.name)}</th>${m.levels > 1 ? `<td>${r.storey ? 'Upper' : 'Ground'}</td>` : ''}<td>${approx(r.length_m, 1)} × ${r.width_m.toFixed(1)} m</td><td>${approx(r.area_m2, 1)} m²</td></tr>`).join('\n');
+  return `<section aria-labelledby="arrangement">
+    ${heading('arrangement', 'The arrangement')}
+    <p>${esc(h.arrangement_note)}</p>
+    <dl class="facts">
+      <div><dt>Getting around</dt><dd>${esc(h.access_note)}</dd></div>
+      <div><dt>What it costs</dt><dd>${esc(h.trade_off)}</dd></div>
+      <div><dt>Not yet known</dt><dd>Structure, foundations and connections have not been engineered. Moving, cutting or stacking containers needs a structural engineer.</dd></div>
+    </dl>
+    ${homePicture(h, m.pictures[1], 'lazy')}
+  </section>
+
+  <section aria-labelledby="inside">
+    ${heading('inside', 'Inside')}
+    <div class="home-pictures">${m.pictures.slice(2).map((p) => homePicture(h, p, 'lazy')).join('\n')}</div>
+    <div class="table-wrap" role="region" aria-label="${esc(h.name)} rooms" tabindex="0"><table>
+      <caption>Rooms in ${esc(h.name)}. Sizes are approximate and measured inside the lining.</caption>
+      <thead><tr><th scope="col">Room</th>${m.levels > 1 ? '<th scope="col">Floor</th>' : ''}<th scope="col">Size</th><th scope="col">Area</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
+  </section>
+
+  `;
+}
 
 export function legacyHomeRedirect(slug, name) {
   const href = `../${slug}/`;

@@ -103,7 +103,7 @@ ${designShellNav(2, 'compare')}
     <summary>All sixteen concepts at a glance</summary>
     ${table(profiles, concepts)}
   </details>
-  <p class="small">The comparison is qualitative. It does not calculate heating load, energy use, carbon, cost, structural capacity or code compliance. A support reference is design intent, not a verified load path. Existing authoritative Cabin A and lodge models are unchanged.</p>
+  <p class="small">The comparison is qualitative. It does not calculate heating load, energy use, carbon, cost, structural capacity or code compliance. A support reference is design intent, not a verified load path. Existing authoritative one-container and lodge models are unchanged.</p>
 </main>
 <footer class="site-footer"><p><a href="../../../index.html">Containers Hamlet</a> · <a href="../index.html">Design Lab</a> · <a href="../LICENSE.txt">AGPL-3.0-or-later</a> · <a href="../CONTENT-LICENSE.md">CC BY-SA 4.0 content</a></p></footer>
 <script src="../../js/design-schema.js"></script>

@@ -60,7 +60,7 @@ ok(similar.length === 0, 'no pair of hamlet residences is above the 0.8 similari
 ok(Model.architecturalSimilarity(hamlet[0], hamlet[0]).score === 1, 'a home is identical to itself under the diversity measure');
 
 section('Versioned vertical geometry and migration');
-const base = data.concepts.find((c) => c.id === 'hamlet-woodland-cottage');
+const base = data.concepts.find((c) => c.id === 'woodland-retreat'); /* one 40-ft module, so stacking tests start from the simplest case */
 const stacked = clone(base);
 const upper = clone(base.modules[0]);
 upper.id = 'm2';
@@ -72,7 +72,7 @@ upper.openings = upper.openings.map((o, i) => Object.assign({}, o, { id: 'm2-o' 
 upper.zones = upper.zones.map((z, i) => Object.assign({}, z, { id: 'm2-z' + (i + 1) }));
 stacked.modules.push(upper);
 stacked.id = 'stack-test';
-delete stacked.architecture.arrangement; delete stacked.architecture.footprint_type;
+if (stacked.architecture) { delete stacked.architecture.arrangement; delete stacked.architecture.footprint_type; }
 const stackDesign = Schema.canonicalize(stacked);
 ok(Schema.validateSchema(stackDesign).ok && Model.assess(stackDesign).ok, 'a valid two-storey stacked design validates');
 ok(stackDesign.levels.length === 2 && stackDesign.levels[1].storey === 1, 'the stacked design has two explicit levels');
@@ -453,7 +453,7 @@ for (const c of hamlet) {
   ok(!/\b(kWh|kgCO2|\$\d|cost of)\b/i.test(JSON.stringify(sus)), `${c.id}: sustainability profile contains no invented energy, carbon or cost result`);
 }
 const diversityA = Model.architectureFeatures(cottage);
-ok(diversityA.storeys === 1 && diversityA.roof_type === 'gable' && diversityA.arrangement === 'single', 'diversity features describe the cottage massing');
+ok(diversityA.storeys === 1 && diversityA.roof_type === 'gable' && diversityA.arrangement === 'breezeway-pair', 'diversity features describe the cottage massing');
 const offsetConcept = hamlet.find((c) => c.id === 'hamlet-offset-stack');
 ok(Model.architectureFeatures(offsetConcept).arrangement === 'offset-stack', 'diversity features describe the two-storey offset stack');
 const sim = Model.architecturalSimilarity(cottage, offsetConcept);
@@ -507,7 +507,7 @@ for (const c of selectedHomes) {
 const authoredHomes = selectedHomes.filter((c) => c.interior.status === 'authored');
 ok(authoredHomes.length === 2 && authoredHomes.some((c) => c.id === 'hamlet-woodland-cottage') && authoredHomes.some((c) => c.id === 'hamlet-accessible-garden-home'), 'Woodland Cottage and Accessible Garden Home have authored interior geometries');
 const offsetInterior = selectedHomes.find((c) => c.id === 'hamlet-woodland-cottage').interior;
-ok(offsetInterior.rooms.length === 5 && offsetInterior.doors.length === 4 && offsetInterior.fixtures.length >= 5, 'Woodland Cottage has rooms, doors and fixtures');
+ok(offsetInterior.rooms.length === 5 && offsetInterior.doors.length === 5 && offsetInterior.fixtures.length >= 5, 'Woodland Cottage has rooms, doors and fixtures');
 const eHome = selectedHomes.find((c) => c.id === 'hamlet-accessible-garden-home');
 const eV = Interior.validate(eHome);
 ok(eV.invalid.length === 0 && !eV.unresolved.some((i) => i.code === 'bathroom-turning-circle') && eHome.access.target === 'accessible', 'Accessible Garden Home has a modeled accessible bathroom because it is the accessible design target');
@@ -626,10 +626,10 @@ const illAccessibleScene = Illustration.sceneSpec(illAccessible, Illustration.de
 const illSolarScene = Illustration.sceneSpec(illSolar, Illustration.defaultConfig(illSolar), siteData);
 ok(illCottageScene.environment.siteName === 'Cabin A' && illOffsetScene.environment.siteName === 'Cabin B' && illCourtyardScene.environment.siteName === 'Cabin C' && illCrossScene.environment.siteName === 'Cabin D' && illAccessibleScene.environment.siteName === 'Cabin E' && illSolarScene.environment.siteName === 'Cabin F', 'the six homes use their assigned site views');
 ok(near(illCottageScene.camera.azimuth_deg, (245 + 35) % 360, 0.2) && near(illOffsetScene.camera.azimuth_deg, (138 + 35) % 360, 0.2), 'camera azimuth is a world bearing from the site principal view');
-ok(illOffsetScene.outdoor.some((o) => o.type === 'porch' && o.module === 'm2' && o.face === 'south'), 'Offset Stack upper porch is recorded on the south face');
-ok(illOffsetScene.unresolved.some((u) => u.code === 'unmodeled-balcony') && illOffsetScene.unresolved.some((u) => u.code === 'balcony-access') && illOffsetScene.building.storeys === 2, 'Offset Stack is two-storey and reports its upper balcony access inconsistency');
+ok(illOffsetScene.outdoor.some((o) => o.type === 'terrace' && o.module === 'm1') && illOffset.modules[1].openings.some((o) => o.type === 'door' && o.face === 'west'), 'Offset Stack records a roof terrace on the lower module, reached by an upper door');
+ok(!illOffsetScene.unresolved.some((u) => u.code === 'unmodeled-balcony' || u.code === 'balcony-access') && illOffsetScene.building.storeys === 2, 'Offset Stack is two-storey and no longer has an upper balcony without a door');
 ok(illCourtyardScene.building.moduleTypes.every((t) => t === '40ft'), 'Courtyard Residence is described as two 40-foot modules');
-ok(illCrossScene.unresolved.some((u) => u.code === 'unmodeled-balcony') && illCrossScene.unresolved.some((u) => u.code === 'interior-ceiling') && illCrossScene.building.storeys === 2, 'Cross-Stacked Retreat is two-storey and its balcony and butterfly-ceiling limitations are explicit');
+ok(!illCross.modules[1].openings.some((o) => o.type !== 'window') && illCrossScene.unresolved.some((u) => u.code === 'interior-ceiling') && illCrossScene.building.storeys === 2, 'Cross-Stacked Retreat is two-storey, has no upper door that opens onto nothing, and keeps its butterfly-ceiling limitation explicit');
 ok(!/fully accessible/i.test(illAccessibleScene.prompt.text) && illAccessibleScene.interior.accessibilityEvidence.bathroomTurningCircle && !illAccessibleScene.interior.validation.unresolved.some((u) => u.code === 'bathroom-turning-circle'), 'Accessible Garden Home prompt does not claim full accessibility and its accessible bathroom is modeled');
 ok(illSolarScene.building.installedPv === true && /installed PV array/i.test(illSolarScene.prompt.text), 'Solar Studio Stack prompt may show installed PV');
 ok(illSolarScene.building.storeys === 2 && illSolarScene.unresolved.some((u) => u.code === 'alternating-tread-stair'), 'Solar Studio Stack is two-storey and carries the alternating-stair usability concern');

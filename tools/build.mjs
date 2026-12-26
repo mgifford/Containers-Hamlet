@@ -29,13 +29,14 @@ import { validatePatterns, validateSiteElements, validateExtensions } from './li
 import { validateDesignAnnotations } from './lib/design-annotations.mjs';
 import { evaluationPage, blankRecordTemplate } from './lib/evaluation-page.mjs';
 import { validateEvaluation } from './lib/evaluation.mjs';
-import { homesIndexPage, homePage, homeCards, legacyHomeRedirect } from './lib/home-pages.mjs';
+import { ARRANGEMENT_COST, homesIndexPage, homePage, homeCards, legacyHomeRedirect } from './lib/home-pages.mjs';
 import { modelPage } from './lib/model-pages.mjs';
 import { accessibleHomePage, accessiblePlanSVG } from './lib/accessible-home.mjs';
 import { designShellNav } from './lib/design-nav.mjs';
 import { guidesPage } from './lib/design-guides.mjs';
 import { communityPage, scenariosPage, ownershipPage, costsPage, roadmapPage, livingPage, participatePage, usabilityPage, licensingPage } from './lib/community-pages.mjs';
-import { configurationSVG } from './lib/home-config.mjs';
+import { homePortrait, homeRooms } from './lib/home-portrait.mjs';
+import { homeSiteModel } from './lib/home-site.mjs';
 import { firePage, fireZonesSVG } from './lib/design-fire.mjs';
 import { twoStoreyPage, twoStoreySVG } from './lib/design-two-storey.mjs';
 import { resiliencePage } from './lib/design-resilience.mjs';
@@ -75,7 +76,7 @@ const svgSize = (s) => {
 export function generate() {
   const specs = Object.fromEntries(BUILDINGS.map((id) => [id, JSON.parse(readText(`data/${id}.json`))]));
   const site = JSON.parse(readText('data/site.json'));
-  const pairSpec = JSON.parse(readText('data/cabin-pair.json'));
+  const designLab = JSON.parse(readText('data/design-lab.json'));
   const issues = [];
   const models = {};
   for (const id of BUILDINGS) {
@@ -88,6 +89,8 @@ export function generate() {
         .forEach((i) => issues.push({ ...i, message: `${id} (${opt} roof): ${i.message}` }));
     });
   }
+  /* The six cabins are placed from their Design Lab geometry, never from a stand-in. */
+  designLab.concepts.filter((c) => c.role === 'hamlet-selected').forEach((c) => { models[c.id] = homeSiteModel(c); });
   const analysis = analyseSite(site, models);
   issues.push(...analysis.issues);
   const layers = siteLayers(site, models, analysis);
@@ -123,7 +126,7 @@ export function generate() {
   put('site/assets/site-plan.svg', sitePlan);
   const impression = renderImpression(site);
   put('site/assets/lake-impression.svg', impression);
-  for (const f of DATA_FILES) put(`site/data/${f}`, f === 'site.json' ? JSON.stringify(JSON.parse(readText(`data/${f}`))) + '\n' : readText(`data/${f}`));
+  for (const f of DATA_FILES) put(`site/data/${f}`, JSON.stringify(JSON.parse(readText(`data/${f}`))) + '\n');
 
   const grid = terrainGrid(site, 5);
   const terrainPublic = {
@@ -135,16 +138,18 @@ export function generate() {
     hash: analysis.terrain_hash,
   };
   put('site/data/terrain.json', JSON.stringify(terrainPublic) + '\n');
+  /* Slugs are published URLs, so they stay even where the arrangement has changed.
+     turn: camera direction that shows each arrangement most clearly. */
   const HOME_META = {
-    a: { slug: 'Cedar-1-simple', name: 'Cedar', configuration: 'One container · simple' },
-    b: { slug: 'Birch-2-wide', name: 'Birch', configuration: 'Two containers · wide pair' },
-    c: { slug: 'Pine-1-simple', name: 'Pine', configuration: 'One container · simple' },
-    d: { slug: 'Moss-2-wide', name: 'Moss', configuration: 'Two containers · wide pair' },
-    e: { slug: 'Fern-2-wide', name: 'Fern', configuration: 'Two containers · wide pair' },
-    f: { slug: 'Juniper-1-compact', name: 'Juniper', configuration: 'One 20-ft container · compact' },
-    lodge: { slug: 'Lodge-3-community', name: 'Common-Lodge', configuration: 'Two containers + hall · community' }
+    a: { slug: 'Cedar-1-simple', name: 'Cedar', turn: 28, inside: -15, water: true, alt: 'Two timber-clad containers stand end to end under one long green pitched roof. A glazed gap between them opens onto a deck, and a covered porch runs along the right-hand container.' },
+    b: { slug: 'Birch-2-wide', name: 'Birch', turn: -38, inside: -15, alt: 'A blue-grey container sits on a timber-clad one, slid to the right. Its glazed end hangs over a porch and front door, and a railed roof terrace fills the uncovered end on the left.' },
+    c: { slug: 'Pine-1-simple', name: 'Pine', turn: -30, inside: -30, water: true, alt: 'Two long containers with planted flat roofs meet at a glass corner and form an L. A covered deck and wide doors face the open courtyard between them.' },
+    d: { slug: 'Moss-2-wide', name: 'Moss', turn: -42, inside: -35, alt: 'A cedar-coloured container with a V-shaped roof crosses above a dark one at right angles. Its glazed end hangs over the porch, and its far end rests on a timber-clad store.' },
+    e: { slug: 'Fern-2-wide', name: 'Fern', turn: -8, inside: 0, water: true, alt: 'Two short containers angle away from each other like an open book, joined by a glass garden room. Each has a covered terrace facing the same garden.' },
+    f: { slug: 'Juniper-1-compact', name: 'Juniper', turn: -30, inside: -20, water: true, alt: 'A small two-storey home: a rust-red container sits on a timber-clad one, slid to the right over the front door. A railed roof terrace fills the uncovered end on the left.' },
+    lodge: { slug: 'Lodge-3-community', name: 'Common-Lodge' }
   };
-  const designLab = JSON.parse(readText('data/design-lab.json'));
+  site.buildings.forEach((b) => { HOME_META[b.id].configuration = b.configuration || ''; });
   const patternData = JSON.parse(readText('data/patterns/patterns.json'));
   const patternCheck = validatePatterns(patternData);
   patternCheck.errors.forEach((message) => issues.push({ level: 'error', message: 'patterns: ' + message }));
@@ -210,12 +215,30 @@ export function generate() {
     })),
     design_lab_reconciliation: siteReconciliation,
   };
-  put('site/data/homes.json', JSON.stringify(homesPublic) + '\n');
-  homesPublic.buildings.forEach((h) => {
-    const meta = HOME_META[h.id] || {};
-    const kind = h.model === 'lodge' ? 'lodge' : meta.slug.indexOf('-2-') >= 0 ? 'pair' : meta.slug.indexOf('compact') >= 0 ? 'compact' : 'single';
-    put(`site/assets/configurations/${h.id}.svg`, configurationSVG(h.id, h.name, kind));
+  const interiors = {};
+  homesPublic.buildings.filter((h) => h.id !== 'lodge').forEach((h) => {
+    const meta = HOME_META[h.id];
+    const concept = designLab.concepts.find((c) => c.id === h.design_lab_home);
+    const title = `${h.name}, ${h.short_name}`;
+    const levels = concept.levels.length;
+    const pictures = [
+      { id: 'front', label: 'Outside, view side', svg: homePortrait(concept, { id: `${h.id}-front`, turn: meta.turn, water: meta.water, title: `${title}: view side`, description: meta.alt }), alt: meta.alt },
+      { id: 'back', label: 'Outside, path side', svg: homePortrait(concept, { id: `${h.id}-back`, turn: meta.turn + 180, title: `${title}: path side`, description: 'The same home from behind, where the path arrives.' }), alt: `The same home from the path side. ${h.arrangement_note}` }
+    ];
+    concept.levels.forEach((l) => {
+      const rooms = homeRooms(concept).filter((r) => r.storey === l.storey).map((r) => r.name.toLowerCase());
+      const label = levels === 1 ? 'Inside' : l.storey ? 'Inside, upper floor' : 'Inside, ground floor';
+      const alt = `${label} with the roof off and the walls cut at 1.2 m: ${rooms.join(', ')}.`;
+      pictures.push({ id: `inside-${l.storey}`, storey: l.storey, label, svg: homePortrait(concept, { id: `${h.id}-inside-${l.storey}`, turn: meta.inside, storey: l.storey, title: `${title}: ${label.toLowerCase()}`, description: alt }), alt });
+    });
+    pictures.forEach((p) => put(`site/assets/homes/${h.id}/${p.id}.svg`, p.svg));
+    const pics = pictures.map(({ svg, ...p }) => ({ ...p, ...svgSize(svg) }));
+    const rooms = homeRooms(concept).map((r) => ({ id: r.id, name: r.name, storey: r.storey, length_m: +r.length_m.toFixed(1), width_m: +r.width_m.toFixed(1), area_m2: +(r.length_m * r.width_m).toFixed(1), note: r.note || '' }));
+    interiors[h.id] = { name: h.name, levels, pictures: pics, rooms };
+    meta.pictures = pics; meta.rooms = rooms; meta.levels = levels;
   });
+  put('site/data/homes.json', JSON.stringify(homesPublic) + '\n');
+  HOME_META.lodge.picture = { ...sizes.lodge['axonometric.svg'], alt: 'The common lodge: two timber-clad containers stand either side of a taller glazed hall with solar panels, a screened porch and two ramps.' };
   put('site/homes/index.html', homesIndexPage(homesPublic.buildings, HOME_META));
   homesPublic.buildings.forEach((h) => {
     const meta = HOME_META[h.id] || { slug: h.id, configuration: 'Home concept' };
@@ -379,7 +402,7 @@ export function generate() {
     drainage: (site.drainage || []).map((d) => ({ id: d.id, name: d.name, points: d.points, width_m: d.width_m })),
     buildings: site.buildings.map((b) => {
       const r = analysis.placed[b.id];
-      return { id: b.id, name: b.name, short_name: b.short_name, use: b.use, x_m: b.x_m, y_m: b.y_m, rotation_deg: b.rotation_deg, footprint: r ? r.parts[0].poly : null, design_lab_home: b.design_lab_home || null, design_lab_note: b.design_lab_note || null, views: b.views || null, orientation: b.orientation || null };
+      return { id: b.id, name: b.name, short_name: b.short_name, use: b.use, x_m: b.x_m, y_m: b.y_m, rotation_deg: b.rotation_deg, footprint: r ? r.parts[0].poly : null, footprints: r ? r.parts.filter((p) => p.kind === 'building').map((p) => p.poly.map((q) => q.map((v) => +v.toFixed(2)))) : [], design_lab_home: b.design_lab_home || null, design_lab_note: b.design_lab_note || null, views: b.views || null, orientation: b.orientation || null };
     }),
     lanes: site.circulation.lanes.map((l) => ({ id: l.id, name: l.name, kind: l.kind, width_m: l.width_m, points: l.points })),
     trails: site.circulation.trails.map((t) => ({ id: t.id, name: t.name, kind: t.kind, width_m: t.width_m, points: t.points })),
@@ -450,18 +473,16 @@ export function generate() {
     lane_drainage_crossings: analysis.lane_drainage_crossings,
     issues: analysis.issues,
   };
-  put('site/data/site-analysis.json', JSON.stringify(publicAnalysis, null, 2) + '\n');
+  put('site/data/site-analysis.json', JSON.stringify(publicAnalysis) + '\n');
 
   const strip = (spec) => {
     const s = JSON.parse(JSON.stringify(spec));
     ['material_passport', 'reviews_required', 'provenance', 'screened_porch', 'design_intent', 'interior_zones'].forEach((k) => delete s[k]);
     return s;
   };
-  const explorerBuildings = Object.fromEntries(BUILDINGS.map((id) => [id, strip(specs[id])]));
-  explorerBuildings['cabin-pair'] = strip(pairSpec);
   const data = {
-    buildings: explorerBuildings,
-    buildingModels: { a: 'cabin-a', b: 'cabin-pair', c: 'cabin-a', d: 'cabin-pair', e: 'cabin-pair', f: 'cabin-20', lodge: 'lodge' },
+    buildings: { lodge: strip(specs.lodge) },
+    interiors,
     homeSlugs: Object.fromEntries(Object.entries(HOME_META).map(([id, m]) => [id, m.slug])),
     site: {
       name: 'Containers Hamlet',
@@ -484,7 +505,7 @@ export function generate() {
           principal_facade: b.principal_facade, principal_azimuth_deg: b.principal_azimuth_deg,
           ok: b.ok, checks: b.checks,
           views: b.views, character: src.character, orientation: src.orientation,
-          clearing_note: src.clearing_note, design_note: src.design_note, views_text: src.views,
+          configuration: src.configuration, arrangement_note: src.arrangement_note, clearing_note: src.clearing_note, design_note: src.design_note, views_text: src.views,
         };
       }),
     },
@@ -519,6 +540,9 @@ export function generate() {
   const mapSvg = renderSitePlan(site, models, analysis, layers, { inline: true, idPrefix: 'map-' });
   const hamletTemplate = readText('site/hamlet/index.html');
   const hamlet = replaceFragments(hamletTemplate, {
+    'site-map': mapSvg,
+    'landscape-facts': landscapeFacts(site, analysis),
+    'site-checks': siteChecks(site, analysis),
   });
   hamlet.missing.forEach((n) => issues.push({ level: 'error', message: `site/hamlet/index.html is missing the <!-- gen:${n} --> marker` }));
   put('site/hamlet/index.html', hamlet.html);
@@ -549,11 +573,12 @@ export function generate() {
     })(),
     'home-tabs': '',
     'home-dossiers': homeCards(homesPublic.buildings, HOME_META),
+    'arrangement-cost': ARRANGEMENT_COST,
     'model-cards': modelCards(BUILDINGS.map((id) => models[id]), {
-      'cabin-a': img('cabin-a', 'axonometric.svg', 'Cabin A seen from the south-west: a long timber-clad container home with solar panels, a screened porch, an access ramp and a planted trellis.').replace(' loading="lazy"', ''),
+      'cabin-a': img('cabin-a', 'axonometric.svg', 'The one-container study seen from the south-west: a long timber-clad container home with solar panels, a screened porch, an access ramp and a planted trellis.').replace(' loading="lazy"', ''),
       lodge: img('lodge', 'axonometric.svg', 'The common lodge seen from the south-west: two timber-clad modules either side of a taller hall with clerestory windows, solar panels, a screened porch and two ramps.').replace(' loading="lazy"', ''),
     }),
-    'explorer-fallback': img('cabin-a', 'cutaway.svg', 'Cabin A cutaway with the roof removed and walls cut at 1.2 m, showing Sleeping, Living, Kitchenette and Bathroom from the south-west.'),
+    'explorer-fallback': (() => { const p = interiors.a.pictures.find((q) => q.id === 'inside-0'); return `<img src="assets/homes/a/inside-0.svg" width="${p.width}" height="${p.height}" alt="Cabin A. ${p.alt}" loading="lazy" decoding="async">`; })(),
   });
   missing.forEach((n) => issues.push({ level: 'error', message: `site/index.html is missing the <!-- gen:${n} --> marker` }));
   put('site/index.html', page);
@@ -588,7 +613,7 @@ function main() {
     console.log(`OK: ${files.size} generated files are up to date.`);
     return;
   }
-  for (const id of Object.keys(models)) {
+  for (const id of BUILDINGS) {
     const M = models[id].meta;
     console.log(`${id}: ${models[id].prims.length} solids, ${M.overall.length_m} x ${M.overall.width_m} m, ${M.clear_floor_area_m2} m2 clear, ${M.pv.kwp} kWp`);
   }

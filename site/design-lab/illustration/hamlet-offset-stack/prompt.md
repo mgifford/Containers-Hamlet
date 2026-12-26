@@ -3,18 +3,19 @@ Use the accompanying architectural reference SVG as the authoritative source for
 The building has 2 occupied storeys and 2 container modules.
 Module geometry:
 - m1: 1 storey, 12.19 m x 2.44 m, base elevation 0.6 m, rotation 0 degrees, timber cladding.
-- m2: 2 storey, 12.19 m x 2.44 m, base elevation 3.9 m, rotation 0 degrees, metal cladding. m2 is offset 2.6 m east relative to m1.
+- m2: 2 storey, 12.19 m x 2.44 m, base elevation 3.9 m, rotation 0 degrees, metal cladding. m2 is offset 3.6 m east relative to m1.
 Roof: shed at 8 degrees, 0.7 m overhang, installed PV array.
 Solar: exactly 10 installed 450 W panels (4.5 kWp, 20 m²) in total. This viewpoint shows 10 of them. Do not add, remove, merge or rearrange panels.
 - pv-a: 6 panels in 2 row(s) x 3 column(s), 39° tilt, 180° from north, roof tilted on the roof surface; group string-a.
 - pv-b: 4 panels in 1 row(s) x 4 column(s), 45° tilt, 180° from north, ground mount on the ground surface; group string-b.
 Panel snow: pv-a sheds to south with snow guards; pv-b sheds to south without snow guards. Do not draw snow discharging onto an entrance or accessible route.
 Openings:
-- m1: north window "Stair window" at 9.6 m, 0.9 x 1.2 m, sill 1 m; south sliding-door "Living doors" at 3.2 m, 2.4 x 2.1 m, sill 0 m; south window "Kitchen window" at 8.4 m, 1.2 x 1.2 m, sill 1 m; east door "Entry door" at 1.2 m, 0.95 x 2.1 m, sill 0 m; west window "West window" at 1.4 m, 1 x 1.2 m, sill 1 m.
-- m2: north window "Bedroom window" at 2.4 m, 1.4 x 1.3 m, sill 0.9 m; south window "Studio window" at 7 m, 1.6 x 1.4 m, sill 0.8 m; east door "Balcony door" at 1.6 m, 0.9 x 2.1 m, sill 0 m; west window "Stair window" at 1.2 m, 0.8 x 1.2 m, sill 1.2 m.
+- m1: north window "Stair window" at 10.6 m, 0.9 x 1.2 m, sill 1 m; north window "Bathroom window" at 4.1 m, 0.8 x 1 m, sill 1.4 m; north window "Kitchen window" at 7.2 m, 1.4 x 1.2 m, sill 1.1 m; south sliding-door "Dining doors" at 7.3 m, 2.6 x 2.1 m, sill 0 m; south window "Bedroom window" at 1.6 m, 1.6 x 1.4 m, sill 0.8 m; east door "Entry door" at 1.219 m, 0.95 x 2.1 m, sill 0 m; west window "West window" at 1.219 m, 1 x 1.2 m, sill 1 m.
+- m2: west door "Terrace door" at 1.219 m, 0.9 x 2.1 m, sill 0 m; north window "Bedroom window" at 2 m, 1.4 x 1.3 m, sill 0.9 m; north window "Landing window" at 7 m, 1.2 x 1.2 m, sill 1 m; south window "Studio window" at 5.8 m, 1.4 x 1.4 m, sill 0.8 m; south window "Living room window" at 10 m, 3 x 1.8 m, sill 0.4 m; east window "End window" at 1.219 m, 1.7 x 1.9 m, sill 0.3 m.
 Outdoor spaces:
-- p1: 4 m x 2.6 m covered porch on the south face of m1, roofed.
-- p2: 2.4 m x 1.4 m covered porch on the south face of m2, open.
+- p1: 2.438 m x 3.4 m covered porch on the east face of m1, open.
+- p2: 5.4 m x 2.2 m covered porch on the south face of m1, open.
+- m1-terrace: Guarded roof terrace on the part of m1 that the upper module leaves uncovered. Stair access only; guards, waterproofing and loading are not engineered.
 Site: Cabin B. Principal view: A sunlit birch glade and a low rock shoulder, with the forest floor visible beneath the trunks. Path approach recorded as south-west.
 Camera: exterior three-quarter view, 1.6 m eye height, 35 mm lens, world bearing 173 degrees.
 Presentation: late summer, late afternoon, clear, no people.
@@ -26,8 +27,6 @@ Fire and water services:
 Restrictions: do not add or remove storeys, modules, windows, doors, stairs, balconies, porches, decks, rooms, roof features or structural supports. Do not change module positions, rotations or offsets. Do not add landscape elements that contradict the assigned site.
 Unresolved matters to carry into the illustration notes:
 - Interior partitions, fixtures and camera geometry are conceptual or provisional. Do not claim a spatially accurate perspective or verified clearance.
-- The upper east door is not accompanied by a modeled balcony, porch or deck on the same face. Do not draw an accessible balcony; guarding, support and egress are unresolved.
-- The upper porch p2 has no recorded door on the same south face. Do not show it as an accessible balcony; access is unresolved.
 - The site path approach is south-west while the design entrance is east. The generated prompt does not call any side the main approach without qualification.
 - Rainwater collection is a conceptual intent only. Tank size, location, yield, freeze protection, overflow, filtration and treatment are not designed.
 - The fire reserve is separate in intent but no volume, connection or fire-service verification is recorded. Do not show a confirmed hydrant or cistern.
