@@ -1,7 +1,7 @@
 {
   "id": "cabin-20",
-  "name": "Cabin F: Juniper Micro",
-  "short_name": "Cabin F",
+  "name": "Short-container study: The Micro",
+  "short_name": "Short-container study",
   "status": "concept only",
   "drawing_accuracy": "diagrammatic; dimensions and openings require professional verification",
   "summary": "A single 20-foot high-cube container with a compact sleeping room, bathroom and living/kitchen space, plus a small screened porch. A shorter, lower-impact alternative to the 40-foot cabin.",
@@ -14,7 +14,7 @@
     "licence": "CC BY 4.0 (geometry, drawings, text); MIT (code)",
     "verification": "None. Not reviewed by an architect, engineer, building official or accessibility consultant.",
     "changes": [
-      "0.1.0: compact 20-foot variant of Cabin A for the Juniper site."
+      "0.1.0: compact 20-foot variant of the one-container study."
     ]
   },
   "module": {

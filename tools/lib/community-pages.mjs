@@ -111,7 +111,7 @@ export function scenariosPage(data) {
 <p class="eyebrow">Illustrative, not representative</p>
 <h1>Start from a resident, not a floor plan.</h1>
 <p class="lede">These six situations are prompts for design and community decisions. They do not assume incomes, household structures or care needs beyond what is stated, and they are not a waiting list or an application.</p>
-<div class="notice"><strong>A 20-foot seasonal cabin is not a universal home.</strong> Juniper is presented as compact seasonal accommodation. A resident with changing mobility, full-time work or significant storage needs may need a larger or redesigned home.</div>
+<div class="notice"><strong>A small seasonal tower is not a home for everyone.</strong> Juniper has its bedroom up a steep stair. A resident with changing mobility, full-time work or significant storage needs may need a larger or redesigned home.</div>
 <div class="scenario-grid">${cards}</div>
 <p><a class="action" href="../ownership/">Ownership and governance</a> <a class="action secondary" href="../costs/">Costs</a> <a class="action secondary" href="../roadmap/">Roadmap</a></p>
 ` });
@@ -231,7 +231,7 @@ export function livingPage(data) {
 <section aria-labelledby="everyday-title"><h2 id="everyday-title">Everyday practicalities</h2><div class="living-grid">${items}</div></section>
 <section id="accessibility" aria-labelledby="accessibility-title"><h2 id="accessibility-title">Accessibility: step-free is not enough</h2>
 <p>A nominally step-free entrance does not make a compact container home accessible. The current models show specific limitations:</p>
-<ul><li>The Cabin A bathroom does not fit a 1.5 m turning circle with the current layout.</li><li>Juniper's compact bathroom and circulation are not designed for wheelchair use.</li><li>An accessible route must stay clear in winter; a gravel trail can be firm in summer and impassable in ice.</li><li>Doors, thresholds, kitchen work surfaces, storage, controls and emergency egress all need review.</li><li>The lodge has a universal washroom concept, but it is not a substitute for accessible homes or personal care.</li></ul>
+<ul><li>The bathroom in the one-container study does not fit a 1.5 m turning circle with the current layout.</li><li>Juniper's compact bathroom and circulation are not designed for wheelchair use.</li><li>An accessible route must stay clear in winter; a gravel trail can be firm in summer and impassable in ice.</li><li>Doors, thresholds, kitchen work surfaces, storage, controls and emergency egress all need review.</li><li>The lodge has a universal washroom concept, but it is not a substitute for accessible homes or personal care.</li></ul>
 <p>Use CSA B651 and the applicable building code as references, with an accessibility consultant. WCAG applies to this website, not to the physical buildings.</p>
 <p><a href="${prefix}homes/">Review the homes</a>, the <a href="${prefix}homes/Cedar-Accessible/">Cedar accessible layout study</a> and <a href="${prefix}design-lab/foundations-and-access/">the access study</a>.</p>
 </section>

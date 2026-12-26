@@ -8,7 +8,7 @@
         {
           "pattern": 127,
           "status": "conceptual",
-          "summary": "The plan moves from the entry hall through the kitchen and living room toward the bedroom, with the bathroom off the hall.",
+          "summary": "The breezeway divides the home: arrival, kitchen and living on one side, bedroom and bathroom on the other. Private rooms are never walked through.",
           "selectors": [
             "#room-w-hall",
             "#room-w-kitchen",
@@ -22,92 +22,83 @@
             "#room-w-bed"
           ],
           "observations": [
-            "Entry, shared living and private sleeping are distinct room bands.",
-            "The bathroom sits off the hall rather than opening directly onto the living room.",
-            "The plan does not model door swings, sightlines or acoustic separation."
+            "The bedroom opens to the breezeway and the bathroom lies beyond it.",
+            "The hall, kitchen and living room share the east container.",
+            "Door swings, sightlines and sound between the halves are not modelled."
           ],
           "limits": [
-            "No visitor or resident has tested the sequence.",
-            "The plan does not prove a gradual transition or privacy."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Can a visitor stop at the hall without being pulled into the living room?",
+          "question": "Is crossing the glazed breezeway at night comfortable in January, or does it make the bedroom feel cut off?",
           "geometry": "authored"
         },
         {
           "pattern": 112,
           "status": "evidence-needed",
-          "summary": "The covered porch and hall form the recorded entry sequence; the plan shows the hall but not the approach or threshold layering.",
+          "summary": "People arrive on a deck, enter a glazed breezeway and see the lake before turning toward either half of the home.",
           "selectors": [
             "#room-w-hall"
           ],
           "observations": [
-            "A covered, step-free porch is recorded on the south face.",
-            "The entrance hall is a distinct room.",
-            "The approach path and door transition are not modelled in the room plan."
+            "The breezeway is 3.1 by 2.4 m, with a level landing on the north and south sides.",
+            "The porch also has its own door."
           ],
           "limits": [
-            "The porch is not shown at interior-plan scale.",
-            "Threshold, lighting, weather protection and wayfinding are not tested."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Does the arrival feel like a transition rather than a door straight into a shared room?",
+          "question": "Does the view through the breezeway make arrival feel like a transition?",
           "geometry": "authored"
         },
         {
           "pattern": 159,
           "status": "not-evaluated",
-          "summary": "Openings are recorded on the north, south and west faces, but the room-level daylight condition has not been measured.",
+          "summary": "Both containers have windows on three sides, and the breezeway brings light into the middle. No daylight study exists.",
           "selectors": [
             "#room-w-living",
             "#room-w-bed"
           ],
           "observations": [
-            "The module records windows on three faces and a south sliding door.",
-            "Room polygons are longitudinal bands, not a daylight model.",
-            "No daylight factor, view or glare study exists."
+            "The bedroom has north and south windows.",
+            "The living room has garden doors to the south and a window to the east."
           ],
           "limits": [
-            "The presence of openings is not proof of light on two sides of a room.",
-            "Furniture, shading and tree cover are not modelled."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Which rooms actually receive useful light from more than one direction?",
+          "question": "Do the porch roof and long roof overhang leave enough winter light in the living room?",
           "geometry": "authored"
         },
         {
           "pattern": 163,
           "status": "conceptual",
-          "summary": "A covered south porch and level garden deck are recorded; the living room opens toward them.",
+          "summary": "A covered 5.4 by 2.8 m porch runs along the living side and joins the breezeway deck at one level.",
           "selectors": [
             "#room-w-living"
           ],
           "observations": [
-            "A 5.4 m by 2.8 m covered porch is recorded.",
-            "The porch is step-free and connects to the accessible entrance.",
-            "The interior plan does not draw the porch or deck."
+            "The porch is step-free and continuous with the breezeway landing.",
+            "The porch is covered but not screened in this model."
           ],
           "limits": [
-            "The plan cannot show enclosure, outlook, wind, sun or privacy.",
-            "No resident has tested whether the porch feels like an outdoor room."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Is the porch a place to stay, or only a covered route to the door?",
+          "question": "Would the porch need screening to be usable in blackfly season?",
           "geometry": "authored"
         },
         {
           "pattern": 180,
           "status": "not-evaluated",
-          "summary": "The living room has a south sliding door and a north window, but no window seat, alcove or place to pause is modelled.",
+          "summary": "The living room has garden doors and an east window, but no window seat or alcove is modelled.",
           "selectors": [
             "#room-w-living"
           ],
           "observations": [
-            "A 2.4 m south sliding door and a north window are recorded.",
-            "No built-in seat, deep sill or alcove is modelled.",
-            "The plan does not show furniture."
+            "The garden doors are 2 m wide.",
+            "No built-in seat or deep sill is modelled."
           ],
           "limits": [
-            "The plan cannot establish a comfortable window place.",
-            "Sill height, glare, privacy and furniture clearance are unresolved."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Is there a place to sit by a window without blocking circulation or egress?",
+          "question": "Where would someone sit to watch the lake on a cold day?",
           "geometry": "authored"
         }
       ]
@@ -118,7 +109,7 @@
         {
           "pattern": 127,
           "status": "evidence-needed",
-          "summary": "The plan has living, kitchen, storage, bedroom and bathroom rooms, but no separate entrance hall or explicit privacy gradient.",
+          "summary": "Living and sleeping are in separate wings. The garden room between them is shared, and the bathroom is at the far end of the private wing.",
           "selectors": [
             "#room-e-living",
             "#room-e-kitchen",
@@ -126,92 +117,83 @@
             "#room-e-bath"
           ],
           "observations": [
-            "The accessible home keeps essential rooms on one level.",
-            "The entry appears to open into the shared living/kitchen area.",
-            "A bathroom and bedroom are distinct rooms."
+            "Living, kitchen and storage share one wing.",
+            "Bedroom and bathroom share the other wing.",
+            "All rooms are on one level."
           ],
           "limits": [
-            "The plan does not show a visitor threshold or acoustic separation.",
-            "No resident has tested the arrangement."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Can a visitor arrive without exposing the whole living room?",
+          "question": "Is the distance from the living room to the bathroom too long for someone with limited mobility?",
           "geometry": "authored"
         },
         {
           "pattern": 112,
           "status": "evidence-needed",
-          "summary": "The covered terrace and step-free route are recorded, but the interior plan shows a direct entry rather than a layered transition.",
+          "summary": "The glazed garden room is the main entrance: people step from the path into light and planting before either wing.",
           "selectors": [
             "#room-e-living"
           ],
           "observations": [
-            "A covered, step-free garden terrace is recorded.",
-            "No entrance hall is modelled.",
-            "The approach and door threshold are not shown in the room plan."
+            "The garden room is 3.2 by 3 m, with level landings on both sides.",
+            "No entrance hall is modelled in either wing, and thresholds and approach slopes are not detailed."
           ],
           "limits": [
-            "A step-free route does not by itself create an entrance transition.",
-            "Weather protection, lighting and wayfinding are not tested."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Does the direct entry still provide a clear, sheltered arrival?",
+          "question": "Can the garden room serve as a warm, uncluttered entrance and a planted room at once?",
           "geometry": "authored"
         },
         {
           "pattern": 159,
           "status": "not-evaluated",
-          "summary": "The home has an accessible single-level plan, but room-level daylight from two sides is not established.",
+          "summary": "Each wing has windows on three sides and the garden room is glazed. No daylight or glare study exists.",
           "selectors": [
             "#room-e-living",
             "#room-e-bed"
           ],
           "observations": [
-            "The plan is single-level with essential rooms together.",
-            "Openings are not drawn in the interior plan.",
-            "No daylight or view study exists."
+            "The living room has north and south windows.",
+            "The bedroom has a north window and south garden doors."
           ],
           "limits": [
-            "Accessibility is not a daylight result.",
-            "No measured daylight factor, glare or view analysis."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Do the main rooms receive light from more than one direction?",
+          "question": "Does the angle of the wings reduce morning or evening glare?",
           "geometry": "authored"
         },
         {
           "pattern": 163,
           "status": "conceptual",
-          "summary": "A covered, step-free garden terrace is recorded on the south side; it is not drawn in the interior plan.",
+          "summary": "Two covered terraces face one sheltered garden, so there are two outdoor rooms with different sun.",
           "selectors": [
             "#room-e-living"
           ],
           "observations": [
-            "The terrace is 4.6 m by 2.8 m and covered.",
-            "It is reached without a step.",
-            "The room plan does not show the terrace."
+            "Each terrace is 4.6 by 2.8 m, covered and step-free.",
+            "The wings are turned 22 degrees either side of the garden."
           ],
           "limits": [
-            "No test of enclosure, wind, sun or privacy.",
-            "The terrace may be a route rather than a room."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Can the terrace be used as an outdoor room, not only an accessible route?",
+          "question": "Can both terraces be used at once without losing privacy between them?",
           "geometry": "authored"
         },
         {
           "pattern": 180,
           "status": "not-evaluated",
-          "summary": "No window seat, alcove or sill detail is modelled for the accessible home.",
+          "summary": "The living room looks into the garden through a wide window, but no window seat or alcove is modelled.",
           "selectors": [
             "#room-e-living"
           ],
           "observations": [
-            "The living room is the main shared room.",
-            "No window furniture is modelled.",
-            "Openings are not drawn in the interior plan."
+            "The living view window is 1.4 m wide.",
+            "No sill height was chosen with a seated person in mind."
           ],
           "limits": [
-            "A window place must also preserve accessible circulation and egress.",
-            "No furniture, sill or glare test exists."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Can a window place be added without narrowing the accessible route?",
+          "question": "Is the view from a wheelchair or a low chair as good as the standing view?",
           "geometry": "authored"
         }
       ]
@@ -279,103 +261,97 @@
           "pattern": 127,
           "status": "evidence-needed",
           "geometry": "inferred",
-          "summary": "The stair separates the shared ground floor from the upper sleeping, bathroom and studio zones, but the room bands have no partitions or doors, so the gradient is a plan diagram rather than a demonstrated sequence.",
+          "summary": "Daily life fits on the ground floor. The upper floor adds a second bedroom, bathroom and a living room that can only be reached by stairs.",
           "selectors": [
             "#room-m1-m1-z1",
+            "#room-m1-m1-z2",
+            "#room-m1-m1-z3",
             "#room-m1-m1-z4",
-            "#room-m2-m2-z1"
+            "#room-m2-m2-z1",
+            "#room-m2-m2-z4"
           ],
           "observations": [
-            "The ground floor groups living, kitchen, bathroom and stair in one 12.19 m band.",
-            "The upper floor places sleeping, bathroom, studio and storage behind the stair.",
-            "No partitions or doors are modeled, so thresholds and acoustic separation cannot be read."
+            "The ground floor holds a bedroom, bathroom, kitchen with dining, and the entry with the stair.",
+            "The upper living room is at the far, glazed end.",
+            "The rooms are bands; partitions and doors are not modelled."
           ],
           "limits": [
-            "No resident has tested the sequence.",
-            "The stair is conceptual and its enclosure is not modeled."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Does the stair create a clear threshold between shared and private life, or only a level change?"
+          "question": "Would a resident who cannot climb stairs feel shut out of the best room?"
         },
         {
           "pattern": 112,
           "status": "trade-off-identified",
           "geometry": "inferred",
-          "summary": "The east entry door opens into the living band; the covered south porch is a separate outdoor room and does not shelter the entry.",
+          "summary": "The front door is tucked under the upper container, so arrival is sheltered by the building itself.",
           "selectors": [
-            "#room-m1-m1-z1",
             "#room-m1-m1-z4"
           ],
           "observations": [
-            "The entry door is on the east face at 1.2 m.",
-            "Covered porch p1 is on the south face, 4 x 2.6 m, under the upper offset.",
-            "No entrance hall or vestibule is modeled."
+            "The entry door is on the east end, under a 3.6 m overhang.",
+            "The porch below it is 3.4 m deep.",
+            "No enclosed vestibule is modelled."
           ],
           "limits": [
-            "The site path approach is south-west while the entrance is east.",
-            "Weather protection, lighting and wayfinding at the entry are not tested."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Does the east door provide a sheltered arrival, or is the covered porch only a garden room?"
+          "question": "Does the space under the overhang feel welcoming, or low and dark?"
         },
         {
           "pattern": 159,
           "status": "not-evaluated",
           "geometry": "inferred",
-          "summary": "Openings are recorded on the south, west and north faces, but the interior is a zone band and no daylight study exists.",
+          "summary": "The narrow plan lets most rooms have windows on two sides. The overhang shades the entry. No daylight study exists.",
           "selectors": [
             "#room-m1-m1-z1",
-            "#room-m2-m2-z1",
-            "#room-m2-m2-z3"
+            "#room-m1-m1-z3",
+            "#room-m2-m2-z4"
           ],
           "observations": [
-            "The ground living band has a south sliding door and a west window.",
-            "The upper sleeping band has a north window; the upper studio has a south window and an east door.",
-            "No partitions, furniture or shading are modeled."
+            "The ground-floor bedroom has south and west windows.",
+            "The upper living room has a 3 m south window and an end window."
           ],
           "limits": [
-            "Opening count is not a daylight result.",
-            "No daylight factor, glare or view analysis exists."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Which ground and upper rooms receive useful light from more than one direction?"
+          "question": "Does the stair window bring enough light under the overhang?"
         },
         {
           "pattern": 163,
           "status": "trade-off-identified",
           "geometry": "inferred",
-          "summary": "The covered ground porch is created by the upper offset; the recorded upper porch has no door on its south face, so it is not an accessible outdoor room.",
+          "summary": "Sliding one container past the other makes two outdoor rooms: a sheltered porch below and a roof terrace above.",
           "selectors": [
-            "#room-m1-m1-z1",
-            "#room-m2-m2-z3"
+            "#room-m1-m1-z4",
+            "#room-m2-m2-z1"
           ],
           "observations": [
-            "The ground porch p1 is 4 x 2.6 m and roofed by the upper module.",
-            "The upper porch p2 is 2.4 x 1.4 m, open and unroofed.",
-            "The upper east door is not on the p2 face."
+            "The terrace door is on the west end of the upper container.",
+            "A separate open deck lies outside the dining doors.",
+            "Terrace guards, waterproofing and loading are not engineered."
           ],
           "limits": [
-            "No guarding, support or access is modeled for p2.",
-            "Enclosure, wind, sun and privacy are not tested."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Is the ground porch a sheltered outdoor room, and can the upper porch ever be used without a door and guarding?"
+          "question": "Would the terrace be used, or is the porch at ground level enough?"
         },
         {
           "pattern": 180,
           "status": "not-evaluated",
           "geometry": "inferred",
-          "summary": "The living band has a west window and a south sliding door; the upper sleeping has a north window, but no window seat, alcove or sill detail is modeled.",
+          "summary": "The upper living room has glass on two sides at the overhanging end, but no window seat or alcove is modelled.",
           "selectors": [
-            "#room-m1-m1-z1",
-            "#room-m2-m2-z1"
+            "#room-m2-m2-z4"
           ],
           "observations": [
-            "The ground living band has a south sliding door and a west window.",
-            "The upper sleeping band has a north window.",
-            "No built-in seat, deep sill or furniture is modeled."
+            "The end window faces along the length of the building.",
+            "No built-in seat or furniture is modelled."
           ],
           "limits": [
-            "Furniture and sill heights are not modeled.",
-            "Glare, privacy and egress at the window are unresolved."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Is there a place to sit by a window without blocking the stair or the living route?"
+          "question": "Where does the sofa go if both walls are glass?"
         }
       ]
     },
@@ -386,106 +362,96 @@
           "pattern": 127,
           "status": "evidence-needed",
           "geometry": "inferred",
-          "summary": "The L separates sleeping and living in one module from kitchen and workspace in the other around a courtyard, but the entry opens into the sleeping band and no partitions or doors are modeled.",
+          "summary": "The entry falls between the living room and the private end. The kitchen, workspace and view room are in the other arm, past the glazed corner.",
           "selectors": [
             "#room-m1-m1-z1",
+            "#room-m1-m1-z2",
             "#room-m1-m1-z4",
-            "#room-m2-m2-z2",
-            "#room-m2-m2-z4"
+            "#room-m2-m2-z1",
+            "#room-m2-m2-z2"
           ],
           "observations": [
-            "The long module bands are sleeping, bathroom, dining and living.",
-            "The perpendicular module bands are kitchen, workspace, storage and circulation.",
-            "The east entry opens into the sleeping band at 1.2 m."
+            "One arm holds living, dining and entry, bathroom and bedroom.",
+            "The other arm holds kitchen, workspace, storage and a view room.",
+            "The rooms are bands; partitions and doors are not modelled."
           ],
           "limits": [
-            "No entrance hall or internal doors are modeled.",
-            "No resident has tested the separation."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Can a visitor arrive without passing through the sleeping zone?"
+          "question": "Is the kitchen too far from the dining table?"
         },
         {
           "pattern": 112,
           "status": "trade-off-identified",
           "geometry": "inferred",
-          "summary": "The east entry opens directly into the sleeping band; the covered porch is on the north courtyard side, not at the entry.",
+          "summary": "The entry is on the plain outer side. The courtyard only opens up once a visitor is inside.",
           "selectors": [
-            "#room-m1-m1-z1",
-            "#room-m1-m1-z4"
+            "#room-m1-m1-z2"
           ],
           "observations": [
-            "The entry door is on the east face at 1.2 m.",
-            "Covered porch p1 is 6.4 x 2.8 m on the north face of the long module.",
-            "No vestibule or entrance hall is modeled."
+            "The entry door is on the north side, away from the courtyard.",
+            "No enclosed vestibule is modelled."
           ],
           "limits": [
-            "The path approach is east and matches the entrance, but no threshold layering is modeled.",
-            "Weather protection and wayfinding at the entry are not tested."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Does the direct entry still provide a clear, sheltered arrival?"
+          "question": "Does the closed outer wall feel calm or unfriendly from the path?"
         },
         {
           "pattern": 159,
           "status": "not-evaluated",
           "geometry": "inferred",
-          "summary": "The L and the courtyard put openings on several faces, but the rooms are zone bands and no daylight study exists.",
+          "summary": "Both arms have windows to the courtyard and to the woods. No daylight study exists.",
           "selectors": [
             "#room-m1-m1-z1",
-            "#room-m1-m1-z3",
+            "#room-m1-m1-z4",
             "#room-m2-m2-z1",
             "#room-m2-m2-z2"
           ],
           "observations": [
-            "The sleeping band has a north window and a south window.",
-            "Dining has a north sliding door; living has a south window.",
-            "Kitchen and workspace each have north and south windows."
+            "The living room has courtyard doors to the south and a north window.",
+            "The kitchen and workspace have windows on both long sides."
           ],
           "limits": [
-            "No partitions or furniture are modeled.",
-            "No daylight factor, glare or courtyard reflectance study exists."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Do the main rooms receive light from more than one direction, and does the courtyard improve or block it?"
+          "question": "How much winter sun reaches the courtyard between the pines?"
         },
         {
           "pattern": 163,
           "status": "conceptual",
           "geometry": "inferred",
-          "summary": "The covered porch and deck form the north edge of the courtyard, with the L of the two modules enclosing two other sides.",
+          "summary": "The two arms enclose two sides of a courtyard that is open to the sky, with a covered edge along one of them.",
           "selectors": [
-            "#room-m1-m1-z3",
-            "#room-m1-m1-z4",
-            "#room-m2-m2-z4"
+            "#room-m1-m1-z1",
+            "#room-m2-m2-z2"
           ],
           "observations": [
-            "Porch p1 is 6.4 x 2.8 m on the north face of the long module.",
-            "Deck d1 projects 1.4 m into the courtyard.",
-            "Glazed link c1 connects the two modules."
+            "The covered porch is 6 by 2.4 m.",
+            "The workspace also has doors to the courtyard.",
+            "Snow drifting into the corner is not studied."
           ],
           "limits": [
-            "No wind, sun, privacy or acoustic test exists.",
-            "The green roof and its drainage are unresolved."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Is the courtyard a sheltered outdoor room, or a passage between the modules?"
+          "question": "Does the courtyard need a third edge, such as planting or a low wall, to feel enclosed?"
         },
         {
           "pattern": 180,
           "status": "not-evaluated",
           "geometry": "inferred",
-          "summary": "Dining has a north sliding door and living has a south window; workspace has a courtyard window, but no window seat or alcove is modeled.",
+          "summary": "Several rooms look into the courtyard, but no window seat or alcove is modelled.",
           "selectors": [
-            "#room-m1-m1-z3",
-            "#room-m2-m2-z2"
+            "#room-m2-m2-z4"
           ],
           "observations": [
-            "Dining has a 2.6 m north sliding door.",
-            "Living has a 0.8 m south window.",
-            "Workspace has a 1.6 m north courtyard window."
+            "The view room at the end has a 1.8 m courtyard window and an end window.",
+            "No built-in seat or deep sill is modelled."
           ],
           "limits": [
-            "No furniture, sill or glare test exists.",
-            "Courtyard privacy and outlook are not measured."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Is there a place to sit by the courtyard doors without blocking the link or the dining route?"
+          "question": "Which window would people actually sit beside?"
         }
       ]
     },
@@ -496,104 +462,96 @@
           "pattern": 127,
           "status": "evidence-needed",
           "geometry": "inferred",
-          "summary": "The dog-leg stair separates the ground living, kitchen and bathroom bands from the upper sleeping, bathroom, studio and storage bands, but no partitions or doors are modeled.",
+          "summary": "Daily life fits on the ground floor. The upper container holds a second bedroom, bathroom, landing and a meadow room, reached only by stairs.",
           "selectors": [
             "#room-m1-m1-z1",
+            "#room-m1-m1-z2",
+            "#room-m1-m1-z3",
             "#room-m1-m1-z4",
-            "#room-m2-m2-z1"
+            "#room-m2-m2-z1",
+            "#room-m2-m2-z4"
           ],
           "observations": [
-            "The ground floor is one 12.19 m band with living, kitchen, bathroom and stair.",
-            "The upper floor has sleeping, bathroom, studio and storage, reached by the east stair.",
-            "The stair is the only vertical link."
+            "The ground floor holds a bedroom, bathroom, kitchen with dining, entry with stair, and a gear store.",
+            "The rooms are bands; partitions and doors are not modelled."
           ],
           "limits": [
-            "No partitions, doors or stair enclosure are modeled.",
-            "No resident has tested the sequence."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Does the stair make a clear threshold between the shared ground floor and the private upper floor?"
+          "question": "Would guests use the upper floor and leave the ground floor to the host?"
         },
         {
           "pattern": 112,
           "status": "trade-off-identified",
           "geometry": "inferred",
-          "summary": "The east entry opens into the ground living band; the covered porch is on the south face beneath the cross, so the entry itself is not sheltered by it.",
+          "summary": "The path passes between the building and the rear store, so people arrive under the upper container.",
           "selectors": [
-            "#room-m1-m1-z1",
             "#room-m1-m1-z4"
           ],
           "observations": [
-            "The entry door is on the east face at 1.2 m.",
-            "Covered porch p1 is 4.2 x 2.8 m on the south face of the ground module.",
-            "No vestibule or entrance hall is modeled."
+            "The entry door is on the north side, beneath the crossing.",
+            "The store and support pier stands behind the entry.",
+            "No enclosed vestibule is modelled."
           ],
           "limits": [
-            "The site path approach is north while the entrance is east.",
-            "Weather protection and wayfinding at the entry are not tested."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Does the east entry provide a sheltered arrival, or does the design rely on the south porch as the only outdoor room?"
+          "question": "Is the passage under the crossing clear of dripping water and sliding snow?"
         },
         {
           "pattern": 159,
           "status": "not-evaluated",
           "geometry": "inferred",
-          "summary": "The cross volume and butterfly roof put openings on several faces, but the rooms are zone bands and no daylight study exists.",
+          "summary": "Each upper room has windows on two sides, but the crossing shades part of the ground floor. No daylight study exists.",
           "selectors": [
             "#room-m1-m1-z1",
-            "#room-m1-m1-z2",
-            "#room-m2-m2-z1",
-            "#room-m2-m2-z3"
+            "#room-m1-m1-z3",
+            "#room-m2-m2-z4"
           ],
           "observations": [
-            "The ground living band has a north window, south sliding doors and a west window.",
-            "The upper sleeping has a north window; the upper studio has a south window and an east door.",
-            "The cross volume shades the ground porch."
+            "The meadow room has a south end window and windows on both long sides.",
+            "The ground-floor bedroom has south and west windows."
           ],
           "limits": [
-            "Opening count is not a daylight result.",
-            "No daylight factor, glare or cross-volume shading study exists."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Do the ground rooms receive light from two sides under the cross, or does the upper volume darken them?"
+          "question": "Is the kitchen too dark under the crossing in winter?"
         },
         {
           "pattern": 163,
           "status": "trade-off-identified",
           "geometry": "inferred",
-          "summary": "The cross volume creates a deep shaded ground porch; the upper east door has no balcony, so the upper outdoor room is unresolved.",
+          "summary": "The overhanging container partly shelters the porch, and leaves a second covered space between the entry and the store.",
           "selectors": [
-            "#room-m1-m1-z1",
-            "#room-m2-m2-z3"
+            "#room-m1-m1-z3",
+            "#room-m1-m1-z4"
           ],
           "observations": [
-            "Porch p1 is 4.2 x 2.8 m beneath the upper module.",
-            "The upper east door has no modeled balcony, deck or guardrail.",
-            "The butterfly roof is an exterior form; no interior ceiling is modeled."
+            "The porch is 5.6 by 2.8 m.",
+            "The overhang reaches about 2.9 m past the lower wall.",
+            "There is no upper balcony, so no door opens onto nothing."
           ],
           "limits": [
-            "No guarding, support or egress is modeled at the upper door.",
-            "Wind, sun and privacy in the shaded porch are not tested."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Is the shaded ground porch usable in cool weather, and can the upper door ever open safely?"
+          "question": "Is the porch dry enough when wind drives rain from the meadow?"
         },
         {
           "pattern": 180,
           "status": "not-evaluated",
           "geometry": "inferred",
-          "summary": "The ground living band has a north window, south sliding doors and a west window; the upper studio has a south window, but no window seat is modeled.",
+          "summary": "The meadow room has a wide end window over the wetland, but no window seat or alcove is modelled.",
           "selectors": [
-            "#room-m1-m1-z1",
-            "#room-m2-m2-z3"
+            "#room-m2-m2-z4"
           ],
           "observations": [
-            "Living has a north window, south sliding doors and a west window.",
-            "The upper studio has a south window.",
-            "No built-in seat or furniture is modeled."
+            "The meadow window is 1.9 m wide.",
+            "No built-in seat is modelled."
           ],
           "limits": [
-            "No furniture, sill or glare test exists.",
-            "The cross volume shades part of the opening."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Is there a place to sit by a window without blocking the stair or the south doors?"
+          "question": "Can the end window hold a seat and still open safely at this height?"
         }
       ]
     },
@@ -604,7 +562,7 @@
           "pattern": 127,
           "status": "trade-off-identified",
           "geometry": "inferred",
-          "summary": "The alternating-tread stair is the only link between the compact ground living, kitchen and bathroom bands and the upper studio and sleeping bands; no partitions or doors are modeled.",
+          "summary": "Living, kitchen and bathroom are on the ground floor. The bedroom and studio are upstairs, so this home does not suit someone who needs step-free sleeping.",
           "selectors": [
             "#room-m1-m1-z1",
             "#room-m1-m1-z4",
@@ -612,97 +570,86 @@
             "#room-m2-m2-z2"
           ],
           "observations": [
-            "The ground floor is one 6.06 m band with living, kitchen, bathroom and stair.",
-            "The upper floor has studio and sleeping, reached by the east stair.",
-            "The stair is recorded as alternating-tread."
+            "The ground floor is one 6 m band with living, kitchen, bathroom and stair.",
+            "The upper floor holds a sleeping room and a studio.",
+            "The stair is an alternating-tread type, which many people cannot use."
           ],
           "limits": [
-            "The stair usability and code acceptability are unresolved.",
-            "No partitions, doors or stair enclosure are modeled."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Can the stair serve daily life safely, or does it make the upper floor a specialist space?"
+          "question": "Is the steep stair acceptable for daily use, even by a fit resident?"
         },
         {
           "pattern": 112,
           "status": "evidence-needed",
           "geometry": "inferred",
-          "summary": "The south entry is under the covered terrace but opens into the compact ground band at the bathroom/stair end; no entrance hall is modeled.",
+          "summary": "The front door is at the east end, sheltered by the studio above it.",
           "selectors": [
-            "#room-m1-m1-z1",
-            "#room-m1-m1-z3",
             "#room-m1-m1-z4"
           ],
           "observations": [
-            "The entry door is on the south face at 4.4 m.",
-            "Covered terrace p1 runs 0.4–4.8 m on the south face, so it covers the entry.",
-            "No entrance hall or vestibule is modeled; the entry falls in the bathroom band."
+            "The upper container overhangs the entry by 1.6 m.",
+            "No entrance hall is modelled; the door opens beside the stair."
           ],
           "limits": [
-            "The bathroom band is inferred; the actual entry sequence is not authored.",
-            "Weather protection and wayfinding are not tested."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Does the covered entry provide a transition, or does it open directly into the bathroom zone?"
+          "question": "Is there anywhere to take off boots without blocking the stair?"
         },
         {
           "pattern": 159,
           "status": "not-evaluated",
           "geometry": "inferred",
-          "summary": "The compact stack has a south studio glazing wall, a north studio window and a south living sliding door, but no daylight study exists.",
+          "summary": "The studio has a wide south window and an end window. The bedroom has one north window. No daylight study exists.",
           "selectors": [
             "#room-m1-m1-z1",
             "#room-m2-m2-z1",
             "#room-m2-m2-z2"
           ],
           "observations": [
-            "The upper studio has a 2.4 x 1.6 m south window and a north window.",
-            "The ground living has a 2 m south sliding door and a north kitchen window.",
-            "The upper sleeping band has no recorded opening."
+            "The studio window is 2.8 m wide.",
+            "The living room has south doors and a west window."
           ],
           "limits": [
-            "Opening count is not a daylight result.",
-            "No daylight factor, glare or shading study exists."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Does the upper studio receive light from two sides, and does the sleeping band have any useful daylight?"
+          "question": "Does the studio overheat in summer?"
         },
         {
           "pattern": 163,
           "status": "conceptual",
           "geometry": "inferred",
-          "summary": "The covered south terrace is shaded by the upper offset and roof overhang; the upper east door has no balcony, so the upper outdoor space is unresolved.",
+          "summary": "The home has an open south terrace on the ground and a small roof terrace beside the upper bedroom.",
           "selectors": [
             "#room-m1-m1-z1",
             "#room-m2-m2-z1"
           ],
           "observations": [
-            "Terrace p1 is 4.4 x 2.4 m on the south face of the ground module.",
-            "The upper east door has no modeled balcony, deck or guardrail.",
-            "The roof overhang is 0.9 m."
+            "The ground terrace is 5.4 by 2.4 m and has no roof.",
+            "The roof terrace is on the west end of the lower container.",
+            "Terrace guards, waterproofing and loading are not engineered."
           ],
           "limits": [
-            "No guarding, support or egress is modeled at the upper door.",
-            "Wind, sun and privacy on the terrace are not tested."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Is the terrace a usable outdoor room for two people, and can the upper door open safely?"
+          "question": "With the ground terrace uncovered, where does someone sit in the rain?"
         },
         {
           "pattern": 180,
           "status": "not-evaluated",
           "geometry": "inferred",
-          "summary": "The upper studio has a 2.4 m south window and a north window; the ground living has a south sliding door and a north kitchen window, but no window seat is modeled.",
+          "summary": "The studio has glass on two sides over the cove, but no window seat or alcove is modelled.",
           "selectors": [
-            "#room-m1-m1-z1",
-            "#room-m2-m2-z1"
+            "#room-m2-m2-z2"
           ],
           "observations": [
-            "The upper studio has south glazing and a north window.",
-            "The ground living has a south sliding door and a north kitchen window.",
-            "No built-in seat, sill or furniture is modeled."
+            "The end window is 1.7 m wide.",
+            "No built-in seat is modelled."
           ],
           "limits": [
-            "No furniture, sill or glare test exists.",
-            "The east door has no balcony."
+            "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Is there a place to sit by the studio glazing without blocking the stair or the east door?"
+          "question": "Is there room to sit at the end window in a 3.5 m studio?"
         }
       ]
     }

@@ -24,7 +24,7 @@
     if (!b || !details) return;
     details.textContent = '';
     details.appendChild(el('h3', {}, b.name + (b.short_name ? ' · ' + b.short_name : '')));
-    details.appendChild(el('p', {}, useLabel(b.use) + ' using the ' + (b.model === 'lodge' ? 'common lodge' : 'Cabin A') + ' concept. ' + approx(b.clear_floor_area_m2, 0) + ' m² clear floor area, ' + approx(b.footprint_m2, 0) + ' m² footprint.'));
+    details.appendChild(el('p', {}, useLabel(b.use) + '. ' + (b.arrangement_note ? b.arrangement_note + ' ' : '') + approx(b.clear_floor_area_m2, 0) + ' m² of floor inside, ' + approx(b.footprint_m2, 0) + ' m² of ground covered.'));
     var dl = el('dl', { class: 'detail-facts' });
     function row(k, v) { var d = el('div'); d.appendChild(el('dt', {}, k)); d.appendChild(el('dd', {}, v)); dl.appendChild(d); }
     if (b.orientation) row('Orientation', b.orientation.reason || '');
@@ -40,7 +40,7 @@
     p.appendChild(doc.createTextNode(' • '));
     p.appendChild(el('a', { href: '../index.html#inside' }, 'Look inside'));
     p.appendChild(doc.createTextNode(' • '));
-    p.appendChild(el('a', { href: b.model === 'lodge' ? '../lodge/' : '../cabin-a/' }, b.model === 'lodge' ? 'Lodge drawings' : 'Cabin drawings'));
+    p.appendChild(el('a', { href: b.model === 'lodge' ? '../lodge/' : '../design-lab/architecture/' + b.model + '/' }, b.model === 'lodge' ? 'Lodge drawings' : 'Plans and sections'));
     details.appendChild(p);
   }
   var ALIAS = { cedar: 'a', birch: 'b', pine: 'c', moss: 'd', fern: 'e', juniper: 'f', lodge: 'lodge' };

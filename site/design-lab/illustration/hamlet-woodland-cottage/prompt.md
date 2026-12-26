@@ -1,17 +1,20 @@
 Create a photorealistic architectural illustration of the Woodland Cottage residence.
 Use the accompanying architectural reference SVG as the authoritative source for building geometry. This is a conceptual architectural illustration, not a photograph of an existing building.
-The building has 1 occupied storey and 1 container module.
+The building has 1 occupied storey and 2 container modules.
 Module geometry:
-- m1: 1 storey, 12.19 m x 2.44 m, base elevation 0.6 m, rotation 0 degrees, timber cladding.
+- m1: 1 storey, 6.06 m x 2.44 m, base elevation 0.6 m, rotation 0 degrees, timber cladding.
+- m2: 1 storey, 6.06 m x 2.44 m, base elevation 0.6 m, rotation 0 degrees, timber cladding.
 Roof: gable at 24 degrees, 0.8 m overhang, installed PV array.
 Solar: exactly 8 installed 450 W panels (3.6 kWp, 16 m²) in total. This viewpoint shows 0 of them. Do not add, remove, merge or rearrange panels.
 - pv-a: 8 panels in 1 row(s) x 8 column(s), 24° tilt, 180° from north, roof flush on the roof surface; group string-a.
 Panel snow: pv-a sheds to south with snow guards. Do not draw snow discharging onto an entrance or accessible route.
 Openings:
-- m1: north window "Bedroom window" at 1.8 m, 1.4 x 1.3 m, sill 0.9 m; north window "Kitchen window" at 6.2 m, 1 x 1.2 m, sill 1.1 m; south window "Bathroom window" at 4.4 m, 0.8 x 1 m, sill 1.4 m; south sliding-door "Garden doors" at 8.4 m, 2.4 x 2.1 m, sill 0 m; south door "Step-free entrance" at 6.1 m, 0.95 x 2.1 m, sill 0 m; west window "Living window" at 1.2 m, 1 x 1.3 m, sill 0.9 m.
+- m1: east opening "Opening to breezeway" at 0.72 m, 1 x 2.1 m, sill 0 m; north window "Bedroom window" at 4.4 m, 1.2 x 1 m, sill 1.2 m; south window "Bathroom window" at 1.4 m, 0.8 x 1 m, sill 1.4 m; south window "Bedroom view window" at 4.5 m, 1.6 x 1.3 m, sill 0.9 m; west window "Bathroom end window" at 1.219 m, 0.6 x 0.8 m, sill 1.5 m.
+- m2: west opening "Opening to breezeway" at 1.219 m, 1.2 x 2.1 m, sill 0 m; north window "Kitchen window" at 2.48 m, 1.2 x 1.2 m, sill 1.1 m; south window "Kitchen view window" at 2.3 m, 1.2 x 1.2 m, sill 1 m; south sliding-door "Garden doors" at 4.6 m, 2 x 2.1 m, sill 0 m; south door "Porch door" at 0.85 m, 0.95 x 2.1 m, sill 0 m; east window "Living window" at 1.219 m, 1.4 x 1.4 m, sill 0.7 m.
 Outdoor spaces:
-- p1: 5.4 m x 2.8 m covered porch on the south face of m1, roofed.
+- p1: 5.4 m x 2.8 m covered porch on the south face of m2, roofed.
 - d1: deck beyond p1, projecting 1 m.
+- c1: glazed connection between m1 and m2.
 Site: Cabin A. Principal view: Heron Lake seen through cedar and pine, with the far shore low on the horizon. Path approach recorded as east.
 Camera: exterior three-quarter view, 1.6 m eye height, 35 mm lens, world bearing 280 degrees.
 Presentation: late summer, late afternoon, clear, no people.

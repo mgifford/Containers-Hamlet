@@ -3,14 +3,14 @@
 Use the accompanying interior floor plan as the authoritative room-layout reference. This is a conceptual interpretation of a modeled floor plan, not a spatially accurate perspective and not a construction drawing.
 
 Rooms:
-- Sleeping (sleeping, room-m1-m1-z1): 8.41 m², m1, inferred-from-zone.
-- Bathroom (bathroom, room-m1-m1-z2): 4.73 m², m1, inferred-from-zone.
-- Dining (dining, room-m1-m1-z3): 5.65 m², m1, inferred-from-zone.
-- Living (living, room-m1-m1-z4): 7.49 m², m1, inferred-from-zone.
+- Living (living, room-m1-m1-z1): 8.41 m², m1, inferred-from-zone.
+- Dining and entry (dining, room-m1-m1-z2): 4.73 m², m1, inferred-from-zone.
+- Bathroom (bathroom, room-m1-m1-z3): 5.19 m², m1, inferred-from-zone.
+- Bedroom (sleeping, room-m1-m1-z4): 7.95 m², m1, inferred-from-zone.
 - Kitchen (kitchen, room-m2-m2-z1): 7.49 m², m2, inferred-from-zone.
 - Workspace (work, room-m2-m2-z2): 8.87 m², m2, inferred-from-zone.
-- Storage (storage, room-m2-m2-z3): 4.27 m², m2, inferred-from-zone.
-- Circulation (circulation, room-m2-m2-z4): 5.65 m², m2, inferred-from-zone.
+- Storage (storage, room-m2-m2-z3): 2.9 m², m2, inferred-from-zone.
+- View room (living, room-m2-m2-z4): 7.03 m², m2, inferred-from-zone.
 
 The room bands are provisional: no partitions, doors or fixtures are modeled. Do not invent walls, doorways, furniture or room-specific uses. The zone labels describe areas, not rooms.
 Fixtures: none recorded. Show only these modeled fixtures. Do not add loose furniture, rugs, lamps, art or dishes.

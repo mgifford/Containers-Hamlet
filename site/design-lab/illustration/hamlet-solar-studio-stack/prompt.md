@@ -3,7 +3,7 @@ Use the accompanying architectural reference SVG as the authoritative source for
 The building has 2 occupied storeys and 2 container modules.
 Module geometry:
 - m1: 1 storey, 6.06 m x 2.44 m, base elevation 0.6 m, rotation 0 degrees, timber cladding.
-- m2: 2 storey, 6.06 m x 2.44 m, base elevation 3.9 m, rotation 0 degrees, metal cladding. m2 is offset 0.8 m east relative to m1.
+- m2: 2 storey, 6.06 m x 2.44 m, base elevation 3.9 m, rotation 0 degrees, metal cladding. m2 is offset 1.6 m east relative to m1.
 Roof: solar-ready at 12 degrees, 0.9 m overhang, installed PV array.
 Solar: exactly 10 installed 450 W panels (4.5 kWp, 20 m²) in total. This viewpoint shows 0 of them. Do not add, remove, merge or rearrange panels.
 - pv-a: 6 panels in 2 row(s) x 3 column(s), 40° tilt, 180° from north, roof tilted on the roof surface; group string-a.
@@ -11,10 +11,12 @@ Solar: exactly 10 installed 450 W panels (4.5 kWp, 20 m²) in total. This viewpo
 - Solar canopy canopy-winter: 6 × 1.8 m at 2.2 m, panels at 65°.
 Panel snow: pv-a sheds to south with snow guards; pv-b sheds to south without snow guards. Do not draw snow discharging onto an entrance or accessible route.
 Openings:
-- m1: south sliding-door "Living doors" at 2 m, 2 x 2.1 m, sill 0 m; south door "Entry door" at 4.4 m, 0.95 x 2.1 m, sill 0 m; north window "Kitchen window" at 1.8 m, 1.2 x 1.2 m, sill 1.1 m; west window "Bathroom window" at 1.2 m, 0.8 x 1 m, sill 1.4 m.
-- m2: south window "Studio glazing" at 3 m, 2.4 x 1.6 m, sill 0.6 m; north window "Studio window" at 2 m, 1.2 x 1.2 m, sill 0.9 m; east door "Balcony door" at 1.2 m, 0.9 x 2.1 m, sill 0 m.
+- m1: south sliding-door "Living doors" at 1.7 m, 2.2 x 2.1 m, sill 0 m; south window "Kitchen window" at 3.7 m, 0.8 x 1.2 m, sill 1 m; north window "Kitchen north window" at 3.4 m, 1 x 1 m, sill 1.2 m; west window "West window" at 1.219 m, 1.2 x 1.4 m, sill 0.7 m; east door "Entry door" at 1.219 m, 0.95 x 2.1 m, sill 0 m.
+- m2: south window "Studio glazing" at 4.2 m, 2.8 x 1.8 m, sill 0.5 m; east window "Studio end window" at 1.219 m, 1.7 x 1.8 m, sill 0.5 m; north window "Bedroom window" at 1.4 m, 1 x 1 m, sill 1.1 m; west door "Terrace door" at 1.219 m, 0.9 x 2.1 m, sill 0 m.
 Outdoor spaces:
-- p1: 4.4 m x 2.4 m covered porch on the south face of m1, roofed.
+- p1: 5.4 m x 2.4 m covered porch on the south face of m1, open.
+- p2: 2.438 m x 1.6 m covered porch on the east face of m1, open.
+- m1-terrace: Guarded roof terrace on the part of m1 that the upper module leaves uncovered. Stair access only; guards, waterproofing and loading are not engineered.
 Site: Cabin F. Principal view: The southern cove of Heron Lake through juniper and cedar, with the opposite shore close enough to read the rock. Path approach recorded as north-east.
 Camera: exterior three-quarter view, 1.6 m eye height, 35 mm lens, world bearing 295 degrees.
 Presentation: late summer, late afternoon, clear, no people.
@@ -26,9 +28,7 @@ Fire and water services:
 Restrictions: do not add or remove storeys, modules, windows, doors, stairs, balconies, porches, decks, rooms, roof features or structural supports. Do not change module positions, rotations or offsets. Do not add landscape elements that contradict the assigned site.
 Unresolved matters to carry into the illustration notes:
 - Interior partitions, fixtures and camera geometry are conceptual or provisional. Do not claim a spatially accurate perspective or verified clearance.
-- The upper east door is not accompanied by a modeled balcony, porch or deck on the same face. Do not draw an accessible balcony; guarding, support and egress are unresolved.
 - The alternating-tread stair is recorded but its usability and code acceptability are unresolved. Do not present it as an acceptable permanent-residence solution.
-- The site path approach is north-east while the design entrance is south. The generated prompt does not call any side the main approach without qualification.
 - Rainwater collection is a conceptual intent only. Tank size, location, yield, freeze protection, overflow, filtration and treatment are not designed.
 - The fire reserve is separate in intent but no volume, connection or fire-service verification is recorded. Do not show a confirmed hydrant or cistern.
 - The rainwater system is not recorded as potable. Do not imply drinking-water safety; treatment and testing are unresolved.

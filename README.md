@@ -73,7 +73,8 @@ The site includes:
 - six individually oriented homes and a common lodge, with principal view arrows and generated view diagrams
 - an interactive hamlet map with layers for terrain, buffers, woodland, rocks, clearings, potential building areas, paths, views and construction
 - structured, keyboard-accessible home briefs
-- Cabin A and common lodge drawings, a cutaway and interior explorer
+- Six cabins, each a different arrangement of two containers, with outside pictures and a cutaway of every floor ([home variation](docs/home-variation.md))
+- Common lodge and one-container study drawings, and a cutaway explorer for the lodge
 - material passports, provenance and a review register
 - downloadable site, terrain, home, drawing and 3D assets
 - a long-form community, construction and adaptability narrative
@@ -137,7 +138,8 @@ Generated from the JSON (do not edit by hand; edit the data and rebuild):
 Source:
 
 - `data/*.json`: human-readable concept data, with provenance, material passport and required reviews.
-- `site/js/model.js`, `site/js/render.js`: shared geometry and SVG renderer for Cabin A and the lodge.
+- `site/js/model.js`, `site/js/render.js`: shared geometry and SVG renderer for the one-container study and the lodge.
+- `tools/lib/home-site.mjs`, `tools/lib/home-portrait.mjs`: map footprints and pictures of the six cabins, made from `data/design-lab.json`.
 - `site/js/design-schema.js`, `site/js/design-model.js`: Design Lab schema, migration, geometry, assessment and SVG views.
 - `site/design-lab/editor/editor.js`: the editor application.
 - `tools/`: generator, concept views, static tests and browser tests.

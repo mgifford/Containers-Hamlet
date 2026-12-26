@@ -355,7 +355,7 @@ try {
     warnings: document.querySelectorAll('.warning-group').length
   }));
   ok(initial.presets === 9, 'editor lists the nine editable concepts');
-  ok(initial.modules === 1 && initial.openings > 0 && initial.zones > 0, 'editor loads modules, openings and room zones');
+  ok(initial.modules === 2 && initial.openings > 0 && initial.zones > 0, 'editor loads modules, openings and room zones');
   ok(initial.plan && initial.exterior && initial.cutaway, 'editor renders plan, exterior and cutaway from the start');
   ok(/No invalid data or geometry/.test(initial.status) && initial.warnings > 0, 'editor starts with valid geometry and professional-review prompts');
   const editorHrefs = await page.evaluate(() => [...new Set([...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href')).filter((h) => !/^(https?:|#|mailto:)/.test(h)))]);
@@ -392,12 +392,12 @@ try {
   await page.waitForTimeout(400);
   await page.click('#stack-above');
   await page.waitForTimeout(400);
-  ok(await page.evaluate(() => document.querySelectorAll('[data-module-card]').length === 2 && document.querySelector('#plan-level').value === '1'), 'Stack above adds an upper module and switches to the upper plan');
+  ok(await page.evaluate(() => document.querySelectorAll('[data-module-card]').length === 3 && document.querySelector('#plan-level').value === '1'), 'Stack above adds an upper module and switches to the upper plan');
   ok(/upper module added/i.test(await page.textContent('#status')) && /design intent only/i.test(await page.textContent('#status')), 'stacking announces that support is design intent only');
   await page.focus('#undo');
   await page.keyboard.press('Enter');
   await page.waitForTimeout(300);
-  ok(await page.evaluate(() => document.querySelectorAll('[data-module-card]').length === 1), 'Undo removes the stacked module');
+  ok(await page.evaluate(() => document.querySelectorAll('[data-module-card]').length === 2), 'Undo removes the stacked module');
   await page.focus('#plan .plan-module-hit');
   await page.keyboard.press('PageUp');
   await page.waitForTimeout(300);

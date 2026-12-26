@@ -12,6 +12,7 @@ import { analyseSite, terrainGrid, terrainHash, angularDiff } from './lib/site.m
 import { parseOBJ } from './lib/obj.mjs';
 import { SCALE } from './lib/drawings.mjs';
 import { pointInPolygon } from './lib/geo.mjs';
+import { homeSiteModel } from './lib/home-site.mjs';
 
 const require = createRequire(import.meta.url);
 const EcoModel = require('../site/js/model.js');
@@ -68,7 +69,22 @@ const exHomes = (explorerHtml.match(/name="ex-building"/g) || []).length;
 ok(exHomes === 7 && ['a','b','c','d','e','f','lodge'].every((id) => explorerHtml.indexOf(`name="ex-building" value="${id}"`) >= 0), 'Look inside offers all seven buildings');
 ok(!/name="ex-roof" value="biosolar"/.test(explorerHtml), 'the biosolar roof option is removed from the explorer');
 ok(!JSON.parse(read('data/design-lab.json')).concepts.some((c) => c.modules.some((m) => m.roof && m.roof.type === 'biosolar')), 'no Design Lab concept uses a biosolar roof');
-ok(/name="ex-building" value="b"/.test(explorerHtml) && /cabin-pair/.test(read('site/js/data.js')) && /e"?:\s*"cabin-pair"|e: 'cabin-pair'/.test(read('site/js/data.js')), 'Cabin B, D and Fern are wired to the two-container explorer model');
+const labHomes = JSON.parse(read('data/design-lab.json')).concepts;
+for (const b of site.buildings.filter((x) => x.id !== 'lodge')) {
+  const home = labHomes.find((c) => c.id === b.design_lab_home);
+  const drawn = homeSiteModel(home);
+  const onMap = analysis.buildings.find((x) => x.id === b.id);
+  ok(b.model === home.id, `Cabin ${b.id.toUpperCase()} has one source: ${home.id}`);
+  ok(near(onMap.footprint_m2, drawn.meta.footprint_m2, 0.6), `Cabin ${b.id.toUpperCase()}: the map footprint matches the Design Lab model`);
+  const upper = home.modules.some((m) => m.storey > 0);
+  const drawings = ['front', 'back', 'inside-0'].concat(upper ? ['inside-1'] : []);
+  ok(drawings.every((d) => exists(`site/assets/homes/${b.id}/${d}.svg`)) && exists(`site/assets/homes/${b.id}/inside-1.svg`) === upper, `Cabin ${b.id.toUpperCase()}: a drawing for each side and each floor`);
+  const inside = drawings.filter((d) => /inside/.test(d)).map((d) => read(`site/assets/homes/${b.id}/${d}.svg`)).join('');
+  ok(home.interior.rooms.filter((r) => r.type !== 'connection').every((r) => inside.indexOf(`id="${r.id.replace(/^room-m\d-/, '')}"`) >= 0), `Cabin ${b.id.toUpperCase()}: every room can be highlighted in Look inside`);
+  ok(home.modules.every((m) => m.zones.every((z) => home.interior.rooms.some((r) => r.name === z.name))), `Cabin ${b.id.toUpperCase()}: the interior plan has the same rooms as the model`);
+}
+const arrangements = labHomes.filter((c) => c.role === 'hamlet-selected').map((c) => JSON.stringify(c.modules.map((m) => [m.type, m.position_m, m.rotation_deg, m.storey])));
+ok(new Set(arrangements).size === 6 && labHomes.filter((c) => c.role === 'hamlet-selected').every((c) => c.modules.length === 2), 'the six cabins use six different arrangements of two containers');
 
 section('Terrain and landscape');
 ok(near(analysis.area_acres, 15.0, 0.06), `the fictional parcel is ${analysis.area_acres} acres (target 15.0)`);
@@ -90,6 +106,11 @@ ok(analysis.potential_areas.count > 0 && analysis.potential_areas.points.every((
 
 const homeHtml = read('site/index.html');
 const hamletHtml = read('site/hamlet/index.html');
+const mapPlan = read('site/assets/site-plan.svg');
+for (const b of site.buildings) {
+  const shape = (svg) => ((svg.match(new RegExp(`data-building="${b.id}"[^>]*>[\\s\\S]*?</g>`)) || [''])[0].match(/part-building" d="[^"]+"/g) || []).join();
+  ok(shape(mapPlan).length > 0 && shape(hamletHtml) === shape(mapPlan), `the map page draws the current shape of building ${b.id}`);
+}
 ok(/<h1 id="explore-title">A 15-acre woodland/.test(hamletHtml) && /15 acres \(6\.07 ha\)/.test(hamletHtml) && !/13\.5|5\.46/.test(hamletHtml.replace(/<svg[\s\S]*?<\/svg>/g, '')), 'the hamlet map page uses the 15-acre woodland area');
 ok(/class="map-layout"[\s\S]*?<aside class="map-side" id="map-key" tabindex="-1" aria-labelledby="map-key-title">[\s\S]*?<\/aside>[\s\S]*?<\/div>/.test(hamletHtml), 'the map key is a sibling of the map inside the map layout');
 ok(/<details|<div id="building-details" class="details" role="region" aria-label="Selected building details" tabindex="0">/.test(hamletHtml), 'the selected-building details are a labelled, keyboard-scrollable region');
@@ -113,21 +134,26 @@ for (const [id, slug] of Object.entries(HOME_PAGES)) {
 }
 const cabinPage = read('site/cabin-a/index.html');
 const lodgePage = read('site/lodge/index.html');
-ok(/<h1>Cabin A · The Retreat<\/h1>/.test(cabinPage) && /id="plan"/.test(cabinPage) && /id="rooms"/.test(cabinPage) && /models\/cabin-a\/floor-plan\.svg/.test(cabinPage), 'Cabin A has a dedicated drawings-and-rooms page');
+ok(/<h1>One-container study · The Retreat<\/h1>/.test(cabinPage) && /id="plan"/.test(cabinPage) && /id="rooms"/.test(cabinPage) && /models\/cabin-a\/floor-plan\.svg/.test(cabinPage), 'the one-container study has a drawings-and-rooms page');
 ok(/<h1>The common lodge<\/h1>/.test(lodgePage) && /id="plan"/.test(lodgePage) && /id="rooms"/.test(lodgePage) && /models\/lodge\/floor-plan\.svg/.test(lodgePage), 'the lodge has a dedicated drawings-and-rooms page');
 ok(/href="hamlet\/"/.test(homeHtml) && !/id="site-map"/.test(homeHtml), 'the landing page links the map page and no longer inlines the map');
 ok(/class="map-promo"/.test(homeHtml) && /href="hamlet\/"/.test(homeHtml), 'the landing page has a visible map preview link');
 ok(/id="map-expand"/.test(hamletHtml) && /href="\.\.\/assets\/site-plan\.svg"/.test(hamletHtml), 'the map page has full-screen and full-size map controls');
 const juniper = read('site/homes/Juniper-1-compact/index.html');
-ok(/20-ft compact concept/.test(juniper) && /configurations\/f\.svg/.test(juniper) && /~13 m² clear/.test(juniper), 'Juniper is a compact 20-foot home, not another 40-foot clone');
-ok(/offset pair/.test(read('site/assets/configurations/b.svg')) && /20-ft module/.test(read('site/assets/configurations/f.svg')), 'home configuration thumbnails show offset pairs and the short module');
+ok(/tower/i.test(juniper) && /homes\/f\/front\.svg/.test(juniper) && /stair/i.test(juniper), 'Juniper is a small 20-foot stack and its page says it needs stairs');
+for (const b of site.buildings.filter((x) => x.id !== 'lodge')) {
+  const page = read(`site/homes/${HOME_PAGES[b.id]}/index.html`);
+  ok(/id="arrangement"/.test(page) && page.indexOf(b.trade_off.split(/[&'’]/)[0]) >= 0, `Cabin ${b.id.toUpperCase()}: the page states the arrangement and its trade-off`);
+  const alts = [...page.matchAll(/<img[^>]*assets\/homes\/[^>]*>/g)].map((m) => (m[0].match(/alt="([^"]*)"/) || [])[1]);
+  ok(alts.length >= 3 && alts.every((a) => a && a.length > 30) && new Set(alts).size === alts.length, `Cabin ${b.id.toUpperCase()}: each picture has its own text description`);
+}
 const accessible = read('site/homes/Cedar-Accessible/index.html');
 ok(/Not certified accessible/.test(accessible) && /Option A · one 40-ft module/.test(accessible) && /Option B · two 40-ft modules/.test(accessible) && /single bed/i.test(accessible) && /double bed/i.test(accessible), 'Cedar Accessible is an honest two-option layout study');
 ok(/src="accessibility-plan\.svg"/.test(accessible) && /role="img"/.test(read('site/homes/Cedar-Accessible/accessibility-plan.svg')), 'accessible plan is present and labelled');
 ok(/Cedar-Accessible/.test(read('site/homes/Cedar-1-simple/index.html')) && /Cedar-Accessible/.test(read('site/living/index.html')), 'Cedar and the living guide link to the accessible study');
 const homesIndexHtml = read('site/homes/index.html');
-ok((homesIndexHtml.match(/class="home-index-card"/g) || []).length === 7 && Object.values(HOME_PAGES).every((slug) => homesIndexHtml.indexOf(`href="${slug}/"`) >= 0), 'homes index links all seven descriptive home pages');
-ok((homeHtml.match(/class="home-index-card"/g) || []).length === 7 && /homes\/Pine-1-simple\//.test(homeHtml), 'the main page links the seven descriptive home pages');
+ok((homesIndexHtml.match(/class="home-index-card[" ]/g) || []).length === 7 && Object.values(HOME_PAGES).every((slug) => homesIndexHtml.indexOf(`/${slug}/"`) >= 0), 'homes index links all seven descriptive home pages');
+ok((homeHtml.match(/class="home-index-card[" ]/g) || []).length === 7 && /homes\/Pine-1-simple\//.test(homeHtml), 'the main page links the seven descriptive home pages');
 
 section('Resident-facing Phase 1.5 pages');
 const communityData = JSON.parse(read('data/community.json'));
@@ -280,7 +306,7 @@ const svgOk = (label, svg, requireImg = true) => {
 svgFiles.forEach((p) => svgOk(p, read(p), !p.endsWith('favicon.svg')));
 const html = read('site/index.html');
 [...html.matchAll(/<svg\b[\s\S]*?<\/svg>/g)].forEach((m, i) => svgOk(`index.html inline SVG ${i + 1}`, m[0]));
-ok([...files.keys()].filter((p) => p.endsWith('.svg')).every((p) => /<text\b/.test(files.get(p))), 'drawings keep real SVG text labels (not outlined paths)');
+ok([...files.keys()].filter((p) => p.endsWith('.svg') && !/assets\/homes\/[a-f]\/(front|back)\.svg$/.test(p)).every((p) => /<text\b/.test(files.get(p))), 'labelled drawings keep real SVG text (the outside pictures of the cabins carry no words)');
 
 /* ------------------------------------------------------------------ */
 section('HTML structure and links');

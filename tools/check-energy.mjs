@@ -64,7 +64,7 @@ section('Panel geometry, movement and validation');
 const cottage = byId('hamlet-woodland-cottage');
 const cottageGeo = Energy.panelGeometry(cottage);
 const moved = clone(cottage);
-moved.modules[0].position_m = [2, 0];
+moved.modules.forEach((m) => { m.position_m = [m.position_m[0] + 2, m.position_m[1]]; });
 const movedGeo = Energy.panelGeometry(moved);
 ok(movedGeo.total_panels === cottageGeo.total_panels, 'moving a module does not change the installed panel count');
 ok(near(movedGeo.panels[0].centre[0] - cottageGeo.panels[0].centre[0], 2, 0.01), 'moving a module moves its panels with the canonical geometry');

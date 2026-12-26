@@ -3,14 +3,15 @@
 Use the accompanying interior floor plan as the authoritative room-layout reference. This is a conceptual interpretation of a modeled floor plan, not a spatially accurate perspective and not a construction drawing.
 
 Rooms:
-- Living (living, room-m1-m1-z1): 11.17 m², m1, inferred-from-zone.
-- Kitchen (kitchen, room-m1-m1-z2): 6.11 m², m1, inferred-from-zone.
-- Bathroom (bathroom, room-m1-m1-z3): 3.81 m², m1, inferred-from-zone.
-- Stair (circulation, room-m1-m1-z4): 5.19 m², m1, inferred-from-zone.
-- Sleeping (sleeping, room-m2-m2-z1): 9.79 m², m2, inferred-from-zone.
-- Bathroom (bathroom, room-m2-m2-z2): 4.27 m², m2, inferred-from-zone.
-- Studio (work, room-m2-m2-z3): 8.87 m², m2, inferred-from-zone.
-- Storage (storage, room-m2-m2-z4): 3.36 m², m2, inferred-from-zone.
+- Bedroom (sleeping, room-m1-m1-z1): 6.57 m², m1, inferred-from-zone.
+- Bathroom (bathroom, room-m1-m1-z2): 5.19 m², m1, inferred-from-zone.
+- Kitchen and dining (kitchen, room-m1-m1-z3): 7.03 m², m1, inferred-from-zone.
+- Entry and stair (circulation, room-m1-m1-z4): 5.19 m², m1, inferred-from-zone.
+- Gear store (storage, room-m1-m1-z5): 1.98 m², m1, inferred-from-zone.
+- Second bedroom (sleeping, room-m2-m2-z1): 8.41 m², m2, inferred-from-zone.
+- Upper bathroom (bathroom, room-m2-m2-z2): 4.73 m², m2, inferred-from-zone.
+- Landing and studio (work, room-m2-m2-z3): 6.11 m², m2, inferred-from-zone.
+- Meadow room (living, room-m2-m2-z4): 7.03 m², m2, inferred-from-zone.
 
 The room bands are provisional: no partitions, doors or fixtures are modeled. Do not invent walls, doorways, furniture or room-specific uses. The zone labels describe areas, not rooms.
 Fixtures: none recorded. Show only these modeled fixtures. Do not add loose furniture, rugs, lamps, art or dishes.
@@ -27,6 +28,7 @@ Unresolved interior matters:
 - inferred-room: Room room-m1-m1-z2 is inferred from a zone band, not an authored layout.
 - inferred-room: Room room-m1-m1-z3 is inferred from a zone band, not an authored layout.
 - inferred-room: Room room-m1-m1-z4 is inferred from a zone band, not an authored layout.
+- inferred-room: Room room-m1-m1-z5 is inferred from a zone band, not an authored layout.
 - inferred-room: Room room-m2-m2-z1 is inferred from a zone band, not an authored layout.
 - inferred-room: Room room-m2-m2-z2 is inferred from a zone band, not an authored layout.
 - inferred-room: Room room-m2-m2-z3 is inferred from a zone band, not an authored layout.
@@ -36,6 +38,7 @@ Unresolved interior matters:
 - room-accessibility: Room room-m1-m1-z2 accessibility is not professionally verified.
 - room-accessibility: Room room-m1-m1-z3 accessibility is not professionally verified.
 - room-accessibility: Room room-m1-m1-z4 accessibility is not professionally verified.
+- room-accessibility: Room room-m1-m1-z5 accessibility is not professionally verified.
 - room-accessibility: Room room-m2-m2-z1 accessibility is not professionally verified.
 - room-accessibility: Room room-m2-m2-z2 accessibility is not professionally verified.
 - room-accessibility: Room room-m2-m2-z3 accessibility is not professionally verified.

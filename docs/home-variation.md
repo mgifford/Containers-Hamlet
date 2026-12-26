@@ -1,31 +1,37 @@
 # Home variation
 
-The homes were too similar when every page used the same 40-foot single-container massing. This pass adds real variation without pretending the structural work is complete.
+Each of the six cabins uses the same kit, two containers, in a different arrangement. The arrangement is the idea of the home. Before December 2026 most cabins shared one of two rectangular footprints on the map, and the site pages, the map and the Design Lab each drew a different version of the same home.
 
-## What changed
+## The six arrangements
 
-- **Juniper** is now an actual **20-foot compact model** (`data/cabin-20.json`): ~12.8 m² clear, one sleeping room, bathroom and living/kitchen, with a compact screened porch. Its URL is `/homes/Juniper-1-compact/`; the old `/homes/Juniper-1-simple/` URL redirects.
-- **Birch, Moss and Fern** use the two-container pair configuration with **different offset directions** on the site plan and view diagram. The site footprint is now shown as two offset rectangles (~66 m² footprint, ~50 m² clear) rather than one 40-foot box.
-- Each home page has a **configuration thumbnail** so the module arrangement is legible separately from the 50 m context diagram.
-- The home model labels now reflect the actual configuration: 40-foot single, 20-foot compact, two-container pair or lodge.
+| Cabin | Containers | Arrangement | What it gives | What it costs |
+|---|---|---|---|---|
+| A Cedar | two 20-ft | end to end with a glazed breezeway, one long gable roof | a view through the house, quiet bedroom side | more outside wall than one 40-ft container |
+| B Birch | two 40-ft | stacked, the upper one slid 3.6 m | sheltered entry below, roof terrace above | steel under the overhang, stairs |
+| C Pine | two 40-ft | L-shape around a courtyard | private outdoor room, all on one level | most outside wall, snow in the corner |
+| D Moss | two 40-ft | upper one crosses at 90 degrees | meadow view, covered porch and entry | the most structural steel, stairs |
+| E Fern | two 20-ft | wings turned 22 degrees either side of a garden room | two terraces facing one garden, step-free by design | an awkward joint to seal and roof |
+| F Juniper | two 20-ft | small tower, the upper one slid 1.6 m | smallest footprint, studio above the cove | steep stair, no bedroom on the ground floor |
 
-## What is still not modelled
+None of this is engineered. The stacks need a structural engineer for the load path, the overhangs, the foundations and wind and earthquake loads. More complex shapes have more outside wall for the same floor area, so they lose more heat and use more material. The main page says this too.
 
-- **Vertical stacking.** The two-storey study remains a structural/egress study. A stacked home is not in Look inside because the model has no vertical level, floor cassette, stair/guard or fire-separation geometry.
-- **Different 40-foot plan layouts.** Cedar, Pine and Juniper still share the base Cabin A plan or its compact variant; they are not yet individually designed.
-- **Short-pair / L-shaped variants.** Those are patterns, not built models.
+## One source per cabin
 
-## Budget
+`data/design-lab.json` holds the only model of each cabin. `data/site.json` names it in `design_lab_home` and `model`, and adds position, rotation and the short arrangement text.
 
-Adding the 20-foot model, its generated drawings and the configuration thumbnails raises the whole-site total to **5220 KB**. The deliberate budget is now **6 MB**. The initial view is **259 KB / 64 KB**.
+- `tools/lib/home-site.mjs` turns the Design Lab model into the parts drawn on the map and in the view diagrams, with its footprint and floor area.
+- `tools/lib/home-portrait.mjs` draws the two outside pictures and one cutaway per floor for each cabin. They are static SVG files made at build time, with no photographs, WebGL or extra script.
+- Look inside shows those cutaways for the cabins. The lodge keeps the live cutaway explorer.
+- `tools/check.mjs` fails if the map footprint, the drawings or the interior rooms stop matching the model.
 
-## Validation
+## What stays separate
 
-- 466 main static
-- 2,237 Design Lab static
-- 107 main browser
-- 194 Design Lab browser
-- 205 generated files
-- CI passes
+- `data/cabin-a.json` and `data/cabin-20.json` are now labelled as the one-container study and the short-container study. They keep their drawings and downloads. No cabin on the map uses them.
+- `data/cabin-pair.json` is the earlier two-container explorer model. The site no longer uses it, but the static check still builds it.
 
-**Do not merge automatically.**
+## Still open
+
+- Offset Stack, Courtyard Residence, Cross-Stacked Retreat and Solar Studio Stack have room bands, not designed interiors.
+- Guards, waterproofing and loading of the two roof terraces are not designed.
+- The interior image descriptions for Woodland Cottage and Accessible Garden Home are blocked until they are rewritten for the new rooms.
+- Nobody has measured how much the arrangements differ in energy use.

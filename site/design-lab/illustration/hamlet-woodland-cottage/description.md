@@ -1,41 +1,49 @@
 # Woodland Cottage — illustration reference
 
-Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 84a24c39
+Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 3ff67c6c
 
 This description is generated from the canonical design model. The reference SVG is the authoritative geometric reference. The illustration prompt is an interpretation.
 
 ## Architectural facts
 - 1 occupied storey
-- 1 container module (40ft)
+- 2 container modules (20ft, 20ft)
 - gable roof at 24 degrees
-- 29.7 m2 gross floor area
-- 29.7 m2 ground coverage
+- 37 m2 gross floor area
+- 37 m2 ground coverage
 - 4.39 m to the roof
 
 ## Modules
-- **m1** — storey 1, 12.192 × 2.438 m, base 0.6 m, rotation 0°, timber cladding.
+- **m1** — storey 1, 6.058 × 2.438 m, base 0.6 m, rotation 0°, timber cladding.
+- **m2** — storey 1, 6.058 × 2.438 m, base 0.6 m, rotation 0°, timber cladding.
 
 ## Solar array
 - Installed: 8 × 450 W = 3.6 kWp; 16 m² of module surface; 0 visible from this viewpoint.
 - pv-a: 8 panels, 1 × 8, 24° tilt, 180° from north, roof-flush, roof surface, group string-a. Snow sheds south behind guards.
 
 ## Openings
-- m1 / Bedroom window — north window, 1.4 × 1.3 m, sill 0.9 m.
-- m1 / Kitchen window — north window, 1 × 1.2 m, sill 1.1 m.
+- m1 / Opening to breezeway — east opening, 1 × 2.1 m, sill 0 m.
+- m1 / Bedroom window — north window, 1.2 × 1 m, sill 1.2 m.
 - m1 / Bathroom window — south window, 0.8 × 1 m, sill 1.4 m.
-- m1 / Garden doors — south sliding-door, 2.4 × 2.1 m, sill 0 m.
-- m1 / Step-free entrance — south door, 0.95 × 2.1 m, sill 0 m.
-- m1 / Living window — west window, 1 × 1.3 m, sill 0.9 m.
+- m1 / Bedroom view window — south window, 1.6 × 1.3 m, sill 0.9 m.
+- m1 / Bathroom end window — west window, 0.6 × 0.8 m, sill 1.5 m.
+- m2 / Opening to breezeway — west opening, 1.2 × 2.1 m, sill 0 m.
+- m2 / Kitchen window — north window, 1.2 × 1.2 m, sill 1.1 m.
+- m2 / Kitchen view window — south window, 1.2 × 1.2 m, sill 1 m.
+- m2 / Garden doors — south sliding-door, 2 × 2.1 m, sill 0 m.
+- m2 / Porch door — south door, 0.95 × 2.1 m, sill 0 m.
+- m2 / Living window — east window, 1.4 × 1.4 m, sill 0.7 m.
 
 ## Rooms and zones
-- m1 / Sleeping — sleeping, 0–3.4 m. Ground-floor bedroom; verify a 1.5 m turning circle and a 0.9 m route.
-- m1 / Bathroom — bathroom, 3.4–5.4 m. Adaptable bathroom intent; verify transfer space, grab-bar blocking and door clearance.
-- m1 / Kitchen — kitchen, 5.4–8 m. Provide a lowered work section and clear approach.
-- m1 / Living — living, 8–12 m. Direct step-free garden doors.
+- m1 / Bathroom — bathroom, 0–2.88 m. Adaptable bathroom intent with a modeled 1.5 m turning circle; verify transfer space, grab-bar blocking and door clearance.
+- m1 / Bedroom — sleeping, 2.88–6 m. Ground-floor bedroom. With a double bed the route past it is about 0.9 m; a single bed gives more turning space.
+- m2 / Entrance hall — circulation, 0–1.48 m. Level with the breezeway floor.
+- m2 / Kitchen — kitchen, 1.48–3.48 m. Provide a lowered work section and clear approach.
+- m2 / Living — living, 3.48–6 m. Direct step-free garden doors.
 
 ## Outdoor spaces
-- p1: 5.4 × 2.8 m covered porch on the south face of m1.
+- p1: 5.4 × 2.8 m covered porch on the south face of m2.
 - d1: deck beyond p1, 1 m.
+- c1: glazed  connection between m1 and m2.
 
 ## Site and camera
 - Assigned site: Cabin A (site rotation 65°).
@@ -46,10 +54,10 @@ This description is generated from the canonical design model. The reference SVG
 ## Interior schedule
 - Bedroom (sleeping) — 7.12 m², m1, authored, fixtures: bed.
 - Bathroom (bathroom) — 6.43 m², m1, authored, fixtures: wc, sink, shower.
-- Entrance hall (entry) — 3.22 m², m1, authored.
-- Kitchen (kitchen) — 4.6 m², m1, authored, fixtures: counter.
-- Living (living) — 5.75 m², m1, authored, fixtures: sofa.
-- Partitions: 4 · doors: 4 · fixtures: 6.
+- Entrance hall (entry) — 3.22 m², m2, authored.
+- Kitchen (kitchen) — 4.6 m², m2, authored, fixtures: counter.
+- Living (living) — 5.75 m², m2, authored, fixtures: sofa.
+- Partitions: 5 · doors: 5 · fixtures: 6.
 - Validation: 0 invalid, 0 unresolved, 6 review.
 
 ## Fire and water services

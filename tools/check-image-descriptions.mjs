@@ -32,7 +32,14 @@ for (const item of result.unresolved) console.log('  unresolved: ' + item.messag
 ok(result.ok, 'image descriptions validate against the model');
 ok(result.summary.images === 17, 'six homes have twelve hero images and Woodland Cottage has five detail shots');
 ok(result.summary.ready === 15 && result.summary.blocked === 2, 'fifteen descriptions are ready and two authored interiors are blocked pending reconciliation');
-ok(result.unresolved.some((u) => /opening-room-mismatch/.test(u.code)), 'the room-opening mismatch is reported rather than hidden');
+ok(!result.unresolved.some((u) => /opening-room-mismatch/.test(u.code)), 'no image claims a window or door in the wrong room');
+const wrongRoom = JSON.parse(JSON.stringify(designLab.concepts));
+const wrongHome = wrongRoom.find((c) => c.id === 'hamlet-offset-stack');
+const farOpening = wrongHome.modules[0].openings.find((o) => o.face === 'east').id;
+wrongHome.interior.rooms.forEach((r) => { r.openingIds = (r.openingIds || []).filter((o) => o !== farOpening); });
+wrongHome.interior.rooms.find((r) => r.id === 'room-m1-m1-z1').openingIds.push(farOpening);
+const wrongResult = validateImageDescriptions(data, wrongRoom.filter((c) => c.role === 'hamlet-selected'), siteData, { patterns, checkFile: () => true });
+ok(wrongResult.errors.some((e) => e.indexOf(farOpening) >= 0 && /is claimed by/.test(e)), 'a door claimed by the wrong room is reported rather than hidden');
 ok(result.unresolved.some((u) => /blocked-image/.test(u.code)), 'blocked descriptions are listed as unresolved');
 ok(result.summary.conceptual > 0 && result.summary.excluded > 0, 'conceptual service placements and exclusions are recorded');
 

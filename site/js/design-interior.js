@@ -197,6 +197,9 @@
       (x.connects || []).forEach(function (rid) { if (!roomById(d, rid)) err('door-room', 'Door ' + x.id + ' references unknown room ' + rid + '.'); });
       var c = doorCenter(p, x);
       if (c) (interior.fixtures || []).forEach(function (f) {
+        /* coordinates are local to a module, so only compare within one module */
+        var fr = roomById(d, f.room);
+        if (fr && fr.module !== p.module) return;
         if (distPointSeg(c, rectCorners(f)[0], rectCorners(f)[1]) < 0.35) err('door-blocked', 'Door ' + x.id + ' is within 350 mm of fixture ' + f.id + '.');
       });
       if (x.width_m < 0.86) rev('door-clearance', 'Door ' + x.id + ' is narrower than the 0.86 m project target.');

@@ -1,0 +1,357 @@
+/*
+ * Building pictures for the six cabins, drawn at build time from the same
+ * design object as the Design Lab plans, elevations and sections.
+ *
+ * Each picture is a small static SVG: no script, no WebGL and no photographs.
+ * Everything is a convex solid, and solids are ordered by finding a plane
+ * between each overlapping pair, so stacked, crossed and angled containers
+ * overlap correctly from any side.
+ *
+ * Code licence: AGPL-3.0-or-later. Drawings: CC BY-SA 4.0.
+ */
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const Model = require('../../site/js/design-model.js');
+const Schema = require('../../site/js/design-schema.js');
+const Energy = require('../../site/js/design-energy.js');
+
+const RAD = Math.PI / 180;
+const LIFT = 26, CUT_LIFT = 52; /* camera height above the horizon, degrees */
+const CUT = 1.2;
+const n = (v) => { const r = Math.round(v * 10) / 10; return Object.is(r, -0) ? 0 : r; };
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const unit = (v) => { const l = Math.hypot(...v) || 1; return v.map((x) => x / l); };
+const tone = (hex, f) => '#' + [1, 3, 5].map((i) => ('0' + Math.max(0, Math.min(255, Math.round(parseInt(hex.slice(i, i + 2), 16) * f))).toString(16)).slice(-2)).join('');
+
+const ROOM = { sleeping: '#d9d2ea', bathroom: '#c9e2ec', kitchen: '#f3dcae', living: '#d7e5c4', dining: '#efd9bf', work: '#e6e0b4', storage: '#dcd8cd', circulation: '#ece6d6', entry: '#ece6d6' };
+const GLASS = '#a9d3dc';
+const DECK = '#c79f6b';
+
+/* A prism with a flat outline and a top and bottom that may slope. */
+function solid(outline, z0, z1, style) {
+  const zs = (z, i) => (Array.isArray(z) ? z[i] : z);
+  const low = outline.map((p, i) => [p[0], p[1], zs(z0, i)]), high = outline.map((p, i) => [p[0], p[1], zs(z1, i)]);
+  const pts = low.concat(high), mid = pts.reduce((t, p) => t.map((v, i) => v + p[i] / pts.length), [0, 0, 0]);
+  const quads = [{ side: 'top', pts: high }, { side: 'bottom', pts: low.slice().reverse() }];
+  outline.forEach((_, i) => { const j = (i + 1) % outline.length; quads.push({ side: i, pts: [low[i], low[j], high[j], high[i]] }); });
+  const faces = quads.map((f) => {
+    let nrm = unit(cross(sub(f.pts[1], f.pts[0]), sub(f.pts[2], f.pts[0])));
+    if (!nrm.some((v) => Math.abs(v) > 0.001)) nrm = unit(cross(sub(f.pts[2], f.pts[0]), sub(f.pts[3], f.pts[0])));
+    if (dot(nrm, sub(f.pts[0], mid)) < 0) nrm = nrm.map((v) => -v);
+    return { ...f, normal: nrm, offset: dot(nrm, f.pts[0]) };
+  });
+  return { pts, faces, mid, ...style };
+}
+
+function camera(turn, lift) {
+  const up = lift * RAD;
+  const a = turn * RAD, right = [Math.cos(a), Math.sin(a)], near = [-Math.sin(a), Math.cos(a)];
+  return {
+    view: [near[0] * Math.cos(up), near[1] * Math.cos(up), Math.sin(up)],
+    flat: (p) => [p[0] * right[0] + p[1] * right[1], (p[0] * near[0] + p[1] * near[1]) * Math.sin(up) - p[2] * Math.cos(up)],
+    near: (p) => p[0] * near[0] + p[1] * near[1],
+    right
+  };
+}
+
+/* 1 when b must be painted after a, -1 when before, 0 when it does not matter. */
+function inFront(a, b, view) {
+  if (a.box[0] >= b.box[2] || b.box[0] >= a.box[2] || a.box[1] >= b.box[3] || b.box[1] >= a.box[3]) return 0;
+  let best = -0.45, order = 0;
+  const test = (from, to, sign) => from.faces.forEach((f) => {
+    const facing = dot(f.normal, view);
+    if (Math.abs(facing) < 0.02) return;
+    const gap = Math.min(...to.pts.map((p) => dot(f.normal, p))) - f.offset;
+    if (gap > best + 1e-6) { best = gap; order = facing > 0 ? sign : -sign; }
+  });
+  test(a, b, 1); test(b, a, -1);
+  return order;
+}
+function paintOrder(solids, view) {
+  const waits = solids.map(() => new Set());
+  solids.forEach((a, i) => solids.forEach((b, j) => {
+    if (j <= i) return;
+    const o = inFront(a, b, view);
+    if (o > 0) waits[j].add(i); else if (o < 0) waits[i].add(j);
+  }));
+  const left = new Set(solids.keys()), out = [], depth = solids.map((s) => dot(s.mid, view));
+  while (left.size) {
+    const free = [...left].filter((i) => ![...waits[i]].some((k) => left.has(k)));
+    const pick = (free.length ? free : [...left]).sort((x, y) => depth[x] - depth[y] || x - y)[0];
+    left.delete(pick); out.push(solids[pick]);
+  }
+  return out;
+}
+
+const local = (m, x, y) => { const c = Math.cos((m.rotation_deg || 0) * RAD), s = Math.sin((m.rotation_deg || 0) * RAD); return [m.position_m[0] + x * c - y * s, m.position_m[1] + x * s + y * c]; };
+const rect = (m, x0, x1, y0, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map((p) => local(m, p[0], p[1]));
+const FACE = ['north', 'east', 'south', 'west']; /* outline edge order used by rect() */
+
+/* Position along an outline edge for an opening measured from the west or north end. */
+function onFace(m, face, at) {
+  const L = m.nominal.length_m / 2, W = m.nominal.width_m / 2;
+  return face === 'north' ? local(m, -L + at, -W) : face === 'south' ? local(m, -L + at, W) : face === 'east' ? local(m, L, -W + at) : local(m, -L, -W + at);
+}
+
+function buildWhole(d, solids) {
+  const rg = Model.roofGeometry(d);
+  const roofs = rg.segments || [rg];
+  const terraces = d.roof_form.terraces || [];
+  const colour = d.roof_form.colour || '#2f5a49';
+  d.modules.forEach((m) => {
+    const L = m.nominal.length_m / 2, W = m.nominal.width_m / 2, z0 = Model.moduleBase(m), z1 = Model.moduleTop(m);
+    solids.push(solid(rect(m, -L, L, -W, W), z0, z1, { kind: 'module', module: m, fill: m.cladding.colour, piles: m.storey === 0, top: '#8b8d80' }));
+  });
+  /* The floor zone between a stacked pair, so the upper module visibly rests on something. */
+  d.modules.filter((u) => u.storey > 0).forEach((u) => d.modules.filter((m) => m.storey === 0).forEach((m) => {
+    const box = (q) => { const c = Model.moduleCorners(q); return [0, 1].flatMap((i) => [Math.min(...c.map((p) => p[i])), Math.max(...c.map((p) => p[i]))]); };
+    const a = box(u), b = box(m), x0 = Math.max(a[0], b[0]) + 0.1, x1 = Math.min(a[1], b[1]) - 0.1, y0 = Math.max(a[2], b[2]) + 0.02, y1 = Math.min(a[3], b[3]) - 0.02;
+    if (x1 > x0 && y1 > y0) solids.push(solid([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], Model.moduleTop(m), Model.moduleBase(u), { kind: 'band', fill: '#3b3a35' }));
+  }));
+  roofs.forEach((g) => {
+    const turn = (p) => (g.rotation_deg ? Energy.turnAbout(p, g.pivot, g.rotation_deg) : p);
+    const flat = g.type === 'flat' || g.type === 'canopy' || g.type === 'green';
+    const quad = (x0, x1, y0, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(turn);
+    const b = g.base_m, tan = Math.tan(g.pitch_deg * RAD), mid = (g.minY + g.maxY) / 2;
+    const slab = (x0, x1, y0, y1, f, extra) => { const o = quad(x0, x1, y0, y1), z = [f(y0), f(y0), f(y1), f(y1)]; solids.push(solid(o, z, z.map((v) => v + 0.16), { kind: 'roof', fill: colour, ...extra })); };
+    if (g.terrace && terraces.includes(g.module)) {
+      solids.push(solid(quad(g.minX, g.maxX, g.minY, g.maxY), b, b + 0.12, { kind: 'terrace', fill: '#a98a5f', top: DECK, rail: true, roofs: g }));
+      return;
+    }
+    if (flat) {
+      const canopy = g.type === 'canopy';
+      if (canopy) solids.push(solid(quad(g.minX + 0.85, g.maxX - 0.85, g.minY + 0.85, g.maxY - 0.85), b, b + 0.22, { kind: 'infill', fill: '#5a4a3a' }));
+      solids.push(solid(quad(g.minX, g.maxX, g.minY, g.maxY), b + (canopy ? 0.22 : 0), b + (canopy ? 0.4 : 0.28), { kind: 'roof', fill: canopy ? '#6d5a45' : '#5c4c3b', top: rg.green && !g.terrace ? '#8fae6d' : canopy ? colour : '#7d8276', sedum: rg.green && !g.terrace }));
+      return;
+    }
+    const oh = g.overhang_m, f = g.type === 'gable' ? (y) => b + (g.depth / 2 - Math.abs(y - mid)) * tan : g.type === 'butterfly' ? (y) => b + Math.abs(y - mid) * tan : (y) => b + (g.maxY - y) * tan;
+    const halves = g.type === 'gable' || g.type === 'butterfly' ? [[g.minY, mid], [mid, g.maxY]] : [[g.minY, g.maxY]];
+    halves.forEach(([y0, y1]) => {
+      const a = Math.max(y0, g.minY + oh), c = Math.min(y1, g.maxY - oh);
+      const host = d.modules.filter((m) => m.id === g.module)[0] || d.modules[0];
+      solids.push(solid(quad(g.minX + oh, g.maxX - oh, a, c), b, [f(a), f(a), f(c), f(c)], { kind: 'infill', fill: tone(host.cladding.colour, 0.9) }));
+      slab(g.minX, g.maxX, y0, y1, f, {});
+    });
+  });
+  d.connections.forEach((c) => {
+    const o = Model.connectionCorners(c), base = d.foundation.clearance_m;
+    if (c.glazed) {
+      const under = !rg.segments; /* a continuous roof covers the link */
+      solids.push(solid(o, base - 0.16, base, { kind: 'deck', fill: '#8a6a44', top: DECK }));
+      solids.push(solid(o, base, under ? rg.base_m : 3.3, { kind: 'glass', roofed: under }));
+    } else solids.push(solid(o, 0, c.top_m || 2.65, { kind: 'pier', fill: '#7c6248', top: '#6d5a45' }));
+    (c.landings || []).forEach((l) => solids.push(solid(Model.landingCorners(c, l), base - 0.16, base - 0.02, { kind: 'deck', fill: '#8a6a44', top: DECK, posts: true })));
+  });
+  d.porches.forEach((p) => {
+    const m = Model.moduleById(d, p.module), o = Model.porchCorners(m, p), base = Model.moduleBase(m);
+    solids.push(solid(o, base - 0.18, base - 0.02, { kind: 'deck', fill: '#8a6a44', top: DECK, posts: true }));
+    if (p.roof) {
+      const inner = p.face === 'south' ? [2, 3] : p.face === 'north' ? [0, 1] : p.face === 'east' ? [1, 2] : [3, 0];
+      const c = o.reduce((t, q) => [t[0] + q[0] / 4, t[1] + q[1] / 4], [0, 0]);
+      inner.forEach((k) => { const q = mix(o[k], c, 0.05), s = 0.07; solids.push(solid([[q[0] - s, q[1] - s], [q[0] + s, q[1] - s], [q[0] + s, q[1] + s], [q[0] - s, q[1] + s]], base, base + 2.5, { kind: 'post', fill: '#7a5f41' })); });
+      solids.push(solid(o, base + 2.5, base + 2.62, { kind: 'roof', fill: '#6d5a45', top: colour }));
+    }
+  });
+  d.decks.forEach((dk) => { const p = Model.porchById(d, dk.porch), m = p && Model.moduleById(d, p.module); if (m) solids.push(solid(Model.deckCorners(m, p, dk), Model.moduleBase(m) - 0.18, Model.moduleBase(m) - 0.04, { kind: 'deck', fill: '#8a6a44', top: '#d3b384', posts: true })); });
+  const pv = Energy.panelGeometry(d);
+  pv.arrays.forEach((a) => {
+    const rows = {};
+    a.panels.forEach((p) => { (rows[p.row] = rows[p.row] || []).push(p); });
+    Object.values(rows).forEach((r) => {
+      const first = r[0].corners, last = r[r.length - 1].corners, q = [first[0], last[1], last[2], first[3]];
+      const outline = q.map((p) => [p[0], p[1]]), z = q.map((p) => p[2] + 0.12);
+      solids.push(solid(outline, z.map((v) => v - 0.05), z, { kind: 'solar', fill: '#0f2f3d', top: '#1d4a60', cells: r.length, stand: a.surface_kind === 'ground' || a.surface_kind === 'canopy' ? z.map((v) => v - 0.05) : null }));
+    });
+  });
+}
+
+function buildCut(d, storey, solids, labels) {
+  d.modules.filter((m) => m.storey < storey).forEach((m) => {
+    const L = m.nominal.length_m / 2, W = m.nominal.width_m / 2;
+    solids.push(solid(rect(m, -L, L, -W, W), Model.moduleBase(m), Model.moduleTop(m), { kind: 'ghost', fill: '#c9c6b8', top: '#dcd9cc', piles: true }));
+  });
+  if (storey > 0) d.connections.filter((c) => !c.glazed).forEach((c) => solids.push(solid(Model.connectionCorners(c), 0, c.top_m || 2.65, { kind: 'ghost', fill: '#c9c6b8', top: '#dcd9cc' })));
+  d.modules.filter((m) => m.storey === storey).forEach((m) => {
+    const L = m.nominal.length_m / 2, W = m.nominal.width_m / 2, z = Model.moduleBase(m), t = 0.13;
+    solids.push(solid(rect(m, -L, L, -W, W), z - 0.2, z, { kind: 'floor', fill: tone(m.cladding.colour, 0.7), top: '#ece6d6', piles: storey === 0, rooms: homeRooms(d).filter((r) => r.module === m.id) }));
+    const wall = (face, len) => {
+      const cuts = m.openings.filter((o) => o.face === face).map((o) => ({ a: o.position_m - o.width_m / 2, b: o.position_m + o.width_m / 2, sill: o.sill_m, glass: o.type === 'window' })).sort((x, y) => x.a - y.a);
+      const strip = (a, b, h, extra) => {
+        if (b - a < 0.02) return;
+        const o = face === 'north' ? rect(m, -L + a, -L + b, -W, -W + t) : face === 'south' ? rect(m, -L + a, -L + b, W - t, W) : face === 'east' ? rect(m, L - t, L, -W + a, -W + b) : rect(m, -L, -L + t, -W + a, -W + b);
+        solids.push(solid(o, z + (extra ? extra.from : 0), z + h, { kind: 'wall', fill: m.cladding.colour, top: '#4a4238', ...extra }));
+      };
+      const side = face === 'east' || face === 'west';
+      let at = side ? t : 0; const end = side ? len - t : len;
+      cuts.forEach((c) => { strip(at, c.a, CUT); if (c.glass) strip(c.a, c.b, Math.min(CUT, c.sill)); if (c.glass && c.sill < CUT - 0.15) strip(c.a, c.b, CUT, { from: c.sill, kind: 'pane' }); at = c.b; });
+      strip(at, end, CUT);
+    };
+    wall('north', m.nominal.length_m); wall('south', m.nominal.length_m); wall('east', m.nominal.width_m); wall('west', m.nominal.width_m);
+    if (d.interior && d.interior.status === 'authored') {
+      d.interior.partitions.filter((p) => p.module === m.id && Math.abs(p.from[0]) < L - 0.3).forEach((p) => {
+        const door = d.interior.doors.find((x) => x.partition === p.id), y0 = p.from[1], y1 = p.to[1], at = door ? y0 + (y1 - y0) * door.position_m : null;
+        const run = (a, b) => { if (b - a > 0.05) solids.push(solid(rect(m, p.from[0] - 0.05, p.from[0] + 0.05, a, b), z, z + CUT, { kind: 'wall', fill: '#cfc6b2', top: '#4a4238' })); };
+        if (door) { run(y0, at - door.width_m / 2); run(at + door.width_m / 2, y1); } else run(y0, y1);
+      });
+      const roomModule = Object.fromEntries(d.interior.rooms.map((r) => [r.id, r.module]));
+      const TALL = { bed: 0.5, sofa: 0.45, table: 0.72, counter: 0.9, wc: 0.42, sink: 0.8, shower: 0.06 };
+      d.interior.fixtures.filter((f) => roomModule[f.room] === m.id).forEach((f) => {
+        const [x, y] = f.position_m, [w, h] = f.size_m;
+        solids.push(solid(rect(m, x - w / 2, x + w / 2, y - h / 2, y + h / 2), z, z + (TALL[f.type] || 0.5), { kind: 'fixture', fill: f.type === 'bed' || f.type === 'sofa' ? '#8d9fb0' : f.type === 'counter' || f.type === 'table' ? '#b98d5c' : '#f4f6f4' }));
+      });
+    }
+    if (storey === 0 && d.levels.length > 1) {
+      const zone = m.zones.find((q) => /stair/i.test(q.name));
+      if (zone) for (let i = 0; i < 6; i++) { const x = -L + Math.min(zone.end_m, 2 * L) - 0.3 - (i + 1) * 0.27; if (x > -L + zone.start_m) solids.push(solid(rect(m, x, x + 0.27, -W + t, -W + t + 0.9), z, z + 0.2 * (6 - i), { kind: 'fixture', fill: '#a98a5f' })); }
+    }
+    homeRooms(d).filter((r) => r.module === m.id).forEach((r) => labels.push({ at: [...local(m, r.mid[0], r.mid[1]), z + 0.05], text: r.short }));
+  });
+  if (storey === 0) {
+    const base = d.foundation.clearance_m;
+    d.connections.forEach((c) => {
+      const o = Model.connectionCorners(c);
+      if (c.glazed) { solids.push(solid(o, base - 0.2, base, { kind: 'deck', fill: '#8a6a44', top: '#dcecee' })); solids.push(solid(o, base, base + CUT, { kind: 'glass', open: true })); } else solids.push(solid(o, 0, base + CUT, { kind: 'pier', fill: '#7c6248', top: '#4a4238' }));
+      labels.push({ at: [...c.position_m, base + (c.glazed ? 0.05 : CUT)], text: c.name || 'Link' });
+      (c.landings || []).forEach((l) => solids.push(solid(Model.landingCorners(c, l), base - 0.16, base - 0.02, { kind: 'deck', fill: '#8a6a44', top: DECK, posts: true })));
+    });
+    d.porches.forEach((p) => { const m = Model.moduleById(d, p.module), o = Model.porchCorners(m, p); solids.push(solid(o, base - 0.18, base - 0.02, { kind: 'deck', fill: '#8a6a44', top: DECK, posts: true })); labels.push({ at: [(o[0][0] + o[2][0]) / 2, (o[0][1] + o[2][1]) / 2, base], text: 'Porch' }); });
+  } else {
+    (Model.roofGeometry(d).segments || []).filter((g) => g.terrace && (d.roof_form.terraces || []).includes(g.module)).forEach((g) => {
+      const o = [[g.minX, g.minY], [g.maxX, g.minY], [g.maxX, g.maxY], [g.minX, g.maxY]];
+      solids.push(solid(o, g.base_m, g.base_m + 0.12, { kind: 'terrace', fill: '#a98a5f', top: DECK, rail: true, roofs: g }));
+      labels.push({ at: [(g.minX + g.maxX) / 2, (g.minY + g.maxY) / 2, g.base_m + 0.2], text: 'Roof terrace' });
+    });
+  }
+}
+
+/* Rooms from the authored interior where one exists, otherwise from the room bands. */
+export function homeRooms(design) {
+  const d = Schema.canonicalize(design);
+  const authored = d.interior && d.interior.status === 'authored';
+  const rooms = authored
+    ? d.interior.rooms.map((r) => { const xs = r.polygon.map((p) => p[0]); return { id: r.id, name: r.name, type: r.type, module: r.module, x0: Math.min(...xs), x1: Math.max(...xs) }; })
+    : d.modules.flatMap((m) => m.zones.map((z) => ({ id: z.id, name: z.name, type: z.type, module: m.id, x0: -m.nominal.length_m / 2 + z.start_m, x1: Math.min(m.nominal.length_m / 2, -m.nominal.length_m / 2 + z.end_m) })));
+  return rooms.map((r) => {
+    const m = Model.moduleById(d, r.module);
+    return { ...r, storey: m.storey, length_m: r.x1 - r.x0, width_m: m.nominal.width_m - 0.14, mid: [(r.x0 + r.x1) / 2, 0], short: r.name.replace(/ and .*/, '') };
+  });
+}
+
+function decals(m, face, S) {
+  const z = Model.moduleBase(m); let frame = '', glass = '', door = '', bars = '';
+  m.openings.filter((o) => o.face === face && o.type !== 'opening').forEach((o) => {
+    const a = onFace(m, face, o.position_m - o.width_m / 2), b = onFace(m, face, o.position_m + o.width_m / 2), z0 = z + o.sill_m + 0.05, z1 = z0 + o.height_m;
+    const at = (t, h) => S([...mix(a, b, t), z0 + (z1 - z0) * h]);
+    const path = `M${[at(0, 0), at(1, 0), at(1, 1), at(0, 1)].map((p) => p.join(' ')).join('L')}Z`;
+    if (o.type === 'door') door += path; else glass += path;
+    if (o.type === 'door') return;
+    const bays = Math.max(1, Math.round(o.width_m / 0.95));
+    for (let i = 1; i < bays; i++) bars += `M${at(i / bays, 0).join(' ')}L${at(i / bays, 1).join(' ')}`;
+  });
+  if (glass) frame += `<path d="${glass}" fill="${GLASS}" stroke="#2b3632" stroke-width="2"/>`;
+  if (bars) frame += `<path d="${bars}" stroke="#2b3632" stroke-width="1.4"/>`;
+  if (door) frame += `<path d="${door}" fill="#c8923f" stroke="#2b3632" stroke-width="2"/>`;
+  return frame;
+}
+
+function paint(s, S, view, light) {
+  const show = s.faces.filter((f) => dot(f.normal, view) > 0.001);
+  const line = (a, b) => `M${S(a).join(' ')}L${S(b).join(' ')}`;
+  const poly = (pts) => 'M' + pts.map((p) => S(p).join(' ')).join('L') + 'Z';
+  const lit = (f) => 0.62 + 0.5 * Math.max(0, dot(f.normal, light));
+  let out = '';
+  const low = s.pts.slice(0, s.pts.length / 2), high = s.pts.slice(s.pts.length / 2);
+  if (s.piles || s.posts) {
+    const spots = low.length === 4 && s.piles ? [...low, mix(low[0], low[1], 0.5), mix(low[2], low[3], 0.5)] : low;
+    const c = s.mid; let legs = '';
+    spots.forEach((p) => { const q = mix(p, [c[0], c[1], p[2]], 0.04); if (q[2] > 0.05) legs += line([q[0], q[1], 0], q); });
+    if (legs) out += `<path d="${legs}" stroke="#4d5a55" stroke-width="${s.piles ? 4 : 2.6}"/>`;
+  }
+  if (s.stand) out += `<path d="${s.pts.slice(0, 4).map((p) => line([p[0], p[1], 0], p)).join('')}" stroke="#5d6f6a" stroke-width="2.6"/>`;
+  if (s.kind === 'glass') {
+    const back = s.faces.filter((f) => typeof f.side === 'number' && dot(f.normal, view) <= 0.001);
+    const bars = (f, k) => { let q = ''; for (let i = 0; i <= k; i++) q += line(mix(f.pts[0], f.pts[1], i / k), mix(f.pts[3], f.pts[2], i / k)); return q + line(f.pts[3], f.pts[2]) + line(f.pts[0], f.pts[1]); };
+    out += `<path d="${back.map((f) => bars(f, 3)).join('')}" stroke="#5f8790" stroke-width="1" fill="none"/>`;
+    show.forEach((f) => {
+      if (f.side === 'top') { if (!s.roofed && !s.open) out += `<path d="${poly(f.pts)}" fill="#c4e2e7" fill-opacity=".85" stroke="#2b4a50" stroke-width="2"/>`; return; }
+      out += `<path d="${poly(f.pts)}" fill="${GLASS}" fill-opacity="${s.open ? 0.3 : 0.5}"/><path d="${bars(f, 3)}" stroke="#2b4a50" stroke-width="1.8" fill="none"/>`;
+    });
+    return out;
+  }
+  show.forEach((f) => {
+    const top = f.side === 'top', base = top && s.top ? s.top : s.fill;
+    const thin = ['roof', 'deck', 'terrace', 'post', 'solar', 'floor', 'wall', 'pane'].includes(s.kind);
+    if (s.kind === 'pane') { out += `<path d="${poly(f.pts)}" fill="${GLASS}" fill-opacity=".75" stroke="#2b3632" stroke-width=".8"/>`; return; }
+    out += `<path d="${poly(f.pts)}" fill="${top && s.top ? base : tone(base, lit(f))}" stroke="#2f2a24" stroke-width="${thin ? 0.8 : 1.1}" stroke-linejoin="round"/>`;
+    if ((s.kind === 'module' || s.kind === 'pier') && !top && f.side !== 'bottom') {
+      const w = Math.hypot(...sub(f.pts[1], f.pts[0])), k = Math.round(w / (s.kind === 'pier' ? 0.24 : 0.42)); let q = '';
+      for (let i = 1; i < k; i++) q += line(mix(f.pts[0], f.pts[1], i / k), mix(f.pts[3], f.pts[2], i / k));
+      out += `<path d="${q}" stroke="${tone(base, lit(f) * 0.8)}" stroke-width="1"/>`;
+      if (s.module) out += decals(s.module, FACE[f.side], S);
+    }
+    if (s.cells && top) { let q = ''; for (let i = 1; i < s.cells; i++) q += line(mix(f.pts[0], f.pts[1], i / s.cells), mix(f.pts[3], f.pts[2], i / s.cells)); out += `<path d="${q}" stroke="#7fa6b5" stroke-width="1"/>`; }
+    if (s.sedum && top) { let q = ''; for (let i = 0; i < 26; i++) { const p = S(mix(mix(f.pts[0], f.pts[1], (i * 0.618) % 1 * 0.94 + 0.03), mix(f.pts[3], f.pts[2], (i * 0.618) % 1 * 0.94 + 0.03), (i * 0.37) % 1 * 0.84 + 0.08)); q += `M${p.join(' ')}h3`; } out += `<path d="${q}" stroke="#5f8248" stroke-width="3" stroke-linecap="round"/>`; }
+  });
+  if (s.rooms) s.rooms.forEach((r) => {
+    const m = r.module && s.host(r.module), W = m.nominal.width_m / 2 - 0.1, z = Model.moduleBase(m);
+    out += `<path id="${esc(r.id)}" data-room="${esc(r.id)}" d="${poly(rect(m, r.x0, r.x1, -W, W).map((p) => [...p, z]))}" fill="${ROOM[r.type] || '#e8e2d2'}" stroke="#7d7461" stroke-width=".9"/>`;
+  });
+  if (s.rail) {
+    let q = ''; const cut = s.railOpen;
+    high.forEach((p, i) => { const r = high[(i + 1) % 4]; if (i === cut) return; const up = (v, h) => [v[0], v[1], v[2] + h]; q += line(up(p, 1.05), up(r, 1.05)) + line(up(p, 0.55), up(r, 0.55)); const k = Math.max(1, Math.round(Math.hypot(...sub(r, p)) / 1.2)); for (let j = 0; j <= k; j++) q += line(mix(p, r, j / k), up(mix(p, r, j / k), 1.05)); });
+    out += `<path d="${q}" stroke="#39433f" stroke-width="1.6" fill="none"/>`;
+  }
+  return out;
+}
+
+/* One tree outline, reused at different sizes and colours. Drawn 100 units tall from its tip. */
+const CONIFER = '<symbol id="t" overflow="visible"><path d="M0 0l11 34h-4l9 28h-5l9 28h-40l9-28h-5l9-28h-4z"/><path d="M0 90v10" stroke="#5b4a35" stroke-width="2"/></symbol>';
+function conifer(x, y, h, c) { return `<use href="#t" fill="${c}" transform="translate(${n(x)} ${n(y - h)})scale(${Math.round(h) / 100})"/>`; }
+
+/*
+ * options.turn    camera direction in degrees; 0 looks at the principal facade
+ *                 square on, positive values move the camera to the west.
+ * options.storey  draw this storey with its walls cut at 1.2 m.
+ */
+export function homePortrait(design, options = {}) {
+  const d = Schema.canonicalize(design);
+  const cut = Number.isInteger(options.storey), W = options.width || 960;
+  let H = options.height || 600;
+  const cam = camera(options.turn == null ? 30 : options.turn, cut ? CUT_LIFT : LIFT);
+  const solids = [], labels = [];
+  if (cut) buildCut(d, options.storey, solids, labels); else buildWhole(d, solids);
+  const flat = solids.flatMap((s) => { const q = s.pts.map(cam.flat); s.box = [Math.min(...q.map((p) => p[0])), Math.min(...q.map((p) => p[1])), Math.max(...q.map((p) => p[0])), Math.max(...q.map((p) => p[1]))]; return q; });
+  const lo = [0, 1].map((i) => Math.min(...flat.map((p) => p[i]))), hi = [0, 1].map((i) => Math.max(...flat.map((p) => p[i])));
+  const k = Math.min((W - 90) / (hi[0] - lo[0]), (H - (cut ? 80 : 150)) / (hi[1] - lo[1]), cut ? 80 : 62);
+  if (cut) H = Math.round((hi[1] - lo[1]) * k + 80);
+  const ox = W / 2 - (lo[0] + hi[0]) / 2 * k, oy = H / 2 + (cut ? 0 : 26) - (lo[1] + hi[1]) / 2 * k;
+  const S = (p) => { const q = cam.flat(p); return [n(ox + q[0] * k), n(oy + q[1] * k)]; };
+  const id = options.id || `${d.id}-${cut ? 'level-' + options.storey : 'portrait'}`;
+  const light = unit([cam.view[0] * 0.95 - cam.right[0] * 0.5, cam.view[1] * 0.95 - cam.right[1] * 0.5, 0.8]);
+  solids.forEach((s) => { s.host = (mid) => Model.moduleById(d, mid); if (s.rail) s.railOpen = s.roofs.maxX <= d.modules[1].position_m[0] ? 1 : 3; });
+  const out = [`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}-t ${id}-d"><title id="${id}-t">${esc(options.title || d.name)}</title><desc id="${id}-d">${esc(options.description || d.tagline)} Concept drawing, not for construction. Containers Hamlet, CC BY-SA 4.0.</desc>`];
+  /* The address fragment names the room to highlight, for example inside-0.svg#w-bed. */
+  if (cut) out.push(`<style>path:target{fill:#ffd34d;stroke:#1d392c;stroke-width:5}</style><rect width="${W}" height="${H}" fill="#faf8f2"/>`);
+  else {
+    const ground = oy + cam.flat([0, 0, 0])[1] * k, horizon = n(Math.min(H * 0.46, ground - 60));
+    out.push(CONIFER);
+    out.push(`<rect width="${W}" height="${H}" fill="#e9eee2"/>`);
+    if (options.water) out.push(`<path d="M0 ${n(horizon - 26)}H${W}V${n(horizon + 14)}H0Z" fill="#bfd8de"/><path d="M0 ${n(horizon - 26)}q${n(W * 0.2)} -26 ${n(W * 0.42)} -8t${n(W * 0.58)} 2V${n(horizon - 24)}H0Z" fill="#a9bfae"/>`);
+    out.push(`<path d="M0 ${n(horizon + 6)}Q${W / 2} ${n(horizon - 18)} ${W} ${n(horizon + 6)}V${H}H0Z" fill="#cfdbb9"/>`);
+    let a = d.visual_seed || 7; const rnd = () => { a = (a * 16807) % 2147483647; return a / 2147483647; };
+    for (let i = 0; i < 22; i++) { const x = (i + rnd()) * W / 22, edge = Math.abs(x / W - 0.5) * 2; if (options.water && edge < 0.35 && i % 3) continue; out.push(conifer(x, horizon + 6 + edge * 34 * rnd(), 110 + rnd() * 90 + edge * 70, ['#5d7d62', '#6d8b6c', '#4c6d55'][i % 3])); }
+  }
+  const shade = d.modules.map((m) => Model.moduleCorners(m).map((p) => { const lift = m.storey ? 1.6 : 0.5; return [p[0] - light[0] * lift, p[1] - light[1] * lift, 0]; }));
+  out.push(`<path d="${shade.map((q) => 'M' + q.map((p) => S(p).join(' ')).join('L') + 'Z').join('')}" fill="#5f6f4c" fill-opacity=".3"/>`);
+  paintOrder(solids, cam.view).forEach((s) => out.push(paint(s, S, cam.view, light)));
+  /* Move a label down a line when it would cover its neighbour. */
+  const placed = labels.map((l) => { const p = S(l.at); return { x: p[0], y: n(p[1] + 5), w: l.text.length * 9 + 8, text: l.text }; });
+  placed.sort((a, b) => a.x - b.x).forEach((l, i) => { for (let t = 0; t < 4 && placed.slice(0, i).some((q) => Math.abs(q.x - l.x) < (q.w + l.w) / 2 && Math.abs(q.y - l.y) < 19); t++) l.y = n(l.y + 19); });
+  if (labels.length) out.push(`<g font-family="system-ui, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#1d392c" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">${placed.map((l) => `<text x="${l.x}" y="${l.y}">${esc(l.text)}</text>`).join('')}</g>`);
+  out.push('</svg>');
+  return out.join('\n') + '\n';
+}

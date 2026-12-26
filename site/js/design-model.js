@@ -61,6 +61,12 @@
   function porchCorners(m, p) { return outdoorRect(m, p.face, p.start_m, p.length_m, p.depth_m, 0); }
   function deckCorners(m, p, d) { return outdoorRect(m, p.face, p.start_m, p.length_m, d.projection_m, p.depth_m); }
   function connectionCorners(c) { return rectCorners(c.position_m[0], c.position_m[1], c.length_m, c.width_m, c.rotation_deg || 0); }
+  /* A level deck in front of a link, so a glazed room can be entered at grade. */
+  function landingCorners(c, l) {
+    var L = c.length_m / 2, W = c.width_m / 2, dep = l.depth_m;
+    var r = { south: [[-L, W], [L, W], [L, W + dep], [-L, W + dep]], north: [[-L, -W - dep], [L, -W - dep], [L, -W], [-L, -W]], east: [[L, -W], [L + dep, -W], [L + dep, W], [L, W]], west: [[-L - dep, -W], [-L, -W], [-L, W], [-L - dep, W]] }[l.face];
+    return r.map(function (p) { var q = rotatePoint(p, c.rotation_deg || 0); return [c.position_m[0] + q[0], c.position_m[1] + q[1]]; });
+  }
   function trellisCorners(m, t) { return outdoorRect(m, t.face, t.start_m, t.length_m, 0.12, t.offset_m); }
   function vegetationDepth(v) { return v.type === 'edible-wall' ? 0.4 : v.type === 'privacy-screen' ? 0.28 : 0.18; }
   function vegetationCorners(m, v) { return outdoorRect(m, v.face, v.start_m, v.length_m, vegetationDepth(v), v.offset_m); }
@@ -188,6 +194,8 @@
   function roofGeometry(input) {
     var d = Schema.canonicalize(input);
     var rf = d.roof_form;
+    var parts = Energy && Energy.roofSegments ? Energy.roofSegments(d) : null;
+    if (parts && parts.length) return Object.assign(Energy.segmentedInfo(d, parts), { green: !!rf.green_roof || rf.type === 'green', drainage: rf.drainage, snow: rf.snow, wind: rf.wind, maintenance: rf.maintenance });
     var polys = d.modules.map(moduleCorners).concat(d.connections.filter(function (c) { return c.glazed; }).map(connectionCorners));
     if (!polys.length) return { type: rf.type, top_m: 0, pitch_deg: rf.pitch_deg, roofArea_m2: 0, solarArea_m2: 0, minX: 0, maxX: 0, minY: 0, maxY: 0 };
     var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
@@ -217,6 +225,21 @@
       drainage: rf.drainage, snow: rf.snow, wind: rf.wind, maintenance: rf.maintenance
     };
   }
+
+  /* Every drawable roof: one for a continuous roof, one per exposed container
+     top for a segmented roof. Turned parts are given their outer extent, which
+     is what an elevation or section sees. */
+  function roofParts(rg) {
+    if (!rg.segments) return [rg];
+    return rg.segments.map(function (g) {
+      if (!g.rotation_deg) return Object.assign({ green: rg.green }, g);
+      var c = Energy.segmentCorners(g), xs = c.map(function (p) { return p[0]; }), ys = c.map(function (p) { return p[1]; });
+      var o = Object.assign({ green: rg.green }, g, { minX: Math.min.apply(null, xs), maxX: Math.max.apply(null, xs), minY: Math.min.apply(null, ys), maxY: Math.max.apply(null, ys), corners: c });
+      o.width = o.maxX - o.minX; o.depth = o.maxY - o.minY;
+      return o;
+    });
+  }
+  function roofCorners(rg) { return rg.corners || [[rg.minX, rg.minY], [rg.maxX, rg.minY], [rg.maxX, rg.maxY], [rg.minX, rg.maxY]]; }
 
   /* ---------------- residential energy geometry (one source for every view) ---------------- */
 
@@ -261,7 +284,7 @@
     all.forEach(function (p) { out.push(panelQuad(p, S)); });
     if (opts.label !== false) {
       var c = all[Math.floor(all.length / 2)].centre;
-      out.push('<text x="' + n(S(c)[0]) + '" y="' + n(S(c)[1]) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#eaf6f9" stroke="#123b4d" stroke-width="2.6" paint-order="stroke">' + esc(array.id + ' · ' + array.module_count + ' × ' + all[0].watts + ' W · ' + n(array.tilt_deg, 0) + '°') + '</text>');
+      out.push('<text x="' + n(S(c)[0]) + '" y="' + n(S(c)[1]) + '" text-anchor="middle" font-size="9.5" font-weight="800" fill="#eaf6f9" stroke="#123b4d" stroke-width="2.6" paint-order="stroke">' + esc(array.id + ' · ' + array.module_count + ' × ' + all[0].watts + ' W · ' + n(array.tilt_deg, 0) + '°') + '</text>');
     }
     return out.join('');
   }
@@ -276,7 +299,7 @@
     });
     if (opts.label !== false) {
       var mid = poly[2];
-      out.push('<text x="' + n(S([mid[0], mid[1], z])[0]) + '" y="' + n(S([mid[0], mid[1], z])[1] - 6) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#3f2f1e" stroke="#faf8f2" stroke-width="2.4" paint-order="stroke">' + esc(c.label || 'solar canopy') + '</text>');
+      out.push('<text x="' + n(S([mid[0], mid[1], z])[0]) + '" y="' + n(S([mid[0], mid[1], z])[1] - 6) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#3f2f1e" stroke="#faf8f2" stroke-width="2.4" paint-order="stroke">' + esc(c.label || 'solar canopy') + '</text>');
     }
     return out.join('');
   }
@@ -656,7 +679,7 @@
   function bounds(d) {
     var polys = [];
     d.modules.forEach(function (m) { polys.push(moduleCorners(m)); });
-    d.connections.forEach(function (c) { polys.push(connectionCorners(c)); });
+    d.connections.forEach(function (c) { polys.push(connectionCorners(c)); (c.landings || []).forEach(function (l) { polys.push(landingCorners(c, l)); }); });
     d.porches.forEach(function (p) { var m = moduleById(d, p.module); if (m) polys.push(porchCorners(m, p)); });
     d.decks.forEach(function (dk) { var p = porchById(d, dk.porch); if (p) { var m = moduleById(d, p.module); if (m) polys.push(deckCorners(m, p, dk)); } });
     (d.trellises || []).forEach(function (t) { var m = moduleById(d, t.module); if (m) polys.push(trellisCorners(m, t)); });
@@ -932,13 +955,13 @@
     var x = x0;
     var colours = { structure: '#7c8585', 'air/vapour': '#d7e2e6', insulation: '#d8bd87', 'thermal break': '#b7c9c0', rainscreen: '#dbe6d7', cladding: '#8a6a4a' };
     var out = [];
-    out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="' + pre + '-t ' + pre + '-d">');
+    out.push('<svg xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="' + pre + '-t ' + pre + '-d">');
     var titleText = opts.title || (d.name + ' envelope wall section');
     out.push('<title id="' + pre + '-t">' + esc(titleText) + '</title>');
     out.push('<desc id="' + pre + '-d">' + esc('Explanatory wall section for the ' + (ENVELOPE_LABEL[env.assembly] || env.assembly) + ' assembly on ' + m.id + '. ' + total + ' millimetres of layers. Numbered bands correspond to the legend below. Conceptual only; not a construction detail or a code or moisture assessment.') + '</desc>');
     out.push('<rect width="' + W + '" height="' + H + '" fill="#faf8f2"/>');
-    out.push('<text x="34" y="48" font-family="system-ui, sans-serif" font-size="24" font-weight="800" fill="#1d392c">' + esc(opts.title || (d.name + ' · wall section')) + '</text>');
-    out.push('<text x="34" y="72" font-family="system-ui, sans-serif" font-size="14" fill="#3f5a4c">' + esc((ENVELOPE_LABEL[env.assembly] || env.assembly) + ' · ' + total + ' mm · ' + m.id + ' · conceptual assembly') + '</text>');
+    out.push('<text x="34" y="48" font-size="24" font-weight="800" fill="#1d392c">' + esc(opts.title || (d.name + ' · wall section')) + '</text>');
+    out.push('<text x="34" y="72" font-size="14" fill="#3f5a4c">' + esc((ENVELOPE_LABEL[env.assembly] || env.assembly) + ' · ' + total + ' mm · ' + m.id + ' · conceptual assembly') + '</text>');
     layers.forEach(function (l, i) {
       var w = Math.max(16, l.thickness_mm * scale);
       var fill = colours[l.role] || '#e7dfce';
@@ -949,7 +972,7 @@
       if (l.role === 'rainscreen') {
         for (var xx = x + 6; xx < x + w; xx += 9) out.push('<line x1="' + n(xx) + '" y1="' + n(y0 + 4) + '" x2="' + n(xx) + '" y2="' + n(y0 + wallH - 4) + '" stroke="#78927c" stroke-width="0.8"/>');
       }
-      out.push('<text x="' + n(x + w / 2) + '" y="' + (y0 + 16) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#1d392c">' + (i + 1) + '</text>');
+      out.push('<text x="' + n(x + w / 2) + '" y="' + (y0 + 16) + '" text-anchor="middle" font-size="12" font-weight="800" fill="#1d392c">' + (i + 1) + '</text>');
       x += w;
     });
     // fasteners through the insulation
@@ -960,17 +983,17 @@
     // exterior face and vegetation offset
     out.push('<line x1="' + n(x) + '" y1="' + y0 + '" x2="' + n(x) + '" y2="' + (y0 + wallH) + '" stroke="#253a33" stroke-width="2"/>');
     out.push('<line x1="' + n(x + 44) + '" y1="' + y0 + '" x2="' + n(x + 44) + '" y2="' + (y0 + wallH) + '" stroke="#4f7d64" stroke-width="3" stroke-dasharray="6 4"/>');
-    out.push('<text x="' + n(x + 52) + '" y="' + (y0 + 14) + '" font-family="system-ui, sans-serif" font-size="10" fill="#31573f">vegetation clearance</text>');
-    out.push('<text x="' + n(x + 52) + '" y="' + (y0 + 29) + '" font-family="system-ui, sans-serif" font-size="10" fill="#31573f">independent support</text>');
+    out.push('<text x="' + n(x + 52) + '" y="' + (y0 + 14) + '" font-size="10" fill="#31573f">vegetation clearance</text>');
+    out.push('<text x="' + n(x + 52) + '" y="' + (y0 + 29) + '" font-size="10" fill="#31573f">independent support</text>');
     // dimension line
     out.push('<line x1="' + x0 + '" y1="' + (y0 + wallH + 34) + '" x2="' + n(x) + '" y2="' + (y0 + wallH + 34) + '" stroke="#435a4a" stroke-width="1"/>');
-    out.push('<text x="' + n((x0 + x) / 2) + '" y="' + (y0 + wallH + 50) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#1d392c">wall build-up ' + total + ' mm · nominal · fasteners pass through insulation</text>');
+    out.push('<text x="' + n((x0 + x) / 2) + '" y="' + (y0 + wallH + 50) + '" text-anchor="middle" font-size="11" fill="#1d392c">wall build-up ' + total + ' mm · nominal · fasteners pass through insulation</text>');
     // legend
-    out.push('<text x="34" y="365" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#1d392c">Layers</text>');
+    out.push('<text x="34" y="365" font-size="13" font-weight="800" fill="#1d392c">Layers</text>');
     for (var i = 0; i < layers.length; i++) {
       var l = layers[i];
       var yy2 = 386 + i * 21;
-      out.push('<text x="34" y="' + yy2 + '" font-family="system-ui, sans-serif" font-size="11" fill="#1d392c"><tspan font-weight="800">' + (i + 1) + '.</tspan> ' + esc(l.material) + ' · ' + l.thickness_mm + ' mm · ' + esc(l.role) + '</text>');
+      out.push('<text x="34" y="' + yy2 + '" font-size="11" fill="#1d392c"><tspan font-weight="800">' + (i + 1) + '.</tspan> ' + esc(l.material) + ' · ' + l.thickness_mm + ' mm · ' + esc(l.role) + '</text>');
     }
     var notes = [
       'Condensation: air/vapour control, thermal breaks, ventilation and drying need a building-envelope review.',
@@ -979,10 +1002,10 @@
       'Fastening/penetrations: long fasteners, cladding rails and planter brackets need structural and waterproofing review.',
       'Maintenance: inspect cladding, sealant, cavity, fasteners and vegetation regularly.'
     ];
-    out.push('<g font-family="system-ui, sans-serif" font-size="10.5" fill="#3f5a4c">');
+    out.push('<g font-size="10.5" fill="#3f5a4c">');
     notes.forEach(function (note, i) { out.push('<text x="34" y="' + (522 + i * 15) + '">' + esc('• ' + note) + '</text>'); });
     out.push('</g>');
-    out.push('<text x="34" y="' + (H - 12) + '" font-family="system-ui, sans-serif" font-size="9" fill="#5e6a58">Conceptual wall section · not a construction detail · not code-compliant or moisture-safe without engineering review · Containers Hamlet Design Lab · CC BY-SA 4.0</text>');
+    out.push('<text x="34" y="' + (H - 12) + '" font-size="9" fill="#5e6a58">Conceptual wall section · not a construction detail · not code-compliant or moisture-safe without engineering review · Containers Hamlet Design Lab · CC BY-SA 4.0</text>');
     out.push('</svg>');
     return out.join('');
   }
@@ -1000,16 +1023,16 @@
     var x0 = 280, y0 = baseY, x1 = x0 + run, y1 = baseY - rise;
     var pre = opts.idPrefix || 'solar-section';
     var out = [];
-    out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="' + pre + '-t ' + pre + '-d">');
+    out.push('<svg xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="' + pre + '-t ' + pre + '-d">');
     out.push('<title id="' + pre + '-t">' + esc(opts.title || (d.name + ' solar tilt section')) + '</title>');
     out.push('<desc id="' + pre + '-d">' + esc('Explanatory section of a roof-mounted solar array tilted ' + tilt + ' degrees, facing azimuth ' + (solar.azimuth_deg || 180) + ' degrees. Conceptual only; snow shedding, shading, wind uplift, roof structure and electrical design need professional review.') + '</desc>');
     out.push('<rect width="' + W + '" height="' + H + '" fill="#faf8f2"/>');
-    out.push('<text x="34" y="44" font-family="system-ui, sans-serif" font-size="23" font-weight="800" fill="#1d392c">' + esc(opts.title || 'Solar tilt and azimuth') + '</text>');
-    out.push('<text x="34" y="66" font-family="system-ui, sans-serif" font-size="13" fill="#3f5a4c">' + esc((m.id) + ' · ' + tilt + '° tilt · ' + (solar.azimuth_deg || 180) + '° azimuth · ' + (solar.season_mode || 'year-round') + ' strategy') + '</text>');
+    out.push('<text x="34" y="44" font-size="23" font-weight="800" fill="#1d392c">' + esc(opts.title || 'Solar tilt and azimuth') + '</text>');
+    out.push('<text x="34" y="66" font-size="13" fill="#3f5a4c">' + esc((m.id) + ' · ' + tilt + '° tilt · ' + (solar.azimuth_deg || 180) + '° azimuth · ' + (solar.season_mode || 'year-round') + ' strategy') + '</text>');
     // roof and interior
     out.push('<line x1="' + roofX0 + '" y1="' + baseY + '" x2="' + roofX1 + '" y2="' + baseY + '" stroke="#253a33" stroke-width="3"/>');
     out.push('<rect x="' + roofX0 + '" y="' + baseY + '" width="' + (roofX1 - roofX0) + '" height="42" fill="#e9e2ce" stroke="#7d8b73"/>');
-    out.push('<text x="' + (roofX0 + 12) + '" y="' + (baseY + 28) + '" font-family="system-ui, sans-serif" font-size="11" fill="#3f5a4c">container roof / structure</text>');
+    out.push('<text x="' + (roofX0 + 12) + '" y="' + (baseY + 28) + '" font-size="11" fill="#3f5a4c">container roof / structure</text>');
     // panel
     out.push('<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y1 + '" stroke="#245a73" stroke-width="8"/>');
     out.push('<line x1="' + x0 + '" y1="' + (y0 + 12) + '" x2="' + x1 + '" y2="' + (y1 + 12) + '" stroke="#9fc9d6" stroke-width="2"/>');
@@ -1017,17 +1040,17 @@
     out.push('<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x1 + '" y2="' + (y1 + 22) + '" stroke="#536b63" stroke-width="2"/>');
     out.push('<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + baseY + '" stroke="#536b63" stroke-width="2" stroke-dasharray="4 3"/>');
     out.push('<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x1 + '" y2="' + baseY + '" stroke="#536b63" stroke-width="2" stroke-dasharray="4 3"/>');
-    out.push('<text x="' + (x0 + 10) + '" y="' + (y1 - 12) + '" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#245a73">solar array</text>');
+    out.push('<text x="' + (x0 + 10) + '" y="' + (y1 - 12) + '" font-size="12" font-weight="700" fill="#245a73">solar array</text>');
     // angle arc
     out.push('<path d="M' + (x0 + 60) + ' ' + y0 + ' A60 60 0 0 0 ' + n(x0 + 60 * Math.cos(-tilt * Math.PI / 180)) + ' ' + n(y0 + 60 * Math.sin(-tilt * Math.PI / 180)) + '" fill="none" stroke="#b45e1c" stroke-width="2"/>');
-    out.push('<text x="' + (x0 + 66) + '" y="' + (y0 - 10) + '" font-family="system-ui, sans-serif" font-size="18" font-weight="800" fill="#b45e1c">' + tilt + '°</text>');
+    out.push('<text x="' + (x0 + 66) + '" y="' + (y0 - 10) + '" font-size="18" font-weight="800" fill="#b45e1c">' + tilt + '°</text>');
     // direction arrow
     out.push('<line x1="' + (x1 + 120) + '" y1="' + (baseY - 70) + '" x2="' + (x1 + 120) + '" y2="' + (baseY + 30) + '" stroke="#3f5f8a" stroke-width="2" stroke-dasharray="5 4"/>');
-    out.push('<text x="' + (x1 + 126) + '" y="' + (baseY - 78) + '" font-family="system-ui, sans-serif" font-size="12" fill="#3f5f8a">azimuth ' + (solar.azimuth_deg || 180) + '°</text>');
+    out.push('<text x="' + (x1 + 126) + '" y="' + (baseY - 78) + '" font-size="12" fill="#3f5f8a">azimuth ' + (solar.azimuth_deg || 180) + '°</text>');
     // labels and options
-    out.push('<text x="34" y="' + (H - 56) + '" font-family="system-ui, sans-serif" font-size="12" fill="#1d392c">Year-round 36–39° · winter ~60° for low sun and snow shedding · summer ~30° · face true south within a few degrees.</text>');
-    out.push('<text x="34" y="' + (H - 36) + '" font-family="system-ui, sans-serif" font-size="11" fill="#3f5a4c">Ottawa reference: SolarCalculator.CA reports 39° optimal fixed tilt. No energy production, snow-shedding or code compliance is claimed.</text>');
-    out.push('<text x="34" y="' + (H - 12) + '" font-family="system-ui, sans-serif" font-size="9" fill="#5e6a58">Conceptual solar section · roof structure, wind uplift, shading, snow and electrical design require professional review · Containers Hamlet Design Lab · CC BY-SA 4.0</text>');
+    out.push('<text x="34" y="' + (H - 56) + '" font-size="12" fill="#1d392c">Year-round 36–39° · winter ~60° for low sun and snow shedding · summer ~30° · face true south within a few degrees.</text>');
+    out.push('<text x="34" y="' + (H - 36) + '" font-size="11" fill="#3f5a4c">Ottawa reference: SolarCalculator.CA reports 39° optimal fixed tilt. No energy production, snow-shedding or code compliance is claimed.</text>');
+    out.push('<text x="34" y="' + (H - 12) + '" font-size="9" fill="#5e6a58">Conceptual solar section · roof structure, wind uplift, shading, snow and electrical design require professional review · Containers Hamlet Design Lab · CC BY-SA 4.0</text>');
     out.push('</svg>');
     return out.join('');
   }
@@ -1041,19 +1064,19 @@
     var pre = opts.idPrefix || 'foundation-section';
     var labels = { 'helical-piles': 'Engineered helical piles', 'ground-screws': 'Ground screws', 'concrete-piers': 'Concrete piers', 'timber-posts': 'Timber posts on pads', 'bedrock-anchors': 'Bedrock anchors' };
     var out = [];
-    out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="' + pre + '-t ' + pre + '-d">');
+    out.push('<svg xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="' + pre + '-t ' + pre + '-d">');
     out.push('<title id="' + pre + '-t">' + esc(opts.title || (d.name + ' foundation section')) + '</title>');
     out.push('<desc id="' + pre + '-d">' + esc('Conceptual elevated foundation section: ' + (labels[f.system] || f.system) + ', ' + f.clearance_m + ' metre clearance, no slab, no fill and no compaction. Piles, frost depth, uplift, corrosion, lateral capacity and permits require professional design.') + '</desc>');
     out.push('<rect width="' + W + '" height="' + H + '" fill="#faf8f2"/>');
-    out.push('<text x="34" y="42" font-family="system-ui, sans-serif" font-size="23" font-weight="800" fill="#1d392c">' + esc(opts.title || 'Elevated foundation and no-compaction section') + '</text>');
-    out.push('<text x="34" y="64" font-family="system-ui, sans-serif" font-size="13" fill="#3f5a4c">' + esc((labels[f.system] || f.system) + ' · ' + f.clearance_m + ' m clearance · independent deck: ' + (f.independent_deck ? 'yes' : 'no') + ' · no compaction: ' + (f.no_compaction ? 'yes' : 'no')) + '</text>');
+    out.push('<text x="34" y="42" font-size="23" font-weight="800" fill="#1d392c">' + esc(opts.title || 'Elevated foundation and no-compaction section') + '</text>');
+    out.push('<text x="34" y="64" font-size="13" fill="#3f5a4c">' + esc((labels[f.system] || f.system) + ' · ' + f.clearance_m + ' m clearance · independent deck: ' + (f.independent_deck ? 'yes' : 'no') + ' · no compaction: ' + (f.no_compaction ? 'yes' : 'no')) + '</text>');
     // ground
     out.push('<rect x="70" y="' + ground + '" width="760" height="' + (H - ground - 20) + '" fill="#e4e9dd"/>');
     out.push('<line x1="70" y1="' + ground + '" x2="830" y2="' + ground + '" stroke="#6f7b63" stroke-width="2"/>');
-    out.push('<text x="82" y="' + (ground + 18) + '" font-family="system-ui, sans-serif" font-size="11" fill="#3f5a4c">existing grade · no fill · no compaction</text>');
+    out.push('<text x="82" y="' + (ground + 18) + '" font-size="11" fill="#3f5a4c">existing grade · no fill · no compaction</text>');
     // floor
     out.push('<rect x="180" y="' + floor + '" width="500" height="22" fill="#8a6a4a" stroke="#3a342d" stroke-width="1.2"/>');
-    out.push('<text x="190" y="' + (floor - 9) + '" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#1d392c">elevated floor / independent deck</text>');
+    out.push('<text x="190" y="' + (floor - 9) + '" font-size="11" font-weight="700" fill="#1d392c">elevated floor / independent deck</text>');
     // piles
     [[230, 230], [370, 370], [510, 510], [650, 650]].forEach(function (x) {
       out.push('<line x1="' + x[0] + '" y1="' + floor + '" x2="' + x[1] + '" y2="' + pileBottom + '" stroke="#5d6f6a" stroke-width="7"/>');
@@ -1063,14 +1086,14 @@
     });
     // frost line
     out.push('<line x1="70" y1="300" x2="830" y2="300" stroke="#8f5a21" stroke-width="1.5" stroke-dasharray="6 4"/>');
-    out.push('<text x="82" y="294" font-family="system-ui, sans-serif" font-size="11" fill="#8f5a21">frost depth to be confirmed · pile depth and uplift engineered</text>');
+    out.push('<text x="82" y="294" font-size="11" fill="#8f5a21">frost depth to be confirmed · pile depth and uplift engineered</text>');
     // root zone
     out.push('<path d="M760 210 C720 180 700 150 735 120 C760 100 800 130 800 160" fill="none" stroke="#3f704b" stroke-width="2"/>');
-    out.push('<text x="738" y="104" font-family="system-ui, sans-serif" font-size="10" fill="#31573f">root protection zone</text>');
+    out.push('<text x="738" y="104" font-size="10" fill="#31573f">root protection zone</text>');
     // notes
-    out.push('<text x="34" y="' + (H - 48) + '" font-family="system-ui, sans-serif" font-size="12" fill="#1d392c">Point loads, no slab, no fill and no grade change. Matting and an arborist-reviewed sequence protect roots during construction.</text>');
-    out.push('<text x="34" y="' + (H - 28) + '" font-family="system-ui, sans-serif" font-size="11" fill="#3f5a4c">Geotechnical review, frost uplift, corrosion, lateral capacity, slope stability, building permit and conservation-authority approval are required.</text>');
-    out.push('<text x="34" y="' + (H - 8) + '" font-family="system-ui, sans-serif" font-size="9" fill="#5e6a58">Conceptual foundation section · not a construction detail · Containers Hamlet Design Lab · CC BY-SA 4.0</text>');
+    out.push('<text x="34" y="' + (H - 48) + '" font-size="12" fill="#1d392c">Point loads, no slab, no fill and no grade change. Matting and an arborist-reviewed sequence protect roots during construction.</text>');
+    out.push('<text x="34" y="' + (H - 28) + '" font-size="11" fill="#3f5a4c">Geotechnical review, frost uplift, corrosion, lateral capacity, slope stability, building permit and conservation-authority approval are required.</text>');
+    out.push('<text x="34" y="' + (H - 8) + '" font-size="9" fill="#5e6a58">Conceptual foundation section · not a construction detail · Containers Hamlet Design Lab · CC BY-SA 4.0</text>');
     out.push('</svg>');
     return out.join('');
   }
@@ -1092,7 +1115,7 @@
     var oy = (H - b.height * scale) / 2 + 10 - b.minY * scale;
     var P = function (p) { return [ox + p[0] * scale, oy + p[1] * scale]; };
     var path = function (poly, close) { var q = poly.map(P); return 'M' + q.map(function (p) { return n(p[0]) + ' ' + n(p[1]); }).join('L') + (close === false ? '' : 'Z'); };
-    var text = function (x, y, s, size, extra) { var a = 'x="' + n(x) + '" y="' + n(y) + '" font-size="' + (size || 12) + '" font-family="system-ui, sans-serif"'; if (!/fill=/.test(extra || '')) a += ' fill="#1d392c"'; return '<text ' + a + (extra || '') + '>' + esc(s) + '</text>'; };
+    var text = function (x, y, s, size, extra) { var a = 'x="' + n(x) + '" y="' + n(y) + '" font-size="' + (size || 12) + '"'; if (!/fill=/.test(extra || '')) a += ' fill="#1d392c"'; return '<text ' + a + (extra || '') + '>' + esc(s) + '</text>'; };
     var pre = opts.idPrefix || 'plan';
     var out = [];
     var planLabels = [];
@@ -1100,7 +1123,7 @@
     var planMetrics = metrics(d);
     var title = d.name + ' concept plan (' + planStoreyLabel + ')';
     var desc = 'Concept plan for ' + d.name + ' showing ' + planStoreyLabel + '. ' + d.modules.length + ' container module' + (d.modules.length === 1 ? '' : 's') + ', ' + planMetrics.groundCoverage_m2 + ' square metres projected ground coverage and ' + planMetrics.grossFloorArea_m2 + ' square metres gross floor area across ' + d.levels.length + ' occupied storey' + (d.levels.length === 1 ? '' : 's') + '. ' + Schema.summary(d).zoneCount + ' interior zones and ' + Schema.summary(d).openingCount + ' openings. Modules on other levels are shown as muted outlines where a single level is selected. Dimensions are nominal container sizes, not verified construction dimensions.';
-    out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="' + (opts.interactive ? 'group' : 'img') + '" aria-labelledby="' + pre + '-t ' + pre + '-d"' + (opts.className ? ' class="' + opts.className + '"' : '') + ' data-plan-scale="' + n(scale) + '" data-plan-width="' + W + '"' + '>');
+    out.push('<svg xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif" viewBox="0 0 ' + W + ' ' + H + '" role="' + (opts.interactive ? 'group' : 'img') + '" aria-labelledby="' + pre + '-t ' + pre + '-d"' + (opts.className ? ' class="' + opts.className + '"' : '') + ' data-plan-scale="' + n(scale) + '" data-plan-width="' + W + '"' + '>');
     out.push('<title id="' + pre + '-t">' + esc(title) + '</title><desc id="' + pre + '-d">' + esc(desc) + '</desc>');
     out.push('<defs><marker id="' + pre + '-arrow" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#245a73"/></marker><pattern id="' + pre + '-porch" width="7" height="7" patternUnits="userSpaceOnUse"><rect width="7" height="7" fill="#d8e6d3"/><path d="M0 7L7 0" stroke="#6b9277" stroke-width="0.8"/></pattern><pattern id="' + pre + '-deck" width="9" height="5" patternUnits="userSpaceOnUse"><rect width="9" height="5" fill="#d9c3a1"/><path d="M0 2.5H9" stroke="#9a7750" stroke-width="0.7"/></pattern><pattern id="' + pre + '-link" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#e4d7bf"/><path d="M0 6L6 0" stroke="#9a8765" stroke-width="0.7"/></pattern></defs>');
     out.push('<rect width="' + W + '" height="' + H + '" fill="#faf8f2"/>');
@@ -1109,6 +1132,7 @@
     // connections
     d.connections.forEach(function (c) {
       var poly = connectionCorners(c);
+      (c.landings || []).forEach(function (l) { out.push('<path d="' + path(landingCorners(c, l)) + '" fill="#d9b98a" fill-opacity="0.6" stroke="#8a6a44" stroke-width="1.2"/>'); });
       out.push('<path d="' + path(poly) + '" fill="' + (c.glazed ? '#cfe8ec' : 'url(#' + pre + '-link)') + '" fill-opacity="' + (c.glazed ? '0.82' : '1') + '" stroke="' + (c.glazed ? '#2d6b78' : '#7b6a4d') + '" stroke-width="1.5"/>');
       if (c.glazed) {
         for (var gi = 0; gi < poly.length; gi++) {
@@ -1117,7 +1141,7 @@
         }
       }
       var cp = P(c.position_m);
-      planLabels.push(text(cp[0] - 30, cp[1] + 4, c.glazed ? 'glazed hall' : c.screened ? 'screened link' : 'timber link', 10, ' fill="' + (c.glazed ? '#1f4f60' : '#5c4c34') + '" stroke="#faf8f2" stroke-width="2.4" paint-order="stroke"'));
+      planLabels.push(text(cp[0] - 30, cp[1] + 4, c.name || (c.glazed ? 'glazed hall' : c.screened ? 'screened link' : 'timber link'), 10, ' fill="' + (c.glazed ? '#1f4f60' : '#5c4c34') + '" stroke="#faf8f2" stroke-width="2.4" paint-order="stroke"'));
       if (c.door_type && c.door_type !== 'none') planLabels.push(text(cp[0] - 30, cp[1] + 15, c.door_type.replace(/-/g, ' '), 8, ' fill="#1f4f60" stroke="#faf8f2" stroke-width="2.2" paint-order="stroke"'));
     });
     // decks
@@ -1173,7 +1197,7 @@
       var ins = m.insulation.thickness_mm / 1000 + 0.03;
       var outer = [[-m.nominal.length_m / 2 - ins, -m.nominal.width_m / 2 - ins], [m.nominal.length_m / 2 + ins, -m.nominal.width_m / 2 - ins], [m.nominal.length_m / 2 + ins, m.nominal.width_m / 2 + ins], [-m.nominal.length_m / 2 - ins, m.nominal.width_m / 2 + ins]].map(function (q) { return transform(m, q); });
       if (!showSolid) {
-        out.push('<path d="' + path(outer) + '" fill="#f1ecdf" fill-opacity="0.55" stroke="#7d8b73" stroke-width="1.4" stroke-dasharray="8 5"/>');
+        out.push('<path d="' + path(outer) + '" fill="#f1ecdf" fill-opacity="' + (num(m.storey, 0) > storeyFilter || storeyFilter === 'all' ? '0' : '0.55') + '" stroke="#7d8b73" stroke-width="1.4" stroke-dasharray="8 5"/>');
         var mpMuted = moduleCorners(m).map(P);
         var mmx = Math.min.apply(null, mpMuted.map(function (q) { return q[0]; }));
         var mmy = Math.min.apply(null, mpMuted.map(function (q) { return q[1]; }));
@@ -1231,9 +1255,9 @@
       out.push(text(sc[0] + 3, sc[1] - 3, 'entry shelter', 8, ' fill="#245244" stroke="#faf8f2" stroke-width="2.2" paint-order="stroke"'));
     }
     if (d.roof_form) {
-      var rgPlan = roofGeometry(d);
+      roofParts(roofGeometry(d)).forEach(function (rgPlan, partIndex) {
       var rminX = rgPlan.minX, rminY = rgPlan.minY, rmaxX = rgPlan.maxX, rmaxY = rgPlan.maxY;
-      var rp = [[rminX, rminY], [rmaxX, rminY], [rmaxX, rmaxY], [rminX, rmaxY]];
+      var rp = roofCorners(rgPlan);
       var roofLabel = { gable: 'gable roof', shed: 'shed roof', butterfly: 'butterfly roof', flat: 'flat roof', canopy: 'roof canopy (not occupied)', green: 'green roof concept', 'solar-ready': 'solar-ready shed roof' }[rgPlan.type] || rgPlan.type + ' roof';
       out.push('<path d="' + path(rp) + '" fill="none" stroke="#245244" stroke-width="1.5" stroke-dasharray="7 4"/>');
       if (rgPlan.type === 'gable' || rgPlan.type === 'butterfly') {
@@ -1249,18 +1273,20 @@
       if (rgPlan.type === 'green') {
         for (var gh = 0; gh < 6; gh++) out.push('<line x1="' + n(P([rminX + 0.4 + gh * (rmaxX - rminX) / 6, rminY + 0.4])[0]) + '" y1="' + n(P([rminX + 0.4 + gh * (rmaxX - rminX) / 6, rminY + 0.4])[1]) + '" x2="' + n(P([rminX + 0.4 + gh * (rmaxX - rminX) / 6, rmaxY - 0.4])[0]) + '" y2="' + n(P([rminX + 0.4 + gh * (rmaxX - rminX) / 6, rmaxY - 0.4])[1]) + '" stroke="#31573f" stroke-width="0.8" stroke-opacity="0.5"/>');
       }
+      if (partIndex) return;
       var sa = (d.solar_array && d.solar_array.azimuth_deg || 180) * DEG;
       var sv = [Math.sin(sa), Math.cos(sa)];
       var saBase = P([(rminX + rmaxX) / 2, rmaxY - 0.8]);
       out.push('<line x1="' + n(saBase[0]) + '" y1="' + n(saBase[1]) + '" x2="' + n(saBase[0] + sv[0] * 48) + '" y2="' + n(saBase[1] + sv[1] * 48) + '" stroke="#245a73" stroke-width="2.4" marker-end="url(#' + pre + '-arrow)"/>');
       out.push(text(W - 40, 122, roofLabel + ' · PV south only', 9, ' text-anchor="end" fill="#245244" stroke="#faf8f2" stroke-width="2.4" paint-order="stroke"'));
       out.push(text(W - 40, 134, 'solar ' + n((d.solar_array && d.solar_array.tilt_deg) || 39, 0) + '° / ' + n((d.solar_array && d.solar_array.azimuth_deg) || 180, 0) + '° · PV', 9, ' text-anchor="end" fill="#245a73" stroke="#faf8f2" stroke-width="2.4" paint-order="stroke"'));
+      });
     }
     // dimensions
     var topY = oy + b.minY * scale - 30;
     var leftX = ox + b.minX * scale - 30;
     out.push('<line x1="' + n(ox + b.minX * scale) + '" y1="' + n(topY) + '" x2="' + n(ox + b.maxX * scale) + '" y2="' + n(topY) + '" stroke="#435a4a" stroke-width="1"/>');
-    out.push('<text x="' + n(ox + (b.minX + b.maxX) / 2 * scale) + '" y="' + n(topY - 8) + '" text-anchor="middle" font-size="12" font-family="system-ui, sans-serif" fill="#1d392c">' + n(b.width) + ' m overall</text>');
+    out.push('<text x="' + n(ox + (b.minX + b.maxX) / 2 * scale) + '" y="' + n(topY - 8) + '" text-anchor="middle" font-size="12" fill="#1d392c">' + n(b.width) + ' m overall</text>');
     out.push('<line x1="' + n(leftX) + '" y1="' + n(oy + b.minY * scale) + '" x2="' + n(leftX) + '" y2="' + n(oy + b.maxY * scale) + '" stroke="#435a4a" stroke-width="1"/>');
     out.push(text(leftX - 8, oy + (b.minY + b.maxY) / 2 * scale, n(b.height) + ' m', 12, ' text-anchor="end"'));
     // primary view arrow
@@ -1276,10 +1302,10 @@
     out.push('<circle cx="' + n(centre[0] + vx * 74) + '" cy="' + n(centre[1] + vy * 74) + '" r="5" fill="#3f5f8a"/>');
     out.push(text(centre[0] + vx * 82 - 18, centre[1] + vy * 82 + 4, 'primary view', 10, ' fill="#3f5f8a" font-weight="700"'));
     // compass and scale
-    out.push('<g aria-hidden="true"><circle cx="' + (W - 44) + '" cy="44" r="23" fill="#fffdf7" stroke="#b9c3b2"/><path d="M' + (W - 44) + ' 27l6 32l-6 -8l-6 8z" fill="#1d392c"/><text x="' + (W - 44) + '" y="78" text-anchor="middle" font-size="11" font-weight="700" font-family="system-ui, sans-serif" fill="#1d392c">N</text></g>');
+    out.push('<g aria-hidden="true"><circle cx="' + (W - 44) + '" cy="44" r="23" fill="#fffdf7" stroke="#b9c3b2"/><path d="M' + (W - 44) + ' 27l6 32l-6 -8l-6 8z" fill="#1d392c"/><text x="' + (W - 44) + '" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="#1d392c">N</text></g>');
     var sb = 5 * scale;
-    out.push('<g font-family="system-ui, sans-serif" font-size="10" fill="#1d392c"><rect x="30" y="' + (H - 34) + '" width="' + n(sb) + '" height="4" fill="#1d392c"/><rect x="' + n(30 + sb) + '" y="' + (H - 34) + '" width="' + n(sb) + '" height="4" fill="#fff" stroke="#1d392c" stroke-width="0.7"/><text x="30" y="' + (H - 42) + '">0</text><text x="' + n(30 + sb) + '" y="' + (H - 42) + '">5</text><text x="' + n(30 + 2 * sb) + '" y="' + (H - 42) + '">10 m</text></g>');
-    out.push('<text x="30" y="' + (H - 14) + '" font-family="system-ui, sans-serif" font-size="9" fill="#5e6a58">Concept plan · nominal container geometry · not for construction · Containers Hamlet Design Lab · CC BY-SA 4.0</text>');
+    out.push('<g font-size="10" fill="#1d392c"><rect x="30" y="' + (H - 34) + '" width="' + n(sb) + '" height="4" fill="#1d392c"/><rect x="' + n(30 + sb) + '" y="' + (H - 34) + '" width="' + n(sb) + '" height="4" fill="#fff" stroke="#1d392c" stroke-width="0.7"/><text x="30" y="' + (H - 42) + '">0</text><text x="' + n(30 + sb) + '" y="' + (H - 42) + '">5</text><text x="' + n(30 + 2 * sb) + '" y="' + (H - 42) + '">10 m</text></g>');
+    out.push('<text x="30" y="' + (H - 14) + '" font-size="9" fill="#5e6a58">Concept plan · nominal container geometry · not for construction · Containers Hamlet Design Lab · CC BY-SA 4.0</text>');
     out.push('</svg>');
     return out.join('');
   }
@@ -1298,6 +1324,7 @@
       m.position_m = [round(p[0], 4), round(p[1], 4)];
       m.rotation_deg = round(((m.rotation_deg + a) % 360 + 360) % 360, 4);
     });
+    if (a) d.view_deg = a;
     d.connections.forEach(function (c) {
       var p = rot(c.position_m);
       c.position_m = [round(p[0], 4), round(p[1], 4)];
@@ -1315,12 +1342,12 @@
     var title = d.name + ' · container ' + (mode === 'elevation' ? 'elevation' : 'block plan');
     var desc = 'Proportional container ' + (mode === 'elevation' ? 'elevation' : 'block plan') + ' for ' + d.name + '. ' + d.modules.length + ' module' + (d.modules.length === 1 ? '' : 's') + ' across ' + d.levels.length + ' occupied storey' + (d.levels.length === 1 ? '' : 's') + '. Ground modules are solid outlines, upper modules are dashed and hatched. Dimensions are nominal. Conceptual schematic, not a construction drawing.';
     var out = [];
-    out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="' + pre + '-t ' + pre + '-d" data-schematic="' + mode + '">');
+    out.push('<svg xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="' + pre + '-t ' + pre + '-d" data-schematic="' + mode + '">');
     out.push('<title id="' + pre + '-t">' + esc(title) + '</title><desc id="' + pre + '-d">' + esc(desc) + '</desc>');
     out.push('<defs><pattern id="' + pre + '-hatch" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#e7e0cf"/><path d="M0 8L8 0" stroke="#6f7b63" stroke-width="0.8"/></pattern></defs>');
     out.push('<rect width="' + W + '" height="' + H + '" fill="#faf8f2"/>');
-    out.push('<text x="30" y="42" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#1d392c">' + esc(title) + '</text>');
-    out.push('<text x="30" y="64" font-family="system-ui, sans-serif" font-size="12" fill="#3f5a4c">' + d.modules.length + ' module' + (d.modules.length === 1 ? '' : 's') + ' · ' + d.levels.length + ' occupied storey' + (d.levels.length === 1 ? '' : 's') + ' · nominal dimensions · not a construction drawing</text>');
+    out.push('<text x="30" y="42" font-size="22" font-weight="800" fill="#1d392c">' + esc(title) + '</text>');
+    out.push('<text x="30" y="64" font-size="12" fill="#3f5a4c">' + d.modules.length + ' module' + (d.modules.length === 1 ? '' : 's') + ' · ' + d.levels.length + ' occupied storey' + (d.levels.length === 1 ? '' : 's') + ' · nominal dimensions · not a construction drawing</text>');
 
     if (mode === 'plan') {
       var planPolys = d.modules.map(moduleCorners).concat(d.connections.map(connectionCorners));
@@ -1331,7 +1358,7 @@
       var oy = (H - (maxY - minY) * scale) / 2 + 20 - minY * scale;
       var P = function (p) { return [ox + p[0] * scale, oy + p[1] * scale]; };
       var path = function (poly) { return 'M' + poly.map(function (p) { var q = P(p); return n(q[0]) + ' ' + n(q[1]); }).join('L') + 'Z'; };
-      var text = function (x, y, s, size, extra) { return '<text x="' + n(x) + '" y="' + n(y) + '" font-family="system-ui, sans-serif" font-size="' + (size || 11) + '"' + (extra || ' fill="#1d392c"') + '>' + esc(s) + '</text>'; };
+      var text = function (x, y, s, size, extra) { return '<text x="' + n(x) + '" y="' + n(y) + '" font-size="' + (size || 11) + '"' + (extra || ' fill="#1d392c"') + '>' + esc(s) + '</text>'; };
       d.connections.forEach(function (c) {
         out.push('<path d="' + path(connectionCorners(c)) + '" fill="' + (c.glazed ? '#cfe8ec' : '#e4d7bf') + '" stroke="#7b6a4d" stroke-width="1.4"/>');
         var cp = P(c.position_m);
@@ -1352,7 +1379,7 @@
       out.push(text(ox + (minX + maxX) / 2 * scale - 30, oy + minY * scale - 36, n(maxX - minX) + ' m overall', 12, ' text-anchor="middle" font-weight="700"'));
       out.push('<line x1="' + n(ox + minX * scale - 28) + '" y1="' + n(oy + minY * scale) + '" x2="' + n(ox + minX * scale - 28) + '" y2="' + n(oy + maxY * scale) + '" stroke="#435a4a" stroke-width="1"/>');
       out.push(text(ox + minX * scale - 36, oy + (minY + maxY) / 2 * scale, n(maxY - minY) + ' m', 11, ' text-anchor="end"'));
-      out.push('<g font-family="system-ui, sans-serif" font-size="10" fill="#3f5a4c"><rect x="30" y="' + (H - 52) + '" width="34" height="12" fill="#e9e2ce" stroke="#253a33" stroke-width="2"/><text x="72" y="' + (H - 42) + '">ground module</text><rect x="190" y="' + (H - 52) + '" width="34" height="12" fill="url(#' + pre + '-hatch)" stroke="#253a33" stroke-width="2" stroke-dasharray="8 4"/><text x="232" y="' + (H - 42) + '">upper module · dashed + hatched</text><rect x="440" y="' + (H - 52) + '" width="34" height="12" fill="#e4d7bf" stroke="#7b6a4d"/><text x="482" y="' + (H - 42) + '">timber/glazed connector</text></g>');
+      out.push('<g font-size="10" fill="#3f5a4c"><rect x="30" y="' + (H - 52) + '" width="34" height="12" fill="#e9e2ce" stroke="#253a33" stroke-width="2"/><text x="72" y="' + (H - 42) + '">ground module</text><rect x="190" y="' + (H - 52) + '" width="34" height="12" fill="url(#' + pre + '-hatch)" stroke="#253a33" stroke-width="2" stroke-dasharray="8 4"/><text x="232" y="' + (H - 42) + '">upper module · dashed + hatched</text><rect x="440" y="' + (H - 52) + '" width="34" height="12" fill="#e4d7bf" stroke="#7b6a4d"/><text x="482" y="' + (H - 42) + '">timber/glazed connector</text></g>');
     } else {
       var boxes = d.modules.map(moduleBox3D);
       var zMax = boxes.reduce(function (t, b) { return Math.max(t, b.maxZ); }, 3.5) + 0.6;
@@ -1370,14 +1397,14 @@
         var m = d.modules.filter(function (x) { return x.id === b.id; })[0];
         var fill = b.storey > 0 ? 'url(#' + pre + '-hatch)' : '#e9e2ce';
         out.push('<rect x="' + n(X(b.minX)) + '" y="' + n(Y(b.maxZ)) + '" width="' + n((b.maxX - b.minX) * scale2) + '" height="' + n((b.maxZ - b.minZ) * scale2) + '" fill="' + fill + '" stroke="#253a33" stroke-width="2.4"' + (b.storey > 0 ? ' stroke-dasharray="10 5"' : '') + '/>');
-        out.push('<text x="' + n(X((b.minX + b.maxX) / 2)) + '" y="' + n(Y(b.minZ) + 18) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#1d392c" stroke="#faf8f2" stroke-width="2.4" paint-order="stroke">' + esc(m.id + ' · L' + (m.storey + 1)) + '</text>');
-        out.push('<text x="' + n(X((b.minX + b.maxX) / 2)) + '" y="' + n(Y(b.minZ) + 32) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#3f5a4c">' + esc(m.type + ' · ' + n(m.elevation_m, 2) + ' m base') + '</text>');
+        out.push('<text x="' + n(X((b.minX + b.maxX) / 2)) + '" y="' + n(Y(b.minZ) + 18) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#1d392c" stroke="#faf8f2" stroke-width="2.4" paint-order="stroke">' + esc(m.id + ' · L' + (m.storey + 1)) + '</text>');
+        out.push('<text x="' + n(X((b.minX + b.maxX) / 2)) + '" y="' + n(Y(b.minZ) + 32) + '" text-anchor="middle" font-size="9" fill="#3f5a4c">' + esc(m.type + ' · ' + n(m.elevation_m, 2) + ' m base') + '</text>');
       });
       out.push('<line x1="' + (W - 48) + '" y1="' + n(Y(0)) + '" x2="' + (W - 48) + '" y2="' + n(Y(zMax - 0.6)) + '" stroke="#435a4a" stroke-width="1"/>');
-      out.push('<text x="' + (W - 54) + '" y="' + n(Y((zMax - 0.6) / 2)) + '" text-anchor="end" font-family="system-ui, sans-serif" font-size="11" fill="#1d392c">' + n(zMax - 0.6) + ' m</text>');
-      out.push('<g font-family="system-ui, sans-serif" font-size="10" fill="#3f5a4c"><rect x="30" y="' + (H - 46) + '" width="34" height="12" fill="#e9e2ce" stroke="#253a33" stroke-width="2"/><text x="72" y="' + (H - 36) + '">ground module</text><rect x="190" y="' + (H - 46) + '" width="34" height="12" fill="url(#' + pre + '-hatch)" stroke="#253a33" stroke-width="2" stroke-dasharray="8 4"/><text x="232" y="' + (H - 36) + '">upper module · dashed + hatched</text></g>');
+      out.push('<text x="' + (W - 54) + '" y="' + n(Y((zMax - 0.6) / 2)) + '" text-anchor="end" font-size="11" fill="#1d392c">' + n(zMax - 0.6) + ' m</text>');
+      out.push('<g font-size="10" fill="#3f5a4c"><rect x="30" y="' + (H - 46) + '" width="34" height="12" fill="#e9e2ce" stroke="#253a33" stroke-width="2"/><text x="72" y="' + (H - 36) + '">ground module</text><rect x="190" y="' + (H - 46) + '" width="34" height="12" fill="url(#' + pre + '-hatch)" stroke="#253a33" stroke-width="2" stroke-dasharray="8 4"/><text x="232" y="' + (H - 36) + '">upper module · dashed + hatched</text></g>');
     }
-    out.push('<text x="30" y="' + (H - 14) + '" font-family="system-ui, sans-serif" font-size="9" fill="#5e6a58">Container schematic · proportional nominal geometry · not a construction drawing · Containers Hamlet Design Lab · CC BY-SA 4.0</text>');
+    out.push('<text x="30" y="' + (H - 14) + '" font-size="9" fill="#5e6a58">Container schematic · proportional nominal geometry · not a construction drawing · Containers Hamlet Design Lab · CC BY-SA 4.0</text>');
     out.push('</svg>');
     return out.join('');
   }
@@ -1395,33 +1422,35 @@
     var title = d.name + ' · roof plan';
     var desc = 'Concept roof plan for ' + d.name + '. ' + rg.type + ' roof at ' + rg.pitch_deg + ' degrees, ' + n(rg.overhang_m, 2) + ' m overhang. The roof outline, ridge/valley and slope arrows are generated from the same roof geometry as the elevations and section. Conceptual only; drainage, snow, wind and structure need review.';
     var out = [];
-    out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="' + pre + '-t ' + pre + '-d" data-drawing="roof-plan">');
+    out.push('<svg xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="' + pre + '-t ' + pre + '-d" data-drawing="roof-plan">');
     out.push('<title id="' + pre + '-t">' + esc(title) + '</title><desc id="' + pre + '-d">' + esc(desc) + '</desc>');
     out.push('<rect width="' + W + '" height="' + H + '" fill="#faf8f2"/>');
-    out.push('<text x="30" y="42" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#1d392c">' + esc(title) + '</text>');
-    out.push('<text x="30" y="64" font-family="system-ui, sans-serif" font-size="12" fill="#3f5a4c">' + esc((rg.type + ' roof · ' + rg.pitch_deg + '° pitch · ' + n(rg.overhang_m, 2) + ' m overhang · ' + n(rg.roofArea_m2, 1) + ' m² roof area')) + '</text>');
+    out.push('<text x="30" y="42" font-size="22" font-weight="800" fill="#1d392c">' + esc(title) + '</text>');
+    out.push('<text x="30" y="64" font-size="12" fill="#3f5a4c">' + esc((rg.type + ' roof · ' + rg.pitch_deg + '° pitch · ' + n(rg.overhang_m, 2) + ' m overhang · ' + n(rg.roofArea_m2, 1) + ' m² roof area')) + '</text>');
     d.modules.forEach(function (m) {
       out.push('<path d="M' + moduleCorners(m).map(function (p) { var q = P(p); return n(q[0]) + ' ' + n(q[1]); }).join('L') + 'Z" fill="none" stroke="#8a9a83" stroke-width="1.2" stroke-dasharray="6 4"/>');
     });
-    var roofPoly = [[rg.minX, rg.minY], [rg.maxX, rg.minY], [rg.maxX, rg.maxY], [rg.minX, rg.maxY]];
+    roofParts(rg).forEach(function (rg) {
+    var roofPoly = roofCorners(rg);
     out.push('<path d="M' + roofPoly.map(function (p) { var q = P(p); return n(q[0]) + ' ' + n(q[1]); }).join('L') + 'Z" fill="' + (rg.green ? '#3f704b' : '#245244') + '" fill-opacity="0.16" stroke="#245244" stroke-width="2.2"/>');
     if (rg.type === 'gable' || rg.type === 'butterfly') {
       var ridge = (rg.minY + rg.maxY) / 2;
       var a = P([rg.minX, ridge]), b = P([rg.maxX, ridge]);
       out.push('<line x1="' + n(a[0]) + '" y1="' + n(a[1]) + '" x2="' + n(b[0]) + '" y2="' + n(b[1]) + '" stroke="#245244" stroke-width="2.4" ' + (rg.type === 'butterfly' ? 'stroke-dasharray="6 3"' : '') + '/>');
-      out.push('<text x="' + n(a[0] + 8) + '" y="' + n(a[1] - 8) + '" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#8f5a21">' + (rg.type === 'butterfly' ? 'valley / drainage' : 'ridge') + '</text>');
+      out.push('<text x="' + n(a[0] + 8) + '" y="' + n(a[1] - 8) + '" font-size="11" font-weight="700" fill="#8f5a21">' + (rg.type === 'butterfly' ? 'valley / drainage' : 'ridge') + '</text>');
     }
     if (rg.type === 'shed' || rg.type === 'solar-ready' || rg.type === 'gable' || rg.type === 'butterfly') {
       var sy = rg.maxY - 0.6;
       var arrow = [[rg.minX + rg.width * 0.2, sy], [rg.minX + rg.width * 0.8, sy]];
       var p0 = P(arrow[0]), p1 = P(arrow[1]);
       out.push('<line x1="' + n(p0[0]) + '" y1="' + n(p0[1]) + '" x2="' + n(p1[0]) + '" y2="' + n(p1[1]) + '" stroke="#245a73" stroke-width="2.2"/>');
-      out.push('<text x="' + n(p0[0]) + '" y="' + n(p0[1] - 8) + '" font-family="system-ui, sans-serif" font-size="10" fill="#245a73">slope / drainage direction</text>');
+      out.push('<text x="' + n(p0[0]) + '" y="' + n(p0[1] - 8) + '" font-size="10" fill="#245a73">slope / drainage direction</text>');
     }
+    });
     canopyList(d).forEach(function (c) {
       var cp = canopyCorners(c);
       out.push('<path d="M' + cp.map(function (q) { var w = P(q); return n(w[0]) + ' ' + n(w[1]); }).join('L') + 'Z" fill="#6d5b49" fill-opacity="0.18" stroke="#4f4337" stroke-width="1.6" stroke-dasharray="7 4"/>');
-      out.push('<text x="' + n(P([c.position_m[0], c.position_m[1]])[0]) + '" y="' + n(P([c.position_m[0], c.position_m[1]])[1]) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#3f2f1e">' + esc((c.label || 'solar canopy') + ' · ' + n(c.length_m, 1) + ' × ' + n(c.depth_m, 1) + ' m') + '</text>');
+      out.push('<text x="' + n(P([c.position_m[0], c.position_m[1]])[0]) + '" y="' + n(P([c.position_m[0], c.position_m[1]])[1]) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3f2f1e">' + esc((c.label || 'solar canopy') + ' · ' + n(c.length_m, 1) + ' × ' + n(c.depth_m, 1) + ' m') + '</text>');
     });
     var eg = energyPanels(d);
     eg.panels.forEach(function (pan) {
@@ -1431,13 +1460,13 @@
       if (!a.panels.length) return;
       var q = a.panels[Math.floor(a.panels.length / 2)].centre;
       var w = P([q[0], q[1]]);
-      out.push('<text x="' + n(w[0]) + '" y="' + n(w[1]) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#eaf6f9" stroke="#123b4d" stroke-width="2.4" paint-order="stroke">' + esc(a.id + ' · ' + a.module_count + ' × ' + a.panels[0].watts + ' W · ' + n(a.tilt_deg, 0) + '°') + '</text>');
+      out.push('<text x="' + n(w[0]) + '" y="' + n(w[1]) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#eaf6f9" stroke="#123b4d" stroke-width="2.4" paint-order="stroke">' + esc(a.id + ' · ' + a.module_count + ' × ' + a.panels[0].watts + ' W · ' + n(a.tilt_deg, 0) + '°') + '</text>');
     });
     if (eg.total_panels) {
-      out.push('<text x="30" y="' + (H - 32) + '" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#123b4d">' + esc(energyLabel(d) + ' · placed from the canonical array geometry') + '</text>');
+      out.push('<text x="30" y="' + (H - 32) + '" font-size="10" font-weight="700" fill="#123b4d">' + esc(energyLabel(d) + ' · placed from the canonical array geometry') + '</text>');
     }
-    out.push('<g aria-hidden="true"><circle cx="' + (W - 44) + '" cy="44" r="23" fill="#fffdf7" stroke="#b9c3b2"/><path d="M' + (W - 44) + ' 27l6 32l-6 -8l-6 8z" fill="#1d392c"/><text x="' + (W - 44) + '" y="78" text-anchor="middle" font-size="11" font-weight="700" font-family="system-ui, sans-serif" fill="#1d392c">N</text></g>');
-    out.push('<text x="30" y="' + (H - 14) + '" font-family="system-ui, sans-serif" font-size="9" fill="#5e6a58">Concept roof plan · roof geometry is independent of the occupied storeys · drainage, snow, wind and structure need review · CC BY-SA 4.0</text>');
+    out.push('<g aria-hidden="true"><circle cx="' + (W - 44) + '" cy="44" r="23" fill="#fffdf7" stroke="#b9c3b2"/><path d="M' + (W - 44) + ' 27l6 32l-6 -8l-6 8z" fill="#1d392c"/><text x="' + (W - 44) + '" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="#1d392c">N</text></g>');
+    out.push('<text x="30" y="' + (H - 14) + '" font-size="9" fill="#5e6a58">Concept roof plan · roof geometry is independent of the occupied storeys · drainage, snow, wind and structure need review · CC BY-SA 4.0</text>');
     out.push('</svg>');
     return out.join('');
   }
@@ -1525,6 +1554,30 @@
     return out;
   }
 
+  /* One roof plane set. The geometry is described square to its own frame and
+     then turned, so an angled wing keeps a straight ridge. */
+  function roofDraw(g, col, winter, S) {
+    var x0 = g.minX, x1 = g.maxX, y0 = g.minY, y1 = g.maxY, ym = (y0 + y1) / 2, depth = Math.max(0.01, y1 - y0);
+    var z = g.base_m + 0.12, tan = Math.tan(g.pitch_deg * DEG), dark = winter ? '#d7e0d7' : shade(col, 0.88);
+    var turn = function (q) { return g.rotation_deg ? Energy.turnAbout(q, g.pivot, g.rotation_deg) : q; };
+    var plane = function (pts, fill) { var w = pts.map(turn); return { depth: w.reduce(function (t, q) { return t + q[0] + q[1]; }, 0) / w.length, svg: '<path d="M' + polyScreen(w, S) + 'Z" fill="' + fill + '" stroke="#17392e" stroke-width="1.4"/>' }; };
+    var planes = [], extra = '';
+    if (g.type === 'gable' || g.type === 'butterfly') {
+      var rise = depth / 2 * tan, zm = g.type === 'gable' ? z + rise : z;
+      if (g.type === 'butterfly') z += rise;
+      planes.push(plane([[x0, y1, z], [x1, y1, z], [x1, ym, zm], [x0, ym, zm]], col));
+      planes.push(plane([[x0, y0, z], [x1, y0, z], [x1, ym, zm], [x0, ym, zm]], dark));
+      extra = '<path d="M' + polyScreen([[x0, ym, zm], [x1, ym, zm]].map(turn), S) + '" stroke="' + (g.type === 'gable' ? '#17392e' : '#8f5a21') + '" stroke-width="2.6"' + (g.type === 'butterfly' ? ' stroke-dasharray="5 3"' : '') + '/>';
+    } else if (g.type === 'shed' || g.type === 'solar-ready') {
+      planes.push(plane([[x0, y1, z], [x1, y1, z], [x1, y0, z + depth * tan], [x0, y0, z + depth * tan]], col));
+    } else {
+      var t = z + 0.18, fascia = [[[x0, y1], [x1, y1]], [[x1, y1], [x1, y0]], [[x1, y0], [x0, y0]], [[x0, y0], [x0, y1]]];
+      fascia.forEach(function (e) { planes.push(plane([[e[0][0], e[0][1], z - 0.06], [e[1][0], e[1][1], z - 0.06], [e[1][0], e[1][1], t], [e[0][0], e[0][1], t]], dark)); });
+      planes.push(Object.assign(plane([[x0, y0, t], [x1, y0, t], [x1, y1, t], [x0, y1, t]], col), { depth: Infinity }));
+    }
+    return planes.sort(function (p, q) { return p.depth - q.depth; }).map(function (p) { return p.svg; }).join('') + extra;
+  }
+
   function axoSVG(design, opts) {
     opts = opts || {};
     var d = Schema.canonicalize(design);
@@ -1571,7 +1624,7 @@
     var aig = metrics(d);
     var desc = (cut ? 'Roof-off cutaway' : focus ? 'Screened porch and deck detail' : winter ? 'Winter exterior axonometric' : 'Exterior axonometric') + ' of ' + d.name + ', ' + d.modules.length + ' container module' + (d.modules.length === 1 ? '' : 's') + ' across ' + d.levels.length + ' occupied storey' + (d.levels.length === 1 ? '' : 's') + ', ' + n(aig.buildingHeight_m, 2) + ' metres to the roof. Upper modules are drawn at their explicit elevations. The view is generated from the same three-dimensional geometry as the plans, elevations and section and uses no WebGL. Conceptual only.';
     var out = [];
-    out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + viewBox + '" role="img" aria-labelledby="' + pre + '-t ' + pre + '-d"' + (opts.className ? ' class="' + opts.className + '"' : '') + ' data-plan-scale="' + n(scale) + '" data-plan-width="' + W + '"' + '>');
+    out.push('<svg xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif" viewBox="' + viewBox + '" role="img" aria-labelledby="' + pre + '-t ' + pre + '-d"' + (opts.className ? ' class="' + opts.className + '"' : '') + ' data-plan-scale="' + n(scale) + '" data-plan-width="' + W + '"' + '>');
     out.push('<title id="' + pre + '-t">' + esc(title) + '</title><desc id="' + pre + '-d">' + esc(desc) + '</desc>');
     out.push('<defs><linearGradient id="' + pre + '-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + (winter ? '#e6edf1' : '#eef0e4') + '"/><stop offset="1" stop-color="' + (winter ? '#f3f5f2' : '#dce4d0') + '"/></linearGradient></defs>');
     out.push('<rect width="' + W + '" height="' + H + '" fill="url(#' + pre + '-sky)"/>');
@@ -1594,7 +1647,7 @@
     var objects = [];
     d.connections.forEach(function (c) {
       objects.push({ kind: 'box', depth: c.position_m[0] + c.position_m[1], draw: function () {
-        var faces = boxFaces(c.position_m[0], c.position_m[1], c.length_m, c.width_m, 0.25, cut ? 1.2 : 2.65, c.rotation_deg || 0);
+        var faces = boxFaces(c.position_m[0], c.position_m[1], c.length_m, c.width_m, 0.25, cut ? 1.2 : num(c.top_m, 2.65), c.rotation_deg || 0);
         var s = '';
         faces.filter(visible).forEach(function (f) {
           var isTop = f.name === 'top';
@@ -1610,6 +1663,12 @@
         }
         return s;
       } });
+    });
+    d.connections.forEach(function (c) {
+      (c.landings || []).forEach(function (l) {
+        var lp = landingCorners(c, l);
+        objects.push({ kind: 'landing', depth: (lp[0][0] + lp[2][0] + lp[0][1] + lp[2][1]) / 2, draw: function () { return '<path d="M' + polyScreen(lp.map(function (q) { return [q[0], q[1], 0.24]; }), S) + 'Z" fill="#c3a276" stroke="#8a6a44" stroke-width="1"/>'; } });
+      });
     });
     d.decks.forEach(function (dk) {
       var p = porchById(d, dk.porch), m = p && moduleById(d, p.module);
@@ -1676,83 +1735,40 @@
       } });
     });
     if (!cut && d.roof_form) {
-      var rg = roofGeometry(d);
-      var rminX = rg.minX, rminY = rg.minY, rmaxX = rg.maxX, rmaxY = rg.maxY;
-      var zEave = rg.base_m + 0.12;
-      var isGable = rg.type === 'gable';
-      var isButterfly = rg.type === 'butterfly';
-      var isShed = rg.type === 'shed' || rg.type === 'solar-ready';
-      var isFlat = rg.type === 'flat' || rg.type === 'green' || rg.type === 'canopy';
-      var ridgeY = (rminY + rmaxY) / 2;
-      var depth = Math.max(0.01, rmaxY - rminY);
-      var pitchRad = rg.pitch_deg * Math.PI / 180;
-      var zRidge = zEave + (isGable || isButterfly ? depth / 2 : depth) * Math.tan(pitchRad);
-      var zValley = zEave - (isButterfly ? (depth / 2) * Math.tan(pitchRad) * 0.45 : 0);
-      var zAtSouth = function (y) {
-        if (isGable) return zEave + (rmaxY - y) / Math.max(0.01, rmaxY - ridgeY) * (zRidge - zEave);
-        if (isButterfly) return y >= ridgeY ? zValley + (y - ridgeY) / Math.max(0.01, rmaxY - ridgeY) * (zEave - zValley) : zValley + (ridgeY - y) / Math.max(0.01, ridgeY - rminY) * (zEave - zValley);
-        if (isShed) return zEave + (rmaxY - y) / depth * (zRidge - zEave);
-        return zEave + 0.3;
-      };
-      var roofWinter = winter;
-      objects.push({ kind: 'roof', depth: (rminX + rmaxX + rminY + rmaxY) / 2 + 1.2, draw: function () {
-        var col = roofWinter ? '#e7ece7' : (d.roof_form.colour || '#245244');
-        var rs = '';
-        if (isGable) {
-          var south = [[rminX, rmaxY, zEave], [rmaxX, rmaxY, zEave], [rmaxX, ridgeY, zRidge], [rminX, ridgeY, zRidge]];
-          var north = [[rminX, ridgeY, zRidge], [rmaxX, ridgeY, zRidge], [rmaxX, rminY, zEave], [rminX, rminY, zEave]];
-          rs += '<path d="M' + polyScreen(south, S) + 'Z" fill="' + col + '" fill-opacity="0.98" stroke="#17392e" stroke-width="1.4"/>';
-          rs += '<path d="M' + polyScreen(north, S) + 'Z" fill="' + (roofWinter ? '#d7e0d7' : '#1f4a3d') + '" fill-opacity="0.98" stroke="#17392e" stroke-width="1.4"/>';
-          rs += '<path d="M' + polyScreen([[rminX, ridgeY, zRidge], [rmaxX, ridgeY, zRidge]], S) + '" stroke="#17392e" stroke-width="3"/>';
-        } else if (isButterfly) {
-          var upS = [[rminX, rmaxY, zEave], [rmaxX, rmaxY, zEave], [rmaxX, ridgeY, zValley], [rminX, ridgeY, zValley]];
-          var upN = [[rminX, rminY, zEave], [rmaxX, rminY, zEave], [rmaxX, ridgeY, zValley], [rminX, ridgeY, zValley]];
-          rs += '<path d="M' + polyScreen(upS, S) + 'Z" fill="' + col + '" fill-opacity="0.98" stroke="#17392e" stroke-width="1.4"/>';
-          rs += '<path d="M' + polyScreen(upN, S) + 'Z" fill="' + (roofWinter ? '#d7e0d7' : '#1f4a3d') + '" fill-opacity="0.98" stroke="#17392e" stroke-width="1.4"/>';
-          rs += '<path d="M' + polyScreen([[rminX, ridgeY, zValley], [rmaxX, ridgeY, zValley]], S) + '" stroke="#8f5a21" stroke-width="2.4" stroke-dasharray="5 3"/>';
-          rs += '<text x="' + n(S([rminX + 0.6, ridgeY, zValley])[0]) + '" y="' + n(S([rminX + 0.6, ridgeY, zValley])[1]) + '" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#8f5a21">valley drainage</text>';
-        } else if (isShed) {
-          var shed = [[rminX, rmaxY, zEave], [rmaxX, rmaxY, zEave], [rmaxX, rminY, zRidge], [rminX, rminY, zRidge]];
-          rs += '<path d="M' + polyScreen(shed, S) + 'Z" fill="' + col + '" fill-opacity="0.97" stroke="#17392e" stroke-width="1.4"/>';
-          rs += '<path d="M' + polyScreen([shed[0], shed[1]], S) + '" stroke="#17392e" stroke-width="3"/>';
-          rs += '<path d="M' + polyScreen([shed[2], shed[3]], S) + '" stroke="#17392e" stroke-width="2"/>';
-        } else {
-          var flat = [[rminX, rminY, zEave + 0.3], [rmaxX, rminY, zEave + 0.3], [rmaxX, rmaxY, zEave + 0.3], [rminX, rmaxY, zEave + 0.3]];
-          rs += '<path d="M' + polyScreen(flat, S) + 'Z" fill="' + col + '" fill-opacity="0.97" stroke="#17392e" stroke-width="1.4"/>';
-          if (rg.type === 'green') {
-            for (var gi2 = 0; gi2 < 7; gi2++) {
-              var gx = rminX + 0.5 + gi2 * (rmaxX - rminX - 1) / 6;
-              rs += '<circle cx="' + n(S([gx, (rminY + rmaxY) / 2, zEave + 0.32])[0]) + '" cy="' + n(S([gx, (rminY + rmaxY) / 2, zEave + 0.32])[1]) + '" r="3" fill="#3f704b" fill-opacity="0.8"/>';
-            }
-          }
-          rs += '<text x="' + n(S([(rminX + rmaxX) / 2, (rminY + rmaxY) / 2, zEave + 0.32])[0]) + '" y="' + n(S([(rminX + rmaxX) / 2, (rminY + rmaxY) / 2, zEave + 0.32])[1]) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#faf8f2" stroke="#17392e" stroke-width="2.2" paint-order="stroke">' + esc(rg.type === 'canopy' ? 'roof canopy · not occupied' : rg.type === 'green' ? 'green roof concept' : 'flat roof · drainage to review') + '</text>';
-        }
-        return rs;
-      } });
+      var rgAll = roofGeometry(d);
+      (rgAll.segments || [rgAll]).forEach(function (g) {
+        var home = g.module ? moduleById(d, g.module) : null;
+        var storey = home && rgAll.segments.length > 1 ? num(home.storey, 0) : d.levels.length - 1;
+        var mid = Energy.segmentCorners(g).reduce(function (t, q) { return t + (q[0] + q[1]) / 4; }, 0);
+        objects.push({ kind: 'roof', storey: storey, depth: mid + 1.2, draw: function () { return roofDraw(g, winter ? '#e7ece7' : (d.roof_form.colour || '#245244'), winter, S); } });
+      });
       var eg = energyPanels(d);
       canopyList(d).forEach(function (c) {
-        objects.push({ kind: 'solar-canopy', depth: c.position_m[0] + c.position_m[1] + 2.4, draw: function () { return canopyDraw(c, S); } });
+        objects.push({ kind: 'solar-canopy', depth: c.position_m[0] + c.position_m[1] + 2.4, draw: function () { return canopyDraw(c, S, { label: false }); } });
       });
       eg.arrays.forEach(function (a) {
         if (!a.panels.length) return;
         var cx = a.panels.reduce(function (t, p) { return t + p.centre[0]; }, 0) / a.panels.length;
         var cy = a.panels.reduce(function (t, p) { return t + p.centre[1]; }, 0) / a.panels.length;
-        objects.push({ kind: 'solar-array', depth: cx + cy + 3.2, draw: function () { return panelArrayDraw(a, S); } });
+        var declared = d.energy.solar.arrays.filter(function (x) { return x.id === a.id; })[0];
+        var carrier = a.surface_kind === 'roof' && declared && declared.surface ? moduleById(d, declared.surface.module) : null;
+        objects.push({ kind: 'solar-array', storey: carrier && rgAll.segments ? num(carrier.storey, 0) : a.surface_kind === 'roof' ? d.levels.length - 1 : 0, depth: cx + cy + 3.2, draw: function () { return panelArrayDraw(a, S, { label: false }); } });
       });
     }
     d.porches.forEach(function (p) {
       var m = moduleById(d, p.module);
       if (!m) return;
       var poly = porchCorners(m, p);
-      var p3 = poly.map(function (q) { return [q[0], q[1], 0.24]; });
-      var top = poly.map(function (q) { return [q[0], q[1], 2.65]; });
-      objects.push({ kind: 'porch', depth: (poly[0][0] + poly[2][0]) / 2 + (poly[0][1] + poly[2][1]) / 2, draw: function () {
+      var lift = num(m.storey, 0) > 0 ? moduleBase(m) - 0.24 : 0;
+      var p3 = poly.map(function (q) { return [q[0], q[1], 0.24 + lift]; });
+      var top = poly.map(function (q) { return [q[0], q[1], 2.65 + lift]; });
+      objects.push({ kind: 'porch', storey: num(m.storey, 0), depth: (poly[0][0] + poly[2][0]) / 2 + (poly[0][1] + poly[2][1]) / 2, draw: function () {
         var s = '<path d="M' + polyScreen(p3, S) + 'Z" fill="#b9976a" stroke="#806040" stroke-width="1"/>';
         if (!cut && p.roof) s += '<path d="M' + polyScreen(top, S) + 'Z" fill="#6d5b49" stroke="#4f4337" stroke-width="1"/>';
         if (p.screened) {
           for (var k = 0; k < poly.length; k++) {
             var a = poly[k], b2 = poly[(k + 1) % poly.length];
-            s += '<path d="M' + n(S([a[0], a[1], 0.24])[0]) + ' ' + n(S([a[0], a[1], 0.24])[1]) + 'L' + n(S([b2[0], b2[1], 2.5])[0]) + ' ' + n(S([b2[0], b2[1], 2.5])[1]) + '" stroke="#5e8069" stroke-width="0.6" stroke-opacity="0.7"/>';
+            s += '<path d="M' + n(S([a[0], a[1], 0.24 + lift])[0]) + ' ' + n(S([a[0], a[1], 0.24 + lift])[1]) + 'L' + n(S([b2[0], b2[1], 2.5 + lift])[0]) + ' ' + n(S([b2[0], b2[1], 2.5 + lift])[1]) + '" stroke="#5e8069" stroke-width="0.6" stroke-opacity="0.7"/>';
           }
         }
         return s;
@@ -1760,9 +1776,9 @@
     });
     d.modules.forEach(function (m) {
       var centreDepth = m.position_m[0] + m.position_m[1];
-      objects.push({ kind: 'module', depth: centreDepth, draw: function () { return moduleDraw(d, m, cut, S, winter); } });
+      objects.push({ kind: 'module', storey: num(m.storey, 0), depth: centreDepth, draw: function () { return moduleDraw(d, m, cut, S, winter); } });
     });
-    // trees behind, objects, trees in front
+    // trees behind only: nothing stands between the reader and the building
     var drawTree = function (t) {
       var base = S([t.x, t.y, 0]), top = S([t.x, t.y, t.h]);
       var h = base[1] - top[1], w = h * 0.32;
@@ -1783,15 +1799,16 @@
       return '<g fill="#78935f" fill-opacity="0.92"><circle cx="' + n(base[0]) + '" cy="' + n(base[1] - h * 0.7) + '" r="' + n(w * 1.1) + '"/><circle cx="' + n(base[0] - w * 0.6) + '" cy="' + n(base[1] - h * 0.55) + '" r="' + n(w * 0.8) + '"/><circle cx="' + n(base[0] + w * 0.55) + '" cy="' + n(base[1] - h * 0.58) + '" r="' + n(w * 0.75) + '"/></g>';
     };
     if (!focus) trees.filter(function (t) { return t.depth <= (b.minX + b.maxX + b.minY + b.maxY) / 2; }).forEach(function (t) { out.push(drawTree(t)); });
-    objects.sort(function (a, c) { return a.depth - c.depth; }).forEach(function (o) { out.push(o.draw()); });
-    if (!focus) trees.filter(function (t) { return t.depth > (b.minX + b.maxX + b.minY + b.maxY) / 2; }).forEach(function (t) { out.push(drawTree(t)); });
+    /* Lower storeys are painted first, so an upper module set back or crossed
+       over a lower one is never drawn behind it. */
+    objects.sort(function (a, c) { return (a.storey || 0) - (c.storey || 0) || a.depth - c.depth; }).forEach(function (o) { out.push(o.draw()); });
     // labels
     var label = cut ? 'Roof-off cutaway · interior zones visible' : focus ? 'Screened porch and deck detail · cropped from the same geometry' : winter ? 'Winter concept · same geometry, winter setting' : 'Exterior concept · timber, metal, glass and screened outdoor rooms';
-    out.push('<text x="30" y="46" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#1d392c">' + esc(d.name) + '</text>');
-    out.push('<text x="30" y="68" font-family="system-ui, sans-serif" font-size="12" fill="#40583f">' + esc(label) + '</text>');
-    if (focus) out.push('<text x="' + (parseFloat(viewBox.split(' ')[0]) + 20) + '" y="' + (parseFloat(viewBox.split(' ')[1]) + 24) + '" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#1d392c">Screened porch and deck detail</text>');
-    out.push('<g aria-hidden="true"><circle cx="' + (W - 44) + '" cy="44" r="22" fill="#fffdf7" fill-opacity="0.9" stroke="#b9c3b2"/><path d="M' + (W - 44) + ' 28l6 30l-6 -8l-6 8z" fill="#1d392c"/><text x="' + (W - 44) + '" y="76" text-anchor="middle" font-size="10" font-weight="700" font-family="system-ui, sans-serif" fill="#1d392c">N</text></g>');
-    out.push('<text x="30" y="' + (H - 18) + '" font-family="system-ui, sans-serif" font-size="10" fill="#5e6a58">Illustrative concept · shadows are illustrative, not a solar or overshadowing study · generated from the same geometry · not for construction · Containers Hamlet Design Lab · CC BY-SA 4.0</text>');
+    out.push('<text x="30" y="46" font-size="22" font-weight="800" fill="#1d392c">' + esc(d.name) + '</text>');
+    out.push('<text x="30" y="68" font-size="12" fill="#40583f">' + esc(label) + '</text>');
+    if (focus) out.push('<text x="' + (parseFloat(viewBox.split(' ')[0]) + 20) + '" y="' + (parseFloat(viewBox.split(' ')[1]) + 24) + '" font-size="16" font-weight="800" fill="#1d392c">Screened porch and deck detail</text>');
+    out.push('<g aria-hidden="true"><circle cx="' + (W - 44) + '" cy="44" r="22" fill="#fffdf7" fill-opacity="0.9" stroke="#b9c3b2"/><path d="M' + (W - 44) + ' 28l6 30l-6 -8l-6 8z" fill="#1d392c"/><text x="' + (W - 44) + '" y="76" text-anchor="middle" font-size="10" font-weight="700" fill="#1d392c">N</text></g>');
+    out.push('<text x="30" y="' + (H - 18) + '" font-size="10" fill="#5e6a58">Illustrative concept · shadows are illustrative, not a solar or overshadowing study · generated from the same geometry · not for construction · Containers Hamlet Design Lab · CC BY-SA 4.0</text>');
     out.push('</svg>');
     return out.join('');
   }
@@ -1802,13 +1819,25 @@
     var w = axis === 'x' ? rg.width : rg.depth;
     var eave = rg.base_m + 0.12;
     var top = rg.top_m;
-    var valley = eave - (rg.depth / 2) * Math.tan(rg.pitch_deg * Math.PI / 180) * 0.45;
     if (axis === 'x') return { points: [[0, eave], [w, eave], [w, top], [0, top]], eave: eave, top: top, w: w };
     if (rg.type === 'gable') return { points: [[0, eave], [w / 2, top], [w, eave]], eave: eave, top: top, w: w };
-    if (rg.type === 'butterfly') return { points: [[0, eave], [w / 2, valley], [w, eave]], eave: eave, top: eave, valley: valley, w: w };
+    if (rg.type === 'butterfly') return { points: [[0, top], [w / 2, eave], [w, top], [w, eave - 0.12], [0, eave - 0.12]], eave: eave, top: top, valley: eave, w: w };
     if (rg.type === 'shed' || rg.type === 'solar-ready') return { points: [[0, eave], [w, top], [w, top + 0.16], [0, eave + 0.16]], eave: eave, top: top, w: w };
     if (rg.type === 'canopy') return { points: [[0, eave + 0.25], [w, eave + 0.25], [w, eave], [0, eave]], eave: eave, top: top, w: w };
     return { points: [[0, eave], [w, eave], [w, eave + 0.3], [0, eave + 0.3]], eave: eave, top: top, w: w };
+  }
+
+  /* Glazed links and support piers between modules, for elevations and sections. */
+  function connectionBands(d, rg, uOf) {
+    return d.connections.map(function (c) {
+      var us = connectionCorners(c).map(uOf), wet = !!c.glazed;
+      var ground = d.modules.filter(function (m) { return num(m.storey, 0) === 0; });
+      var top = c.top_m || (wet && !rg.segments ? rg.base_m : Math.max.apply(null, ground.map(moduleTop)) - 0.2);
+      return { u0: Math.min.apply(null, us), u1: Math.max.apply(null, us), z0: c.top_m ? 0 : num(d.foundation.clearance_m, 0.6), z1: top, fill: wet ? '#d3e9ee' : '#8d7355', stroke: wet ? '#2d6b78' : '#4a3b2a' };
+    });
+  }
+  function connectionRects(bands, X, Y, scale) {
+    return bands.map(function (b) { return '<rect x="' + n(X(b.u0)) + '" y="' + n(Y(b.z1)) + '" width="' + n((b.u1 - b.u0) * scale) + '" height="' + n((b.z1 - b.z0) * scale) + '" fill="' + b.fill + '" stroke="' + b.stroke + '" stroke-width="1.6"/>'; }).join('');
   }
 
   function elevationSVG(design, opts) {
@@ -1845,11 +1874,11 @@
     var title = d.name + ' · ' + side + ' elevation';
     var desc = 'Concept ' + side + ' elevation of ' + d.name + ', generated from the same module geometry as the plan and section. ' + d.levels.length + ' occupied storey' + (d.levels.length === 1 ? '' : 's') + ', ' + n(rg.top_m) + ' metres to the roof. Ground, floor levels, openings, module boundaries and a ' + rg.type + ' roof are shown. Conceptual only; not a construction drawing.';
     var out = [];
-    out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="' + pre + '-t ' + pre + '-d"' + (opts.className ? ' class="' + opts.className + '"' : '') + '>');
+    out.push('<svg xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="' + pre + '-t ' + pre + '-d"' + (opts.className ? ' class="' + opts.className + '"' : '') + '>');
     out.push('<title id="' + pre + '-t">' + esc(title) + '</title><desc id="' + pre + '-d">' + esc(desc) + '</desc>');
     out.push('<rect width="' + W + '" height="' + H + '" fill="#faf8f2"/>');
-    out.push('<text x="32" y="42" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#1d392c">' + esc(title) + '</text>');
-    out.push('<text x="32" y="64" font-family="system-ui, sans-serif" font-size="12" fill="#3f5a4c">' + esc((side === 'south' || side === 'north' ? 'Looking ' + (side === 'south' ? 'north' : 'south') : 'Looking ' + (side === 'east' ? 'west' : 'east')) + ' · ground datum 0.00 m · ' + d.levels.length + ' occupied storey' + (d.levels.length === 1 ? '' : 's')) + '</text>');
+    out.push('<text x="32" y="42" font-size="22" font-weight="800" fill="#1d392c">' + esc(title) + '</text>');
+    out.push('<text x="32" y="64" font-size="12" fill="#3f5a4c">' + esc((side === 'south' || side === 'north' ? 'Looking ' + (side === 'south' ? 'north' : 'south') : 'Looking ' + (side === 'east' ? 'west' : 'east')) + ' · ground datum 0.00 m · ' + d.levels.length + ' occupied storey' + (d.levels.length === 1 ? '' : 's')) + '</text>');
     // ground
     out.push('<rect x="0" y="' + n(Y(0)) + '" width="' + W + '" height="' + n(H - Y(0)) + '" fill="#e8ecdf"/>');
     out.push('<line x1="20" y1="' + n(Y(0)) + '" x2="' + (W - 20) + '" y2="' + n(Y(0)) + '" stroke="#6f7b63" stroke-width="2.5"/>');
@@ -1861,6 +1890,7 @@
         out.push('<line x1="' + n(X(u)) + '" y1="' + n(Y(0)) + '" x2="' + n(X(u)) + '" y2="' + n(Y(b.minZ)) + '" stroke="#5d6f6a" stroke-width="4"/>');
       });
     });
+    out.push(connectionRects(connectionBands(d, rg, uOf), X, Y, scale));
     // modules, lower storey first
     boxes.slice().sort(function (a, b) { return a.minZ - b.minZ; }).forEach(function (b) {
       var m = moduleById(d, b.id);
@@ -1868,7 +1898,7 @@
       var u1 = Math.max(uOf([b.minX, b.minY]), uOf([b.maxX, b.maxY]), uOf([b.minX, b.maxY]), uOf([b.maxX, b.minY]));
       var fill = m.cladding.colour || CC[m.cladding.type] || '#9a7350';
       out.push('<rect x="' + n(X(u0)) + '" y="' + n(Y(b.maxZ)) + '" width="' + n((u1 - u0) * scale) + '" height="' + n((b.maxZ - b.minZ) * scale) + '" fill="' + fill + '" stroke="#253a33" stroke-width="2"/>');
-      out.push('<text x="' + n(X((u0 + u1) / 2)) + '" y="' + n(Y(b.maxZ) - 5) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#1d392c" stroke="#faf8f2" stroke-width="2.2" paint-order="stroke">' + esc(m.id) + ' · L' + (num(m.storey, 0) + 1) + '</text>');
+      out.push('<text x="' + n(X((u0 + u1) / 2)) + '" y="' + n(Y(b.maxZ) - 5) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#1d392c" stroke="#faf8f2" stroke-width="2.2" paint-order="stroke">' + esc(m.id) + ' · L' + (num(m.storey, 0) + 1) + '</text>');
       (m.openings || []).forEach(function (o) {
         if (worldFace(m, o.face) !== side) return;
         var seg = openingSegment(m, o);
@@ -1876,7 +1906,7 @@
         var z0 = moduleBase(m) + o.sill_m, z1 = z0 + o.height_m;
         var fillO = o.type === 'window' ? '#9fd3e0' : o.type === 'sliding-door' ? '#c6e8ee' : '#5d432c';
         out.push('<rect x="' + n(X(uu0)) + '" y="' + n(Y(z1)) + '" width="' + n(Math.max(3, (uu1 - uu0) * scale)) + '" height="' + n((z1 - z0) * scale) + '" fill="' + fillO + '" stroke="#2d3a35" stroke-width="1.6"/>');
-        out.push('<text x="' + n(X((uu0 + uu1) / 2)) + '" y="' + n(Y(z0) - 3) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="#1d392c">' + esc(o.id) + '</text>');
+        out.push('<text x="' + n(X((uu0 + uu1) / 2)) + '" y="' + n(Y(z0) - 3) + '" text-anchor="middle" font-size="8" fill="#1d392c">' + esc(o.id) + '</text>');
       });
     });
     // porches and decks, so covered outdoor areas appear in elevation
@@ -1888,7 +1918,7 @@
       var u0 = Math.min.apply(null, us), u1 = Math.max.apply(null, us);
       var z0 = moduleBase(pm), z1 = z0 + (p.roof ? 2.65 : 0.15);
       out.push('<rect x="' + n(X(u0)) + '" y="' + n(Y(z1)) + '" width="' + n(Math.max(2, (u1 - u0) * scale)) + '" height="' + n((z1 - z0) * scale) + '" fill="#d8e6d3" fill-opacity="0.22" stroke="#4f7d64" stroke-width="1.6" stroke-dasharray="6 3"/>');
-      out.push('<text x="' + n(X((u0 + u1) / 2)) + '" y="' + n(Y(z0) + 11) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" font-weight="700" fill="#31573f" stroke="#faf8f2" stroke-width="2" paint-order="stroke">' + esc((p.screened ? 'screened porch' : 'covered porch') + ' · ' + n(p.length_m) + ' m') + '</text>');
+      out.push('<text x="' + n(X((u0 + u1) / 2)) + '" y="' + n(Y(z0) + 11) + '" text-anchor="middle" font-size="8.5" font-weight="700" fill="#31573f" stroke="#faf8f2" stroke-width="2" paint-order="stroke">' + esc((p.screened ? 'screened porch' : 'covered porch') + ' · ' + n(p.length_m) + ' m') + '</text>');
     });
     d.decks.forEach(function (dk) {
       var p = porchById(d, dk.porch);
@@ -1903,16 +1933,17 @@
 
     // roof profile
     var axis = (side === 'south' || side === 'north') ? 'x' : 'y';
-    var prof = roofProfile(rg, axis);
-    var roofU0 = axis === 'x' ? rg.minX : rg.minY;
-    var roofU1 = axis === 'x' ? rg.maxX : rg.maxY;
-    var roofMirror = side === 'west' && (rg.type === 'shed' || rg.type === 'solar-ready');
-    var pts = prof.points.map(function (p) { return [X(roofMirror ? prof.w - p[0] : p[0]), Y(p[1])]; });
-    out.push('<path d="M' + pts.map(function (p) { return n(p[0]) + ' ' + n(p[1]); }).join('L') + 'Z" fill="' + (rg.green ? '#3f704b' : '#245244') + '" fill-opacity="0.95" stroke="#17392e" stroke-width="2"/>');
-    if (rg.type === 'gable' || rg.type === 'butterfly') {
+    roofParts(rg).forEach(function (part) {
+    var prof = roofProfile(part, axis);
+    var roofU0 = rg.segments ? Math.min(uOf([part.minX, part.minY]), uOf([part.maxX, part.maxY])) : 0;
+    var roofMirror = side === 'west' && (part.type === 'shed' || part.type === 'solar-ready');
+    var pts = prof.points.map(function (p) { return [X(roofU0 + (roofMirror ? prof.w - p[0] : p[0])), Y(p[1])]; });
+    out.push('<path d="M' + pts.map(function (p) { return n(p[0]) + ' ' + n(p[1]); }).join('L') + 'Z" fill="' + (part.green ? '#3f704b' : '#245244') + '" fill-opacity="0.95" stroke="#17392e" stroke-width="2"/>');
+    if (part.type === 'gable' || part.type === 'butterfly') {
       var ridgeU = prof.w / 2;
-      out.push('<line x1="' + n(X(ridgeU)) + '" y1="' + n(Y(rg.top_m)) + '" x2="' + n(X(ridgeU)) + '" y2="' + n(Y(rg.top_m - 0.3)) + '" stroke="#faf8f2" stroke-width="2"/>');
+      out.push('<line x1="' + n(X(roofU0 + ridgeU)) + '" y1="' + n(Y(part.top_m)) + '" x2="' + n(X(roofU0 + ridgeU)) + '" y2="' + n(Y(part.top_m - 0.3)) + '" stroke="#faf8f2" stroke-width="2"/>');
     }
+    });
     // independent canopies and their supports
     canopyList(d).forEach(function (c) {
       var cp = canopyCorners(c);
@@ -1923,7 +1954,7 @@
         out.push('<line x1="' + n(X(cu)) + '" y1="' + n(Y(0)) + '" x2="' + n(X(cu)) + '" y2="' + n(Y(c.height_m)) + '" stroke="#5d6f6a" stroke-width="3"/>');
       });
       out.push('<rect x="' + n(X(cu0)) + '" y="' + n(Y(c.height_m + 0.12)) + '" width="' + n(Math.max(3, (cu1 - cu0) * scale)) + '" height="' + n(0.12 * scale) + '" fill="#6d5b49" stroke="#4f4337" stroke-width="1.2"/>');
-      out.push('<text x="' + n(X((cu0 + cu1) / 2)) + '" y="' + n(Y(c.height_m + 0.4)) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" font-weight="700" fill="#3f2f1e" stroke="#faf8f2" stroke-width="2.2" paint-order="stroke">' + esc(c.label || 'solar canopy') + '</text>');
+      out.push('<text x="' + n(X((cu0 + cu1) / 2)) + '" y="' + n(Y(c.height_m + 0.4)) + '" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3f2f1e" stroke="#faf8f2" stroke-width="2.2" paint-order="stroke">' + esc(c.label || 'solar canopy') + '</text>');
     });
     /* Panels are drawn from the same canonical array geometry as the roof plan,
        axonometric and section. A panel is only drawn when its face is visible
@@ -1941,19 +1972,19 @@
       var mid = a.panels[Math.floor(a.panels.length / 2)];
       var mu = uOf(mid.centre);
       var maxZ = Math.max.apply(null, a.panels.map(function (pan) { return Math.max.apply(null, pan.corners.map(function (q) { return q[2]; })); }));
-      out.push('<text x="' + n(X(mu)) + '" y="' + n(Y(maxZ) - 5) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#123b4d" stroke="#faf8f2" stroke-width="2.6" paint-order="stroke">' + esc(a.id + ' · ' + a.module_count + ' panels · ' + n(a.tilt_deg, 0) + '°') + '</text>');
+      out.push('<text x="' + n(X(mu)) + '" y="' + n(Y(maxZ) - 5) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#123b4d" stroke="#faf8f2" stroke-width="2.6" paint-order="stroke">' + esc(a.id + ' · ' + a.module_count + ' panels · ' + n(a.tilt_deg, 0) + '°') + '</text>');
     });
     // level lines and dimension
     d.levels.forEach(function (l) {
       out.push('<line x1="24" y1="' + n(Y(l.elevation_m)) + '" x2="' + (W - 130) + '" y2="' + n(Y(l.elevation_m)) + '" stroke="#8f5a21" stroke-width="1" stroke-dasharray="6 4"/>');
-      out.push('<text x="28" y="' + n(Y(l.elevation_m) - 5) + '" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#8f5a21">' + esc(l.name + ' +' + n(l.elevation_m, 2) + ' m') + '</text>');
+      out.push('<text x="28" y="' + n(Y(l.elevation_m) - 5) + '" font-size="10" font-weight="700" fill="#8f5a21">' + esc(l.name + ' +' + n(l.elevation_m, 2) + ' m') + '</text>');
     });
     var dimX = W - 52;
     out.push('<line x1="' + dimX + '" y1="' + n(Y(0)) + '" x2="' + dimX + '" y2="' + n(Y(rg.top_m)) + '" stroke="#435a4a" stroke-width="1.2"/>');
-    out.push('<text x="' + (dimX - 6) + '" y="' + n(Y(rg.top_m / 2)) + '" text-anchor="end" font-family="system-ui, sans-serif" font-size="11" fill="#1d392c">' + n(rg.top_m, 2) + ' m</text>');
-    if (egElev.total_panels && !visArrays.length) out.push('<text x="' + (W - 32) + '" y="' + (H - 40) + '" text-anchor="end" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#123b4d">PV is installed on south-facing surfaces and is not visible from this elevation.</text>');
-    if (egElev.total_panels) out.push('<text x="32" y="' + (H - 34) + '" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#123b4d">' + esc(energyLabel(d) + ' · only panels visible from this view are drawn') + '</text>');
-    out.push('<text x="32" y="' + (H - 16) + '" font-family="system-ui, sans-serif" font-size="9" fill="#5e6a58">Concept elevation · generated from the same module geometry as the plan · not for construction · Containers Hamlet Design Lab · CC BY-SA 4.0</text>');
+    out.push('<text x="' + (dimX - 6) + '" y="' + n(Y(rg.top_m / 2)) + '" text-anchor="end" font-size="11" fill="#1d392c">' + n(rg.top_m, 2) + ' m</text>');
+    if (egElev.total_panels && !visArrays.length) out.push('<text x="' + (W - 32) + '" y="' + (H - 40) + '" text-anchor="end" font-size="10" font-weight="700" fill="#123b4d">PV is installed on south-facing surfaces and is not visible from this elevation.</text>');
+    if (egElev.total_panels) out.push('<text x="32" y="' + (H - 34) + '" font-size="10" font-weight="700" fill="#123b4d">' + esc(energyLabel(d) + ' · only panels visible from this view are drawn') + '</text>');
+    out.push('<text x="32" y="' + (H - 16) + '" font-size="9" fill="#5e6a58">Concept elevation · generated from the same module geometry as the plan · not for construction · Containers Hamlet Design Lab · CC BY-SA 4.0</text>');
     out.push('</svg>');
     return out.join('');
   }
@@ -1977,13 +2008,14 @@
     var title = d.name + ' · building section';
     var desc = 'Concept building section through ' + d.name + ' at ' + n(cut, 2) + ' metres, generated from the same module geometry, levels and roof as the plans and elevations. It shows floor levels, modules, ' + (d.access.stair && d.access.stair.present ? 'a stair, ' : 'no stair, ') + 'the roof profile and the ground. Conceptual only; not a structural or construction section.';
     var out = [];
-    out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="' + pre + '-t ' + pre + '-d"' + (opts.className ? ' class="' + opts.className + '"' : '') + '>');
+    out.push('<svg xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="' + pre + '-t ' + pre + '-d"' + (opts.className ? ' class="' + opts.className + '"' : '') + '>');
     out.push('<title id="' + pre + '-t">' + esc(title) + '</title><desc id="' + pre + '-d">' + esc(desc) + '</desc>');
     out.push('<rect width="' + W + '" height="' + H + '" fill="#faf8f2"/>');
-    out.push('<text x="32" y="42" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#1d392c">' + esc(title) + '</text>');
-    out.push('<text x="32" y="64" font-family="system-ui, sans-serif" font-size="12" fill="#3f5a4c">Cut at ' + n(cut, 2) + ' m · ' + d.levels.length + ' occupied storey' + (d.levels.length === 1 ? '' : 's') + ' · ' + n(rg.top_m, 2) + ' m to roof</text>');
+    out.push('<text x="32" y="42" font-size="22" font-weight="800" fill="#1d392c">' + esc(title) + '</text>');
+    out.push('<text x="32" y="64" font-size="12" fill="#3f5a4c">Cut at ' + n(cut, 2) + ' m · ' + d.levels.length + ' occupied storey' + (d.levels.length === 1 ? '' : 's') + ' · ' + n(rg.top_m, 2) + ' m to roof</text>');
     out.push('<rect x="0" y="' + n(Y(0)) + '" width="' + W + '" height="' + n(H - Y(0)) + '" fill="#e8ecdf"/>');
     out.push('<line x1="20" y1="' + n(Y(0)) + '" x2="' + (W - 20) + '" y2="' + n(Y(0)) + '" stroke="#6f7b63" stroke-width="2.5"/>');
+    out.push(connectionRects(connectionBands(d, rg, function (q) { return axis === 'y' ? q[0] : q[1]; }), X, Y, scale));
     d.modules.forEach(function (m) {
       var box = moduleBox3D(m);
       var lo = axis === 'y' ? box.minX : box.minY;
@@ -1991,14 +2023,14 @@
       var intersects = axis === 'y' ? (cut >= box.minY && cut <= box.maxY) : (cut >= box.minX && cut <= box.maxX);
       var fill = m.cladding.colour || CC[m.cladding.type] || '#9a7350';
       out.push('<rect x="' + n(X(lo)) + '" y="' + n(Y(box.maxZ)) + '" width="' + n((hi - lo) * scale) + '" height="' + n((box.maxZ - box.minZ) * scale) + '" fill="' + (intersects ? fill : '#e7e0cf') + '" fill-opacity="' + (intersects ? '0.82' : '0.6') + '" stroke="#253a33" stroke-width="2" ' + (intersects ? '' : 'stroke-dasharray="6 4"') + '/>');
-      out.push('<text x="' + n(X((lo + hi) / 2)) + '" y="' + n(Y(box.minZ) + 14) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#1d392c" stroke="#faf8f2" stroke-width="2.2" paint-order="stroke">' + esc(m.id + ' · L' + (num(m.storey, 0) + 1)) + '</text>');
+      out.push('<text x="' + n(X((lo + hi) / 2)) + '" y="' + n(Y(box.minZ) + 14) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#1d392c" stroke="#faf8f2" stroke-width="2.2" paint-order="stroke">' + esc(m.id + ' · L' + (num(m.storey, 0) + 1)) + '</text>');
       (m.zones || []).forEach(function (z) {
         var zx0 = -m.nominal.length_m / 2 + z.start_m, zx1 = -m.nominal.length_m / 2 + z.end_m;
         var p0 = transform(m, [zx0, 0]), p1 = transform(m, [zx1, 0]);
         var zl = axis === 'y' ? p0[0] : p0[1], zh = axis === 'y' ? p1[0] : p1[1];
         var zmid = moduleBase(m) + 0.25;
         if (Math.abs(zh - zl) * scale < 8) return;
-        out.push('<text x="' + n(X((zl + zh) / 2)) + '" y="' + n(Y(zmid) + 10) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8.5" fill="#3f5a4c" stroke="#faf8f2" stroke-width="2" paint-order="stroke">' + esc(z.name) + '</text>');
+        out.push('<text x="' + n(X((zl + zh) / 2)) + '" y="' + n(Y(zmid) + 10) + '" text-anchor="middle" font-size="8.5" fill="#3f5a4c" stroke="#faf8f2" stroke-width="2" paint-order="stroke">' + esc(z.name) + '</text>');
       });
     });
     if (d.access.stair && d.access.stair.present) {
@@ -2013,14 +2045,16 @@
           var t0 = si / steps, t1 = (si + 1) / steps;
           out.push('<rect x="' + n(X(sx + run * t0)) + '" y="' + n(Y(sBase + rise * t1)) + '" width="' + n(run / steps * scale) + '" height="' + n(rise / steps * scale) + '" fill="#c9b28a" stroke="#7b6344" stroke-width="0.8"/>');
         }
-        out.push('<text x="' + n(X(sx + run / 2)) + '" y="' + n(Y(sBase + rise) - 6) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#5c4c34">stair · ' + n(rise, 1) + ' m rise / ' + n(run, 1) + ' m run</text>');
+        out.push('<text x="' + n(X(sx + run / 2)) + '" y="' + n(Y(sBase + rise) - 6) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#5c4c34">stair · ' + n(rise, 1) + ' m rise / ' + n(run, 1) + ' m run</text>');
       }
     }
     var profAxis = axis === 'y' ? 'x' : 'y';
-    var prof = roofProfile(rg, profAxis);
-    var base = profAxis === 'x' ? rg.minX : rg.minY;
+    roofParts(rg).forEach(function (part) {
+    var prof = roofProfile(part, profAxis);
+    var base = profAxis === 'x' ? part.minX : part.minY;
     var pts = prof.points.map(function (p) { return [X(base + p[0]), Y(p[1])]; });
     out.push('<path d="M' + pts.map(function (p) { return n(p[0]) + ' ' + n(p[1]); }).join('L') + 'Z" fill="#245244" fill-opacity="0.95" stroke="#17392e" stroke-width="2"/>');
+    });
     var egSection = energyPanels(d);
     var cutPanels = egSection.panels.filter(function (pan) {
       var vals = pan.corners.map(function (q) { return axis === 'y' ? q[1] : q[0]; });
@@ -2042,7 +2076,7 @@
       out.push('<rect x="' + n(X(h0)) + '" y="' + n(Y(c.height_m + 0.12)) + '" width="' + n(Math.max(3, (h1 - h0) * scale)) + '" height="' + n(0.12 * scale) + '" fill="#6d5b49" stroke="#4f4337" stroke-width="1.2"/>');
     });
     if (cutPanels.length) {
-      out.push('<text x="' + (W - 32) + '" y="' + (Y(rg.top_m + 0.4)) + '" text-anchor="end" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#123b4d">' + esc(cutPanels.length + ' panel' + (cutPanels.length === 1 ? '' : 's') + ' cut by this section · ' + egSection.total_panels + ' installed in total') + '</text>');
+      out.push('<text x="' + (W - 32) + '" y="' + (Y(rg.top_m + 0.4)) + '" text-anchor="end" font-size="10" font-weight="700" fill="#123b4d">' + esc(cutPanels.length + ' panel' + (cutPanels.length === 1 ? '' : 's') + ' cut by this section · ' + egSection.total_panels + ' installed in total') + '</text>');
     } else if (egSection.total_panels) {
       var beyond = egSection.arrays.filter(function (a) { return a.panels.length && azimuthFaces(a.azimuth_deg, 'south'); })[0];
       if (beyond) {
@@ -2051,16 +2085,16 @@
         var bh0 = Math.min.apply(null, bh.map(function (v) { return Math.min.apply(null, v); })), bh1 = Math.max.apply(null, bh.map(function (v) { return Math.max.apply(null, v); }));
         var bz0 = Math.min.apply(null, bz.map(function (v) { return Math.min.apply(null, v); })), bz1 = Math.max.apply(null, bz.map(function (v) { return Math.max.apply(null, v); }));
         out.push('<rect x="' + n(X(bh0)) + '" y="' + n(Y(bz1)) + '" width="' + n(Math.max(3, (bh1 - bh0) * scale)) + '" height="' + n(Math.max(2, (bz1 - bz0) * scale)) + '" fill="#245a73" fill-opacity="0.18" stroke="#123b4d" stroke-width="1.4" stroke-dasharray="7 4"/>');
-        out.push('<text x="' + n(X((bh0 + bh1) / 2)) + '" y="' + n(Y(bz0) - 6) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#123b4d">' + esc(egSection.total_panels + ' panels beyond the cut · shown dashed') + '</text>');
+        out.push('<text x="' + n(X((bh0 + bh1) / 2)) + '" y="' + n(Y(bz0) - 6) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#123b4d">' + esc(egSection.total_panels + ' panels beyond the cut · shown dashed') + '</text>');
       }
     }
     d.levels.forEach(function (l) {
       out.push('<line x1="24" y1="' + n(Y(l.elevation_m)) + '" x2="' + (W - 130) + '" y2="' + n(Y(l.elevation_m)) + '" stroke="#8f5a21" stroke-width="1" stroke-dasharray="6 4"/>');
-      out.push('<text x="28" y="' + n(Y(l.elevation_m) - 5) + '" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#8f5a21">' + esc(l.name + ' +' + n(l.elevation_m, 2) + ' m') + '</text>');
+      out.push('<text x="28" y="' + n(Y(l.elevation_m) - 5) + '" font-size="10" font-weight="700" fill="#8f5a21">' + esc(l.name + ' +' + n(l.elevation_m, 2) + ' m') + '</text>');
     });
     out.push('<line x1="' + (W - 52) + '" y1="' + n(Y(0)) + '" x2="' + (W - 52) + '" y2="' + n(Y(rg.top_m)) + '" stroke="#435a4a" stroke-width="1.2"/>');
-    out.push('<text x="' + (W - 58) + '" y="' + n(Y(rg.top_m / 2)) + '" text-anchor="end" font-family="system-ui, sans-serif" font-size="11" fill="#1d392c">' + n(rg.top_m, 2) + ' m</text>');
-    out.push('<text x="32" y="' + (H - 16) + '" font-family="system-ui, sans-serif" font-size="9" fill="#5e6a58">Concept section · floor levels, modules, stair and roof are generated from one model · not for construction · Containers Hamlet Design Lab · CC BY-SA 4.0</text>');
+    out.push('<text x="' + (W - 58) + '" y="' + n(Y(rg.top_m / 2)) + '" text-anchor="end" font-size="11" fill="#1d392c">' + n(rg.top_m, 2) + ' m</text>');
+    out.push('<text x="32" y="' + (H - 16) + '" font-size="9" fill="#5e6a58">Concept section · floor levels, modules, stair and roof are generated from one model · not for construction · Containers Hamlet Design Lab · CC BY-SA 4.0</text>');
     out.push('</svg>');
     return out.join('');
   }
@@ -2073,7 +2107,7 @@
     ex.modules.forEach(function (m) { m.elevation_m = num(m.elevation_m, 0) + num(m.storey, 0) * spread; });
     var svg = axoSVG(ex, { idPrefix: opts.idPrefix || 'exploded', season: opts.season });
     var pre = opts.idPrefix || 'exploded';
-    var note = '<text x="30" y="' + (700 - 34) + '" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#8f5a21" stroke="#faf8f2" stroke-width="2.6" paint-order="stroke">Exploded levels · storeys separated by ' + n(spread, 1) + ' m for reading only · not a construction sequence</text>';
+    var note = '<text x="30" y="' + (700 - 34) + '" font-size="11" font-weight="700" fill="#8f5a21" stroke="#faf8f2" stroke-width="2.6" paint-order="stroke">Exploded levels · storeys separated by ' + n(spread, 1) + ' m for reading only · not a construction sequence</text>';
     svg = svg.replace(/<text x="30" y="700"/, '<text x="30" y="700"');
     svg = svg.replace('</svg>', note + '</svg>');
     return svg;
@@ -2097,11 +2131,11 @@
     var title = d.name + ' · ' + season + ' solar study';
     var desc = 'Concept ' + season + ' solar study for ' + d.name + '. A ' + altitude + ' degree sun altitude is shown against the south facade, roof overhang, glazing and the installed south-facing panels. The panel divisions match the canonical array count. It is a qualitative shading diagram; monthly energy estimates are published separately.';
     var out = [];
-    out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="' + pre + '-t ' + pre + '-d">');
+    out.push('<svg xmlns="http://www.w3.org/2000/svg" font-family="system-ui, sans-serif" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="' + pre + '-t ' + pre + '-d">');
     out.push('<title id="' + pre + '-t">' + esc(title) + '</title><desc id="' + pre + '-d">' + esc(desc) + '</desc>');
     out.push('<rect width="' + W + '" height="' + H + '" fill="#faf8f2"/>');
-    out.push('<text x="32" y="42" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#1d392c">' + esc(title) + '</text>');
-    out.push('<text x="32" y="64" font-family="system-ui, sans-serif" font-size="12" fill="#3f5a4c">South-facing section · sun altitude about ' + altitude + '° · overhang ' + n(rg.overhang_m, 2) + ' m · qualitative shading only</text>');
+    out.push('<text x="32" y="42" font-size="22" font-weight="800" fill="#1d392c">' + esc(title) + '</text>');
+    out.push('<text x="32" y="64" font-size="12" fill="#3f5a4c">South-facing section · sun altitude about ' + altitude + '° · overhang ' + n(rg.overhang_m, 2) + ' m · qualitative shading only</text>');
     out.push('<rect x="0" y="' + n(Y(0)) + '" width="' + W + '" height="' + n(H - Y(0)) + '" fill="#e8ecdf"/>');
     out.push('<line x1="20" y1="' + n(Y(0)) + '" x2="' + (W - 20) + '" y2="' + n(Y(0)) + '" stroke="#6f7b63" stroke-width="2.5"/>');
     // building mass and glazing
@@ -2138,21 +2172,21 @@
         var qx0 = x0p + (x1p - x0p) * t0, qx1 = x0p + (x1p - x0p) * t1;
         out.push('<path d="M' + n(qx0) + ' ' + n(y0p) + 'L' + n(qx1) + ' ' + n(y0p) + 'L' + n(qx1) + ' ' + n(y1p) + 'L' + n(qx0) + ' ' + n(y1p) + 'Z" fill="#123b4d" stroke="#eaf6f9" stroke-width="0.7"/>');
       }
-      out.push('<text x="' + n((x0p + x1p) / 2) + '" y="' + n(y0p - 6) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#123b4d">' + esc(a.id + ' · ' + a.module_count + ' panels at ' + n(a.tilt_deg, 0) + '°') + '</text>');
+      out.push('<text x="' + n((x0p + x1p) / 2) + '" y="' + n(y0p - 6) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#123b4d">' + esc(a.id + ' · ' + a.module_count + ' panels at ' + n(a.tilt_deg, 0) + '°') + '</text>');
     });
     // sun ray from south (left)
     var sunX = 40, sunY = 100;
     var reach = 620;
     var dx = Math.cos(altitude * DEG) * reach, dz = Math.sin(altitude * DEG) * reach;
     out.push('<circle cx="' + sunX + '" cy="' + sunY + '" r="14" fill="#e5b21c" stroke="#8f5a21" stroke-width="2"/>');
-    out.push('<text x="' + (sunX + 22) + '" y="' + (sunY + 5) + '" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#8f5a21">' + altitude + '° sun</text>');
+    out.push('<text x="' + (sunX + 22) + '" y="' + (sunY + 5) + '" font-size="12" font-weight="800" fill="#8f5a21">' + altitude + '° sun</text>');
     out.push('<line x1="' + sunX + '" y1="' + sunY + '" x2="' + n(sunX + dx) + '" y2="' + n(sunY + dz) + '" stroke="#e5b21c" stroke-width="2.4" stroke-dasharray="7 4"/>');
     // shadow band on the facade
     var shadowY = Y(Math.max(rg.base_m, rg.top_m - Math.tan(altitude * DEG) * rg.overhang_m));
     out.push('<rect x="' + n(X(0)) + '" y="' + n(Y(rg.top_m)) + '" width="' + n(width * scale) + '" height="' + n(Math.max(0, shadowY - Y(rg.top_m))) + '" fill="#3f5a4c" fill-opacity="0.22"/>');
-    out.push('<text x="' + (W - 32) + '" y="' + (H - 64) + '" text-anchor="end" font-family="system-ui, sans-serif" font-size="11" fill="#1d392c">' + (season === 'summer' ? 'Summer: the overhang should shade high sun; west glazing needs a separate strategy.' : 'Winter: low sun should reach the glazing; snow shedding and glare need review.') + '</text>');
-    out.push('<text x="32" y="' + (H - 34) + '" font-family="system-ui, sans-serif" font-size="10" fill="#3f5a4c">No energy production, overheating, daylight or glare result is calculated. Confirm with a whole-building energy and shading model.</text>');
-    out.push('<text x="32" y="' + (H - 14) + '" font-family="system-ui, sans-serif" font-size="9" fill="#5e6a58">Concept solar study · schematic · Containers Hamlet Design Lab · CC BY-SA 4.0</text>');
+    out.push('<text x="' + (W - 32) + '" y="' + (H - 64) + '" text-anchor="end" font-size="11" fill="#1d392c">' + (season === 'summer' ? 'Summer: the overhang should shade high sun; west glazing needs a separate strategy.' : 'Winter: low sun should reach the glazing; snow shedding and glare need review.') + '</text>');
+    out.push('<text x="32" y="' + (H - 34) + '" font-size="10" fill="#3f5a4c">No energy production, overheating, daylight or glare result is calculated. Confirm with a whole-building energy and shading model.</text>');
+    out.push('<text x="32" y="' + (H - 14) + '" font-size="9" fill="#5e6a58">Concept solar study · schematic · Containers Hamlet Design Lab · CC BY-SA 4.0</text>');
     out.push('</svg>');
     return out.join('');
   }
@@ -2234,9 +2268,9 @@
         s += '<circle cx="' + n(g[0]) + '" cy="' + n(g[1]) + '" r="3" fill="#455955"/>';
       });
     }
-    if (num(m.storey, 0) > 0) {
+    if (cut && num(m.storey, 0) > 0) {
       var lab = S([m.position_m[0], m.position_m[1], zTop + 0.1]);
-      s += '<text x="' + n(lab[0]) + '" y="' + n(lab[1]) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#1d392c" stroke="#faf8f2" stroke-width="2.4" paint-order="stroke">' + esc(m.id.toUpperCase()) + ' · LEVEL ' + (num(m.storey, 0) + 1) + '</text>';
+      s += '<text x="' + n(lab[0]) + '" y="' + n(lab[1]) + '" text-anchor="middle" font-size="10" font-weight="800" fill="#1d392c" stroke="#faf8f2" stroke-width="2.4" paint-order="stroke">' + esc(m.id.toUpperCase()) + ' · LEVEL ' + (num(m.storey, 0) + 1) + '</text>';
     }
     faces.filter(visible).forEach(function (f) {
       var fill = f.name === 'top' ? (cut ? '#e6dfcd' : winter ? '#e4e9e5' : '#4b4a44') : colour;
@@ -2252,7 +2286,7 @@
         var poly = [[zx0, -m.nominal.width_m / 2], [zx1, -m.nominal.width_m / 2], [zx1, m.nominal.width_m / 2], [zx0, m.nominal.width_m / 2]].map(function (q) { return transform(m, q); }).map(function (q) { return [q[0], q[1], baseZ + 0.26]; });
         s += '<path d="M' + polyScreen(poly, S) + 'Z" fill="' + (ZC[z.type] || '#e8e2d2') + '" stroke="#6d7b65" stroke-width="0.7"/>';
         var c = S(transform(m, [(zx0 + zx1) / 2, 0]).concat([0.3]));
-        s += '<text x="' + n(c[0]) + '" y="' + n(c[1]) + '" font-family="system-ui, sans-serif" font-size="10" text-anchor="middle" fill="#1d392c" stroke="#faf8f2" stroke-width="2.5" paint-order="stroke">' + esc(z.name) + '</text>';
+        s += '<text x="' + n(c[0]) + '" y="' + n(c[1]) + '" font-size="10" text-anchor="middle" fill="#1d392c" stroke="#faf8f2" stroke-width="2.5" paint-order="stroke">' + esc(z.name) + '</text>';
       });
     } else {
       // openings on visible faces
@@ -2290,7 +2324,7 @@
       s += '<path d="M' + polyScreen(front, S) + 'Z" fill="#123b4d" stroke="#0d2a36" stroke-width="1"/>';
       [corners[2], corners[3]].forEach(function (q) { var r = S([q[0], q[1], baseZ + m.nominal.height_m + 0.02]); var tq = S(q); s += '<line x1="' + n(r[0]) + '" y1="' + n(r[1]) + '" x2="' + n(tq[0]) + '" y2="' + n(tq[1]) + '" stroke="#536b63" stroke-width="1.1"/>'; });
       var pc = S([(corners[0][0] + corners[2][0]) / 2, (corners[0][1] + corners[2][1]) / 2, z0 + 0.2]);
-      s += '<text x="' + n(pc[0]) + '" y="' + n(pc[1]) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#eaf6f9" stroke="#123b4d" stroke-width="2.2" paint-order="stroke">PV ' + n(tilt, 0) + '° / ' + n(m.solar.azimuth_deg, 0) + '°</text>';
+      s += '<text x="' + n(pc[0]) + '" y="' + n(pc[1]) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#eaf6f9" stroke="#123b4d" stroke-width="2.2" paint-order="stroke">PV ' + n(tilt, 0) + '° / ' + n(m.solar.azimuth_deg, 0) + '°</text>';
     }
     if (!cut && d.entry_shelter && d.entry_shelter.enabled && m.id === d.modules[0].id) s += shelterSVG(d, m, S, winter);
     return s;
@@ -2424,7 +2458,7 @@
   }
 
   return {
-    moduleCorners: moduleCorners, connectionCorners: connectionCorners, porchCorners: porchCorners, deckCorners: deckCorners,
+    moduleById: moduleById, porchById: porchById, moduleCorners: moduleCorners, connectionCorners: connectionCorners, landingCorners: landingCorners, porchCorners: porchCorners, deckCorners: deckCorners,
     openingSegment: openingSegment, faceNormalWorld: faceNormalWorld, faceLength: faceLength,
     polygonsOverlap: polygonsOverlap, overlapArea: overlapArea, bounds: bounds,
     moduleBase: moduleBase, moduleTop: moduleTop, moduleBox3D: moduleBox3D, boxOverlap3D: boxOverlap3D, verticalGap: verticalGap, transformModulePoint: transform,

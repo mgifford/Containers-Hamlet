@@ -3,14 +3,14 @@
 Use the accompanying interior floor plan as the authoritative room-layout reference. This is a conceptual interpretation of a modeled floor plan, not a spatially accurate perspective and not a construction drawing.
 
 Rooms:
-- Living (living, room-m1-m1-z1): 10.25 m², m1, inferred-from-zone.
-- Kitchen (kitchen, room-m1-m1-z2): 6.11 m², m1, inferred-from-zone.
-- Bathroom (bathroom, room-m1-m1-z3): 3.81 m², m1, inferred-from-zone.
-- Stair (circulation, room-m1-m1-z4): 6.11 m², m1, inferred-from-zone.
-- Sleeping (sleeping, room-m2-m2-z1): 9.33 m², m2, inferred-from-zone.
-- Bathroom (bathroom, room-m2-m2-z2): 4.27 m², m2, inferred-from-zone.
-- Studio (work, room-m2-m2-z3): 8.87 m², m2, inferred-from-zone.
-- Storage (storage, room-m2-m2-z4): 3.81 m², m2, inferred-from-zone.
+- Bedroom (sleeping, room-m1-m1-z1): 6.57 m², m1, inferred-from-zone.
+- Bathroom (bathroom, room-m1-m1-z2): 5.19 m², m1, inferred-from-zone.
+- Kitchen and dining (kitchen, room-m1-m1-z3): 8.41 m², m1, inferred-from-zone.
+- Entry and stair (circulation, room-m1-m1-z4): 6.11 m², m1, inferred-from-zone.
+- Second bedroom (sleeping, room-m2-m2-z1): 7.49 m², m2, inferred-from-zone.
+- Upper bathroom (bathroom, room-m2-m2-z2): 4.27 m², m2, inferred-from-zone.
+- Landing and desk (work, room-m2-m2-z3): 6.57 m², m2, inferred-from-zone.
+- Upper living room (living, room-m2-m2-z4): 7.95 m², m2, inferred-from-zone.
 
 The room bands are provisional: no partitions, doors or fixtures are modeled. Do not invent walls, doorways, furniture or room-specific uses. The zone labels describe areas, not rooms.
 Fixtures: none recorded. Show only these modeled fixtures. Do not add loose furniture, rugs, lamps, art or dishes.

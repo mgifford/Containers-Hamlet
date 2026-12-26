@@ -9,6 +9,9 @@ are metal), and the **site** (the model is a beaver meadow with standing water;
 every candidate is a dry forest). Only one candidate shows PV, and it is also
 one of the balcony failures.
 
+**Later change:** the home was redesigned on 2026-12-26. This review compares the
+candidates with the design as it was in November. The hashes below no longer match.
+
 **Subject:** six 1536 × 1024 exterior candidates, in file order `-1` to `-6`.
 The labels used here map to the suffixes:
 

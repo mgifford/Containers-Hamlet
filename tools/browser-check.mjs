@@ -180,8 +180,8 @@ try {
   ok(['orientation','main-view','nearby','path','winter','siting','design-note','drawings'].every((id) => pineState.ids.indexOf(id) >= 0), 'Cabin C page has the shareable section anchors');
   ok(/hamlet\/\?building=c$/.test(await pine.page.getAttribute('.home-map-link a', 'href')), 'Cabin C has a direct map link to its building');
   const juniper = await open('homes/Juniper-1-compact/');
-  ok(await juniper.page.evaluate(() => document.querySelector('.home-config-figure img').naturalWidth > 0), 'Juniper shows its compact configuration thumbnail');
-  ok(/~13 m² clear/.test(await juniper.page.textContent('#main')), 'Juniper reports the compact floor area');
+  ok(await juniper.page.evaluate(() => document.querySelector('#arrangement img, img[src*="homes/f/front.svg"]').naturalWidth > 0), 'Juniper shows a picture of its small tower');
+  ok(/27 m²/.test(await juniper.page.textContent('#main')), 'Juniper reports the floor area of both floors');
   await juniper.context.close();
 
 
@@ -197,7 +197,7 @@ try {
   ok(await page.locator('#homes .home-index-card').count() === 7, 'the main page shows seven home cards');
   ok(await page.locator('.map-promo a[href="hamlet/"]').count() === 1, 'the main page has a map preview card linking to the map');
 
-  ok(await page.locator('#homes .home-card-image img').first().evaluate((i) => i.getAttribute('loading') === 'lazy'), 'home card diagrams are lazy-loaded');
+  ok(await page.locator('#homes img.home-card-image').first().evaluate((i) => i.getAttribute('loading') === 'lazy'), 'home card diagrams are lazy-loaded');
   const accessible = await open('homes/Cedar-Accessible/');
   ok(accessible.errors.length === 0, `Cedar Accessible: no console errors${accessible.errors.length ? ': ' + accessible.errors.join(' | ') : ''}`);
   ok(await accessible.page.evaluate(() => document.querySelector('.system-figure img').naturalWidth > 0), 'Cedar Accessible plan loads');
@@ -214,34 +214,40 @@ try {
   await cabin.context.close();
 
   const label = () => page.getAttribute('#explorer-canvas svg', 'aria-label');
-  ok(/Cabin A: Viewed from the south-west, walls cut at 1\.2 m/.test(await label()), 'explorer renders an SVG with a text description');
-  await page.focus('button[data-room="bath"]');
+  const picture = () => page.evaluate(() => { const i = document.querySelector('#explorer-canvas img'); return i ? { alt: i.alt, src: i.getAttribute('src'), loaded: i.naturalWidth > 0 } : null; });
+  await page.locator('#inside').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(400);
+  const cedar = await picture();
+  ok(cedar && cedar.loaded && /homes\/a\/inside-0\.svg/.test(cedar.src) && cedar.alt.length > 30, 'Look inside opens Cedar as a drawing with a text description');
+  await page.focus('button[data-room="w-bath"]');
   await page.keyboard.press('Enter');
-  ok(await page.getAttribute('button[data-room="bath"]', 'aria-pressed') === 'true', 'Enter highlights the bathroom');
-  ok(/Bathroom: ~2\.3 by 2\.3 m/.test(await page.textContent('#room-status')), 'room selection is announced with approximate dimensions');
-  ok(/Bathroom highlighted/.test(await label()) && /Bathroom highlighted/.test(await page.textContent('#explorer-caption')), 'image description and caption follow the selection');
+  ok(await page.getAttribute('button[data-room="w-bath"]', 'aria-pressed') === 'true', 'Enter highlights the bathroom');
+  ok(/Bathroom: ~\d/.test(await page.textContent('#room-status')), 'room selection is announced with approximate dimensions');
+  ok(/#w-bath$/.test((await picture()).src) && /Bathroom highlighted/.test((await picture()).alt + await page.textContent('#explorer-caption')), 'the drawing and its description follow the selection');
+  await page.focus('input[name="ex-picture"]:checked');
+  await page.keyboard.press('ArrowRight');
+  await page.waitForTimeout(250);
+  ok(!/inside-0/.test((await picture()).src) && (await picture()).loaded, 'arrow keys change the view of a cabin');
+  await page.check('input[name="ex-building"][value="lodge"]');
+  await page.waitForTimeout(250);
+  ok(/Common lodge:/.test(await label()) && await page.$('button[data-room="hall"]') !== null, 'building switch loads the lodge and its rooms');
   await page.focus('input[name="ex-mode"]:checked');
   await page.keyboard.press('ArrowLeft');
   ok(/near walls cut away/.test(await label()), 'arrow keys change the cutaway mode');
   await page.focus('input[name="ex-view"]:checked');
   await page.keyboard.press('ArrowRight');
-  ok(/south-east/.test(await label()), 'arrow keys turn the model');
+  ok(/south-east/.test(await label()), 'arrow keys turn the lodge model');
   ok(await page.evaluate(() => document.querySelector('input[name="ex-roof"][value="biosolar"]') === null), 'no biosolar roof option is offered');
-  await page.check('input[name="ex-building"][value="lodge"]');
-  await page.waitForTimeout(250);
-  ok(/Common lodge:/.test(await label()) && await page.$('button[data-room="hall"]') !== null, 'building switch loads the lodge and its rooms');
   await shot(page, 'desktop-explorer-lodge');
   const exHomes = await page.evaluate(() => [...document.querySelectorAll('input[name="ex-building"]')].map((r) => r.value));
   ok(exHomes.length === 7 && ['a','b','c','d','e','f','lodge'].every((id) => exHomes.indexOf(id) >= 0), 'Look inside lists all seven buildings');
-  await page.check('input[name="ex-building"][value="b"]');
-  await page.waitForTimeout(250);
-  ok(/Cabin B:/.test(await label()) && await page.$('button[data-room="annex-studio"]') !== null, 'Cabin B opens a two-container model with a second-module room');
-  await page.check('input[name="ex-building"][value="d"]');
-  await page.waitForTimeout(250);
-  ok(/Cabin D:/.test(await label()) && await page.$('button[data-room="annex-studio"]') !== null, 'Cabin D opens the two-container model');
-  await page.check('input[name="ex-building"][value="e"]');
-  await page.waitForTimeout(250);
-  ok(/Cabin E:/.test(await label()) && await page.$('button[data-room="annex-studio"]') !== null, 'Fern differs from Juniper with a two-container model');
+  for (const [id, room] of [['b', 'm2-z4'], ['c', 'm2-z4'], ['d', 'm2-z4'], ['e', 'e-bath'], ['f', 'm2-z2']]) {
+    await page.check(`input[name="ex-building"][value="${id}"]`);
+    await page.click(`button[data-room="${room}"]`);
+    await page.waitForTimeout(300);
+    const shown = await picture();
+    ok(shown && shown.loaded && shown.src.indexOf(`homes/${id}/inside-`) >= 0 && shown.src.endsWith('#' + room), `Cabin ${id.toUpperCase()} shows the floor that holds the chosen second-container room`);
+  }
 
   await page.locator('#homes').screenshot({ path: SHOTS ? path.join(SHOTS, 'desktop-homes.png') : undefined }).catch(() => {});
   await axe(page, 'after interaction');
@@ -370,7 +376,7 @@ try {
   await axe(page, 'no JavaScript model page');
   await page.goto(BASE);
   ok(await page.evaluate(() => [...document.querySelectorAll('#homes .home-index-card')].filter((e) => e.offsetParent !== null).length === 7), 'all seven home cards are visible without JavaScript');
-  ok(await page.evaluate(() => document.querySelectorAll('#homes .home-card-image img').length === 7), 'all seven home-card view diagrams are present without JavaScript');
+  ok(await page.evaluate(() => document.querySelectorAll('#homes img.home-card-image').length === 7), 'all seven home-card view diagrams are present without JavaScript');
   await axe(page, 'no JavaScript');
   await context.close();
 } finally {

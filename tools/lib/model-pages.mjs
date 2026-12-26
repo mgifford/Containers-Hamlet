@@ -20,7 +20,7 @@ function figure(src, w, h, alt, cap, id, eager) {
 export function modelPage(model, sizes, kind) {
   const isLodge = kind === 'lodge';
   const id = isLodge ? 'lodge' : 'cabin-a';
-  const title = isLodge ? 'The common lodge' : 'Cabin A · The Retreat';
+  const title = isLodge ? 'The common lodge' : 'One-container study · The Retreat';
   const prefix = '../';
   const s = sizes;
   return `<!doctype html>
@@ -63,7 +63,7 @@ ${nav(prefix, isLodge ? 'lodge' : 'cabin')}
 
   <section aria-labelledby="next-title">
     <h2 id="next-title">Continue</h2>
-    <p><a href="../index.html#inside">Look inside ${isLodge ? 'the lodge' : 'Cabin A'}</a> · <a href="../hamlet/">Hamlet map</a> · <a href="../homes/">All homes</a> · <a href="../design-lab/">Design Lab</a></p>
+    <p><a href="../index.html#inside">Look inside ${isLodge ? 'the lodge' : 'the homes'}</a> · <a href="../hamlet/">Hamlet map</a> · <a href="../homes/">All homes</a> · <a href="../design-lab/">Design Lab</a></p>
     <p class="small">The underlying data and downloads remain available from the <a href="../index.html#downloads">downloads section</a>.</p>
   </section>
 </main>

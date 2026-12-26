@@ -1,6 +1,6 @@
 # Accessible Garden Home — illustration reference
 
-Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 2557f1ee
+Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 24e607e9
 
 This description is generated from the canonical design model. The reference SVG is the authoritative geometric reference. The illustration prompt is an interpretation.
 
@@ -8,40 +8,43 @@ This description is generated from the canonical design model. The reference SVG
 - 1 occupied storey
 - 2 container modules (20ft, 20ft)
 - canopy roof at 0 degrees
-- 29.5 m2 gross floor area
-- 29.5 m2 ground coverage
+- 39.1 m2 gross floor area
+- 39.1 m2 ground coverage
 - 3.75 m to the roof
 
 ## Modules
-- **m1** — storey 1, 6.058 × 2.438 m, base 0.6 m, rotation 0°, timber cladding.
-- **m2** — storey 1, 6.058 × 2.438 m, base 0.6 m, rotation 0°, timber cladding.
+- **m1** — storey 1, 6.058 × 2.438 m, base 0.6 m, rotation 338°, timber cladding.
+- **m2** — storey 1, 6.058 × 2.438 m, base 0.6 m, rotation 22°, timber cladding.
 
 ## Solar array
 - Installed: 12 × 450 W = 5.4 kWp; 24 m² of module surface; 0 visible from this viewpoint.
-- pv-a: 8 panels, 2 × 4, 20° tilt, 180° from north, roof-ballasted, roof surface, group string-a. Snow sheds south behind guards.
-- pv-b: 4 panels, 2 × 2, 15° tilt, 180° from north, porch-canopy, porch surface, group string-b. Snow sheds south behind guards.
+- pv-a: 8 panels, 2 × 4, 20° tilt, 158° from north, roof-ballasted, roof surface, group string-a. Snow sheds south behind guards.
+- pv-b: 4 panels, 2 × 2, 15° tilt, 202° from north, porch-canopy, porch surface, group string-b. Snow sheds south behind guards.
 
 ## Openings
-- m1 / Internal opening to bedroom module — south opening, 1.4 × 2.1 m, sill 0 m.
+- m1 / Opening to garden room — east opening, 1.4 × 2.1 m, sill 0 m.
 - m1 / Living window — north window, 1.4 × 1.3 m, sill 0.8 m.
-- m1 / Kitchen window — north window, 1 × 1.2 m, sill 1.1 m.
-- m1 / West window — west window, 1 × 1.3 m, sill 0.9 m.
-- m2 / Internal opening to living module — north opening, 1.4 × 2.1 m, sill 0 m.
-- m2 / Step-free entrance — south door, 1 × 2.1 m, sill 0 m.
-- m2 / Garden doors — south sliding-door, 2.4 × 2.1 m, sill 0 m.
-- m2 / Bathroom window — west window, 0.8 × 1 m, sill 1.4 m.
-- m2 / Utility door — east door, 0.95 × 2.1 m, sill 0 m.
+- m1 / Kitchen window — north window, 1.2 × 1.2 m, sill 1.1 m.
+- m1 / Terrace door — south door, 1 × 2.1 m, sill 0 m.
+- m1 / Living view window — south window, 1.4 × 1.4 m, sill 0.7 m.
+- m1 / Store window — west window, 0.8 × 0.8 m, sill 1.5 m.
+- m2 / Opening to garden room — west opening, 1.2 × 2.1 m, sill 0 m.
+- m2 / Bedroom garden doors — south sliding-door, 2.2 × 2.1 m, sill 0 m.
+- m2 / Bathroom window — south window, 0.8 × 1 m, sill 1.4 m.
+- m2 / Bedroom window — north window, 1.4 × 0.9 m, sill 1.3 m.
+- m2 / Bathroom end window — east window, 0.8 × 0.8 m, sill 1.5 m.
 
 ## Rooms and zones
-- m1 / Living — living, 0–3.2 m. 1.5 m turning space target; step-free garden doors.
-- m1 / Kitchen — kitchen, 3.2–6 m. Adaptable kitchen: knee space, varied work heights and a clear approach.
-- m2 / Sleeping — sleeping, 0–2.8 m. Ground-floor bedroom with a 1.5 m turning circle target.
-- m2 / Bathroom — bathroom, 2.8–4.6 m. Adaptable bathroom: transfer space, grab-bar blocking and a 0.9 m door.
-- m2 / Storage — storage, 4.6–6 m. Storage and utility.
+- m1 / Storage — storage, 0–1.13 m. Storage and utility.
+- m1 / Kitchen — kitchen, 1.13–3.23 m. Adaptable kitchen: knee space, varied work heights and a clear approach.
+- m1 / Living — living, 3.23–6 m. 1.5 m turning space target; step-free terrace door.
+- m2 / Bedroom — sleeping, 0–2.83 m. Ground-floor bedroom beside the garden room. With a double bed the route past it is about 0.9 m.
+- m2 / Bathroom — bathroom, 2.83–6 m. Adaptable bathroom with a modeled 1.5 m turning circle, transfer space and grab-bar blocking.
 
 ## Outdoor spaces
 - p1: 4.6 × 2.8 m covered porch on the south face of m2.
-- d1: deck beyond p1, 1.2 m.
+- p2: 4.6 × 2.8 m covered porch on the south face of m1.
+- c1: glazed  connection between m1 and m2.
 
 ## Site and camera
 - Assigned site: Cabin E (site rotation 100°).
@@ -55,7 +58,7 @@ This description is generated from the canonical design model. The reference SVG
 - Storage (storage) — 2.3 m², m1, authored.
 - Bedroom (sleeping) — 6.2 m², m2, authored, fixtures: bed.
 - Bathroom (bathroom) — 7.12 m², m2, authored, fixtures: wc, sink, shower.
-- Partitions: 4 · doors: 4 · fixtures: 6.
+- Partitions: 5 · doors: 5 · fixtures: 6.
 - Validation: 0 invalid, 0 unresolved, 6 review.
 
 ## Fire and water services
