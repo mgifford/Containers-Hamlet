@@ -145,11 +145,11 @@ export function generate() {
      turn: camera direction that shows each arrangement most clearly. */
   const HOME_META = {
     a: { slug: 'Cedar-1-simple', name: 'Cedar', turn: 28, inside: -15, water: true, alt: 'Two timber-clad containers stand end to end under one long green pitched roof. A glazed gap between them opens onto a deck, and a covered porch runs along the right-hand container.' },
-    b: { slug: 'Birch-2-wide', name: 'Birch', turn: -38, inside: -15, alt: 'A blue-grey container sits on a timber-clad one, slid to the right. Its glazed end hangs over a porch and front door, and a railed roof terrace fills the uncovered end on the left.' },
+    b: { slug: 'Birch-2-wide', name: 'Birch', turn: -38, inside: -15, alt: 'A blue-grey container sits on a timber-clad one, slid to the right. Its glazed end hangs over a porch and front door, and an outside stair climbs to a railed roof terrace on the uncovered end at the left.' },
     c: { slug: 'Pine-1-simple', name: 'Pine', turn: -30, inside: -30, water: true, alt: 'Two long containers with planted flat roofs meet at a glass corner and form an L. A covered deck and wide doors face the open courtyard between them.' },
     d: { slug: 'Moss-2-wide', name: 'Moss', turn: -42, inside: -35, alt: 'A cedar-coloured container with a V-shaped roof crosses above a dark one at right angles. Its glazed end hangs over the porch, and its far end rests on a timber-clad store.' },
     e: { slug: 'Fern-2-wide', name: 'Fern', turn: -8, inside: 0, water: true, alt: 'Two short containers angle away from each other like an open book, joined by a glass garden room. Each has a covered terrace facing the same garden.' },
-    f: { slug: 'Juniper-1-compact', name: 'Juniper', turn: -30, inside: -20, water: true, alt: 'A small two-storey home: a rust-red container sits on a timber-clad one, slid to the right over the front door. A railed roof terrace fills the uncovered end on the left.' },
+    f: { slug: 'Juniper-1-compact', name: 'Juniper', turn: -30, inside: -20, water: true, alt: 'A small two-storey home: a rust-red container sits on a timber-clad one, slid to the right over the front door. An outside stair climbs to a railed roof terrace on the uncovered end at the left.' },
     lodge: { slug: 'Lodge-3-community', name: 'Common-Lodge' }
   };
   site.buildings.forEach((b) => { HOME_META[b.id].configuration = b.configuration || ''; });
@@ -218,6 +218,21 @@ export function generate() {
     })),
     design_lab_reconciliation: siteReconciliation,
   };
+  /* What the heating section of a home page says, from the same model as the heat-pump study. */
+  const homeHeating = (concept) => {
+    const rooms = homeRooms(concept), kw = (w) => Math.round(w / 100) / 10;
+    const cold = DesignThermal.demandAt(concept, { outdoor_c: -30, monthIndex: 0, includeSolar: false });
+    return {
+      zones: concept.modules.map((m) => {
+        const mine = rooms.filter((r) => r.module === m.id), unit = concept.interior.fixtures.find((f) => f.type === 'heater' && mine.some((r) => r.id === f.room));
+        return { rooms: mine.map((r) => r.name), unit: mine.find((r) => r.id === unit.room).name, storey: m.storey };
+      }),
+      link: concept.connections.some((c) => c.glazed),
+      need_kw: kw(cold.peak_heating_w), pump_kw: kw(DesignThermal.heatPumpPerformance(concept, -30).capacity_kw * 1000),
+      january_kwh: Math.round(DesignThermal.heatPumpMonthly(concept).months[0].heating_electric_kwh_day),
+      setpoints: DesignThermal.thermalFor(concept).setpoints
+    };
+  };
   const interiors = {};
   homesPublic.buildings.filter((h) => h.id !== 'lodge').forEach((h) => {
     const meta = HOME_META[h.id];
@@ -230,15 +245,16 @@ export function generate() {
     ];
     concept.levels.forEach((l) => {
       const rooms = homeRooms(concept).filter((r) => r.storey === l.storey).map((r) => r.name.toLowerCase());
+      const heaters = concept.interior.fixtures.filter((f) => f.type === 'heater').map((f) => homeRooms(concept).find((r) => r.id === f.room)).filter((r) => r.storey === l.storey).map((r) => r.name.toLowerCase());
       const label = levels === 1 ? 'Inside' : l.storey ? 'Inside, upper floor' : 'Inside, ground floor';
-      const alt = `${label} with the roof off and the walls cut at 1.2 m: ${rooms.join(', ')}.`;
+      const alt = `${label} with the roof off and the walls cut at 1.2 m: ${rooms.join(', ')}.${levels > 1 ? ' The stairs are labelled.' : ''} Heater in the ${heaters.join(' and ')}.`;
       pictures.push({ id: `inside-${l.storey}`, storey: l.storey, label, svg: homePortrait(concept, { id: `${h.id}-inside-${l.storey}`, turn: meta.inside, storey: l.storey, title: `${title}: ${label.toLowerCase()}`, description: alt }), alt });
     });
     pictures.forEach((p) => put(`site/assets/homes/${h.id}/${p.id}.svg`, p.svg));
     const pics = pictures.map(({ svg, ...p }) => ({ ...p, ...svgSize(svg) }));
     const rooms = homeRooms(concept).map((r) => ({ id: r.id, name: r.name, storey: r.storey, length_m: +r.length_m.toFixed(1), width_m: +r.width_m.toFixed(1), area_m2: +(r.length_m * r.width_m).toFixed(1), note: r.note || '' }));
     interiors[h.id] = { name: h.name, levels, pictures: pics, rooms };
-    meta.pictures = pics; meta.rooms = rooms; meta.levels = levels;
+    meta.pictures = pics; meta.rooms = rooms; meta.levels = levels; meta.heating = homeHeating(concept);
   });
   put('site/data/homes.json', JSON.stringify(homesPublic) + '\n');
   HOME_META.lodge.picture = { ...sizes.lodge['axonometric.svg'], alt: 'The common lodge: two timber-clad containers stand either side of a taller glazed hall with solar panels, a screened porch and two ramps.' };

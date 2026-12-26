@@ -1,6 +1,6 @@
 # Cross-Stacked Retreat — illustration reference
 
-Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash dbadfd8d
+Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 072dba9e
 
 This description is generated from the canonical design model. The reference SVG is the authoritative geometric reference. The illustration prompt is an interpretation.
 
@@ -36,6 +36,7 @@ This description is generated from the canonical design model. The reference SVG
 - m2 / West window — south window, 2 × 1.6 m, sill 0.6 m.
 - m2 / Landing window — south window, 1.2 × 1.2 m, sill 1 m.
 - m2 / Forest window — west window, 1.2 × 1.4 m, sill 0.8 m.
+- m2 / Outside stair door — south door, 0.9 × 2.1 m, sill 0 m.
 
 ## Rooms and zones
 - m1 / Bedroom — sleeping, 0–3 m. Ground floor, no steps. Clear widths are concept values.
@@ -62,15 +63,15 @@ This description is generated from the canonical design model. The reference SVG
 - Bedroom (sleeping) — 6.73 m², m1, authored, fixtures: bed, wardrobe.
 - Bathroom (bathroom) — 2.8 m², m1, authored, fixtures: shower, wc, sink.
 - Passage (circulation) — 1.8 m², m1, authored.
-- Kitchen and dining (kitchen) — 7.81 m², m1, authored, fixtures: counter, table.
+- Kitchen and dining (kitchen) — 7.81 m², m1, authored, fixtures: counter, table, heater.
 - Entry and stair (circulation) — 5.86 m², m1, authored, fixtures: stair, stair, stair.
 - Gear store (storage) — 2.69 m², m1, authored.
 - Second bedroom (sleeping) — 8.57 m², m2, authored, fixtures: bed, wardrobe.
 - Upper bathroom (bathroom) — 2.8 m², m2, authored, fixtures: shower, wc, sink.
 - Upper passage (circulation) — 1.8 m², m2, authored.
 - Landing and studio (work) — 8.04 m², m2, authored, fixtures: desk, stair-void, stair-void.
-- Meadow room (living) — 6.48 m², m2, authored, fixtures: sofa.
-- Partitions: 7 · doors: 4 · fixtures: 19.
+- Meadow room (living) — 6.48 m², m2, authored, fixtures: sofa, heater.
+- Partitions: 7 · doors: 4 · fixtures: 21.
 - Validation: 0 invalid, 0 unresolved, 11 review.
 
 ## Fire and water services

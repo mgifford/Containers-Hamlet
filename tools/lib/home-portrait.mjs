@@ -62,7 +62,7 @@ function camera(turn, lift) {
 function inFront(a, b, view) {
   if (a.box[0] >= b.box[2] || b.box[0] >= a.box[2] || a.box[1] >= b.box[3] || b.box[1] >= a.box[3]) return 0;
   /* what stands on a floor is always painted after it, even where the solids touch */
-  const stands = (x) => ['wall', 'pane', 'fixture'].includes(x.kind);
+  const stands = (x) => ['wall', 'pane', 'fixture', 'guard'].includes(x.kind);
   if (a.kind === 'ghost' && b.kind !== 'ghost') return 1;
   if (b.kind === 'ghost' && a.kind !== 'ghost') return -1;
   if (a.kind === 'floor' && stands(b)) return 1;
@@ -163,6 +163,7 @@ function buildWhole(d, solids) {
     }
   });
   d.decks.forEach((dk) => { const p = Model.porchById(d, dk.porch), m = p && Model.moduleById(d, p.module); if (m) solids.push(solid(Model.deckCorners(m, p, dk), Model.moduleBase(m) - 0.18, Model.moduleBase(m) - 0.04, { kind: 'deck', fill: '#8a6a44', top: '#d3b384', posts: true })); });
+  outsideStairs(d, solids);
   const pv = Energy.panelGeometry(d);
   pv.arrays.forEach((a) => {
     const rows = {};
@@ -173,6 +174,14 @@ function buildWhole(d, solids) {
       solids.push(solid(outline, z.map((v) => v - 0.05), z, { kind: 'solar', fill: '#0f2f3d', top: '#1d4a60', cells: r.length, stand: a.surface_kind === 'ground' || a.surface_kind === 'canopy' ? z.map((v) => v - 0.05) : null }));
     });
   });
+}
+
+/* A thin sloping plate per flight with its treads and handrails, and a deck on legs per landing. */
+function outsideStairs(d, solids, labels) {
+  const parts = Model.externalStairParts(d);
+  parts.forEach((s) => solids.push(solid(s.poly, s.z.map((v) => v - (s.kind === 'flight' ? 0.2 : 0.16)), s.z, { kind: 'stair', fill: '#8a6a44', top: DECK, posts: s.kind === 'landing', steps: s.steps, rise: s.kind === 'flight' })));
+  const top = parts.find((s) => s.kind === 'flight');
+  if (labels && top) labels.push({ at: [...mix(top.poly[0], top.poly[2], 0.5), (top.z[0] + top.z[1]) / 2], text: 'Outside stair' });
 }
 
 function buildCut(d, storey, solids, labels) {
@@ -205,18 +214,21 @@ function buildCut(d, storey, solids, labels) {
         if (door) { run(y0, at - door.width_m / 2); run(at + door.width_m / 2, y1); } else run(y0, y1);
       });
       const roomModule = Object.fromEntries(d.interior.rooms.map((r) => [r.id, r.module]));
-      const TALL = { desk: 0.74, wardrobe: CUT, bed: 0.5, sofa: 0.45, table: 0.72, counter: 0.9, wc: 0.42, sink: 0.8, shower: 0.06 };
+      const TALL = { desk: 0.74, wardrobe: CUT, bed: 0.5, heater: 0.6, sofa: 0.45, table: 0.72, counter: 0.9, wc: 0.42, sink: 0.8, shower: 0.06 };
       d.interior.fixtures.filter((f) => roomModule[f.room] === m.id).forEach((f) => {
         const [x, y] = f.position_m, [w, h] = f.size_m;
         if (f.type === 'stair') { stairSteps(m, f, z, solids); return; }
-        if (f.type === 'stair-void') { solids.push(solid(rect(m, x - w / 2, x + w / 2, y - h / 2, y + h / 2), z, z + 0.03, { kind: 'fixture', fill: '#5d5648' })); return; }
-        solids.push(solid(rect(m, x - w / 2, x + w / 2, y - h / 2, y + h / 2), z, z + (TALL[f.type] || 0.5), { kind: 'fixture', fill: f.type === 'bed' || f.type === 'sofa' ? '#8d9fb0' : ['counter', 'table', 'desk', 'wardrobe'].includes(f.type) ? '#b98d5c' : '#f4f6f4' }));
+        if (f.type === 'stair-void') { stairOpening(m, f, z, solids); return; }
+        if (f.type === 'heater') labels.push({ at: [...local(m, x, y), z + 0.6], text: 'Heater' });
+        solids.push(solid(rect(m, x - w / 2, x + w / 2, y - h / 2, y + h / 2), z, z + (TALL[f.type] || 0.5), { kind: 'fixture', fill: f.type === 'heater' ? '#e2703a' : f.type === 'bed' || f.type === 'sofa' ? '#8d9fb0' : ['counter', 'table', 'desk', 'wardrobe'].includes(f.type) ? '#b98d5c' : '#f4f6f4' }));
       });
     }
     if (storey === 0 && d.levels.length > 1 && !d.interior.fixtures.some((f) => f.type === 'stair')) {
       const zone = m.zones.find((q) => /stair/i.test(q.name));
       if (zone) for (let i = 0; i < 6; i++) { const x = -L + Math.min(zone.end_m, 2 * L) - 0.3 - (i + 1) * 0.27; if (x > -L + zone.start_m) solids.push(solid(rect(m, x, x + 0.27, -W + t, -W + t + 0.9), z, z + 0.2 * (6 - i), { kind: 'fixture', fill: '#a98a5f' })); }
     }
+    const stair = d.interior && d.interior.fixtures.find((f) => /^stair/.test(f.type) && d.interior.rooms.find((r) => r.id === f.room).module === m.id);
+    if (stair) labels.push({ at: [...local(m, ...stair.position_m), z + (storey ? 0.05 : 0.9)], text: storey ? 'Stair down' : 'Stair up' });
     homeRooms(d).filter((r) => r.module === m.id && !/passage/i.test(r.name)).forEach((r) => labels.push({ at: [...local(m, r.mid[0], r.mid[1]), z + 0.05], text: r.short }));
   });
   if (storey === 0) {
@@ -229,12 +241,23 @@ function buildCut(d, storey, solids, labels) {
     });
     d.porches.forEach((p) => { const m = Model.moduleById(d, p.module), o = Model.porchCorners(m, p); solids.push(solid(o, base - 0.18, base - 0.02, { kind: 'deck', fill: '#8a6a44', top: DECK, posts: true })); labels.push({ at: [(o[0][0] + o[2][0]) / 2, (o[0][1] + o[2][1]) / 2, base], text: 'Porch' }); });
   } else {
+    outsideStairs(d, solids, labels);
     (Model.roofGeometry(d).segments || []).filter((g) => g.terrace && (d.roof_form.terraces || []).includes(g.module)).forEach((g) => {
       const o = [[g.minX, g.minY], [g.maxX, g.minY], [g.maxX, g.maxY], [g.minX, g.maxY]];
       solids.push(solid(o, g.base_m, g.base_m + 0.12, { kind: 'terrace', fill: '#a98a5f', top: DECK, rail: true, roofs: g }));
       labels.push({ at: [(g.minX + g.maxX) / 2, (g.minY + g.maxY) / 2, g.base_m + 0.2], text: 'Roof terrace' });
     });
   }
+}
+
+/* The opening above a stair: treads going down into shade, with a guard on the open sides. */
+function stairOpening(m, f, z, solids) {
+  const [x, y] = f.position_m, [w, h] = f.size_m, alongX = f.down[1] === 'x', up = f.down[0] === '+' ? 1 : -1, len = alongX ? w : h, k = 6;
+  for (let i = 0; i < k; i++) {
+    const a = up * (-len / 2 + (i * len) / k), b = up * (-len / 2 + ((i + 1) * len) / k), lo = Math.min(a, b), hi = Math.max(a, b);
+    solids.push(solid(alongX ? rect(m, x + lo, x + hi, y - h / 2, y + h / 2) : rect(m, x - w / 2, x + w / 2, y + lo, y + hi), z, z + 0.02, { kind: 'fixture', fill: tone('#a98a5f', 1.25 - 0.17 * i) }));
+  }
+  f.guard.forEach(([a, b]) => { const e = 0.02; solids.push(solid(rect(m, Math.min(a[0], b[0]) - e, Math.max(a[0], b[0]) + e, Math.min(a[1], b[1]) - e, Math.max(a[1], b[1]) + e), z, z + 1, { kind: 'guard' })); });
 }
 
 /* Steps of one stair flight, drawn up to the height where the walls are cut. */
@@ -293,6 +316,13 @@ function paint(s, S, view, light) {
     spots.forEach((p) => { const q = mix(p, [c[0], c[1], p[2]], 0.04); if (q[2] > 0.05) legs += line([q[0], q[1], 0], q); });
     if (legs) out += `<path d="${legs}" stroke="#4d5a55" stroke-width="${s.piles ? 4 : 2.6}"/>`;
   }
+  if (s.kind === 'guard') {
+    const long = Math.abs(low[1][0] - low[0][0]) + Math.abs(low[1][1] - low[0][1]) > Math.abs(low[2][0] - low[1][0]) + Math.abs(low[2][1] - low[1][1]);
+    const a = low[0], b = long ? low[1] : low[3], up = (p, h) => [p[0], p[1], p[2] + h], k = Math.max(1, Math.round(Math.hypot(...sub(a, b)) / 0.5));
+    let q = line(up(a, 1), up(b, 1)) + line(up(a, 0.5), up(b, 0.5));
+    for (let i = 0; i <= k; i++) q += line(mix(a, b, i / k), up(mix(a, b, i / k), 1));
+    return `<path d="${q}" stroke="#39433f" stroke-width="1.8" fill="none"/>`;
+  }
   if (s.stand) out += `<path d="${s.pts.slice(0, 4).map((p) => line([p[0], p[1], 0], p)).join('')}" stroke="#5d6f6a" stroke-width="2.6"/>`;
   if (s.kind === 'glass') {
     const back = s.faces.filter((f) => typeof f.side === 'number' && dot(f.normal, view) <= 0.001);
@@ -300,7 +330,7 @@ function paint(s, S, view, light) {
     out += `<path d="${back.map((f) => bars(f, 3)).join('')}" stroke="#5f8790" stroke-width="1" fill="none"/>`;
     show.forEach((f) => {
       if (f.side === 'top') { if (!s.roofed && !s.open) out += `<path d="${poly(f.pts)}" fill="#c4e2e7" fill-opacity=".85" stroke="#2b4a50" stroke-width="2"/>`; return; }
-      out += `<path d="${poly(f.pts)}" fill="${GLASS}" fill-opacity="${s.open ? 0.3 : 0.5}"/><path d="${bars(f, 3)}" stroke="#2b4a50" stroke-width="1.8" fill="none"/>`;
+      out += `<path d="${poly(f.pts)}" fill="${GLASS}" fill-opacity="${s.open ? 0.3 : 0.5}" stroke="none"/><path d="${bars(f, 3)}" stroke="#2b4a50" stroke-width="1.8" fill="none"/>`;
     });
     return out;
   }
@@ -308,13 +338,14 @@ function paint(s, S, view, light) {
     const top = f.side === 'top', base = top && s.top ? s.top : s.fill;
     const thin = ['roof', 'deck', 'terrace', 'post', 'solar', 'floor', 'wall', 'pane'].includes(s.kind);
     if (s.kind === 'pane') { out += `<path d="${poly(f.pts)}" fill="${GLASS}" fill-opacity=".75" stroke="#2b3632" stroke-width=".8"/>`; return; }
-    out += `<path d="${poly(f.pts)}" fill="${top && s.top ? base : tone(base, lit(f))}" stroke="#2f2a24" stroke-width="${thin ? 0.8 : 1.1}" stroke-linejoin="round"/>`;
+    out += `<path d="${poly(f.pts)}" fill="${top && s.top ? base : tone(base, lit(f))}"${thin ? '' : ' stroke-width="1.1"'}/>`;
     if ((s.kind === 'module' || s.kind === 'pier') && !top && f.side !== 'bottom') {
       const w = Math.hypot(...sub(f.pts[1], f.pts[0])), k = Math.round(w / (s.kind === 'pier' ? 0.24 : 0.42)); let q = '';
       for (let i = 1; i < k; i++) q += line(mix(f.pts[0], f.pts[1], i / k), mix(f.pts[3], f.pts[2], i / k));
       out += `<path d="${q}" stroke="${tone(base, lit(f) * 0.8)}" stroke-width="1"/>`;
       if (s.module) out += decals(s.module, FACE[f.side], S);
     }
+    if (s.steps && top) { let q = ''; for (let i = 1; i < s.steps; i++) q += line(mix(f.pts[0], f.pts[1], i / s.steps), mix(f.pts[3], f.pts[2], i / s.steps)); out += `<path d="${q}" stroke="#6b5233" stroke-width="1.4"/>`; }
     if (s.cells && top) { let q = ''; for (let i = 1; i < s.cells; i++) q += line(mix(f.pts[0], f.pts[1], i / s.cells), mix(f.pts[3], f.pts[2], i / s.cells)); out += `<path d="${q}" stroke="#7fa6b5" stroke-width="1"/>`; }
     if (s.sedum && top) { let q = ''; for (let i = 0; i < 26; i++) { const p = S(mix(mix(f.pts[0], f.pts[1], (i * 0.618) % 1 * 0.94 + 0.03), mix(f.pts[3], f.pts[2], (i * 0.618) % 1 * 0.94 + 0.03), (i * 0.37) % 1 * 0.84 + 0.08)); q += `M${p.join(' ')}h3`; } out += `<path d="${q}" stroke="#5f8248" stroke-width="3" stroke-linecap="round"/>`; }
   });
@@ -322,9 +353,15 @@ function paint(s, S, view, light) {
     const m = r.module && s.host(r.module), W = m.nominal.width_m / 2 - 0.1, z = Model.moduleBase(m);
     out += `<path id="${esc(r.id)}" data-room="${esc(r.id)}" d="${poly(rect(m, r.x0, r.x1, Math.max(-W, r.y0), Math.min(W, r.y1)).map((p) => [...p, z]))}" fill="${ROOM[r.type] || '#e8e2d2'}" stroke="#7d7461" stroke-width=".9"/>`;
   });
+  if (s.kind === 'stair') {
+    const up = (v, h) => [v[0], v[1], v[2] + h];
+    const sides = s.rise ? [[0, 1], [3, 2]] : [];
+    let q = ''; sides.forEach(([a, b]) => { q += line(up(high[a], 0.95), up(high[b], 0.95)); for (let j = 0; j <= 4; j++) q += line(mix(high[a], high[b], j / 4), up(mix(high[a], high[b], j / 4), 0.95)); });
+    if (q) out += `<path d="${q}" stroke="#39433f" stroke-width="1.6" fill="none"/>`;
+  }
   if (s.rail) {
     let q = ''; const cut = s.railOpen;
-    high.forEach((p, i) => { const r = high[(i + 1) % 4]; if (i === cut) return; const up = (v, h) => [v[0], v[1], v[2] + h]; q += line(up(p, 1.05), up(r, 1.05)) + line(up(p, 0.55), up(r, 0.55)); const k = Math.max(1, Math.round(Math.hypot(...sub(r, p)) / 1.2)); for (let j = 0; j <= k; j++) q += line(mix(p, r, j / k), up(mix(p, r, j / k), 1.05)); });
+    high.forEach((from, i) => { const r = high[(i + 1) % 4]; if (i === cut) return; const p = s.gate && i === s.gate.edge ? mix(from, r, s.gate.until) : from; const up = (v, h) => [v[0], v[1], v[2] + h]; q += line(up(p, 1.05), up(r, 1.05)) + line(up(p, 0.55), up(r, 0.55)); const k = Math.max(1, Math.round(Math.hypot(...sub(r, p)) / 1.2)); for (let j = 0; j <= k; j++) q += line(mix(p, r, j / k), up(mix(p, r, j / k), 1.05)); });
     out += `<path d="${q}" stroke="#39433f" stroke-width="1.6" fill="none"/>`;
   }
   return out;
@@ -354,7 +391,7 @@ export function homePortrait(design, options = {}) {
   const S = (p) => { const q = cam.flat(p); return [n(ox + q[0] * k), n(oy + q[1] * k)]; };
   const id = options.id || `${d.id}-${cut ? 'level-' + options.storey : 'portrait'}`;
   const light = unit([cam.view[0] * 0.95 - cam.right[0] * 0.5, cam.view[1] * 0.95 - cam.right[1] * 0.5, 0.8]);
-  solids.forEach((s) => { s.host = (mid) => Model.moduleById(d, mid); if (s.rail) s.railOpen = s.roofs.maxX <= d.modules[1].position_m[0] ? 1 : 3; });
+  solids.forEach((s) => { s.host = (mid) => Model.moduleById(d, mid); if (s.rail) s.railOpen = s.roofs.maxX <= d.modules[1].position_m[0] ? 1 : 3; if (s.rail && (d.external_stairs || []).some((e) => e.serves === 'Roof terrace')) s.gate = { edge: 3, until: 0.43 }; /* the outside stair arrives here */ });
   const out = [`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}-t ${id}-d"><title id="${id}-t">${esc(options.title || d.name)}</title><desc id="${id}-d">${esc(options.description || d.tagline)} Concept drawing, not for construction. Containers Hamlet, CC BY-SA 4.0.</desc>`];
   /* The address fragment names the room to highlight, for example inside-0.svg#w-bed. */
   if (cut) out.push(`<style>path:target{fill:#ffd34d;stroke:#1d392c;stroke-width:5}</style><rect width="${W}" height="${H}" fill="#faf8f2"/>`);
@@ -369,7 +406,10 @@ export function homePortrait(design, options = {}) {
   }
   const shade = d.modules.map((m) => Model.moduleCorners(m).map((p) => { const lift = m.storey ? 1.6 : 0.5; return [p[0] - light[0] * lift, p[1] - light[1] * lift, 0]; }));
   out.push(`<path d="${shade.map((q) => 'M' + q.map((p) => S(p).join(' ')).join('L') + 'Z').join('')}" fill="#5f6f4c" fill-opacity=".3"/>`);
+  /* Face outlines are set once here, not on every face, to keep the files small. */
+  out.push('<g stroke="#2f2a24" stroke-width=".8" stroke-linejoin="round">');
   paintOrder(solids, cam.view).forEach((s) => out.push(paint(s, S, cam.view, light)));
+  out.push('</g>');
   /* Move a label down a line when it would cover its neighbour. */
   const placed = labels.map((l) => { const p = S(l.at); return { x: p[0], y: n(p[1] + 5), w: l.text.length * 9 + 8, text: l.text }; });
   placed.sort((a, b) => a.x - b.x).forEach((l, i) => { for (let t = 0; t < 4 && placed.slice(0, i).some((q) => Math.abs(q.x - l.x) < (q.w + l.w) / 2 && Math.abs(q.y - l.y) < 19); t++) l.y = n(l.y + 19); });

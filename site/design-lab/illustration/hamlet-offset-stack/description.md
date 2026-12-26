@@ -1,6 +1,6 @@
 # Offset Stack — illustration reference
 
-Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash f7b71176
+Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 1891edcf
 
 This description is generated from the canonical design model. The reference SVG is the authoritative geometric reference. The illustration prompt is an interpretation.
 
@@ -62,13 +62,13 @@ This description is generated from the canonical design model. The reference SVG
 - Bathroom (bathroom) — 2.8 m², m1, authored, fixtures: shower, wc, sink.
 - Passage (circulation) — 1.8 m², m1, authored.
 - Kitchen and dining (kitchen) — 7.58 m², m1, authored, fixtures: counter, table.
-- Entry and stair (circulation) — 8.78 m², m1, authored, fixtures: stair.
+- Entry and stair (circulation) — 8.78 m², m1, authored, fixtures: stair, heater.
 - Second bedroom (sleeping) — 7.65 m², m2, authored, fixtures: bed.
 - Upper bathroom (bathroom) — 2.8 m², m2, authored, fixtures: shower, wc, sink.
 - Upper passage (circulation) — 1.8 m², m2, authored.
 - Landing and desk (work) — 6.89 m², m2, authored, fixtures: desk, stair-void.
-- Upper living room (living) — 8.55 m², m2, authored, fixtures: sofa, table.
-- Partitions: 6 · doors: 4 · fixtures: 16.
+- Upper living room (living) — 8.55 m², m2, authored, fixtures: sofa, table, heater.
+- Partitions: 6 · doors: 4 · fixtures: 18.
 - Validation: 0 invalid, 0 unresolved, 10 review.
 
 ## Fire and water services
