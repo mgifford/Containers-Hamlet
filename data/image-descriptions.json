@@ -355,18 +355,15 @@
         },
         {
           "id": "woodland-cottage-interior-hero",
-          "title": "Woodland Cottage — interior, to be rewritten",
+          "title": "Woodland Cottage — living room and kitchen",
           "view": "interior",
-          "status": "blocked-pending-reconciliation",
-          "blockedBy": [
-            "The home was redesigned on 2026-12-26 and its interior was re-planned. This view has not been rewritten or checked against the new rooms and openings."
-          ],
-          "purpose": "Rewrite for the redesigned home: Two short containers under one long roof, with a glazed breezeway between them that frames the lake.",
+          "status": "ready",
+          "purpose": "Show the living room and kitchen as planned in the current interior.",
           "camera": {
-            "position": "to be chosen from the current interior plan",
+            "position": "in the living room at the east end, looking west through the kitchen",
             "height_m": 1.5,
             "lens_mm": 24,
-            "framing": "to be chosen from the current interior plan"
+            "framing": "2.3 m clear width, sofa on the north side, garden doors on the south side, kitchen counter and the doorway to the hall beyond"
           },
           "geometry": {
             "storeys": 1,
@@ -377,40 +374,68 @@
           "interior": {
             "provenance": "authored",
             "rooms": [
-              "w-bed",
-              "w-bath",
               "w-hall",
               "w-kitchen",
               "w-living"
             ],
             "openings": [
-              "m1-s1",
-              "m1-s2",
               "m2-s1",
               "m2-s2",
-              "m2-s3"
+              "m2-e1",
+              "m2-n1"
             ]
           },
           "mustShow": [
             {
-              "item": "the rooms of the current arrangement: Two short containers under one long roof, with a glazed breezeway between them that frames the lake.",
+              "item": "the sofa on the north side and the 2 m garden doors on the south side of the living room",
               "status": "modeled",
-              "evidence": "interior.rooms; connections"
+              "evidence": "interior.rooms; interior.fixtures; modules.openings"
+            },
+            {
+              "item": "the kitchen counter under the south window, beyond a partition with a door opening",
+              "status": "modeled",
+              "evidence": "interior.rooms; interior.fixtures; modules.openings"
+            },
+            {
+              "item": "the level route from living room through kitchen to entrance hall and breezeway",
+              "status": "modeled",
+              "evidence": "interior.rooms; interior.fixtures; modules.openings"
+            },
+            {
+              "item": "finished external envelope: about 205 mm added per side, with deep window reveals",
+              "status": "modeled",
+              "evidence": "envelope"
             }
           ],
           "mustNotShow": [
             {
-              "item": "the room layout used before the 2026-12-26 redesign",
-              "reason": "It no longer matches the design model.",
+              "item": "the bed or bathroom in the same view",
+              "reason": "It is not in the interior model for this view.",
+              "check": "custom"
+            },
+            {
+              "item": "a wide room, vaulted ceiling or second storey",
+              "reason": "It is not in the interior model for this view.",
+              "check": "custom"
+            },
+            {
+              "item": "a range hood, stove, flue or service core",
+              "reason": "None is modeled in this view.",
+              "check": "custom"
+            },
+            {
+              "item": "an accessibility or code-compliance claim",
+              "reason": "Nothing has been professionally verified.",
               "check": "custom"
             }
           ],
           "servicesVisible": [],
-          "caption": "Not yet described. The interior was re-planned with the redesign. Not an accessibility certification or a construction drawing.",
-          "alt": "Conceptual interior, not yet described for the redesigned home.",
+          "caption": "Conceptual interior: living room and kitchen. The layout follows the concept interior plan; clearances, services and finishes are not designed or verified. Not a construction drawing.",
+          "alt": "Conceptual interior, not yet made. It will show the sofa on the north side and the 2 m garden doors on the south side of the living room; the kitchen counter under the south window, beyond a partition with a door opening; the level route from living room through kitchen to entrance hall and breezeway.",
           "limitations": [
-            "Blocked until the view is rewritten for the re-planned interior.",
-            "Accessibility clearances are not professionally verified."
+            "No interior camera or perspective renderer exists; the view is an interpretation of the plan.",
+            "Finishes are illustrative.",
+            "Clearances and services are not professionally verified."
           ],
           "source": {
             "designHash": "3ff67c6c",
@@ -424,7 +449,15 @@
           ],
           "patternRole": "primary",
           "patternCue": "Intimacy Gradient and Light on Two Sides: a public-to-private sequence with daylight from more than one direction.",
-          "defaultSet": false
+          "defaultSet": true,
+          "generation": {
+            "risk": "medium",
+            "referenceRequired": true,
+            "seed": 65106,
+            "prompt": "Photorealistic interior visualization, following the interior plan, of the living room, kitchen and hall of Woodland Cottage, one narrow 20 ft container. Camera at 1.5 m with a 24 mm lens at the east end, looking west. The room is 2.3 m wide with a flat ceiling. On the right, a sofa stands against the north wall. On the left, 2 m wide sliding garden doors open south to a covered porch at floor level. Ahead, a partition with a 0.9 m door opening leads to the kitchen, where a 1.6 m counter runs along the south wall under a window, and a second opening leads to the entrance hall and the glazed breezeway. Continuous level floor, neutral pale lining, exposed steel at the reveals. Late-afternoon light from the south doors. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 205 mm external envelope. No people, no text, no watermark.",
+            "reference": "interior-plan.svg",
+            "negativePrompt": "extra rooms, extra windows, extra doors, second table, rug, lamp, loose furniture, range hood, stove, chimney, service core, balcony, vaulted ceiling, sloping ceiling, room wider than the plan, bare corrugated steel lining, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements"
+          }
         },
         {
           "id": "woodland-cottage-fire-edge",
@@ -1110,7 +1143,7 @@
     },
     "hamlet-offset-stack": {
       "label": "Offset Stack",
-      "interiorProvenance": "provisional",
+      "interiorProvenance": "authored",
       "services": {
         "placements": [
           {
@@ -1308,8 +1341,8 @@
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "b1a2a1e7",
-            "sceneHash": "9064b349",
+            "designHash": "f7b71176",
+            "sceneHash": "c1d67c80",
             "reference": "site-facing.svg"
           },
           "generation": {
@@ -1331,15 +1364,15 @@
         },
         {
           "id": "offset-stack-interior-hero",
-          "title": "Offset Stack — open zone study",
+          "title": "Offset Stack — kitchen, dining and stair",
           "view": "interior",
           "status": "ready",
-          "purpose": "Show the volume and its openings without inventing a layout.",
+          "purpose": "Show the kitchen, dining and stair as planned in the current interior.",
           "camera": {
-            "position": "inside the ground floor at the west end, looking east down the module",
+            "position": "at the west end of the kitchen, looking east toward the stair and entry",
             "height_m": 1.5,
             "lens_mm": 24,
-            "framing": "one open volume with the recorded openings; no partitions"
+            "framing": "counter on the left, table and terrace doors on the right, stair and entry door at the far end"
           },
           "geometry": {
             "storeys": 2,
@@ -1348,70 +1381,78 @@
             "roofPitch_deg": 8
           },
           "interior": {
-            "provenance": "provisional",
+            "provenance": "authored",
             "rooms": [
-              "room-m1-m1-z1",
-              "room-m1-m1-z2",
-              "room-m1-m1-z3",
-              "room-m1-m1-z4"
+              "b-kitchen",
+              "b-hall"
             ],
             "openings": [
               "m1-s1",
-              "m1-s2",
-              "m1-e1",
-              "m1-w1"
+              "m1-n3",
+              "m1-n1",
+              "m1-e1"
             ]
           },
           "mustShow": [
             {
-              "item": "one open ground-floor volume 12.19 m long and 2.44 m wide, with the stair and entry at the east end",
+              "item": "the counter on the north wall and one table near the south doors",
               "status": "modeled",
-              "evidence": "modules.zones; interior.rooms"
+              "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
             {
-              "item": "finished external envelope: 150 mm mineral wool + 10 mm thermal break + 25 mm drained cavity + 20 mm cladding (about 205 mm added per side), with deep window reveals and a clad wall, not a bare container",
+              "item": "the straight stair rising east along the north wall",
               "status": "modeled",
-              "evidence": "envelope.layers; thermal.wall_insulation_strategy"
+              "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
             {
-              "item": "a neutral lining and exposed container ribs; no applied feature wall",
-              "status": "conceptual",
-              "evidence": "no interior finish is documented"
+              "item": "the entry door at the far end, beside the stair",
+              "status": "modeled",
+              "evidence": "interior.rooms; interior.fixtures; modules.openings"
+            },
+            {
+              "item": "finished external envelope: about 205 mm added per side, with deep window reveals",
+              "status": "modeled",
+              "evidence": "envelope"
             }
           ],
           "mustNotShow": [
             {
-              "item": "partitions, doors between zones or room enclosures",
-              "reason": "The interior is provisional room bands.",
+              "item": "a sofa or living area on this floor",
+              "reason": "It is not in the interior model for this view.",
               "check": "custom"
             },
             {
-              "item": "a sofa, counter, bed or other fixture",
-              "reason": "No fixtures are modeled.",
+              "item": "a spiral or sculptural stair",
+              "reason": "It is not in the interior model for this view.",
               "check": "custom"
             },
             {
-              "item": "a room layout or accessibility claim",
-              "reason": "No partitions or clearances are modeled.",
+              "item": "a range hood, stove, flue or service core",
+              "reason": "None is modeled in this view.",
+              "check": "custom"
+            },
+            {
+              "item": "an accessibility or code-compliance claim",
+              "reason": "Nothing has been professionally verified.",
               "check": "custom"
             }
           ],
           "servicesVisible": [],
-          "caption": "Zone study: one open ground-floor volume 12.19 m long and 2.44 m wide, with the stair and entry at the east end. No partitions, doors or fixtures are modeled. Not a room layout or a construction drawing.",
-          "alt": "Conceptual interior view of an open container volume: one open ground-floor volume 12.19 m long and 2.44 m wide, with the stair and entry at the east end. No partitions or furniture are shown.",
+          "caption": "Conceptual interior: kitchen, dining and stair. The layout follows the concept interior plan; clearances, services and finishes are not designed or verified. Not a construction drawing.",
+          "alt": "Conceptual interior, not yet made. It will show the counter on the north wall and one table near the south doors; the straight stair rising east along the north wall; the entry door at the far end, beside the stair.",
           "limitations": [
-            "No partitions or fixtures are modeled.",
-            "No interior camera or perspective renderer exists; the view is an interpretation.",
-            "Interior finishes are illustrative."
+            "No interior camera or perspective renderer exists; the view is an interpretation of the plan.",
+            "Finishes are illustrative.",
+            "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "b1a2a1e7",
-            "sceneHash": "9064b349",
+            "designHash": "f7b71176",
+            "sceneHash": "c1d67c80",
             "reference": "interior-plan.svg"
           },
           "generation": {
-            "prompt": "Photorealistic open zone study, no partitions, inside the Offset Stack ground floor. Camera at 1.5 m with a 24 mm lens at the west end looking east down the 12.19 x 2.44 m volume. South bedroom window, wide south dining doors, north kitchen and stair windows and an east entry door at the far end, shaded by the upper module that hangs over it. A conceptual straight-run stair, 0.9 m wide, near the entry. Daylight from the south openings. Neutral lining, exposed container ribs, flat ceiling, zone changes in floor finish only. No walls, no doors, no furniture, no kitchen cabinets, no loose objects. Window and door reveals are deep because of the 205 mm external envelope. No people, no text, no watermark.",
-            "negativePrompt": "partition walls, interior doors, bathroom enclosure, stair enclosure, bed, sofa, kitchen counter, toilet, fixtures, loose furniture, rug, lamp, indoor plant, unlisted window, kitchen hood, bathroom exhaust, service core, HRV terminal, external stair, sculptural stair, room layout, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
+            "prompt": "Photorealistic interior visualization, following the interior plan, of the kitchen and dining room of the Offset Stack ground floor. Camera at 1.5 m with a 24 mm lens at the west end of the kitchen, looking east. The room is 2.3 m wide with a flat ceiling. A 2.7 m counter runs along the left-hand north wall under a window. One small dining table stands at the right near 2.4 m wide sliding doors that open south to a deck. Ahead, a straight stair 0.9 m wide rises along the north wall, away from the camera, beside the entry door at the far east end. Neutral pale lining, exposed steel at the reveals. Daylight from the south doors. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 205 mm external envelope. No people, no text, no watermark.",
+            "negativePrompt": "extra rooms, extra windows, extra doors, second table, rug, lamp, loose furniture, range hood, stove, chimney, service core, balcony, vaulted ceiling, sloping ceiling, room wider than the plan, bare corrugated steel lining, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "high",
             "reference": "interior-plan.svg",
             "referenceRequired": true,
@@ -1495,7 +1536,7 @@
     },
     "hamlet-courtyard-residence": {
       "label": "Courtyard Residence",
-      "interiorProvenance": "provisional",
+      "interiorProvenance": "authored",
       "services": {
         "placements": [
           {
@@ -1689,8 +1730,8 @@
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "3a0b6d07",
-            "sceneHash": "35154cc8",
+            "designHash": "bc5b0a74",
+            "sceneHash": "7530d102",
             "reference": "site-facing.svg"
           },
           "generation": {
@@ -1712,15 +1753,15 @@
         },
         {
           "id": "courtyard-residence-interior-hero",
-          "title": "Courtyard Residence — open zone study",
+          "title": "Courtyard Residence — living and dining beside the courtyard",
           "view": "interior",
           "status": "ready",
-          "purpose": "Show the volume and its openings without inventing a layout.",
+          "purpose": "Show the living and dining beside the courtyard as planned in the current interior.",
           "camera": {
-            "position": "inside the living zone, looking south through the courtyard doors",
+            "position": "in the dining area, looking west through the living room to the glazed corner",
             "height_m": 1.5,
             "lens_mm": 24,
-            "framing": "one open volume with the recorded openings; no partitions"
+            "framing": "courtyard doors on the left, sofa and north window on the right, glazed corner at the end"
           },
           "geometry": {
             "storeys": 1,
@@ -1729,67 +1770,78 @@
             "roofPitch_deg": 0
           },
           "interior": {
-            "provenance": "provisional",
+            "provenance": "authored",
             "rooms": [
-              "room-m1-m1-z1",
-              "room-m1-m1-z2"
+              "c-living",
+              "c-dining"
             ],
             "openings": [
               "m1-s1",
-              "m1-s2",
+              "m1-n1",
+              "m1-n2",
               "m1-w1"
             ]
           },
           "mustShow": [
             {
-              "item": "living and dining zones with courtyard doors on the south side and the glazed corner at the west end",
+              "item": "one open living and dining room with a sofa on the north wall and a small table",
               "status": "modeled",
-              "evidence": "modules.zones; interior.rooms"
+              "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
             {
-              "item": "finished external envelope: 150 mm mineral wool + 10 mm thermal break + 25 mm drained cavity + 20 mm cladding (about 205 mm added per side), with deep window reveals and a clad wall, not a bare container",
+              "item": "the 2.8 m courtyard doors on the south side",
               "status": "modeled",
-              "evidence": "envelope.layers; thermal.wall_insulation_strategy"
+              "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
             {
-              "item": "a neutral lining and the flat container ceiling; no pitched or coffered ceiling",
-              "status": "conceptual",
-              "evidence": "no interior finish is documented"
+              "item": "the glazed corner at the west end, leading to the second arm",
+              "status": "modeled",
+              "evidence": "interior.rooms; interior.fixtures; modules.openings"
+            },
+            {
+              "item": "finished external envelope: about 205 mm added per side, with deep window reveals",
+              "status": "modeled",
+              "evidence": "envelope"
             }
           ],
           "mustNotShow": [
             {
-              "item": "partitions, doors between zones or room enclosures",
-              "reason": "The interior is provisional room bands.",
+              "item": "the kitchen in this room",
+              "reason": "It is not in the interior model for this view.",
               "check": "custom"
             },
             {
-              "item": "a sofa, counter, bed or other fixture",
-              "reason": "No fixtures are modeled.",
+              "item": "a roof or glass cover over the courtyard",
+              "reason": "It is not in the interior model for this view.",
               "check": "custom"
             },
             {
-              "item": "a room layout or accessibility claim",
-              "reason": "No partitions or clearances are modeled.",
+              "item": "a range hood, stove, flue or service core",
+              "reason": "None is modeled in this view.",
+              "check": "custom"
+            },
+            {
+              "item": "an accessibility or code-compliance claim",
+              "reason": "Nothing has been professionally verified.",
               "check": "custom"
             }
           ],
           "servicesVisible": [],
-          "caption": "Zone study: living and dining zones with courtyard doors on the south side and the glazed corner at the west end. No partitions, doors or fixtures are modeled. Not a room layout or a construction drawing.",
-          "alt": "Conceptual interior view of an open container volume: living and dining zones with courtyard doors on the south side and the glazed corner at the west end. No partitions or furniture are shown.",
+          "caption": "Conceptual interior: living and dining beside the courtyard. The layout follows the concept interior plan; clearances, services and finishes are not designed or verified. Not a construction drawing.",
+          "alt": "Conceptual interior, not yet made. It will show one open living and dining room with a sofa on the north wall and a small table; the 2.8 m courtyard doors on the south side; the glazed corner at the west end, leading to the second arm.",
           "limitations": [
-            "No partitions or fixtures are modeled.",
-            "No interior camera or perspective renderer exists; the view is an interpretation.",
-            "Interior finishes are illustrative."
+            "No interior camera or perspective renderer exists; the view is an interpretation of the plan.",
+            "Finishes are illustrative.",
+            "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "3a0b6d07",
-            "sceneHash": "35154cc8",
+            "designHash": "bc5b0a74",
+            "sceneHash": "7530d102",
             "reference": "interior-plan.svg"
           },
           "generation": {
-            "prompt": "Photorealistic open zone study, no partitions, inside the Courtyard Residence living and dining side. Camera at 1.5 m with a 24 mm lens in the 2.44 m wide module, looking along it toward the glazed corner where the second arm begins. The 2.8 m wide courtyard doors are on the left side, opening south to a covered edge and an open courtyard; a north window and the entry door are on the right. The other arm is visible across the courtyard through the glass. Soft daylight from the courtyard. Neutral lining, exposed container ribs, flat ceiling, zone changes in floor finish only. No walls, no doors, no furniture, no kitchen cabinets, no loose objects. Window and door reveals are deep because of the 205 mm external envelope. No people, no text, no watermark.",
-            "negativePrompt": "partitions, interior walls, interior doors, bathroom enclosure, bed, sofa, dining table, kitchen counter, toilet, fixtures, loose furniture, rug, lamp, indoor plant, kitchen hood, service core, HRV terminal, green roof visible through ceiling, coffered ceiling, pitched ceiling, unlisted window, room layout, fully accessible claim, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
+            "prompt": "Photorealistic interior visualization, following the interior plan, of the living and dining rooms of the Courtyard Residence. Camera at 1.5 m with a 24 mm lens in the dining area, looking west. The room is 2.3 m wide and open from end to end, with a flat ceiling. On the left, 2.8 m wide sliding doors open south to a covered edge and an open courtyard. On the right, a sofa stands under a north window. One small dining table is in the foreground at the left. At the far end an opening leads into a glazed corner, and the second arm of the house is visible across the courtyard through the glass. Neutral pale lining, exposed steel at the reveals. Soft daylight from the courtyard. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 205 mm external envelope. No people, no text, no watermark.",
+            "negativePrompt": "extra rooms, extra windows, extra doors, second table, rug, lamp, loose furniture, range hood, stove, chimney, service core, balcony, vaulted ceiling, sloping ceiling, room wider than the plan, bare corrugated steel lining, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "high",
             "reference": "interior-plan.svg",
             "referenceRequired": true,
@@ -1872,7 +1924,7 @@
     },
     "hamlet-cross-stacked-retreat": {
       "label": "Cross-Stacked Retreat",
-      "interiorProvenance": "provisional",
+      "interiorProvenance": "authored",
       "services": {
         "placements": [
           {
@@ -2076,8 +2128,8 @@
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "74e3f8fa",
-            "sceneHash": "f145183a",
+            "designHash": "dbadfd8d",
+            "sceneHash": "390bb7ae",
             "reference": "site-facing.svg"
           },
           "generation": {
@@ -2099,15 +2151,15 @@
         },
         {
           "id": "cross-stacked-retreat-interior-hero",
-          "title": "Cross-Stacked Retreat — open zone study",
+          "title": "Cross Stacked Retreat — meadow room",
           "view": "interior",
           "status": "ready",
-          "purpose": "Show the volume and its openings without inventing a layout.",
+          "purpose": "Show the meadow room as planned in the current interior.",
           "camera": {
-            "position": "inside the ground floor at the west end, looking east beneath the crossing",
+            "position": "on the upper landing, looking toward the meadow window",
             "height_m": 1.5,
             "lens_mm": 24,
-            "framing": "one open volume with the recorded openings; no partitions"
+            "framing": "stair opening in the foreground, sofa and side windows beyond, meadow window at the end"
           },
           "geometry": {
             "storeys": 2,
@@ -2116,69 +2168,80 @@
             "roofPitch_deg": 12
           },
           "interior": {
-            "provenance": "provisional",
+            "provenance": "authored",
             "rooms": [
-              "room-m1-m1-z1",
-              "room-m1-m1-z2",
-              "room-m1-m1-z3",
-              "room-m1-m1-z4"
+              "d-landing",
+              "d-meadow"
             ],
             "openings": [
-              "m1-s1",
-              "m1-s2",
-              "m1-s3",
-              "m1-n1",
-              "m1-n2",
-              "m1-n3"
+              "m2-e1",
+              "m2-n1",
+              "m2-s1",
+              "m2-s2"
             ]
           },
           "mustShow": [
             {
-              "item": "one open ground-floor volume with the north entry and stair beneath the crossing upper module",
+              "item": "the guarded stair opening with a narrow passage beside it",
               "status": "modeled",
-              "evidence": "modules.zones; interior.rooms"
+              "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
             {
-              "item": "finished external envelope: 150 mm mineral wool + 10 mm thermal break + 25 mm drained cavity + 20 mm cladding (about 205 mm added per side), with deep window reveals and a clad wall, not a bare container",
+              "item": "the meadow room with windows on both long sides and at the end",
               "status": "modeled",
-              "evidence": "envelope.layers; thermal.wall_insulation_strategy"
+              "evidence": "interior.rooms; interior.fixtures; modules.openings"
+            },
+            {
+              "item": "one small sofa against the side wall",
+              "status": "modeled",
+              "evidence": "interior.rooms; interior.fixtures; modules.openings"
+            },
+            {
+              "item": "finished external envelope: about 205 mm added per side, with deep window reveals",
+              "status": "modeled",
+              "evidence": "envelope"
             }
           ],
           "mustNotShow": [
             {
-              "item": "partitions, doors between zones or room enclosures",
-              "reason": "The interior is provisional room bands.",
+              "item": "a balcony, railing or door beyond the meadow window",
+              "reason": "It is not in the interior model for this view.",
               "check": "custom"
             },
             {
-              "item": "a sofa, counter, bed or other fixture",
-              "reason": "No fixtures are modeled.",
+              "item": "an interior butterfly ridge, valley or sloping ceiling",
+              "reason": "It is not in the interior model for this view.",
               "check": "custom"
             },
             {
-              "item": "a room layout or accessibility claim",
-              "reason": "No partitions or clearances are modeled.",
+              "item": "a range hood, stove, flue or service core",
+              "reason": "None is modeled in this view.",
+              "check": "custom"
+            },
+            {
+              "item": "an accessibility or code-compliance claim",
+              "reason": "Nothing has been professionally verified.",
               "check": "custom"
             }
           ],
           "servicesVisible": [],
-          "caption": "Zone study: one open ground-floor volume with the north entry and stair beneath the crossing upper module. No partitions, doors or fixtures are modeled. Not a room layout or a construction drawing.",
-          "alt": "Conceptual interior view of an open container volume: one open ground-floor volume with the north entry and stair beneath the crossing upper module. No partitions or furniture are shown.",
+          "caption": "Conceptual interior: meadow room. The layout follows the concept interior plan; clearances, services and finishes are not designed or verified. Not a construction drawing.",
+          "alt": "Conceptual interior, not yet made. It will show the guarded stair opening with a narrow passage beside it; the meadow room with windows on both long sides and at the end; one small sofa against the side wall.",
           "limitations": [
-            "No partitions or fixtures are modeled.",
-            "No interior camera or perspective renderer exists; the view is an interpretation.",
-            "Interior finishes are illustrative."
+            "No interior camera or perspective renderer exists; the view is an interpretation of the plan.",
+            "Finishes are illustrative.",
+            "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "74e3f8fa",
-            "sceneHash": "f145183a",
-            "reference": "interior-plan.svg"
+            "designHash": "dbadfd8d",
+            "sceneHash": "390bb7ae",
+            "reference": "interior-plan-upper.svg"
           },
           "generation": {
-            "prompt": "Photorealistic open zone study, no partitions, inside the Cross-Stacked Retreat ground floor. Camera at 1.5 m with a 24 mm lens at the west end looking east through the 12.19 x 2.44 m volume. South bedroom window, 2.8 m wide south dining doors, north kitchen window and a north entry door beneath the crossing; the flat underside of the upper module above the entry; a conceptual stair, 0.9 m wide, near the entry. No sloping butterfly ceiling is visible from this floor. Daylight from the south doors. Neutral lining, exposed container ribs, flat ceiling, zone changes in floor finish only. No walls, no doors, no furniture, no kitchen cabinets, no loose objects. Window and door reveals are deep because of the 205 mm external envelope. No people, no text, no watermark.",
-            "negativePrompt": "partitions, interior walls, interior doors, bathroom enclosure, sofa, kitchen counter, bed, fixtures, loose furniture, rug, lamp, indoor plant, interior butterfly ridge, interior valley, sloping ceiling, stair enclosure, external stair, kitchen hood, service core, HRV terminal, room layout, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
+            "prompt": "Photorealistic interior visualization, following the interior plan, of the upper landing and meadow room of the Cross-Stacked Retreat. Camera at 1.5 m with a 24 mm lens on the landing, looking along the upper container to its south end. The room is 2.3 m wide. On the left, in the foreground, a guarded opening in the floor shows the stair below, with a 0.85 m passage beside it on the right. Beyond it is the meadow room: one small sofa against the left-hand wall, a 2 m window on each long side and a 1.9 m window at the end that looks over a beaver meadow with sedge, alder and standing water. The end wall window is fixed glass, with no door and no balcony. Neutral pale lining. Clear late-afternoon light. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 205 mm external envelope. No people, no text, no watermark.",
+            "negativePrompt": "extra rooms, extra windows, extra doors, second table, rug, lamp, loose furniture, range hood, stove, chimney, service core, balcony, vaulted ceiling, sloping ceiling, room wider than the plan, bare corrugated steel lining, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "high",
-            "reference": "interior-plan.svg",
+            "reference": "interior-plan-upper.svg",
             "referenceRequired": true,
             "seed": 922568845
           },
@@ -2488,18 +2551,15 @@
         },
         {
           "id": "accessible-garden-home-interior-hero",
-          "title": "Accessible Garden Home — interior, to be rewritten",
+          "title": "Accessible Garden Home — living room toward the garden room",
           "view": "interior",
-          "status": "blocked-pending-reconciliation",
-          "blockedBy": [
-            "The home was redesigned on 2026-12-26 and its interior was re-planned. This view has not been rewritten or checked against the new rooms and openings."
-          ],
-          "purpose": "Rewrite for the redesigned home: Two wings open like a book around a glazed garden room, all on one level.",
+          "status": "ready",
+          "purpose": "Show the living room toward the garden room as planned in the current interior.",
           "camera": {
-            "position": "to be chosen from the current interior plan",
+            "position": "in the kitchen, looking east through the living room to the glazed garden room",
             "height_m": 1.5,
             "lens_mm": 24,
-            "framing": "to be chosen from the current interior plan"
+            "framing": "table in the living room, terrace door and garden window on the right, garden room glass at the end"
           },
           "geometry": {
             "storeys": 1,
@@ -2511,38 +2571,67 @@
             "provenance": "authored",
             "rooms": [
               "e-living",
-              "e-kitchen",
-              "e-store",
-              "e-bed",
-              "e-bath"
+              "e-kitchen"
             ],
             "openings": [
+              "m1-e1",
               "m1-s1",
               "m1-s2",
-              "m2-s2",
-              "m2-s1"
+              "m1-n1",
+              "m1-n2"
             ]
           },
           "mustShow": [
             {
-              "item": "the rooms of the current arrangement: Two wings open like a book around a glazed garden room, all on one level.",
+              "item": "the living room with one table between a south garden window and a north window",
               "status": "modeled",
-              "evidence": "interior.rooms; connections"
+              "evidence": "interior.rooms; interior.fixtures; modules.openings"
+            },
+            {
+              "item": "the glazed garden room visible through the opening at the east end",
+              "status": "modeled",
+              "evidence": "interior.rooms; interior.fixtures; modules.openings"
+            },
+            {
+              "item": "one continuous level floor from kitchen to garden room",
+              "status": "modeled",
+              "evidence": "interior.rooms; interior.fixtures; modules.openings"
+            },
+            {
+              "item": "finished external envelope: about 205 mm added per side, with deep window reveals",
+              "status": "modeled",
+              "evidence": "envelope"
             }
           ],
           "mustNotShow": [
             {
-              "item": "the room layout used before the 2026-12-26 redesign",
-              "reason": "It no longer matches the design model.",
+              "item": "a grab bar, lift, ramp or 'accessible' sign",
+              "reason": "It is not in the interior model for this view.",
+              "check": "custom"
+            },
+            {
+              "item": "the bedroom or bathroom in the same view",
+              "reason": "It is not in the interior model for this view.",
+              "check": "custom"
+            },
+            {
+              "item": "a range hood, stove, flue or service core",
+              "reason": "None is modeled in this view.",
+              "check": "custom"
+            },
+            {
+              "item": "an accessibility or code-compliance claim",
+              "reason": "Nothing has been professionally verified.",
               "check": "custom"
             }
           ],
           "servicesVisible": [],
-          "caption": "Not yet described. The interior was re-planned with the redesign. Not an accessibility certification or a construction drawing.",
-          "alt": "Conceptual interior, not yet described for the redesigned home.",
+          "caption": "Conceptual interior: living room toward the garden room. The layout follows the concept interior plan; clearances, services and finishes are not designed or verified. Not a construction drawing.",
+          "alt": "Conceptual interior, not yet made. It will show the living room with one table between a south garden window and a north window; the glazed garden room visible through the opening at the east end; one continuous level floor from kitchen to garden room.",
           "limitations": [
-            "Blocked until the view is rewritten for the re-planned interior.",
-            "Accessibility clearances are not professionally verified."
+            "No interior camera or perspective renderer exists; the view is an interpretation of the plan.",
+            "Finishes are illustrative.",
+            "Clearances and services are not professionally verified."
           ],
           "source": {
             "designHash": "24e607e9",
@@ -2556,7 +2645,15 @@
           ],
           "patternRole": "primary",
           "patternCue": "Intimacy Gradient and Old Age Cottage: an accessible, public-to-private sequence with daylight from more than one direction.",
-          "defaultSet": false
+          "defaultSet": true,
+          "generation": {
+            "risk": "medium",
+            "referenceRequired": true,
+            "seed": 87738,
+            "prompt": "Photorealistic interior visualization, following the interior plan, of the living wing of the Accessible Garden Home, one narrow 20 ft container. Camera at 1.5 m with a 24 mm lens in the kitchen, looking east. The room is 2.3 m wide with a flat ceiling. A 1.8 m counter runs along the right-hand south wall. Beyond a partition with a 0.9 m door opening is the living room with one small square table, a 1.4 m garden window and a terrace door on the right, and a north window on the left. At the far end a 1.4 m opening leads into a glazed garden room with plants. Continuous level floor with flush thresholds, neutral pale lining. Soft daylight from both sides. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 205 mm external envelope. No people, no text, no watermark.",
+            "reference": "interior-plan.svg",
+            "negativePrompt": "extra rooms, extra windows, extra doors, second table, rug, lamp, loose furniture, range hood, stove, chimney, service core, balcony, vaulted ceiling, sloping ceiling, room wider than the plan, bare corrugated steel lining, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements"
+          }
         }
       ],
       "envelope": {
@@ -2626,7 +2723,7 @@
     },
     "hamlet-solar-studio-stack": {
       "label": "Solar Studio Stack",
-      "interiorProvenance": "provisional",
+      "interiorProvenance": "authored",
       "services": {
         "placements": [
           {
@@ -2830,8 +2927,8 @@
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "bb0b7ba9",
-            "sceneHash": "b162dc4c",
+            "designHash": "4444c30e",
+            "sceneHash": "23151284",
             "reference": "site-facing.svg"
           },
           "generation": {
@@ -2853,15 +2950,15 @@
         },
         {
           "id": "solar-studio-stack-interior-hero",
-          "title": "Solar Studio Stack — open zone study",
+          "title": "Solar Studio Stack — upper studio",
           "view": "interior",
           "status": "ready",
-          "purpose": "Show the volume and its openings without inventing a layout.",
+          "purpose": "Show the upper studio as planned in the current interior.",
           "camera": {
-            "position": "inside the upper floor at the west end, looking east toward the studio glass",
+            "position": "at the bedroom door, looking east across the studio",
             "height_m": 1.5,
             "lens_mm": 24,
-            "framing": "one open volume with the recorded openings; no partitions"
+            "framing": "stair opening on the left, desk under the south window, seat near the end window"
           },
           "geometry": {
             "storeys": 2,
@@ -2870,70 +2967,77 @@
             "roofPitch_deg": 12
           },
           "interior": {
-            "provenance": "provisional",
+            "provenance": "authored",
             "rooms": [
-              "room-m2-m2-z1",
-              "room-m2-m2-z2"
+              "f-studio"
             ],
             "openings": [
               "m2-s1",
-              "m2-e1",
-              "m2-n1",
-              "m2-w1"
+              "m2-e1"
             ]
           },
           "mustShow": [
             {
-              "item": "one open upper volume 6.06 m long with studio glass on the south and east",
+              "item": "the desk under the 2.8 m south window",
               "status": "modeled",
-              "evidence": "modules.zones; interior.rooms"
+              "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
             {
-              "item": "finished external envelope: 150 mm mineral wool + 10 mm thermal break + 25 mm drained cavity + 20 mm cladding (about 205 mm added per side), with deep window reveals and a clad wall, not a bare container",
+              "item": "the guarded stair opening along the north wall",
               "status": "modeled",
-              "evidence": "envelope.layers; thermal.wall_insulation_strategy"
+              "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
             {
-              "item": "a neutral lining and exposed container ribs",
-              "status": "conceptual",
-              "evidence": "no interior finish is documented"
+              "item": "the seat beside the east end window",
+              "status": "modeled",
+              "evidence": "interior.rooms; interior.fixtures; modules.openings"
+            },
+            {
+              "item": "finished external envelope: about 205 mm added per side, with deep window reveals",
+              "status": "modeled",
+              "evidence": "envelope"
             }
           ],
           "mustNotShow": [
             {
-              "item": "partitions, doors between zones or room enclosures",
-              "reason": "The interior is provisional room bands.",
+              "item": "the bed in the same room",
+              "reason": "It is not in the interior model for this view.",
               "check": "custom"
             },
             {
-              "item": "a sofa, counter, bed or other fixture",
-              "reason": "No fixtures are modeled.",
+              "item": "a balcony or door beyond the end window",
+              "reason": "It is not in the interior model for this view.",
               "check": "custom"
             },
             {
-              "item": "a room layout or accessibility claim",
-              "reason": "No partitions or clearances are modeled.",
+              "item": "a range hood, stove, flue or service core",
+              "reason": "None is modeled in this view.",
+              "check": "custom"
+            },
+            {
+              "item": "an accessibility or code-compliance claim",
+              "reason": "Nothing has been professionally verified.",
               "check": "custom"
             }
           ],
           "servicesVisible": [],
-          "caption": "Zone study: one open upper volume 6.06 m long with studio glass on the south and east. No partitions, doors or fixtures are modeled. Not a room layout or a construction drawing.",
-          "alt": "Conceptual interior view of an open container volume: one open upper volume 6.06 m long with studio glass on the south and east. No partitions or furniture are shown.",
+          "caption": "Conceptual interior: upper studio. The layout follows the concept interior plan; clearances, services and finishes are not designed or verified. Not a construction drawing.",
+          "alt": "Conceptual interior, not yet made. It will show the desk under the 2.8 m south window; the guarded stair opening along the north wall; the seat beside the east end window.",
           "limitations": [
-            "No partitions or fixtures are modeled.",
-            "No interior camera or perspective renderer exists; the view is an interpretation.",
-            "Interior finishes are illustrative."
+            "No interior camera or perspective renderer exists; the view is an interpretation of the plan.",
+            "Finishes are illustrative.",
+            "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "bb0b7ba9",
-            "sceneHash": "b162dc4c",
-            "reference": "interior-plan.svg"
+            "designHash": "4444c30e",
+            "sceneHash": "23151284",
+            "reference": "interior-plan-upper.svg"
           },
           "generation": {
-            "prompt": "Photorealistic open zone study, no partitions, inside the Solar Studio Stack upper floor. Camera at 1.5 m with a 24 mm lens at the west end looking east across the compact 6.06 x 2.44 m volume toward the studio. A 2.8 m wide south window and a 1.7 m wide end window meet near the far corner, with juniper and cove light beyond; a small north window lights the sleeping zone; the west door beside the camera leads to the roof terrace. Soft daylight from the south and east. Neutral lining, exposed container ribs, flat ceiling, zone changes in floor finish only. No walls, no doors, no furniture, no kitchen cabinets, no loose objects. Window and door reveals are deep because of the 205 mm external envelope. No people, no text, no watermark.",
-            "negativePrompt": "partitions, interior walls, interior doors, sleeping alcove, bed, desk, sofa, fixtures, loose furniture, rug, lamp, indoor plant, balcony, guardrail, outdoor platform, sloping ceiling, butterfly ceiling, kitchen hood, service core, HRV terminal, room layout, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
+            "prompt": "Photorealistic interior visualization, following the interior plan, of the upper studio of the Solar Studio Stack. Camera at 1.5 m with a 24 mm lens at the bedroom door, looking east. The room is 3.5 m long and 2.3 m wide with a flat ceiling. On the left, along the north wall, a guarded opening in the floor shows a steep alternating-tread stair below. On the right, a 1.6 m desk stands under a 2.8 m wide south window. One armchair-sized seat stands at the far left, beside a 1.7 m wide end window with juniper and cove light beyond. Neutral pale lining, exposed steel at the reveals. Soft daylight from the south and east. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 205 mm external envelope. No people, no text, no watermark.",
+            "negativePrompt": "extra rooms, extra windows, extra doors, second table, rug, lamp, loose furniture, range hood, stove, chimney, service core, balcony, vaulted ceiling, sloping ceiling, room wider than the plan, bare corrugated steel lining, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "high",
-            "reference": "interior-plan.svg",
+            "reference": "interior-plan-upper.svg",
             "referenceRequired": true,
             "seed": 569465523
           },

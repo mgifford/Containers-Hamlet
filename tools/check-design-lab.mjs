@@ -253,10 +253,9 @@ ok(woodlandPage.includes('Read pattern 127') && woodlandPage.includes('../patter
 ok(woodlandPlan.includes('id="room-w-hall"') && woodlandPlan.includes('id="room-w-living"') && woodlandPlan.includes('id="room-w-bed"'), 'interior plan carries stable room IDs for the annotation overlay');
 ok(/Pattern lens/.test(accessiblePage) && accessiblePage.includes('room-e-living') && accessiblePage.includes('No entrance hall is modelled'), 'Accessible Garden Home has an evidence-aware pattern lens');
 ok(/Pattern lens/.test(lodgePage) && lodgePage.includes('No interior room model exists') && !lodgePage.includes('pattern-lens-plan') && lodgePage.includes('lens-geometry">text-only'), 'common lodge has text-only annotations without a fabricated interior overlay');
-ok([offsetPage, courtyardPage, crossPage, solarPage].every((page) => (page.match(/lens-button/g) || []).length === 5 && page.includes('provisional inferred room band') && page.includes('pattern-lens-plan')), 'the remaining four homes carry five annotations over provisional room bands');
-ok([offsetPage, courtyardPage, crossPage, solarPage].every((page) => page.includes('provisional plan') && page.includes('not an authored layout')), 'provisional annotations disclose that the highlight is not an authored layout');
+ok([offsetPage, courtyardPage, crossPage, solarPage].every((page) => (page.match(/lens-button/g) || []).length === 5 && page.includes('lens-geometry">authored plan') && !page.includes('lens-geometry">provisional plan') && page.includes('pattern-lens-plan')), 'the remaining four homes carry five annotations over their authored plans');
 ok(woodlandPage.includes('lens-geometry">authored plan') && accessiblePage.includes('lens-geometry">authored plan'), 'authored annotations disclose their authored geometry');
-ok(Object.keys(annotationData.designs).length === 7 && annotationData.designs['hamlet-offset-stack'].annotations.every((a) => a.geometry === 'inferred'), 'annotations cover all six homes and the lodge with explicit geometry provenance');
+ok(Object.keys(annotationData.designs).length === 7 && annotationData.designs['hamlet-offset-stack'].annotations.every((a) => a.geometry === 'authored'), 'annotations cover all six homes and the lodge with explicit geometry provenance');
 const lensText = (woodlandPage.match(/<section class="assembly-section pattern-lens"[\s\S]*?<\/section>/) || [''])[0];
 ok(!/pattern is satisfied|satisfies the pattern/i.test(lensText + accessiblePage + lodgePage), 'pattern-lens pages do not claim the pattern is satisfied');
 
@@ -505,7 +504,16 @@ for (const c of selectedHomes) {
   ok(exists(`site/design-lab/views/${c.id}-interior-plan.svg`) && exists(`site/design-lab/illustration/${c.id}/interior.md`), `${c.id}: interior plan and prompt are published`);
 }
 const authoredHomes = selectedHomes.filter((c) => c.interior.status === 'authored');
-ok(authoredHomes.length === 2 && authoredHomes.some((c) => c.id === 'hamlet-woodland-cottage') && authoredHomes.some((c) => c.id === 'hamlet-accessible-garden-home'), 'Woodland Cottage and Accessible Garden Home have authored interior geometries');
+ok(authoredHomes.length === 6 && authoredHomes.every((c) => c.interior.partitions.length && c.interior.doors.length && c.interior.fixtures.length), 'all six homes have authored interiors with partitions, doors and fixtures');
+for (const c of selectedHomes.filter((h) => h.levels.length > 1)) {
+  const at = (f) => { const r = c.interior.rooms.find((x) => x.id === f.room), m = c.modules.find((x) => x.id === r.module); return Interior.rectCorners(f).map((p) => Model.transformModulePoint(m, p)); };
+  const box = (list) => { const p = list.flatMap(at); return [0, 1].flatMap((k) => [Math.min(...p.map((q) => q[k])), Math.max(...p.map((q) => q[k]))]); };
+  const stair = box(c.interior.fixtures.filter((f) => f.type === 'stair')), hole = box(c.interior.fixtures.filter((f) => f.type === 'stair-void'));
+  ok(hole[0] >= stair[0] - 0.06 && hole[1] <= stair[1] + 0.06 && hole[2] >= stair[2] - 0.06 && hole[3] <= stair[3] + 0.06, `${c.id}: the opening in the upper floor sits over the stair`);
+  ok(c.interior.links.some((l) => l.type === 'stair'), `${c.id}: the two floors are joined by a recorded stair`);
+  const cutOff = clone(c); cutOff.interior.links = cutOff.interior.links.filter((l) => l.type !== 'stair');
+  ok(Interior.validate(cutOff).invalid.some((i) => i.code === 'room-connectivity'), `${c.id}: upper rooms without a stair are rejected`);
+}
 const offsetInterior = selectedHomes.find((c) => c.id === 'hamlet-woodland-cottage').interior;
 ok(offsetInterior.rooms.length === 5 && offsetInterior.doors.length === 5 && offsetInterior.fixtures.length >= 5, 'Woodland Cottage has rooms, doors and fixtures');
 const eHome = selectedHomes.find((c) => c.id === 'hamlet-accessible-garden-home');

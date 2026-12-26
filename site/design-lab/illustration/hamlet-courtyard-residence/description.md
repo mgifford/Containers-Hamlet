@@ -1,6 +1,6 @@
 # Courtyard Residence — illustration reference
 
-Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 3a0b6d07
+Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash bc5b0a74
 
 This description is generated from the canonical design model. The reference SVG is the authoritative geometric reference. The illustration prompt is an interpretation.
 
@@ -39,14 +39,14 @@ This description is generated from the canonical design model. The reference SVG
 - m2 / View window — east window, 1.7 × 1.9 m, sill 0.3 m.
 
 ## Rooms and zones
-- m1 / Living — living, 0–3.8 m. Step-free doors to the courtyard.
-- m1 / Dining and entry — dining, 3.8–6 m. Step-free entry on the path side.
-- m1 / Bathroom — bathroom, 6–8.4 m. Ground-floor bathroom; adaptable layout target.
-- m1 / Bedroom — sleeping, 8.4–12 m. Ground-floor bedroom.
-- m2 / Kitchen — kitchen, 0–3.4 m. Verify clear approach and work heights.
-- m2 / Workspace — work, 3.4–7.4 m. Step-free doors to the courtyard.
-- m2 / Storage — storage, 7.4–8.8 m. Storage and utility.
-- m2 / View room — living, 8.8–12 m. Quiet sitting or guest room at the view end.
+- m1 / Living — living, 0–3.8 m. Ground floor, no steps. Clear widths are concept values.
+- m1 / Dining and entry — dining, 3.8–6 m. Ground floor, no steps. Clear widths are concept values.
+- m1 / Bathroom — bathroom, 6–8.2 m. Ground floor, no steps. Clear widths are concept values.
+- m1 / Bedroom — sleeping, 8.2–12 m. Ground floor, no steps. Clear widths are concept values.
+- m2 / Kitchen — kitchen, 0–3.4 m. Ground floor, no steps. Clear widths are concept values.
+- m2 / Workspace — work, 3.4–7.2 m. Ground floor, no steps. Clear widths are concept values.
+- m2 / Storage — storage, 7.2–8.6 m. Ground floor, no steps. Clear widths are concept values.
+- m2 / View room — living, 8.6–12 m. Ground floor, no steps. Clear widths are concept values.
 
 ## Outdoor spaces
 - p1: 6 × 2.4 m covered porch on the south face of m1.
@@ -60,16 +60,18 @@ This description is generated from the canonical design model. The reference SVG
 - Camera: exterior three-quarter view, 1.6 m, 35 mm, bearing 297°.
 
 ## Interior schedule
-- Living (living) — 8.41 m², m1, inferred-from-zone.
-- Dining and entry (dining) — 4.73 m², m1, inferred-from-zone.
-- Bathroom (bathroom) — 5.19 m², m1, inferred-from-zone.
-- Bedroom (sleeping) — 7.95 m², m1, inferred-from-zone.
-- Kitchen (kitchen) — 7.49 m², m2, inferred-from-zone.
-- Workspace (work) — 8.87 m², m2, inferred-from-zone.
-- Storage (storage) — 2.9 m², m2, inferred-from-zone.
-- View room (living) — 7.03 m², m2, inferred-from-zone.
-- Partitions: 0 · doors: 0 · fixtures: 0.
-- Validation: 0 invalid, 10 unresolved, 8 review.
+- Living (living) — 8.57 m², m1, authored, fixtures: sofa.
+- Dining and entry (dining) — 5.06 m², m1, authored, fixtures: table.
+- Bathroom (bathroom) — 3.08 m², m1, authored, fixtures: shower, wc, sink.
+- Passage (circulation) — 1.98 m², m1, authored.
+- Bedroom (sleeping) — 9.01 m², m1, authored, fixtures: bed, wardrobe.
+- Kitchen (kitchen) — 7.65 m², m2, authored, fixtures: counter.
+- Workspace (work) — 8.73 m², m2, authored, fixtures: desk.
+- Storage (storage) — 1.96 m², m2, authored, fixtures: counter.
+- Courtyard passage (circulation) — 1.26 m², m2, authored.
+- View room (living) — 8.09 m², m2, authored, fixtures: sofa.
+- Partitions: 7 · doors: 5 · fixtures: 11.
+- Validation: 0 invalid, 0 unresolved, 10 review.
 
 ## Fire and water services
 - Fire intent: roof class A; noncombustible deck: false; fire-water access confirmed: false; defensible space: 10 m (conceptual).
@@ -91,16 +93,6 @@ This description is generated from the canonical design model. The reference SVG
 - **non-potable-water**: The rainwater system is not recorded as potable. Do not imply drinking-water safety; treatment and testing are unresolved.
 - **fire-water-access-unconfirmed**: Fire-service water access is not confirmed. Do not draw a working hydrant, cistern or draft point as if verified.
 - **combustible-deck**: The deck/porch is not recorded as noncombustible. Combustible decking, stored firewood and under-floor storage are fire risks; do not present them as resolved.
-- **provisional-interior**: Interior geometry is provisional. Partitions, doors and fixtures may be incomplete.
-- **inferred-room**: Room room-m1-m1-z1 is inferred from a zone band, not an authored layout.
-- **inferred-room**: Room room-m1-m1-z2 is inferred from a zone band, not an authored layout.
-- **inferred-room**: Room room-m1-m1-z3 is inferred from a zone band, not an authored layout.
-- **inferred-room**: Room room-m1-m1-z4 is inferred from a zone band, not an authored layout.
-- **inferred-room**: Room room-m2-m2-z1 is inferred from a zone band, not an authored layout.
-- **inferred-room**: Room room-m2-m2-z2 is inferred from a zone band, not an authored layout.
-- **inferred-room**: Room room-m2-m2-z3 is inferred from a zone band, not an authored layout.
-- **inferred-room**: Room room-m2-m2-z4 is inferred from a zone band, not an authored layout.
-- **doors-missing**: No interior doors are modeled. Room connectivity cannot be assessed.
 
 ## Capability notes
 - Exterior reference: available

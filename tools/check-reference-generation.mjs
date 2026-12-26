@@ -19,9 +19,9 @@ for (const warning of plan.warnings) console.log('  warning: ' + warning);
 
 console.log('Reference plan: ' + plan.entries.length + ' ready images');
 ok(plan.ok, 'reference-generation plan validates');
-ok(plan.entries.length === 14, 'the default plan covers the fourteen pattern-led images');
+ok(plan.entries.length === 16, 'the default plan covers the sixteen pattern-led images');
 const fullPlan = buildPlan(data, patternData, { includeOptional: true, checkFile: (p) => existsSync(p) });
-ok(fullPlan.entries.length === 15 && fullPlan.entries.some((e) => e.id === 'woodland-cottage-service-core'), '--include-optional adds the service-core technical detail');
+ok(fullPlan.entries.length === 17 && fullPlan.entries.some((e) => e.id === 'woodland-cottage-service-core'), '--include-optional adds the service-core technical detail');
 ok(plan.entries.every((e) => e.prompt.startsWith(e.patternCue)), 'every prompt starts with its Pattern Language cue');
 ok(plan.entries.every((e) => e.prompt.includes(REFERENCE_INSTRUCTION)), 'every prompt includes the reference-drawing instruction');
 ok(plan.entries.every((e) => Number.isInteger(e.seed) && e.seed >= 0), 'every prompt has a reproducible seed');

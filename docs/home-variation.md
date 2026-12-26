@@ -31,7 +31,6 @@ None of this is engineered. The stacks need a structural engineer for the load p
 
 ## Still open
 
-- Offset Stack, Courtyard Residence, Cross-Stacked Retreat and Solar Studio Stack have room bands, not designed interiors.
+- The interiors are concept plans. Headroom on the stairs, clear widths, storage, plumbing and ventilation are not verified. The upper bathrooms in Birch and Moss have no window.
 - Guards, waterproofing and loading of the two roof terraces are not designed.
-- The interior image descriptions for Woodland Cottage and Accessible Garden Home are blocked until they are rewritten for the new rooms.
 - Nobody has measured how much the arrangements differ in energy use.

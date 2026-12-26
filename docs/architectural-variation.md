@@ -45,9 +45,8 @@ demonstrations**: Woodland Cottage and Accessible Garden Home. The other four
 are ordinary concept homes and their bathrooms are not held to accessible
 clearances.
 
-The Design Lab now also contains an optional interior spatial model. Authored
-interiors exist for the two accessible homes; the other four use provisional
-room-band geometry. See [`interior-spatial-model.md`](interior-spatial-model.md).
+The Design Lab now also contains an optional interior spatial model. All six
+homes have authored concept interiors. See [`interior-spatial-model.md`](interior-spatial-model.md).
 
 ## The six hamlet residences
 

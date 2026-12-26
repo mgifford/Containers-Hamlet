@@ -34,14 +34,4 @@ Unresolved matters to carry into the illustration notes:
 - The rainwater system is not recorded as potable. Do not imply drinking-water safety; treatment and testing are unresolved.
 - Fire-service water access is not confirmed. Do not draw a working hydrant, cistern or draft point as if verified.
 - The deck/porch is not recorded as noncombustible. Combustible decking, stored firewood and under-floor storage are fire risks; do not present them as resolved.
-- Interior geometry is provisional. Partitions, doors and fixtures may be incomplete.
-- Room room-m1-m1-z1 is inferred from a zone band, not an authored layout.
-- Room room-m1-m1-z2 is inferred from a zone band, not an authored layout.
-- Room room-m1-m1-z3 is inferred from a zone band, not an authored layout.
-- Room room-m1-m1-z4 is inferred from a zone band, not an authored layout.
-- Room room-m2-m2-z1 is inferred from a zone band, not an authored layout.
-- Room room-m2-m2-z2 is inferred from a zone band, not an authored layout.
-- Room room-m2-m2-z3 is inferred from a zone band, not an authored layout.
-- Room room-m2-m2-z4 is inferred from a zone band, not an authored layout.
-- No interior doors are modeled. Room connectivity cannot be assessed.
 This is an interpretation for communication. It is not a construction drawing and must not be used to verify dimensions, structure, accessibility or code compliance.

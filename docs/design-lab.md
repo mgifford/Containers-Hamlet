@@ -37,8 +37,8 @@ two-storey. Historical two-storey JSON imports are still supported.
 **Woodland Cottage** and **Accessible Garden Home** are the two whole-home
 wheelchair-accessible demonstrations. Their interiors are authored, with
 accessible bathrooms and turning circles. Offset Stack, Courtyard Residence,
-Cross-Stacked Retreat and Solar Studio Stack use provisional interiors inferred
-from room bands; their bathrooms are ordinary concept bathrooms and are not
+Cross-Stacked Retreat and Solar Studio Stack also have authored concept
+interiors; their bathrooms are ordinary concept bathrooms and are not
 failed for lacking accessible clearances.
 
 The editor has a **Detailed interior plan** mode with room polygons, partitions,

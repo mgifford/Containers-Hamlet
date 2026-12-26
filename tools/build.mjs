@@ -96,7 +96,10 @@ export function generate() {
   const layers = siteLayers(site, models, analysis);
 
   const files = new Map();
-  const put = (p, c) => files.set(p, c);
+  /* The model drawings hold thousands of upright rectangles, which need only four numbers: the same shape in fewer bytes. */
+  const N = '(-?[\\d.]+)', upright = new RegExp(`M${N} ${N}L${N} ${N}L${N} ${N}L${N} ${N}Z`, 'g');
+  const shorter = (svg) => svg.replace(upright, (all, x0, y0, x1, y1, x2, y2, x3, y3) => (y0 === y1 && x1 === x2 && y2 === y3 && x3 === x0 ? `M${x0} ${y0}H${x1}V${y2}H${x0}Z` : all));
+  const put = (p, c) => files.set(p, /^(site\/)?models\/.*\.svg$/.test(p) && typeof c === 'string' ? shorter(c) : c);
   const sizes = {};
   for (const id of BUILDINGS) {
     const model = models[id];

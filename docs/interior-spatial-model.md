@@ -213,14 +213,33 @@ real turning circle and circulation route. Both accessible homes remain
 `potentially-adaptable` because shared-path grades, transfers and professional
 review are unresolved—not because the washroom is missing.
 
-### Provisional interiors
+### The other four homes
 
-Offset Stack, Cross-Stacked Retreat, Solar Studio Stack and Courtyard Residence
-use provisional interiors inferred from room bands. Offset Stack,
-Cross-Stacked Retreat and Solar Studio Stack are two-storey; their ground and
-upper interior plans are generated separately from the provisional bands.
-Courtyard Residence is single-storey. None of these four is an accessible unit,
-and their bathrooms are not held to accessible-washroom clearances.
+Offset Stack, Courtyard Residence, Cross-Stacked Retreat and Solar Studio Stack
+have authored concept interiors with partitions, doors, fixtures and, where
+there are two floors, a stair. None of these four is an accessible unit. Their
+bathrooms are 1.4 m deep and are not held to accessible-washroom clearances.
+
+- **Offset Stack, Courtyard Residence and Cross-Stacked Retreat** put the
+  bathroom on one long side with a 0.9 m passage beside it, so nobody walks
+  through a bathroom to reach a bedroom.
+- **Cross-Stacked Retreat:** the stair has to fit in the square where the two
+  containers cross. It closes off the end of the lower container, which is why
+  the gear store is entered from outside.
+- **Solar Studio Stack:** the kitchen is one counter in the living room, and the
+  bedroom is reached through the studio.
+
+New imports without an interior still get provisional rooms from their bands.
+
+### Links and stairs
+
+`links` records ways between rooms that have no door:
+`{ "id", "type": "open | connection | stair", "connects": [roomA, roomB] }`.
+Stairs are fixtures of type `stair` with `rise_m: [from, to]` and a `direction`
+such as `+x`. A `stair-void` fixture marks the opening in the floor above.
+Validation rejects upper rooms that no stair reaches, and the static check fails
+if the opening is not over the stair. Headroom, guards and egress are not
+checked.
 
 ## Drawings and prompts
 

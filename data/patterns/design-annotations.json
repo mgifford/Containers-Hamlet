@@ -1,6 +1,6 @@
 {
   "schema": "containers-hamlet-pattern-design-annotations/v1",
-  "note": "Phase 4 pattern-lens annotations. The lens is a reading aid, not a finding. Woodland Cottage and Accessible Garden Home use authored room polygons. Offset Stack, Courtyard Residence, Cross-Stacked Retreat and Solar Studio Stack use provisional room bands inferred from the model; their annotations are marked with geometry=inferred and must not be read as an authored layout. The common lodge has no interior room model, so its annotations are text-only (geometry=none).",
+  "note": "Phase 4 pattern-lens annotations. The lens is a reading aid, not a finding. All six homes use authored concept interiors. The common lodge has no interior room model, so its annotations are text-only (geometry=none).",
   "designs": {
     "hamlet-woodland-cottage": {
       "label": "Woodland Cottage",
@@ -260,20 +260,19 @@
         {
           "pattern": 127,
           "status": "evidence-needed",
-          "geometry": "inferred",
+          "geometry": "authored",
           "summary": "Daily life fits on the ground floor. The upper floor adds a second bedroom, bathroom and a living room that can only be reached by stairs.",
           "selectors": [
-            "#room-m1-m1-z1",
-            "#room-m1-m1-z2",
-            "#room-m1-m1-z3",
-            "#room-m1-m1-z4",
-            "#room-m2-m2-z1",
-            "#room-m2-m2-z4"
+            "#room-b-bed",
+            "#room-b-bath",
+            "#room-b-kitchen",
+            "#room-b-bed2",
+            "#room-b-living"
           ],
           "observations": [
-            "The ground floor holds a bedroom, bathroom, kitchen with dining, and the entry with the stair.",
-            "The upper living room is at the far, glazed end.",
-            "The rooms are bands; partitions and doors are not modelled."
+            "The bedroom and bathroom open off a short passage behind the kitchen, away from the front door.",
+            "The upper living room is at the far, glazed end, past the landing.",
+            "The roof terrace is reached through the second bedroom, so it is not a shared space."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
@@ -283,15 +282,15 @@
         {
           "pattern": 112,
           "status": "trade-off-identified",
-          "geometry": "inferred",
+          "geometry": "authored",
           "summary": "The front door is tucked under the upper container, so arrival is sheltered by the building itself.",
           "selectors": [
-            "#room-m1-m1-z4"
+            "#room-b-hall"
           ],
           "observations": [
             "The entry door is on the east end, under a 3.6 m overhang.",
-            "The porch below it is 3.4 m deep.",
-            "No enclosed vestibule is modelled."
+            "The hall opens straight into the kitchen; there is no enclosed vestibule.",
+            "The porch below the overhang is 3.4 m deep."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
@@ -301,16 +300,17 @@
         {
           "pattern": 159,
           "status": "not-evaluated",
-          "geometry": "inferred",
+          "geometry": "authored",
           "summary": "The narrow plan lets most rooms have windows on two sides. The overhang shades the entry. No daylight study exists.",
           "selectors": [
-            "#room-m1-m1-z1",
-            "#room-m1-m1-z3",
-            "#room-m2-m2-z4"
+            "#room-b-bed",
+            "#room-b-kitchen",
+            "#room-b-living"
           ],
           "observations": [
             "The ground-floor bedroom has south and west windows.",
-            "The upper living room has a 3 m south window and an end window."
+            "The kitchen has north and south light.",
+            "The upper bathroom has no window."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
@@ -320,11 +320,11 @@
         {
           "pattern": 163,
           "status": "trade-off-identified",
-          "geometry": "inferred",
+          "geometry": "authored",
           "summary": "Sliding one container past the other makes two outdoor rooms: a sheltered porch below and a roof terrace above.",
           "selectors": [
-            "#room-m1-m1-z4",
-            "#room-m2-m2-z1"
+            "#room-b-hall",
+            "#room-b-bed2"
           ],
           "observations": [
             "The terrace door is on the west end of the upper container.",
@@ -339,19 +339,20 @@
         {
           "pattern": 180,
           "status": "not-evaluated",
-          "geometry": "inferred",
+          "geometry": "authored",
           "summary": "The upper living room has glass on two sides at the overhanging end, but no window seat or alcove is modelled.",
           "selectors": [
-            "#room-m2-m2-z4"
+            "#room-b-living"
           ],
           "observations": [
             "The end window faces along the length of the building.",
-            "No built-in seat or furniture is modelled."
+            "A sofa stands on the solid north wall, facing the south window.",
+            "No built-in seat or deep sill is modelled."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Where does the sofa go if both walls are glass?"
+          "question": "Is the sofa in the right place, or would people pull a chair to the end window?"
         }
       ]
     },
@@ -361,19 +362,19 @@
         {
           "pattern": 127,
           "status": "evidence-needed",
-          "geometry": "inferred",
+          "geometry": "authored",
           "summary": "The entry falls between the living room and the private end. The kitchen, workspace and view room are in the other arm, past the glazed corner.",
           "selectors": [
-            "#room-m1-m1-z1",
-            "#room-m1-m1-z2",
-            "#room-m1-m1-z4",
-            "#room-m2-m2-z1",
-            "#room-m2-m2-z2"
+            "#room-c-living",
+            "#room-c-dining",
+            "#room-c-bed",
+            "#room-c-kitchen",
+            "#room-c-work"
           ],
           "observations": [
-            "One arm holds living, dining and entry, bathroom and bedroom.",
-            "The other arm holds kitchen, workspace, storage and a view room.",
-            "The rooms are bands; partitions and doors are not modelled."
+            "The bedroom is reached by a passage beside the bathroom.",
+            "The view room is reached through the workspace and a courtyard passage.",
+            "The kitchen is on the far side of the living room from the dining table."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
@@ -383,14 +384,14 @@
         {
           "pattern": 112,
           "status": "trade-off-identified",
-          "geometry": "inferred",
+          "geometry": "authored",
           "summary": "The entry is on the plain outer side. The courtyard only opens up once a visitor is inside.",
           "selectors": [
-            "#room-m1-m1-z2"
+            "#room-c-dining"
           ],
           "observations": [
             "The entry door is on the north side, away from the courtyard.",
-            "No enclosed vestibule is modelled."
+            "The door opens into the dining room; there is no enclosed vestibule."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
@@ -400,13 +401,13 @@
         {
           "pattern": 159,
           "status": "not-evaluated",
-          "geometry": "inferred",
+          "geometry": "authored",
           "summary": "Both arms have windows to the courtyard and to the woods. No daylight study exists.",
           "selectors": [
-            "#room-m1-m1-z1",
-            "#room-m1-m1-z4",
-            "#room-m2-m2-z1",
-            "#room-m2-m2-z2"
+            "#room-c-living",
+            "#room-c-bed",
+            "#room-c-kitchen",
+            "#room-c-work"
           ],
           "observations": [
             "The living room has courtyard doors to the south and a north window.",
@@ -420,11 +421,11 @@
         {
           "pattern": 163,
           "status": "conceptual",
-          "geometry": "inferred",
+          "geometry": "authored",
           "summary": "The two arms enclose two sides of a courtyard that is open to the sky, with a covered edge along one of them.",
           "selectors": [
-            "#room-m1-m1-z1",
-            "#room-m2-m2-z2"
+            "#room-c-living",
+            "#room-c-work"
           ],
           "observations": [
             "The covered porch is 6 by 2.4 m.",
@@ -439,13 +440,14 @@
         {
           "pattern": 180,
           "status": "not-evaluated",
-          "geometry": "inferred",
+          "geometry": "authored",
           "summary": "Several rooms look into the courtyard, but no window seat or alcove is modelled.",
           "selectors": [
-            "#room-m2-m2-z4"
+            "#room-c-view"
           ],
           "observations": [
             "The view room at the end has a 1.8 m courtyard window and an end window.",
+            "A sofa stands on the outer wall, facing the courtyard window.",
             "No built-in seat or deep sill is modelled."
           ],
           "limits": [
@@ -461,19 +463,19 @@
         {
           "pattern": 127,
           "status": "evidence-needed",
-          "geometry": "inferred",
+          "geometry": "authored",
           "summary": "Daily life fits on the ground floor. The upper container holds a second bedroom, bathroom, landing and a meadow room, reached only by stairs.",
           "selectors": [
-            "#room-m1-m1-z1",
-            "#room-m1-m1-z2",
-            "#room-m1-m1-z3",
-            "#room-m1-m1-z4",
-            "#room-m2-m2-z1",
-            "#room-m2-m2-z4"
+            "#room-d-bed",
+            "#room-d-bath",
+            "#room-d-kitchen",
+            "#room-d-bed2",
+            "#room-d-meadow"
           ],
           "observations": [
-            "The ground floor holds a bedroom, bathroom, kitchen with dining, entry with stair, and a gear store.",
-            "The rooms are bands; partitions and doors are not modelled."
+            "The ground-floor bedroom and bathroom open off a short passage behind the kitchen.",
+            "Upstairs, the stair lands between the private end and the meadow room.",
+            "The gear store can only be entered from outside, because the stair closes off that end."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
@@ -483,13 +485,13 @@
         {
           "pattern": 112,
           "status": "trade-off-identified",
-          "geometry": "inferred",
+          "geometry": "authored",
           "summary": "The path passes between the building and the rear store, so people arrive under the upper container.",
           "selectors": [
-            "#room-m1-m1-z4"
+            "#room-d-hall"
           ],
           "observations": [
-            "The entry door is on the north side, beneath the crossing.",
+            "The entry door is on the north side, beneath the crossing, beside the foot of the stair.",
             "The store and support pier stands behind the entry.",
             "No enclosed vestibule is modelled."
           ],
@@ -501,16 +503,17 @@
         {
           "pattern": 159,
           "status": "not-evaluated",
-          "geometry": "inferred",
+          "geometry": "authored",
           "summary": "Each upper room has windows on two sides, but the crossing shades part of the ground floor. No daylight study exists.",
           "selectors": [
-            "#room-m1-m1-z1",
-            "#room-m1-m1-z3",
-            "#room-m2-m2-z4"
+            "#room-d-bed",
+            "#room-d-kitchen",
+            "#room-d-meadow"
           ],
           "observations": [
             "The meadow room has a south end window and windows on both long sides.",
-            "The ground-floor bedroom has south and west windows."
+            "The ground-floor bedroom has south and west windows.",
+            "The upper bathroom has no window."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
@@ -520,11 +523,11 @@
         {
           "pattern": 163,
           "status": "trade-off-identified",
-          "geometry": "inferred",
+          "geometry": "authored",
           "summary": "The overhanging container partly shelters the porch, and leaves a second covered space between the entry and the store.",
           "selectors": [
-            "#room-m1-m1-z3",
-            "#room-m1-m1-z4"
+            "#room-d-kitchen",
+            "#room-d-hall"
           ],
           "observations": [
             "The porch is 5.6 by 2.8 m.",
@@ -539,13 +542,14 @@
         {
           "pattern": 180,
           "status": "not-evaluated",
-          "geometry": "inferred",
+          "geometry": "authored",
           "summary": "The meadow room has a wide end window over the wetland, but no window seat or alcove is modelled.",
           "selectors": [
-            "#room-m2-m2-z4"
+            "#room-d-meadow"
           ],
           "observations": [
             "The meadow window is 1.9 m wide.",
+            "A small sofa stands beside it, against the side wall.",
             "No built-in seat is modelled."
           ],
           "limits": [
@@ -561,17 +565,17 @@
         {
           "pattern": 127,
           "status": "trade-off-identified",
-          "geometry": "inferred",
+          "geometry": "authored",
           "summary": "Living, kitchen and bathroom are on the ground floor. The bedroom and studio are upstairs, so this home does not suit someone who needs step-free sleeping.",
           "selectors": [
-            "#room-m1-m1-z1",
-            "#room-m1-m1-z4",
-            "#room-m2-m2-z1",
-            "#room-m2-m2-z2"
+            "#room-f-living",
+            "#room-f-bath",
+            "#room-f-bed",
+            "#room-f-studio"
           ],
           "observations": [
-            "The ground floor is one 6 m band with living, kitchen, bathroom and stair.",
-            "The upper floor holds a sleeping room and a studio.",
+            "The kitchen is one short counter in the living room, and the bathroom opens off the same room.",
+            "The bedroom is reached through the studio.",
             "The stair is an alternating-tread type, which many people cannot use."
           ],
           "limits": [
@@ -582,14 +586,14 @@
         {
           "pattern": 112,
           "status": "evidence-needed",
-          "geometry": "inferred",
+          "geometry": "authored",
           "summary": "The front door is at the east end, sheltered by the studio above it.",
           "selectors": [
-            "#room-m1-m1-z4"
+            "#room-f-hall"
           ],
           "observations": [
             "The upper container overhangs the entry by 1.6 m.",
-            "No entrance hall is modelled; the door opens beside the stair."
+            "The door opens into a small space beside the stair, open to the living room."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
@@ -599,16 +603,17 @@
         {
           "pattern": 159,
           "status": "not-evaluated",
-          "geometry": "inferred",
+          "geometry": "authored",
           "summary": "The studio has a wide south window and an end window. The bedroom has one north window. No daylight study exists.",
           "selectors": [
-            "#room-m1-m1-z1",
-            "#room-m2-m2-z1",
-            "#room-m2-m2-z2"
+            "#room-f-living",
+            "#room-f-bed",
+            "#room-f-studio"
           ],
           "observations": [
-            "The studio window is 2.8 m wide.",
-            "The living room has south doors and a west window."
+            "The studio window is 2.8 m wide and meets an end window.",
+            "The living room has south doors and a small north window over the counter.",
+            "The bedroom has one north window."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
@@ -618,11 +623,11 @@
         {
           "pattern": 163,
           "status": "conceptual",
-          "geometry": "inferred",
+          "geometry": "authored",
           "summary": "The home has an open south terrace on the ground and a small roof terrace beside the upper bedroom.",
           "selectors": [
-            "#room-m1-m1-z1",
-            "#room-m2-m2-z1"
+            "#room-f-living",
+            "#room-f-bed"
           ],
           "observations": [
             "The ground terrace is 5.4 by 2.4 m and has no roof.",
@@ -637,13 +642,14 @@
         {
           "pattern": 180,
           "status": "not-evaluated",
-          "geometry": "inferred",
+          "geometry": "authored",
           "summary": "The studio has glass on two sides over the cove, but no window seat or alcove is modelled.",
           "selectors": [
-            "#room-m2-m2-z2"
+            "#room-f-studio"
           ],
           "observations": [
             "The end window is 1.7 m wide.",
+            "An armchair-sized seat stands near the corner and a desk runs under the south window.",
             "No built-in seat is modelled."
           ],
           "limits": [

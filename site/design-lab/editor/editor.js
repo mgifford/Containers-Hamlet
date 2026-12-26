@@ -311,7 +311,7 @@
       '<h3>Vertical circulation</h3>' +
       '<p class="small">' + (storeys > 1 ? 'A two-storey home with a step-free entrance is not fully accessible. Record the stair and whether space is reserved for a future lift.' : 'Single-storey concept. A stair is not required, but the entrance and internal route still need verification.') + '</p>' +
       '<div class="field-grid">' +
-      field('Stair type', selectInput('access.stair.type', stair.type || 'none', 'stair-type', ['none','straight-run','dog-leg','spiral','alternating-tread','external'].map(function (t) { return option(t, t.replace(/-/g, ' '), stair.type || 'none'); }).join(''))) +
+      field('Stair type', selectInput('access.stair.type', stair.type || 'none', 'stair-type', ['none','straight-run','quarter-turn','dog-leg','spiral','alternating-tread','external'].map(function (t) { return option(t, t.replace(/-/g, ' '), stair.type || 'none'); }).join(''))) +
       field('Stair module', selectInput('access.stair.module', stair.module || '', 'stair-module', option('', 'Not assigned', stair.module || '') + state.design.modules.map(function (m) { return option(m.id, m.id, stair.module || ''); }).join(''))) +
       field('Stair clear width (m)', numberInput('access.stair.width_m', stair.width_m || 0, 'stair-width', ' step="0.05" min="0" max="3"')) +
       field('Stair run (m)', numberInput('access.stair.run_m', stair.run_m || 0, 'stair-run', ' step="0.1" min="0" max="8"')) +

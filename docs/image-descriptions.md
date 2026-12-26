@@ -166,46 +166,21 @@ thin cabin wall.
 
 ## Interior policy
 
-Only **Woodland Cottage** and **Accessible Garden Home** have authored interiors.
-The other four have provisional zone bands with no partitions, doors or fixtures.
-Their interior heroes are deliberately **zone studies**, not room layouts:
+All six homes have authored interiors with partitions, doors and fixtures. Each
+interior hero follows the interior plan of its home:
 
-- describe the open volume, the recorded perimeter openings and the conceptual
-  stair;
-- do not invent partitions, doors, fixtures, room-specific windows, a kitchen
-  hood or a service core;
-- use the caption "not a room layout".
+- show only the rooms, doors and fixtures that the plan records;
+- do not add a second table, loose furniture, a kitchen hood or a service core;
+- do not make the room wider than the plan. The clear width is 2.3 m;
+- say in the caption that clearances and services are not verified.
 
-The generated interior prompt used to say "preserve the room boundaries and
-door connections shown in the reference plan" for all six homes. That was false
-for the four provisional interiors. The generator now distinguishes provisional
-room bands from authored interiors and forbids invented walls, fixtures and
-room-specific uses; the description layer adds the per-image limitation.
-
-## The two blocked authored interiors
-
-The authored room polygons and the recorded opening positions do not reconcile:
-
-- **Woodland Cottage:** `m1-n2` is named "Kitchen window" but sits at 6.2 m,
-  which falls in the authored entrance hall band. `m1-s2` is named "Garden doors"
-  but sits in the kitchen band, short of the living room. `m1-w1` is
-  named "Living window" but is on the west face, which is the bedroom end in the
-  authored plan.
-- **Accessible Garden Home:** the south entrance `m2-s1` and garden doors
-  `m2-s2` are on the module whose authored rooms are bedroom and bathroom, while
-  living and kitchen are in the other module. The authored 1.0 m link door
-  `e-d4` sits in the interface partition, but the entry sequence still crosses
-  the bedroom/bathroom module.
-
-Writing those two images now would force a choice between the room names and the
-opening geometry. The description layer refuses to make that choice silently. The
-two records are marked `blocked-pending-reconciliation` and the validator reports
-the mismatch. The next step is to correct the interior model or the opening
-positions, then regenerate the scene hashes.
+Two descriptions were blocked until December 2026 because room names and window
+positions did not agree. The homes were re-planned, and the validator now fails
+if a ready image claims a window or door in the wrong room.
 
 ## Generation briefs
 
-Each of the 15 ready records now also carries a `generation` object:
+Each of the 17 ready records now also carries a `generation` object:
 
 - `prompt` — an 89–150 word model-facing brief, front-loading proportion,
   container identity and the view's main visual anchors;

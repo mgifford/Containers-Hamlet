@@ -1,6 +1,6 @@
 # Offset Stack — illustration reference
 
-Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash b1a2a1e7
+Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash f7b71176
 
 This description is generated from the canonical design model. The reference SVG is the authoritative geometric reference. The illustration prompt is an interpretation.
 
@@ -25,7 +25,7 @@ This description is generated from the canonical design model. The reference SVG
 - m1 / Stair window — north window, 0.9 × 1.2 m, sill 1 m.
 - m1 / Bathroom window — north window, 0.8 × 1 m, sill 1.4 m.
 - m1 / Kitchen window — north window, 1.4 × 1.2 m, sill 1.1 m.
-- m1 / Dining doors — south sliding-door, 2.6 × 2.1 m, sill 0 m.
+- m1 / Dining doors — south sliding-door, 2.4 × 2.1 m, sill 0 m.
 - m1 / Bedroom window — south window, 1.6 × 1.4 m, sill 0.8 m.
 - m1 / Entry door — east door, 0.95 × 2.1 m, sill 0 m.
 - m1 / West window — west window, 1 × 1.2 m, sill 1 m.
@@ -37,14 +37,14 @@ This description is generated from the canonical design model. The reference SVG
 - m2 / End window — east window, 1.7 × 1.9 m, sill 0.3 m.
 
 ## Rooms and zones
-- m1 / Bedroom — sleeping, 0–3 m. Ground-floor bedroom, so daily living does not depend on the stair.
-- m1 / Bathroom — bathroom, 3–5.4 m. Ground-floor bathroom; adaptable layout target.
-- m1 / Kitchen and dining — kitchen, 5.4–9.2 m. Ground-floor kitchen and sitting; verify clear approach.
-- m1 / Entry and stair — circulation, 9.2–12 m. Step-free entry. The internal stair to the upper floor is not step-free.
-- m2 / Second bedroom — sleeping, 0–3.4 m. Upper floor reached by stair only.
-- m2 / Upper bathroom — bathroom, 3.4–5.4 m. Upper bathroom; not accessible without a lift.
-- m2 / Landing and desk — work, 5.4–8.4 m. Stair arrival; stair access only.
-- m2 / Upper living room — living, 8.4–12 m. Stair access only; the ground floor has its own sitting area.
+- m1 / Bedroom — sleeping, 0–3 m. Ground floor, no steps. Clear widths are concept values.
+- m1 / Bathroom — bathroom, 3–5 m. Ground floor, no steps. Clear widths are concept values.
+- m1 / Kitchen and dining — kitchen, 5–8.3 m. Ground floor, no steps. Clear widths are concept values.
+- m1 / Entry and stair — circulation, 8.3–12 m. Ground floor, no steps. Clear widths are concept values.
+- m2 / Second bedroom — sleeping, 0–3.4 m. Upper floor, reached by stairs only.
+- m2 / Upper bathroom — bathroom, 3.4–5.4 m. Upper floor, reached by stairs only.
+- m2 / Landing and desk — work, 5.4–8.4 m. Upper floor, reached by stairs only.
+- m2 / Upper living room — living, 8.4–12 m. Upper floor, reached by stairs only.
 
 ## Outdoor spaces
 - p1: 2.438 × 3.4 m covered porch on the east face of m1.
@@ -58,16 +58,18 @@ This description is generated from the canonical design model. The reference SVG
 - Camera: exterior three-quarter view, 1.6 m, 35 mm, bearing 173°.
 
 ## Interior schedule
-- Bedroom (sleeping) — 6.57 m², m1, inferred-from-zone.
-- Bathroom (bathroom) — 5.19 m², m1, inferred-from-zone.
-- Kitchen and dining (kitchen) — 8.41 m², m1, inferred-from-zone.
-- Entry and stair (circulation) — 6.11 m², m1, inferred-from-zone.
-- Second bedroom (sleeping) — 7.49 m², m2, inferred-from-zone.
-- Upper bathroom (bathroom) — 4.27 m², m2, inferred-from-zone.
-- Landing and desk (work) — 6.57 m², m2, inferred-from-zone.
-- Upper living room (living) — 7.95 m², m2, inferred-from-zone.
-- Partitions: 0 · doors: 0 · fixtures: 0.
-- Validation: 0 invalid, 10 unresolved, 8 review.
+- Bedroom (sleeping) — 6.73 m², m1, authored, fixtures: bed, wardrobe.
+- Bathroom (bathroom) — 2.8 m², m1, authored, fixtures: shower, wc, sink.
+- Passage (circulation) — 1.8 m², m1, authored.
+- Kitchen and dining (kitchen) — 7.58 m², m1, authored, fixtures: counter, table.
+- Entry and stair (circulation) — 8.78 m², m1, authored, fixtures: stair.
+- Second bedroom (sleeping) — 7.65 m², m2, authored, fixtures: bed.
+- Upper bathroom (bathroom) — 2.8 m², m2, authored, fixtures: shower, wc, sink.
+- Upper passage (circulation) — 1.8 m², m2, authored.
+- Landing and desk (work) — 6.89 m², m2, authored, fixtures: desk, stair-void.
+- Upper living room (living) — 8.55 m², m2, authored, fixtures: sofa, table.
+- Partitions: 6 · doors: 4 · fixtures: 16.
+- Validation: 0 invalid, 0 unresolved, 10 review.
 
 ## Fire and water services
 - Fire intent: roof class A; noncombustible deck: false; fire-water access confirmed: false; defensible space: 10 m (conceptual).
@@ -89,16 +91,6 @@ This description is generated from the canonical design model. The reference SVG
 - **fire-water-access-unconfirmed**: Fire-service water access is not confirmed. Do not draw a working hydrant, cistern or draft point as if verified.
 - **combustible-deck**: The deck/porch is not recorded as noncombustible. Combustible decking, stored firewood and under-floor storage are fire risks; do not present them as resolved.
 - **fire-separation-not-assessed**: Inter-storey and inter-module fire separation, protected egress and cavity barriers are not assessed. Do not imply a fire-resistance rating.
-- **provisional-interior**: Interior geometry is provisional. Partitions, doors and fixtures may be incomplete.
-- **inferred-room**: Room room-m1-m1-z1 is inferred from a zone band, not an authored layout.
-- **inferred-room**: Room room-m1-m1-z2 is inferred from a zone band, not an authored layout.
-- **inferred-room**: Room room-m1-m1-z3 is inferred from a zone band, not an authored layout.
-- **inferred-room**: Room room-m1-m1-z4 is inferred from a zone band, not an authored layout.
-- **inferred-room**: Room room-m2-m2-z1 is inferred from a zone band, not an authored layout.
-- **inferred-room**: Room room-m2-m2-z2 is inferred from a zone band, not an authored layout.
-- **inferred-room**: Room room-m2-m2-z3 is inferred from a zone band, not an authored layout.
-- **inferred-room**: Room room-m2-m2-z4 is inferred from a zone band, not an authored layout.
-- **doors-missing**: No interior doors are modeled. Room connectivity cannot be assessed.
 
 ## Capability notes
 - Exterior reference: available

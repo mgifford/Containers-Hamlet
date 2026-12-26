@@ -15,7 +15,9 @@
 
   var SCHEMA = 'containers-hamlet-interior/v1';
   var ROOM_TYPES = ['sleeping', 'bathroom', 'kitchen', 'living', 'dining', 'work', 'storage', 'circulation', 'entry', 'utility'];
-  var FIXTURE_TYPES = ['wc', 'sink', 'shower', 'bath', 'vanity', 'counter', 'fridge', 'stove', 'bed', 'wardrobe', 'table', 'sofa', 'washer', 'water-heater', 'electrical-panel', 'wood-stove'];
+  var FIXTURE_TYPES = ['wc', 'sink', 'shower', 'bath', 'vanity', 'counter', 'fridge', 'stove', 'bed', 'wardrobe', 'table', 'sofa', 'washer', 'water-heater', 'electrical-panel', 'wood-stove', 'desk', 'stair', 'stair-void'];
+  /* ways between rooms that have no door: open plan, a glazed connection between modules, or a stair */
+  var LINK_TYPES = ['open', 'connection', 'stair'];
   var CLEARANCE_TYPES = ['turning-circle', 'work-zone', 'door-clearance', 'circulation'];
   var LINING_M = 0.07;
   var E = 0.001;
@@ -247,6 +249,15 @@
     else if (rooms.length > 1) {
       var graph = {};
       rooms.forEach(function (r) { graph[r.id] = []; });
+      (interior.links || []).forEach(function (l) {
+        var a = roomById(d, l.connects && l.connects[0]), b = roomById(d, l.connects && l.connects[1]);
+        if (!a || !b || a === b) { err('link-room', 'Link ' + l.id + ' must connect two known rooms.'); return; }
+        if (!oneOf(LINK_TYPES, l.type)) { err('link-type', 'Link ' + l.id + ' has unknown type ' + l.type + '.'); return; }
+        if (l.type === 'stair' && a.level === b.level) err('link-stair', 'Stair link ' + l.id + ' must connect two levels.');
+        if (l.type !== 'stair' && a.level !== b.level) err('link-level', 'Link ' + l.id + ' joins two levels without a stair.');
+        if (l.type === 'open' && a.module !== b.module) err('link-module', 'Open link ' + l.id + ' joins two modules without a connection.');
+        graph[a.id].push(b.id); graph[b.id].push(a.id);
+      });
       doors.forEach(function (x) { if (x.connects && x.connects.length === 2) { graph[x.connects[0]].push(x.connects[1]); graph[x.connects[1]].push(x.connects[0]); } });
       var seen = {}, stack = [rooms[0].id];
       while (stack.length) { var id = stack.pop(); if (seen[id]) continue; seen[id] = true; (graph[id] || []).forEach(function (nid) { if (!seen[nid]) stack.push(nid); }); }
@@ -335,6 +346,12 @@
     var modules = d.modules.filter(function (m) { return storey == null || m.storey === storey; });
     var rooms = d.interior.rooms.filter(function (r) { return storey == null || r.level === storey; });
     if (!modules.length || !rooms.length) return '';
+    var shown = {};
+    modules.forEach(function (m) { shown[m.id] = true; });
+    var roomShown = function (id) { var r = roomById(d, id); return !!r && !!shown[r.module]; };
+    var partitions = (d.interior.partitions || []).filter(function (p) { return shown[p.module]; });
+    var doors = (d.interior.doors || []).filter(function (x) { var p = partitionById(d, x.partition); return p && shown[p.module]; });
+    var fixtures = (d.interior.fixtures || []).filter(function (f) { return roomShown(f.room); });
     var polys = modules.map(Model.moduleCorners);
     var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
     polys.forEach(function (poly) { poly.forEach(function (p) { minX = Math.min(minX, p[0]); maxX = Math.max(maxX, p[0]); minY = Math.min(minY, p[1]); maxY = Math.max(maxY, p[1]); }); });
@@ -344,19 +361,20 @@
     var P = function (p) { return [ox + p[0] * scale, oy + p[1] * scale]; };
     var pre = opts.idPrefix || 'interior-plan';
     var title = d.name + ' · ' + (storey == null || d.levels.length === 1 ? 'interior floor plan' : 'Level ' + storey + ' interior floor plan');
-    var desc = 'Concept interior floor plan for ' + d.name + '. ' + rooms.length + ' rooms, ' + (d.interior.partitions || []).length + ' partitions, ' + (d.interior.doors || []).length + ' doors and ' + (d.interior.fixtures || []).length + ' fixtures. Inferred rooms are hatched. The plan is a conceptual spatial model, not a construction drawing or a verified accessibility assessment.';
+    var desc = 'Concept interior floor plan for ' + d.name + '. ' + rooms.length + ' rooms, ' + partitions.length + ' partitions, ' + doors.length + ' doors and ' + fixtures.length + ' fixtures. Inferred rooms are hatched. The plan is a conceptual spatial model, not a construction drawing or a verified accessibility assessment.';
     var out = [];
     var typeFill = { sleeping: '#c8d7ea', bathroom: '#b9d9d2', kitchen: '#ead7b3', living: '#d8dfbf', dining: '#e5cfa7', work: '#cdc6de', storage: '#ddd4c2', circulation: '#eee8d9', entry: '#e2d6c3', utility: '#d5d8d2' };
-    out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-labelledby="' + pre + '-t ' + pre + '-d" data-interior-plan="true">');
+    out.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" font-family="system-ui, sans-serif" role="img" aria-labelledby="' + pre + '-t ' + pre + '-d" data-interior-plan="true">');
     out.push('<title id="' + pre + '-t">' + esc(title) + '</title><desc id="' + pre + '-d">' + esc(desc) + '</desc>');
     out.push('<defs><pattern id="' + pre + '-inferred" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#efe9dc"/><path d="M0 8L8 0" stroke="#9a8765" stroke-width="0.8"/></pattern></defs>');
     out.push('<rect width="' + W + '" height="' + H + '" fill="#faf8f2"/>');
-    out.push('<text x="30" y="42" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#1d392c">' + esc(title) + '</text>');
-    out.push('<text x="30" y="64" font-family="system-ui, sans-serif" font-size="12" fill="#3f5a4c">' + (d.interior.status === 'authored' ? 'Authored interior' : 'Provisional interior inferred from zones') + ' · ' + (d.interior.rooms.length) + ' rooms · conceptual / not for construction</text>');
+    out.push('<text x="30" y="42" font-size="22" font-weight="800" fill="#1d392c">' + esc(title) + '</text>');
+    out.push('<text x="30" y="64" font-size="12" fill="#3f5a4c">' + (d.interior.status === 'authored' ? 'Authored interior' : 'Provisional interior inferred from zones') + ' · ' + (d.interior.rooms.length) + ' rooms · conceptual / not for construction</text>');
     modules.forEach(function (m) {
       var corners = Model.moduleCorners(m).map(P);
       out.push('<path d="M' + corners.map(function (p) { return n(p[0]) + ' ' + n(p[1]); }).join('L') + 'Z" fill="none" stroke="#253a33" stroke-width="5"/>');
     });
+    var names = [];
     rooms.forEach(function (r) {
       var m = moduleById(d, r.module);
       if (!m) return;
@@ -364,17 +382,15 @@
       var sp = world.map(P);
       out.push('<path id="room-' + esc(r.id) + '" data-room-id="' + esc(r.id) + '" d="M' + sp.map(function (p) { return n(p[0]) + ' ' + n(p[1]); }).join('L') + 'Z" fill="' + (r.provenance === 'inferred-from-zone' ? 'url(#' + pre + '-inferred)' : (typeFill[r.type] || '#eee8d9')) + '" stroke="#6f7b63" stroke-width="1.6"/>');
       var c = P([world.reduce(function (t, p) { return t + p[0]; }, 0) / world.length, world.reduce(function (t, p) { return t + p[1]; }, 0) / world.length]);
-      out.push('<text x="' + n(c[0]) + '" y="' + n(c[1] - 3) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#1d392c" stroke="#faf8f2" stroke-width="2.4" paint-order="stroke">' + esc(r.name) + '</text>');
-      out.push('<text x="' + n(c[0]) + '" y="' + n(c[1] + 12) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="9" fill="#3f5a4c" stroke="#faf8f2" stroke-width="2" paint-order="stroke">' + n(polygonArea(r.polygon)) + ' m² · ' + esc(r.type) + '</text>');
-      if (r.provenance === 'inferred-from-zone') out.push('<text x="' + n(c[0]) + '" y="' + n(c[1] + 24) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="8" fill="#8f5a21">inferred band</text>');
+      names.push([r, c, Math.max.apply(null, sp.map(function (p) { return p[0]; })) - Math.min.apply(null, sp.map(function (p) { return p[0]; }))]);
     });
-    (d.interior.partitions || []).forEach(function (p) {
+    partitions.forEach(function (p) {
       var m = moduleById(d, p.module);
       if (!m) return;
       var a = P(Model.transformModulePoint(m, p.from)), b = P(Model.transformModulePoint(m, p.to));
       out.push('<line x1="' + n(a[0]) + '" y1="' + n(a[1]) + '" x2="' + n(b[0]) + '" y2="' + n(b[1]) + '" stroke="#253a33" stroke-width="' + n(Math.max(2, (p.thickness_m || 0.1) * scale)) + '"/>');
     });
-    (d.interior.doors || []).forEach(function (door) {
+    doors.forEach(function (door) {
       var p = partitionById(d, door.partition);
       var m = p && moduleById(d, p.module);
       if (!m) return;
@@ -387,26 +403,37 @@
       var half = Math.max(5, door.width_m * scale / 2);
       out.push('<line x1="' + n(a[0] - ux * half) + '" y1="' + n(a[1] - uy * half) + '" x2="' + n(a[0] + ux * half) + '" y2="' + n(a[1] + uy * half) + '" stroke="#faf8f2" stroke-width="' + n(Math.max(3, (p.thickness_m || 0.1) * scale + 2)) + '"/>');
       out.push('<circle cx="' + n(a[0]) + '" cy="' + n(a[1]) + '" r="3.2" fill="#faf8f2" stroke="#245a73" stroke-width="1.4"/>');
-      out.push('<text x="' + n(a[0] - uy * 10) + '" y="' + n(a[1] + ux * 10 + 3) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7" fill="#245a73" stroke="#faf8f2" stroke-width="1.8" paint-order="stroke">' + esc(door.id) + '</text>');
+      out.push('<text x="' + n(a[0] - uy * 10) + '" y="' + n(a[1] + ux * 10 + 3) + '" text-anchor="middle" font-size="7" fill="#245a73" stroke="#faf8f2" stroke-width="1.8" paint-order="stroke">' + esc(door.id) + '</text>');
     });
-    (d.interior.fixtures || []).forEach(function (f) {
+    fixtures.forEach(function (f) {
       var r = roomById(d, f.room);
       var m = r && moduleById(d, r.module);
       if (!m) return;
       var corners = rectCorners(f).map(function (p) { return P(Model.transformModulePoint(m, p)); });
       out.push('<path d="M' + corners.map(function (p) { return n(p[0]) + ' ' + n(p[1]); }).join('L') + 'Z" fill="#8a9a83" fill-opacity="0.55" stroke="#3f5a4c" stroke-width="1"/>');
       var c = P(Model.transformModulePoint(m, f.position_m));
-      out.push('<text x="' + n(c[0]) + '" y="' + n(c[1] + 3) + '" text-anchor="middle" font-family="system-ui, sans-serif" font-size="7" fill="#1d392c">' + esc(f.type) + '</text>');
+      out.push('<text x="' + n(c[0]) + '" y="' + n(c[1] + 3) + '" text-anchor="middle" font-size="7" fill="#1d392c">' + esc(f.type.replace('-void', ' below')) + '</text>');
     });
-    (d.interior.clearances || []).filter(function (c) { return c.type === 'turning-circle'; }).forEach(function (c) {
+    names.forEach(function (item) {
+      var r = item[0], c = item[1];
+      var narrow = r.name.length * 6.6 > item[2];
+      var lines = narrow ? r.name.split(' ') : [r.name];
+      var top = c[1] - 3 - (lines.length - 1) * 6;
+      lines.forEach(function (t, i) {
+        out.push('<text x="' + n(c[0]) + '" y="' + n(top + i * 12) + '" text-anchor="middle" font-size="11" font-weight="800" fill="#1d392c" stroke="#faf8f2" stroke-width="2.4" paint-order="stroke">' + esc(t) + '</text>');
+      });
+      out.push('<text x="' + n(c[0]) + '" y="' + n(top + lines.length * 12 + 3) + '" text-anchor="middle" font-size="9" fill="#3f5a4c" stroke="#faf8f2" stroke-width="2" paint-order="stroke">' + n(polygonArea(r.polygon)) + ' m²' + (narrow ? '' : ' · ' + esc(r.type)) + '</text>');
+      if (r.provenance === 'inferred-from-zone') out.push('<text x="' + n(c[0]) + '" y="' + n(top + lines.length * 12 + 15) + '" text-anchor="middle" font-size="8" fill="#8f5a21">inferred band</text>');
+    });
+    (d.interior.clearances || []).filter(function (c) { return c.type === 'turning-circle' && roomShown(c.room); }).forEach(function (c) {
       var r = roomById(d, c.room);
       var m = r && moduleById(d, r.module);
       if (!m) return;
       var cc = P(Model.transformModulePoint(m, c.center_m));
       out.push('<circle cx="' + n(cc[0]) + '" cy="' + n(cc[1]) + '" r="' + n(c.diameter_m * scale / 2) + '" fill="none" stroke="#8f5a21" stroke-width="1.6" stroke-dasharray="7 4"/>');
     });
-    out.push('<g font-family="system-ui, sans-serif" font-size="10" fill="#3f5a4c"><rect x="30" y="' + (H - 48) + '" width="28" height="12" fill="url(#' + pre + '-inferred)" stroke="#9a8765"/><text x="66" y="' + (H - 38) + '">inferred room band · not an authored partition</text><circle cx="360" cy="' + (H - 42) + '" r="7" fill="none" stroke="#8f5a21" stroke-dasharray="4 3"/><text x="374" y="' + (H - 38) + '">turning circle · unverified</text></g>');
-    out.push('<text x="30" y="' + (H - 14) + '" font-family="system-ui, sans-serif" font-size="9" fill="#5e6a58">Concept interior plan · room polygons are module-local · not a construction drawing or accessibility certification · CC BY-SA 4.0</text>');
+    out.push('<g font-size="10" fill="#3f5a4c"><rect x="30" y="' + (H - 48) + '" width="28" height="12" fill="url(#' + pre + '-inferred)" stroke="#9a8765"/><text x="66" y="' + (H - 38) + '">inferred room band · not an authored partition</text><circle cx="360" cy="' + (H - 42) + '" r="7" fill="none" stroke="#8f5a21" stroke-dasharray="4 3"/><text x="374" y="' + (H - 38) + '">turning circle · unverified</text></g>');
+    out.push('<text x="30" y="' + (H - 14) + '" font-size="9" fill="#5e6a58">Concept interior plan · room polygons are module-local · not a construction drawing or accessibility certification · CC BY-SA 4.0</text>');
     out.push('</svg>');
     return out.join('');
   }
@@ -415,7 +442,7 @@
     SCHEMA: SCHEMA, ROOM_TYPES: ROOM_TYPES, FIXTURE_TYPES: FIXTURE_TYPES, CLEARANCE_TYPES: CLEARANCE_TYPES,
     LINING_M: LINING_M, clearEnvelope: clearEnvelope, pointInPoly: pointInPoly, polygonArea: polygonArea,
     rectPolygon: rectPolygon, rectCorners: rectCorners, doorCenter: doorCenter,
-    fromZones: fromZones, migrate: migrate, validate: validate, accessibilityEvidence: accessibilityEvidence, schedule: schedule, planSVG: planSVG,
+    LINK_TYPES: LINK_TYPES, fromZones: fromZones, migrate: migrate, validate: validate, accessibilityEvidence: accessibilityEvidence, schedule: schedule, planSVG: planSVG,
     roomById: roomById, moduleById: moduleById, partitionById: partitionById
   };
 });

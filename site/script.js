@@ -222,12 +222,13 @@
       src: 'assets/homes/' + state.building + '/' + p.id + '.svg' + (r ? '#' + r.id : ''),
       width: p.width, height: p.height, alt: text
     }));
-    caption.textContent = text;
+    /* Shorter than the text alternative, so a screen reader does not read the same sentence twice. */
+    caption.textContent = h.name + '. ' + p.label + '.' + (/^inside/.test(p.id) ? ' Roof off, walls cut at 1.2 m.' : '') + (r ? ' ' + r.name + ' highlighted.' : '');
   }
   function draw() { if (home()) drawHome(); else drawLodge(); }
 
   function roomText(r) {
-    return r.name + ': ~' + r1(r.clear_length_m) + ' by ' + r1(r.clear_width_m) + ' m clear, ~' + r1(r.area_m2) + ' m²';
+    return r.name + ': about ' + r1(r.clear_length_m) + ' by ' + r1(r.clear_width_m) + ' m clear, about ' + r1(r.area_m2) + ' m²';
   }
 
   function showRoom() {
@@ -257,7 +258,7 @@
     var h = home();
     rooms().forEach(function (r) {
       var li = el('li');
-      var b = el('button', { type: 'button', 'aria-pressed': 'false', 'data-room': r.id }, r.name + (h && r.storey ? ' (upper floor)' : ''));
+      var b = el('button', { type: 'button', 'aria-pressed': 'false', 'data-room': r.id }, r.name + (h && r.storey && !/^Upper /.test(r.name) ? ' (upper floor)' : ''));
       b.addEventListener('click', function () {
         var on = state.room !== r.id;
         state.room = on ? r.id : null;
