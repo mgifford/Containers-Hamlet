@@ -109,7 +109,7 @@ ${nav('../../', 'home')}
   <p class="home-map-link"><a class="action" href="../../hamlet/?building=${encodeURIComponent(h.id)}">See ${esc(h.name)} on the hamlet map</a>${h.id === 'a' ? ` <a class="action secondary" href="../Cedar-Accessible/">Accessible layout study</a>` : ''}</p>
   <p class="home-share">Share this home: <code>homes/${esc(m.slug)}/</code> · <a href="#orientation">orientation</a> · <a href="#main-view">main view</a> · <a href="#siting">siting</a></p>
   <nav class="on-page" aria-label="On this page">
-    ${m.pictures ? '<a href="#arrangement">The arrangement</a>\n    <a href="#inside">Inside</a>\n    <a href="#heating">Heating</a>\n    ' : ''}<a href="#orientation">Orientation</a>
+    ${m.pictures ? '<a href="#arrangement">The arrangement</a>\n    <a href="#inside">Inside</a>\n    <a href="#heating">Heating</a>\n    <a href="#cad">CAD files</a>\n    ' : ''}<a href="#orientation">Orientation</a>
     <a href="#main-view">Main view</a>
     <a href="#nearby">Nearby homes</a>
     <a href="#path">Path and entry</a>
@@ -211,7 +211,24 @@ function arrangementSections(h, m) {
     </table></div>
   </section>
 
-  ${heatingSection(h, m)}`;
+  ${heatingSection(h, m)}${cadSection(h, m)}`;
+}
+
+function cadSection(h, m) {
+  if (!m.cad) return '';
+  const s = m.cad.stair;
+  return `<section aria-labelledby="cad">
+    ${heading('cad', 'CAD files')}
+    <p><a class="action" href="../../models/homes/${m.cad.zip}" download>Download CAD files for ${esc(h.name)} (ZIP, ${m.cad.kb} KB)</a></p>
+    <ul>
+      <li><strong>IFC:</strong> a 3D building model with named walls, insulation layers, doors, windows and rooms. FreeCAD can read this format, and so can Blender with the Bonsai add-on.</li>
+      <li><strong>DXF:</strong> a floor plan ${m.levels > 1 ? 'for each floor' : 'of the home'}, in millimetres. LibreCAD and QCAD can read this format.</li>
+    </ul>
+    ${s ? `<p><strong>The inside stair needs a redesign.</strong> There is only room for treads ${s.tread_mm} mm deep, and each step rises ${s.riser_mm} mm. That is too steep.</p>` : ''}
+    <p class="small">These are concept models, not construction documents. You can change and share them under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+  </section>
+
+  `;
 }
 
 function heatingSection(h, m) {

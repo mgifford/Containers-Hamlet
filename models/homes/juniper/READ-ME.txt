@@ -1,0 +1,38 @@
+Cabin F, Juniper
+
+Concept only. Not for construction. Structure, foundations, connections, stairs, fire and moisture control have not been designed or checked.
+
+FILES
+juniper.ifc: 3D building model (IFC4, metres). For FreeCAD, Blender with the Bonsai add-on, and most building design programs.
+juniper-ground-floor.dxf: plan of the ground floor (DXF release 12, millimetres). For LibreCAD, QCAD and most CAD programs.
+juniper-upper-floor.dxf: plan of the upper floor (DXF release 12, millimetres). For LibreCAD, QCAD and most CAD programs.
+
+GOOD TO KNOW
+Plans are cut 1.2 m above the floor. Up is project north, not true north on the hamlet map.
+Walls follow the recorded layers. The inner 66 mm stands for the lining and the steel corrugation, which are not detailed.
+Roof framing, floor frames, bearings and pile depth are not designed. They appear as simple shapes or not at all.
+Door swings, the height of inside doors, window frames, posts, legs, handrails and pile positions are illustrative.
+The inside stair is too steep to build: steps rise 206 mm with treads of only 119 mm. It needs a redesign.
+
+DXF LAYERS
+A-WALL: finished walls
+A-WALL-STEL: steel face of the container
+A-WALL-PRTN: inside walls
+A-DOOR: doors and their swing
+A-GLAZ: windows and glass walls
+A-GLAZ-HIGH: windows above the cut
+A-STRS: stairs
+A-FLOR-RAIL: guards
+A-DECK: decks, porches and terraces
+A-COLS: posts
+A-FNDN: piles below
+A-FURN: furniture and fittings
+A-SOLR: ground solar panels
+A-ROOF: roof edges above
+A-AREA: room names and areas
+A-DIMS: dimensions
+A-NOTE: notes
+
+LICENCE
+CC BY-SA 4.0. Credit: Containers Hamlet contributors. https://creativecommons.org/licenses/by-sa/4.0/
+Made from data/design-lab.json at https://github.com/mgifford/Containers-Hamlet/

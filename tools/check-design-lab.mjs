@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { compactSvg } from './lib/svg-compact.mjs';
 import { fromCabinA, toCabinAProposal } from './lib/design-adapter.mjs';
 
 const require = createRequire(import.meta.url);
@@ -194,7 +195,7 @@ for (const c of data.concepts) {
     ok(!/<script|https?:\/\//i.test(svg1.replace(/xmlns="http:\/\/www\.w3\.org\/2000\/svg"/g, '')), `${c.id} ${kind}: no scripts or remote references`);
     ok(!/<[^>]+\bfill="[^"]*"[^>]*\bfill="/.test(svg1), `${c.id} ${kind}: no duplicate XML attributes`);
     ok(exists(`site/design-lab/views/${c.id}-${kind}.svg`), `${c.id} ${kind}: generated file exists`);
-    ok(read(`site/design-lab/views/${c.id}-${kind}.svg`) === svg1, `${c.id} ${kind}: committed SVG matches a fresh render`);
+    ok(read(`site/design-lab/views/${c.id}-${kind}.svg`) === compactSvg(svg1), `${c.id} ${kind}: committed SVG matches a fresh render`);
   }
   if (c.levels.length > 1) {
     const upperPlan = Model.renderPlan(c, { idPrefix: 't-upper-' + c.id, storey: 1 });
@@ -536,6 +537,45 @@ for (const page of ['compare', 'heat-pumps', 'editor']) {
   const html = fs.readFileSync(new URL(`../site/design-lab/${page}/index.html`, import.meta.url), 'utf8');
   const energyAt = html.indexOf('js/design-energy.js'), modelAt = html.indexOf('js/design-model.js');
   ok(energyAt > 0 && energyAt < modelAt, `${page}: the page loads the energy module before the model that needs it`);
+}
+section('CAD files for the six homes');
+const { homeCadFiles } = await import('./lib/home-cad-files.mjs');
+const { homeElements } = await import('./lib/home-cad.mjs');
+const { inflateRawSync } = await import('node:zlib');
+const CAD_NAMES = { 'hamlet-woodland-cottage': 'cedar', 'hamlet-offset-stack': 'birch', 'hamlet-courtyard-residence': 'pine', 'hamlet-cross-stacked-retreat': 'moss', 'hamlet-accessible-garden-home': 'fern', 'hamlet-solar-studio-stack': 'juniper' };
+for (const c of selectedHomes) {
+  const slug = CAD_NAMES[c.id], dir = new URL(`../models/homes/${slug}/`, import.meta.url), loose = Object.fromEntries(fs.readdirSync(dir).map((f) => [f, fs.readFileSync(new URL(f, dir))]));
+  const zip = fs.readFileSync(new URL(`../site/models/homes/${slug}-cad.zip`, import.meta.url));
+  let at = 0; const packed = {};
+  while (zip.readUInt32LE(at) === 0x04034b50) { const size = zip.readUInt32LE(at + 18), n = zip.readUInt16LE(at + 26), start = at + 30 + n; packed[zip.toString('utf8', at + 30, start)] = inflateRawSync(zip.subarray(start, start + size)); at = start + size; }
+  ok(Object.keys(packed).length === c.levels.length + 2 && Object.keys(packed).sort().join() === Object.keys(loose).sort().join() && Object.entries(packed).every(([k, v]) => v.equals(loose[k])), `${slug}: the ZIP holds the same files as models/homes`);
+  const ifc = loose[`${slug}.ifc`].toString(), rows = [...ifc.matchAll(/^#(\d+)=([A-Z0-9]+)\((.*)\);$/gm)], ids = new Set(rows.map((r) => r[1]));
+  ok(rows.every((r) => [...r[3].replace(/'(?:[^']|'')*'/g, '').matchAll(/#(\d+)/g)].every((x) => ids.has(x[1]) && Number(x[1]) < Number(r[1]))), `${slug}: every reference in the IFC file points to an earlier line`);
+  const guids = rows.map((r) => (r[3].match(/^'([0-9A-Za-z_$]{22})',\$/) || [])[1]).filter(Boolean);
+  ok(guids.length > 100 && new Set(guids).size === guids.length && guids.every((x) => /^[0-3]/.test(x)), `${slug}: ${guids.length} IFC ids are valid and unique`);
+  const count = (t) => rows.filter((r) => r[2] === t).length, openings = c.modules.flatMap((m) => m.openings);
+  const ends = c.interior.partitions.filter((p) => c.modules.some((m) => m.id === p.module && p.from[0] === p.to[0] && Math.abs(p.from[0]) > m.nominal.length_m / 2 - 0.3)).map((p) => p.id);
+  const roomDoors = c.interior.doors.filter((x) => !ends.includes(x.partition)).length;
+  ok(count('IFCWINDOW') === openings.filter((o) => o.type === 'window').length, `${slug}: every window is in the IFC model`);
+  ok(count('IFCDOOR') === openings.filter((o) => /door/.test(o.type)).length + c.interior.doors.length, `${slug}: every door is in the IFC model`);
+  ok(count('IFCRELVOIDSELEMENT') === openings.length + roomDoors + c.interior.fixtures.filter((f) => f.type === 'stair-void').length, `${slug}: every opening cuts a wall or floor`);
+  ok(count('IFCSPACE') === c.interior.rooms.length + c.connections.filter((k) => k.glazed).length, `${slug}: every room is in the IFC model`);
+  ok(/Not for construction/.test(ifc) && /CC BY-SA 4.0/.test(ifc), `${slug}: the IFC file carries its warning and licence`);
+  const home = homeElements(c), walls = home.elements.filter((e) => /-wall-/.test(e.id));
+  ok(walls.length === c.modules.length * 4 && walls.every((w) => near(w.layers.reduce((t, l) => t + l.thickness_mm, 0) / 1000, w.thickness, 1e-6)), `${slug}: wall layers add up to the wall thickness`);
+  ok(home.elements.every((e) => e.openings.every((o) => e.length == null || (o.x - o.width / 2 > -0.001 && o.x + o.width / 2 < e.length + 0.001 && o.sill + o.height <= e.height))), `${slug}: every opening fits inside its wall`);
+  const rise = home.elements.filter((e) => e.cls === 'IfcStairFlight' && !e.external);
+  if (rise.length) ok(near(Math.max(...rise.flatMap((e) => e.items[0].profile.map((p) => p[1]))), c.modules[1].elevation_m - c.modules[0].elevation_m, 0.001), `${slug}: the modelled inside stair reaches the upper floor`);
+  const plans = Object.keys(loose).filter((k) => k.endsWith('.dxf'));
+  ok(plans.length === c.levels.length, `${slug}: one DXF plan per floor`);
+  for (const p of plans) {
+    const lines = loose[p].toString('latin1').split('\r\n'), pairs = []; for (let i = 0; i + 1 < lines.length; i += 2) pairs.push([Number(lines[i]), lines[i + 1]]);
+    const layers = new Set(); pairs.forEach(([k, v], i) => { if (k === 2 && pairs[i - 1][1] === 'LAYER') layers.add(v); });
+    ok(pairs.every(([k]) => Number.isInteger(k)) && pairs.at(-1)[1] === 'EOF' && pairs.filter(([k]) => k === 8).every(([, v]) => layers.has(v)), `${p}: valid pairs, and every layer is declared`);
+    const names = c.interior.rooms.filter((r) => c.modules.find((m) => m.id === r.module).storey === (/upper/.test(p) ? 1 : 0)).map((r) => r.name);
+    ok(names.every((x) => pairs.some(([k, v]) => k === 1 && v === x)), `${p}: names every room on that floor`);
+  }
+  ok(homeCadFiles(c, { slug, title: 'x' }).zip.equals(homeCadFiles(c, { slug, title: 'x' }).zip), `${slug}: building twice gives the same file`);
 }
 const plainModule = data.concepts.find((c) => c.role !== 'hamlet-selected').modules[0];
 ok(Energy.skinOf(plainModule) === 0 && Energy.roofLift(plainModule) === 0, 'other concepts keep their earlier drawings');
