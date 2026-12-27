@@ -1,6 +1,6 @@
 # Cross-Stacked Retreat — illustration reference
 
-Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 072dba9e
+Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 3df2ba8d
 
 This description is generated from the canonical design model. The reference SVG is the authoritative geometric reference. The illustration prompt is an interpretation.
 
@@ -10,7 +10,7 @@ This description is generated from the canonical design model. The reference SVG
 - butterfly roof at 12 degrees
 - 59.5 m2 gross floor area
 - 53.5 m2 ground coverage
-- 8.28 m to the roof
+- 8.85 m to the roof
 
 ## Modules
 - **m1** — storey 1, 12.192 × 2.438 m, base 0.6 m, rotation 0°, metal cladding.

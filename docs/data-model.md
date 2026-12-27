@@ -190,7 +190,7 @@ Three additive schemas sit beside the architectural design model:
   placements, caption, alt text, limitations, source hashes and a compact
   generation brief (`prompt`, `negativePrompt`, `seed`, `risk`, `reference`), the
   Pattern Language cue (`patterns`, `patternRole`, `patternCue`, `defaultSet`) and
-  a finished envelope: the wall layers, the 205 mm added outside the
+  a finished envelope: the wall layers, the 375 mm added outside the
   steel, and the finished module dimensions, so a description does not confuse
   the container with the clad building. The visible-
   services placements are illustration aids, not a water, fire, ventilation or

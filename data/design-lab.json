@@ -160,7 +160,7 @@
           "storey": 0,
           "elevation_m": 0.6,
           "position_m": [
-            -4.6,
+            -4.975,
             0
           ],
           "rotation_deg": 0,
@@ -255,8 +255,10 @@
             "height_m": 2.896
           },
           "insulation": {
-            "thickness_mm": 150,
-            "type": "wood-fibre or documented reclaimed board"
+            "thickness_mm": 330,
+            "type": "320 mm wood-fibre board and a 10 mm thermal break",
+            "roof_mm": 490,
+            "floor_mm": 220
           },
           "solar": {
             "enabled": true,
@@ -280,7 +282,7 @@
           "storey": 0,
           "elevation_m": 0.6,
           "position_m": [
-            4.6,
+            4.975,
             0
           ],
           "rotation_deg": 0,
@@ -393,8 +395,10 @@
             "height_m": 2.896
           },
           "insulation": {
-            "thickness_mm": 150,
-            "type": "wood-fibre or documented reclaimed board"
+            "thickness_mm": 330,
+            "type": "320 mm wood-fibre board and a 10 mm thermal break",
+            "roof_mm": 490,
+            "floor_mm": 220
           },
           "solar": {
             "enabled": true,
@@ -481,13 +485,13 @@
         "green_roof_investigated": false
       },
       "thermal": {
-        "wall_insulation_strategy": "continuous external insulation with thermal breaks at openings, pile caps and service penetrations",
+        "wall_insulation_strategy": "continuous external wood-fibre board (320 mm) with thermal breaks at openings, pile caps and service penetrations",
         "thermal_bridge_mitigation": "continuous external insulation and thermal breaks at openings and pile caps",
-        "roof_insulation_mm": 250,
-        "floor_insulation_mm": 200,
+        "roof_insulation_mm": 490,
+        "floor_insulation_mm": 220,
         "rainscreen_ventilation": true,
         "air_vapour_control": "exterior-insulated, vapour-open assembly; sealed interior air barrier (to be detailed)",
-        "window_performance": "triple glazed, low-e, argon, thermally broken frames",
+        "window_performance": "triple glazed, low-e, argon, insulated frames (U 0.75 W/m²K target)",
         "external_shading": "fixed overhang and deciduous planting",
         "heat_recovery_ventilation": true,
         "heating": "cold-climate air-source heat pump",
@@ -495,7 +499,7 @@
       },
       "envelope": {
         "version": "1.0",
-        "assembly": "mineral-wool",
+        "assembly": "wood-fibre",
         "layers": [
           {
             "material": "steel container wall",
@@ -508,8 +512,8 @@
             "role": "air/vapour"
           },
           {
-            "material": "mineral wool",
-            "thickness_mm": 150,
+            "material": "wood-fibre board",
+            "thickness_mm": 320,
             "role": "insulation"
           },
           {
@@ -2003,17 +2007,17 @@
           "version": "1.0",
           "status": "conceptual",
           "u_values": {
-            "wall": 0.18,
-            "roof": 0.12,
-            "floor": 0.15,
-            "window": 0.95,
-            "door": 1.2
+            "wall": 0.12,
+            "roof": 0.08,
+            "floor": 0.1,
+            "window": 0.75,
+            "door": 0.8
           },
-          "thermal_bridge_allowance": 0.1,
-          "airtightness_ach50": 1.5,
+          "thermal_bridge_allowance": 0.05,
+          "airtightness_ach50": 0.6,
           "ventilation": {
             "mechanical_ach": 0.35,
-            "hrv_efficiency": 0.85,
+            "hrv_efficiency": 0.9,
             "frost_protection": true
           },
           "internal_gains": {
@@ -2062,7 +2066,20 @@
             "shading_factor": 0.45,
             "note": "A package of plausible passive improvements used to test how much electrical infrastructure can be avoided before adding a heat pump."
           },
-          "notes": "Conceptual thermal model. Envelope areas are derived from the canonical module and opening geometry; U-values, airtightness, gains and solar factors are assumptions, not tested performance."
+          "notes": "Conceptual thermal model. Envelope areas are derived from the canonical module and opening geometry; U-values, airtightness, gains and solar factors are assumptions, not tested performance.",
+          "first_version": {
+            "u_values": {
+              "wall": 0.18,
+              "roof": 0.12,
+              "floor": 0.15,
+              "window": 0.95,
+              "door": 1.2
+            },
+            "thermal_bridge_allowance": 0.1,
+            "airtightness_ach50": 1.5,
+            "hrv_efficiency": 0.85,
+            "note": "The thinner insulation these homes were first drawn with. Kept only so the saving can be compared."
+          }
         }
       }
     },
@@ -2318,8 +2335,11 @@
             "height_m": 2.896
           },
           "insulation": {
-            "thickness_mm": 150,
-            "type": "wood-fibre or documented reclaimed board"
+            "thickness_mm": 330,
+            "type": "320 mm wood-fibre board and a 10 mm thermal break",
+            "roof_mm": 490,
+            "floor_mm": 220,
+            "lower_roof_mm": 380
           },
           "solar": {
             "enabled": false,
@@ -2466,8 +2486,10 @@
             "height_m": 2.896
           },
           "insulation": {
-            "thickness_mm": 150,
-            "type": "wood-fibre or documented reclaimed board"
+            "thickness_mm": 330,
+            "type": "320 mm wood-fibre board and a 10 mm thermal break",
+            "roof_mm": 490,
+            "floor_mm": 390
           },
           "solar": {
             "enabled": true,
@@ -2559,13 +2581,13 @@
         "green_roof_investigated": false
       },
       "thermal": {
-        "wall_insulation_strategy": "continuous external insulation with thermal breaks at openings, pile caps and service penetrations",
+        "wall_insulation_strategy": "continuous external wood-fibre board (320 mm) with thermal breaks at openings, pile caps and service penetrations",
         "thermal_bridge_mitigation": "continuous external insulation and thermal breaks at openings and pile caps",
-        "roof_insulation_mm": 250,
-        "floor_insulation_mm": 200,
+        "roof_insulation_mm": 490,
+        "floor_insulation_mm": 220,
         "rainscreen_ventilation": true,
         "air_vapour_control": "exterior-insulated, vapour-open assembly; sealed interior air barrier (to be detailed)",
-        "window_performance": "triple glazed, low-e, argon, thermally broken frames",
+        "window_performance": "triple glazed, low-e, argon, insulated frames (U 0.75 W/m²K target)",
         "external_shading": "fixed overhang and deciduous planting",
         "heat_recovery_ventilation": true,
         "heating": "cold-climate air-source heat pump",
@@ -2573,7 +2595,7 @@
       },
       "envelope": {
         "version": "1.0",
-        "assembly": "mineral-wool",
+        "assembly": "wood-fibre",
         "layers": [
           {
             "material": "steel container wall",
@@ -2586,8 +2608,8 @@
             "role": "air/vapour"
           },
           {
-            "material": "mineral wool",
-            "thickness_mm": 150,
+            "material": "wood-fibre board",
+            "thickness_mm": 320,
             "role": "insulation"
           },
           {
@@ -4645,17 +4667,17 @@
           "version": "1.0",
           "status": "conceptual",
           "u_values": {
-            "wall": 0.18,
-            "roof": 0.12,
-            "floor": 0.15,
-            "window": 0.95,
-            "door": 1.2
+            "wall": 0.12,
+            "roof": 0.08,
+            "floor": 0.1,
+            "window": 0.75,
+            "door": 0.8
           },
-          "thermal_bridge_allowance": 0.1,
-          "airtightness_ach50": 1.3,
+          "thermal_bridge_allowance": 0.05,
+          "airtightness_ach50": 0.6,
           "ventilation": {
             "mechanical_ach": 0.35,
-            "hrv_efficiency": 0.85,
+            "hrv_efficiency": 0.9,
             "frost_protection": true
           },
           "internal_gains": {
@@ -4704,7 +4726,20 @@
             "shading_factor": 0.45,
             "note": "A package of plausible passive improvements used to test how much electrical infrastructure can be avoided before adding a heat pump."
           },
-          "notes": "Conceptual thermal model. Envelope areas are derived from the canonical module and opening geometry; U-values, airtightness, gains and solar factors are assumptions, not tested performance."
+          "notes": "Conceptual thermal model. Envelope areas are derived from the canonical module and opening geometry; U-values, airtightness, gains and solar factors are assumptions, not tested performance.",
+          "first_version": {
+            "u_values": {
+              "wall": 0.18,
+              "roof": 0.12,
+              "floor": 0.15,
+              "window": 0.95,
+              "door": 1.2
+            },
+            "thermal_bridge_allowance": 0.1,
+            "airtightness_ach50": 1.3,
+            "hrv_efficiency": 0.85,
+            "note": "The thinner insulation these homes were first drawn with. Kept only so the saving can be compared."
+          }
         }
       },
       "external_stairs": [
@@ -4716,27 +4751,27 @@
           "landings": [
             {
               "center_m": [
-                -6.846,
+                -7.221,
                 0.72
               ],
               "size_m": [
                 1.0,
                 1.0
               ],
-              "top_m": 3.6
+              "top_m": 3.876
             }
           ],
           "flights": [
             {
               "from_m": [
-                -6.846,
-                6.32,
+                -7.221,
+                6.92,
                 0
               ],
               "to_m": [
-                -6.846,
+                -7.221,
                 1.22,
-                3.6
+                3.876
               ]
             }
           ],
@@ -4787,7 +4822,7 @@
           "to": "m2",
           "type": "glazed-corner",
           "position_m": [
-            -7.35,
+            -7.725,
             0
           ],
           "length_m": 2.4,
@@ -5024,8 +5059,10 @@
             "height_m": 2.896
           },
           "insulation": {
-            "thickness_mm": 150,
-            "type": "wood-fibre or documented reclaimed board"
+            "thickness_mm": 330,
+            "type": "320 mm wood-fibre board and a 10 mm thermal break",
+            "roof_mm": 490,
+            "floor_mm": 220
           },
           "solar": {
             "enabled": false,
@@ -5043,8 +5080,8 @@
           "storey": 0,
           "elevation_m": 0.6,
           "position_m": [
-            -7.37,
-            7.4
+            -8.07,
+            7.775
           ],
           "rotation_deg": 90,
           "cladding": {
@@ -5180,8 +5217,10 @@
             "height_m": 2.896
           },
           "insulation": {
-            "thickness_mm": 150,
-            "type": "wood-fibre or documented reclaimed board"
+            "thickness_mm": 330,
+            "type": "320 mm wood-fibre board and a 10 mm thermal break",
+            "roof_mm": 490,
+            "floor_mm": 220
           },
           "solar": {
             "enabled": false,
@@ -5263,13 +5302,13 @@
         "green_roof_investigated": false
       },
       "thermal": {
-        "wall_insulation_strategy": "continuous external insulation with thermal breaks at openings, pile caps and service penetrations",
+        "wall_insulation_strategy": "continuous external wood-fibre board (320 mm) with thermal breaks at openings, pile caps and service penetrations",
         "thermal_bridge_mitigation": "continuous external insulation and thermal breaks at openings and pile caps",
-        "roof_insulation_mm": 250,
-        "floor_insulation_mm": 200,
+        "roof_insulation_mm": 490,
+        "floor_insulation_mm": 220,
         "rainscreen_ventilation": true,
         "air_vapour_control": "exterior-insulated, vapour-open assembly; sealed interior air barrier (to be detailed)",
-        "window_performance": "triple glazed, low-e, argon, thermally broken frames",
+        "window_performance": "triple glazed, low-e, argon, insulated frames (U 0.75 W/m²K target)",
         "external_shading": "fixed overhang and deciduous planting",
         "heat_recovery_ventilation": true,
         "heating": "cold-climate air-source heat pump",
@@ -5277,7 +5316,7 @@
       },
       "envelope": {
         "version": "1.0",
-        "assembly": "mineral-wool",
+        "assembly": "wood-fibre",
         "layers": [
           {
             "material": "steel container wall",
@@ -5290,8 +5329,8 @@
             "role": "air/vapour"
           },
           {
-            "material": "mineral wool",
-            "thickness_mm": 150,
+            "material": "wood-fibre board",
+            "thickness_mm": 320,
             "role": "insulation"
           },
           {
@@ -7283,17 +7322,17 @@
           "version": "1.0",
           "status": "conceptual",
           "u_values": {
-            "wall": 0.18,
-            "roof": 0.12,
-            "floor": 0.15,
-            "window": 0.95,
-            "door": 1.2
+            "wall": 0.12,
+            "roof": 0.08,
+            "floor": 0.1,
+            "window": 0.75,
+            "door": 0.8
           },
-          "thermal_bridge_allowance": 0.1,
-          "airtightness_ach50": 1.2,
+          "thermal_bridge_allowance": 0.05,
+          "airtightness_ach50": 0.6,
           "ventilation": {
             "mechanical_ach": 0.35,
-            "hrv_efficiency": 0.85,
+            "hrv_efficiency": 0.9,
             "frost_protection": true
           },
           "internal_gains": {
@@ -7342,7 +7381,20 @@
             "shading_factor": 0.45,
             "note": "A package of plausible passive improvements used to test how much electrical infrastructure can be avoided before adding a heat pump."
           },
-          "notes": "Conceptual thermal model. Envelope areas are derived from the canonical module and opening geometry; U-values, airtightness, gains and solar factors are assumptions, not tested performance."
+          "notes": "Conceptual thermal model. Envelope areas are derived from the canonical module and opening geometry; U-values, airtightness, gains and solar factors are assumptions, not tested performance.",
+          "first_version": {
+            "u_values": {
+              "wall": 0.18,
+              "roof": 0.12,
+              "floor": 0.15,
+              "window": 0.95,
+              "door": 1.2
+            },
+            "thermal_bridge_allowance": 0.1,
+            "airtightness_ach50": 1.2,
+            "hrv_efficiency": 0.85,
+            "note": "The thinner insulation these homes were first drawn with. Kept only so the saving can be compared."
+          }
         }
       }
     },
@@ -7396,7 +7448,7 @@
           "length_m": 2.4,
           "width_m": 2.2,
           "rotation_deg": 0,
-          "top_m": 3.896,
+          "top_m": 3.506,
           "roof": false,
           "screened": false,
           "glazed": false,
@@ -7635,8 +7687,11 @@
             "height_m": 2.896
           },
           "insulation": {
-            "thickness_mm": 150,
-            "type": "wood-fibre or documented reclaimed board"
+            "thickness_mm": 330,
+            "type": "320 mm wood-fibre board and a 10 mm thermal break",
+            "roof_mm": 490,
+            "floor_mm": 220,
+            "lower_roof_mm": 380
           },
           "solar": {
             "enabled": false,
@@ -7793,8 +7848,10 @@
             "height_m": 2.896
           },
           "insulation": {
-            "thickness_mm": 150,
-            "type": "wood-fibre or documented reclaimed board"
+            "thickness_mm": 330,
+            "type": "320 mm wood-fibre board and a 10 mm thermal break",
+            "roof_mm": 490,
+            "floor_mm": 390
           },
           "solar": {
             "enabled": true,
@@ -7875,13 +7932,13 @@
         "green_roof_investigated": false
       },
       "thermal": {
-        "wall_insulation_strategy": "continuous external insulation with thermal breaks at openings, pile caps and service penetrations",
+        "wall_insulation_strategy": "continuous external wood-fibre board (320 mm) with thermal breaks at openings, pile caps and service penetrations",
         "thermal_bridge_mitigation": "continuous external insulation and thermal breaks at openings and pile caps",
-        "roof_insulation_mm": 250,
-        "floor_insulation_mm": 200,
+        "roof_insulation_mm": 490,
+        "floor_insulation_mm": 220,
         "rainscreen_ventilation": true,
         "air_vapour_control": "exterior-insulated, vapour-open assembly; sealed interior air barrier (to be detailed)",
-        "window_performance": "triple glazed, low-e, argon, thermally broken frames",
+        "window_performance": "triple glazed, low-e, argon, insulated frames (U 0.75 W/m²K target)",
         "external_shading": "fixed overhang and deciduous planting",
         "heat_recovery_ventilation": true,
         "heating": "cold-climate air-source heat pump",
@@ -7889,7 +7946,7 @@
       },
       "envelope": {
         "version": "1.0",
-        "assembly": "mineral-wool",
+        "assembly": "wood-fibre",
         "layers": [
           {
             "material": "steel container wall",
@@ -7902,8 +7959,8 @@
             "role": "air/vapour"
           },
           {
-            "material": "mineral wool",
-            "thickness_mm": 150,
+            "material": "wood-fibre board",
+            "thickness_mm": 320,
             "role": "insulation"
           },
           {
@@ -10155,17 +10212,17 @@
           "version": "1.0",
           "status": "conceptual",
           "u_values": {
-            "wall": 0.18,
-            "roof": 0.12,
-            "floor": 0.15,
-            "window": 0.95,
-            "door": 1.2
+            "wall": 0.12,
+            "roof": 0.08,
+            "floor": 0.1,
+            "window": 0.75,
+            "door": 0.8
           },
-          "thermal_bridge_allowance": 0.1,
-          "airtightness_ach50": 1.2,
+          "thermal_bridge_allowance": 0.05,
+          "airtightness_ach50": 0.6,
           "ventilation": {
             "mechanical_ach": 0.35,
-            "hrv_efficiency": 0.85,
+            "hrv_efficiency": 0.9,
             "frost_protection": true
           },
           "internal_gains": {
@@ -10214,7 +10271,20 @@
             "shading_factor": 0.45,
             "note": "A package of plausible passive improvements used to test how much electrical infrastructure can be avoided before adding a heat pump."
           },
-          "notes": "Conceptual thermal model. Envelope areas are derived from the canonical module and opening geometry; U-values, airtightness, gains and solar factors are assumptions, not tested performance."
+          "notes": "Conceptual thermal model. Envelope areas are derived from the canonical module and opening geometry; U-values, airtightness, gains and solar factors are assumptions, not tested performance.",
+          "first_version": {
+            "u_values": {
+              "wall": 0.18,
+              "roof": 0.12,
+              "floor": 0.15,
+              "window": 0.95,
+              "door": 1.2
+            },
+            "thermal_bridge_allowance": 0.1,
+            "airtightness_ach50": 1.2,
+            "hrv_efficiency": 0.85,
+            "note": "The thinner insulation these homes were first drawn with. Kept only so the saving can be compared."
+          }
         }
       },
       "external_stairs": [
@@ -10226,7 +10296,7 @@
           "landings": [
             {
               "center_m": [
-                1.88,
+                1.505,
                 -3.3
               ],
               "size_m": [
@@ -10237,7 +10307,7 @@
             },
             {
               "center_m": [
-                1.33,
+                0.955,
                 -7.2
               ],
               "size_m": [
@@ -10250,24 +10320,24 @@
           "flights": [
             {
               "from_m": [
-                0.78,
+                0.405,
                 -3.8,
                 0
               ],
               "to_m": [
-                0.78,
+                0.405,
                 -6.65,
                 1.938
               ]
             },
             {
               "from_m": [
-                1.88,
+                1.505,
                 -6.65,
                 1.938
               ],
               "to_m": [
-                1.88,
+                1.505,
                 -3.85,
                 3.876
               ]
@@ -10422,8 +10492,8 @@
           "storey": 0,
           "elevation_m": 0.6,
           "position_m": [
-            -4.76,
-            1.92
+            -5.108,
+            2.06
           ],
           "rotation_deg": 338,
           "cladding": {
@@ -10541,8 +10611,10 @@
             "height_m": 2.896
           },
           "insulation": {
-            "thickness_mm": 150,
-            "type": "wood-fibre or documented reclaimed board"
+            "thickness_mm": 330,
+            "type": "320 mm wood-fibre board and a 10 mm thermal break",
+            "roof_mm": 490,
+            "floor_mm": 220
           },
           "solar": {
             "enabled": false,
@@ -10560,8 +10632,8 @@
           "storey": 0,
           "elevation_m": 0.6,
           "position_m": [
-            4.76,
-            1.92
+            5.108,
+            2.06
           ],
           "rotation_deg": 22,
           "cladding": {
@@ -10661,8 +10733,10 @@
             "height_m": 2.896
           },
           "insulation": {
-            "thickness_mm": 150,
-            "type": "wood-fibre or documented reclaimed board"
+            "thickness_mm": 330,
+            "type": "320 mm wood-fibre board and a 10 mm thermal break",
+            "roof_mm": 490,
+            "floor_mm": 220
           },
           "solar": {
             "enabled": false,
@@ -10755,13 +10829,13 @@
         "green_roof_investigated": false
       },
       "thermal": {
-        "wall_insulation_strategy": "continuous external insulation with thermal breaks at openings, pile caps and service penetrations",
+        "wall_insulation_strategy": "continuous external wood-fibre board (320 mm) with thermal breaks at openings, pile caps and service penetrations",
         "thermal_bridge_mitigation": "continuous external insulation and thermal breaks at openings and pile caps",
-        "roof_insulation_mm": 250,
-        "floor_insulation_mm": 200,
+        "roof_insulation_mm": 490,
+        "floor_insulation_mm": 220,
         "rainscreen_ventilation": true,
         "air_vapour_control": "exterior-insulated, vapour-open assembly; sealed interior air barrier (to be detailed)",
-        "window_performance": "triple glazed, low-e, argon, thermally broken frames",
+        "window_performance": "triple glazed, low-e, argon, insulated frames (U 0.75 W/m²K target)",
         "external_shading": "fixed overhang and deciduous planting",
         "heat_recovery_ventilation": true,
         "heating": "cold-climate air-source heat pump",
@@ -10769,7 +10843,7 @@
       },
       "envelope": {
         "version": "1.0",
-        "assembly": "mineral-wool",
+        "assembly": "wood-fibre",
         "layers": [
           {
             "material": "steel container wall",
@@ -10782,8 +10856,8 @@
             "role": "air/vapour"
           },
           {
-            "material": "mineral wool",
-            "thickness_mm": 150,
+            "material": "wood-fibre board",
+            "thickness_mm": 320,
             "role": "insulation"
           },
           {
@@ -12474,17 +12548,17 @@
           "version": "1.0",
           "status": "conceptual",
           "u_values": {
-            "wall": 0.18,
-            "roof": 0.12,
-            "floor": 0.15,
-            "window": 0.95,
-            "door": 1.2
+            "wall": 0.12,
+            "roof": 0.08,
+            "floor": 0.1,
+            "window": 0.75,
+            "door": 0.8
           },
-          "thermal_bridge_allowance": 0.1,
-          "airtightness_ach50": 1,
+          "thermal_bridge_allowance": 0.05,
+          "airtightness_ach50": 0.6,
           "ventilation": {
             "mechanical_ach": 0.35,
-            "hrv_efficiency": 0.85,
+            "hrv_efficiency": 0.9,
             "frost_protection": true
           },
           "internal_gains": {
@@ -12533,7 +12607,20 @@
             "shading_factor": 0.45,
             "note": "A package of plausible passive improvements used to test how much electrical infrastructure can be avoided before adding a heat pump."
           },
-          "notes": "Conceptual thermal model. Envelope areas are derived from the canonical module and opening geometry; U-values, airtightness, gains and solar factors are assumptions, not tested performance."
+          "notes": "Conceptual thermal model. Envelope areas are derived from the canonical module and opening geometry; U-values, airtightness, gains and solar factors are assumptions, not tested performance.",
+          "first_version": {
+            "u_values": {
+              "wall": 0.18,
+              "roof": 0.12,
+              "floor": 0.15,
+              "window": 0.95,
+              "door": 1.2
+            },
+            "thermal_bridge_allowance": 0.1,
+            "airtightness_ach50": 1,
+            "hrv_efficiency": 0.85,
+            "note": "The thinner insulation these homes were first drawn with. Kept only so the saving can be compared."
+          }
         }
       }
     },
@@ -12761,8 +12848,11 @@
             "height_m": 2.896
           },
           "insulation": {
-            "thickness_mm": 150,
-            "type": "wood-fibre or documented reclaimed board"
+            "thickness_mm": 330,
+            "type": "320 mm wood-fibre board and a 10 mm thermal break",
+            "roof_mm": 490,
+            "floor_mm": 220,
+            "lower_roof_mm": 380
           },
           "solar": {
             "enabled": false,
@@ -12873,8 +12963,10 @@
             "height_m": 2.896
           },
           "insulation": {
-            "thickness_mm": 150,
-            "type": "wood-fibre or documented reclaimed board"
+            "thickness_mm": 330,
+            "type": "320 mm wood-fibre board and a 10 mm thermal break",
+            "roof_mm": 490,
+            "floor_mm": 390
           },
           "solar": {
             "enabled": true,
@@ -12966,13 +13058,13 @@
         "green_roof_investigated": false
       },
       "thermal": {
-        "wall_insulation_strategy": "continuous external insulation with thermal breaks at openings, pile caps and service penetrations",
+        "wall_insulation_strategy": "continuous external wood-fibre board (320 mm) with thermal breaks at openings, pile caps and service penetrations",
         "thermal_bridge_mitigation": "continuous external insulation and thermal breaks at openings and pile caps",
-        "roof_insulation_mm": 250,
-        "floor_insulation_mm": 200,
+        "roof_insulation_mm": 490,
+        "floor_insulation_mm": 220,
         "rainscreen_ventilation": true,
         "air_vapour_control": "exterior-insulated, vapour-open assembly; sealed interior air barrier (to be detailed)",
-        "window_performance": "triple glazed, low-e, argon, thermally broken frames",
+        "window_performance": "triple glazed, low-e, argon, insulated frames (U 0.75 W/m²K target)",
         "external_shading": "fixed overhang and deciduous planting",
         "heat_recovery_ventilation": true,
         "heating": "cold-climate air-source heat pump",
@@ -12980,7 +13072,7 @@
       },
       "envelope": {
         "version": "1.0",
-        "assembly": "mineral-wool",
+        "assembly": "wood-fibre",
         "layers": [
           {
             "material": "steel container wall",
@@ -12993,8 +13085,8 @@
             "role": "air/vapour"
           },
           {
-            "material": "mineral wool",
-            "thickness_mm": 150,
+            "material": "wood-fibre board",
+            "thickness_mm": 320,
             "role": "insulation"
           },
           {
@@ -14737,17 +14829,17 @@
           "version": "1.0",
           "status": "conceptual",
           "u_values": {
-            "wall": 0.18,
-            "roof": 0.12,
-            "floor": 0.15,
-            "window": 0.95,
-            "door": 1.2
+            "wall": 0.12,
+            "roof": 0.08,
+            "floor": 0.1,
+            "window": 0.75,
+            "door": 0.8
           },
-          "thermal_bridge_allowance": 0.1,
-          "airtightness_ach50": 1.1,
+          "thermal_bridge_allowance": 0.05,
+          "airtightness_ach50": 0.6,
           "ventilation": {
             "mechanical_ach": 0.35,
-            "hrv_efficiency": 0.85,
+            "hrv_efficiency": 0.9,
             "frost_protection": true
           },
           "internal_gains": {
@@ -14796,7 +14888,20 @@
             "shading_factor": 0.45,
             "note": "A package of plausible passive improvements used to test how much electrical infrastructure can be avoided before adding a heat pump."
           },
-          "notes": "Conceptual thermal model. Envelope areas are derived from the canonical module and opening geometry; U-values, airtightness, gains and solar factors are assumptions, not tested performance."
+          "notes": "Conceptual thermal model. Envelope areas are derived from the canonical module and opening geometry; U-values, airtightness, gains and solar factors are assumptions, not tested performance.",
+          "first_version": {
+            "u_values": {
+              "wall": 0.18,
+              "roof": 0.12,
+              "floor": 0.15,
+              "window": 0.95,
+              "door": 1.2
+            },
+            "thermal_bridge_allowance": 0.1,
+            "airtightness_ach50": 1.1,
+            "hrv_efficiency": 0.85,
+            "note": "The thinner insulation these homes were first drawn with. Kept only so the saving can be compared."
+          }
         }
       },
       "external_stairs": [
@@ -14808,27 +14913,27 @@
           "landings": [
             {
               "center_m": [
-                -3.779,
+                -4.154,
                 0.72
               ],
               "size_m": [
                 1.0,
                 1.0
               ],
-              "top_m": 3.6
+              "top_m": 3.876
             }
           ],
           "flights": [
             {
               "from_m": [
-                -3.779,
-                6.32,
+                -4.154,
+                6.92,
                 0
               ],
               "to_m": [
-                -3.779,
+                -4.154,
                 1.22,
-                3.6
+                3.876
               ]
             }
           ],

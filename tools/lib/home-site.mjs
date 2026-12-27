@@ -8,13 +8,14 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const Model = require('../../site/js/design-model.js');
 const Schema = require('../../site/js/design-schema.js');
+const Energy = require('../../site/js/design-energy.js');
 
 const LINING = 0.07; /* interior lining on each side, as in the Design Lab interiors */
 
 export function homeSiteModel(concept) {
   const d = Schema.canonicalize(concept);
   const parts = d.modules.slice().sort((a, b) => a.storey - b.storey)
-    .map((m) => ({ kind: 'building', storey: m.storey, name: m.id, poly: Model.moduleCorners(m) }));
+    .map((m) => ({ kind: 'building', storey: m.storey, name: m.id, poly: Energy.skinCorners(m) }));
   d.connections.forEach((c) => {
     parts.push({ kind: 'building', storey: 0, link: true, name: c.name || c.id, poly: Model.connectionCorners(c) });
     (c.landings || []).forEach((l) => parts.push({ kind: 'porch', name: 'Deck', poly: Model.landingCorners(c, l) }));
@@ -44,7 +45,7 @@ export function homeSiteModel(concept) {
     porches: [],
     parts,
     doors,
-    meta: { overall: extent(parts.filter((p) => p.kind === 'building')), clear_floor_area_m2: Math.round(area * 10) / 10, footprint_m2: Model.metrics(d).groundCoverage_m2 },
+    meta: { overall: extent(parts.filter((p) => p.kind === 'building')), clear_floor_area_m2: Math.round(area * 10) / 10, footprint_m2: Model.metrics(d).outerFootprint_m2 },
   };
 }
 

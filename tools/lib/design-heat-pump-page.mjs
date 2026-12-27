@@ -187,8 +187,8 @@ ${designShellNav(2, 'heat-pumps')}
     <h2 id="answer-title">The short answer</h2>
     <p>For the six homes, full-time winter heat-pump heating would add roughly <strong>${minAdditional}–${maxAdditional} panels</strong> beyond the existing reference arrays when sized for the winter-critical month. That is ${minAdditional === maxAdditional ? 'a consistent' : 'a large'} increase on arrays of 8–16 panels, and it does not include the additional battery, inverter and enclosure work.</p>
     <p>The annual energy total alone is misleading. Summer and shoulder-season surplus can run a heat pump for cooling, dehumidification or occasional heating, and a hybrid wood/heat-pump strategy is much smaller. The winter-critical result is the one that determines whether a home can operate off-grid through a cold, cloudy week.</p>
-    <p><strong>Recommendation:</strong> do not size the reference arrays for full-time electric heating. Treat heat pumps as a hybrid or surplus-solar service, improve the envelope and airtightness first, and keep a non-electric heating path. The Accessible Garden Home needs a specific solution because wood handling cannot be assumed.</p>
-    <p><a href="../winter-heat/">Read the winter heating plan</a> for the next step: better insulation, then power for the whole hamlet.</p>
+    <p><strong>Recommendation:</strong> do not size the reference arrays for full-time electric heating. Treat heat pumps as a hybrid or surplus-solar service, rely on the better envelope and airtightness now drawn, and keep a non-electric heating path. The Accessible Garden Home needs a specific solution because wood handling cannot be assumed.</p>
+    <p><a href="../winter-heat/">Read the winter heating plan</a> for the insulation now drawn, and the choices for powering the whole hamlet.</p>
   </section>
 
   <section aria-labelledby="compare-title">
@@ -285,15 +285,15 @@ ${designShellNav(2, 'heat-pumps')}
 
   <section aria-labelledby="passive-title">
     <h2 id="passive-title">Passive design first</h2>
-    <p>A plausible passive package — better walls, roof and windows, lower airtightness, better heat recovery and better summer shading — reduces the heating demand before any equipment is added. The table shows the reduction and the panels avoided.</p>
+    <p>The homes are now drawn with better walls, roofs, floors and windows, less air leakage and better heat recovery. That reduces the heating demand before any equipment is added. The table compares the first version of each home with the home as drawn now.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Passive design benefits">
       <table id="hp-passive">
-        <caption>Effect of a plausible passive package on annual heating, design load, heat-pump electricity and additional panels. Not costed and not a guarantee.</caption>
+        <caption>Effect of the insulation now drawn on annual heating, design load, heat-pump electricity and additional panels. Not costed and not a guarantee.</caption>
         <thead><tr><th scope="col">Home</th><th scope="col">Annual heating before</th><th scope="col">Annual heating after</th><th scope="col">Design load before</th><th scope="col">Design load after</th><th scope="col">HP electricity avoided</th><th scope="col">Panels avoided</th></tr></thead>
         <tbody>${entries.map((e) => `<tr><th scope="row">${esc(e.c.name)}</th><td>${f0(e.s.passive.baseline.annual_heating_kwh)} kWh</td><td>${f0(e.s.passive.improved.annual_heating_kwh)} kWh</td><td>${n(e.s.passive.baseline.design_load_w / 1000, 1)} kW</td><td>${n(e.s.passive.improved.design_load_w / 1000, 1)} kW</td><td>${f0(e.s.passive.reduction.hp_electric_kwh)} kWh</td><td>${e.s.passive.reduction.panels_avoided}</td></tr>`).join('')}</tbody>
       </table>
     </div>
-    <p class="small">The passive package is not a substitute for a heat pump in every home, and it does not solve the winter cloud problem. It reduces the size of the system that would otherwise be needed.</p>
+    <p class="small">Better insulation is not a substitute for a heat pump in every home, and it does not solve the winter cloud problem. It reduces the size of the system that would otherwise be needed.</p>
   </section>
 
   <section aria-labelledby="resilience-title">
@@ -320,7 +320,7 @@ ${designShellNav(2, 'heat-pumps')}
         <div class="hp-field"><label for="hp-solar">Solar availability for the stress test (%)</label><input id="hp-solar" type="number" min="0" max="100" step="5" value="25"><p class="hp-help">Used for the five-day shortfall only. It does not change the annual panel calculation.</p></div>
       </fieldset>
       <fieldset><legend>Envelope and supply</legend>
-        <div class="hp-field"><label for="hp-envelope">Envelope</label><select id="hp-envelope"><option value="baseline">Baseline assumptions</option><option value="passive">Improved passive package</option></select></div>
+        <div class="hp-field"><label for="hp-envelope">Envelope</label><select id="hp-envelope"><option value="drawn">As drawn now</option><option value="first">First version, thinner insulation</option></select></div>
         <div class="hp-field"><label for="hp-shading">Exterior summer shading</label><select id="hp-shading"><option value="0.55">Documented shading intent</option><option value="0.35">More effective shading</option><option value="0.75">Limited shading</option></select></div>
         <div class="hp-field"><label for="hp-cop">Heat-pump COP adjustment (%)</label><input id="hp-cop" type="number" min="60" max="140" step="5" value="100"><p class="hp-help">Use 100% for the illustrative curve; test a lower value for a conservative product or installation.</p></div>
         <div class="hp-field"><label for="hp-wood">Wood heating</label><select id="hp-wood"><option value="yes">Available</option><option value="no">Not assumed</option></select></div>
@@ -357,7 +357,7 @@ ${designShellNav(2, 'heat-pumps')}
     <h2 id="assumptions-title">Assumptions, exclusions and reviews</h2>
     <ul>
       <li><strong>Baseline unchanged.</strong> Household electricity and the existing reference arrays are unchanged. Heat-pump electricity is additional. No panel is removed or resized automatically.</li>
-      <li><strong>Envelope.</strong> U-values: wall 0.18, roof 0.12, floor 0.15, window 0.95, door 1.2 W/m²K; thermal-bridge allowance 10%; ACH50 1.0–1.5; HRV 85%. These are assumptions, not tested performance.</li>
+      <li><strong>Envelope.</strong> U-values: wall 0.12, roof 0.08, floor 0.10, window 0.75, door 0.8 W/m²K; thermal-bridge allowance 5%; ACH50 0.6; HRV 90%. The first version used 0.18, 0.12, 0.15, 0.95 and 1.2 W/m²K, 10%, ACH50 1.0–1.5 and 85%. These are assumptions, not tested performance.</li>
       <li><strong>Climate.</strong> Monthly mean temperatures are Ottawa (City) 1991–2020 normals. The −30 °C case is an extreme design condition. The model is a steady-state daily balance, not an hourly simulation.</li>
       <li><strong>Heat pump.</strong> Illustrative cold-climate COP and capacity curves informed by the NEEP cold-climate specification test points. Confirm the selected model's published table. Ground-source COP is held constant; the ground loop, boreholes and geology are not designed.</li>
       <li><strong>Excluded.</strong> Ductwork, distribution losses, domestic hot water, laundry, EV charging, cooking changes, cooling humidity, defrost water disposal, noise, refrigerant, maintenance and cost.</li>

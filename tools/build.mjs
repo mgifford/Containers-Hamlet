@@ -45,7 +45,7 @@ import { comparePage } from './lib/design-compare.mjs';
 import { residencesPage } from './lib/design-residences.mjs';
 import { energyPage } from './lib/design-energy-page.mjs';
 import { heatPumpPage } from './lib/design-heat-pump-page.mjs';
-import { improved, winterPlan, winterPlanPage } from './lib/winter-plan.mjs';
+import { winterPlan, winterPlanPage } from './lib/winter-plan.mjs';
 import { illustrationPage } from './lib/design-illustration-page.mjs';
 import { visualisationsPage } from './lib/design-visualisations-page.mjs';
 import {
@@ -182,20 +182,20 @@ export function generate() {
     const m = DesignModel.metrics(c);
     const f = DesignModel.architectureFeatures(c);
     const siteAnalysis = analysis.buildings.find((r) => r.id === b.id);
-    const corners = c.modules.flatMap((mod) => DesignModel.moduleCorners(mod));
+    const corners = c.modules.flatMap((mod) => DesignEnergy.skinCorners(mod));
     const a = (b.rotation_deg || 0) * Math.PI / 180;
     const reach = Math.max.apply(null, corners.map((p) => Math.hypot(p[0] * Math.cos(a) - p[1] * Math.sin(a), p[0] * Math.sin(a) + p[1] * Math.cos(a)))) + Math.max.apply(null, (c.porches || []).map((p) => p.depth_m || 0));
     const margin = (b.clearing_radius_m || 0) - reach;
     const porchArea = (c.porches || []).reduce((sum, p) => sum + (p.length_m || 0) * (p.depth_m || 0), 0);
     const toSite = (p) => [b.x_m + p[0] * Math.cos(a) - p[1] * Math.sin(a), b.y_m + p[0] * Math.sin(a) + p[1] * Math.cos(a)];
-    const moduleFootprints = c.modules.map((mod) => ({ id: mod.id, storey: mod.storey, polygon: DesignModel.moduleCorners(mod).map(toSite) }));
+    const moduleFootprints = c.modules.map((mod) => ({ id: mod.id, storey: mod.storey, polygon: DesignEnergy.skinCorners(mod).map(toSite) }));
     const conflicts = [];
     if (margin < 0) conflicts.push('footprint reaches ' + Math.abs(margin).toFixed(1) + ' m beyond the recorded clearing radius');
     if (f.entrance_orientation !== (b.orientation && b.orientation.path_approach || '').split('-')[0]) conflicts.push('design entrance ' + f.entrance_orientation + ' does not match the recorded path approach ' + (b.orientation && b.orientation.path_approach || 'not recorded'));
     return {
       building: b.id, site_name: b.name, design: c.id, design_name: c.name,
       site_footprint_m2: siteAnalysis ? siteAnalysis.footprint_m2 : null,
-      design_footprint_m2: m.groundCoverage_m2, difference_pct: siteAnalysis ? Math.round((m.groundCoverage_m2 - siteAnalysis.footprint_m2) / siteAnalysis.footprint_m2 * 1000) / 10 : null,
+      design_footprint_m2: m.outerFootprint_m2, difference_pct: siteAnalysis ? Math.round((m.outerFootprint_m2 - siteAnalysis.footprint_m2) / siteAnalysis.footprint_m2 * 1000) / 10 : null,
       design_height_m: m.buildingHeight_m, storeys: m.storeyCount, entrance: f.entrance_orientation, path_approach: b.orientation && b.orientation.path_approach || null,
       primary_view_deg: b.views && b.views.main ? b.views.main.azimuth_deg : null,
       porch_area_m2: Math.round(porchArea * 10) / 10, clearing_radius_m: b.clearing_radius_m,
@@ -229,7 +229,8 @@ export function generate() {
         return { rooms: mine.map((r) => r.name), unit: mine.find((r) => r.id === unit.room).name, storey: m.storey };
       }),
       link: concept.connections.some((c) => c.glazed),
-      need_kw: kw(cold.peak_heating_w), insulated_kw: kw(DesignThermal.demandAt(improved(concept), { outdoor_c: -30, monthIndex: 0, includeSolar: false }).peak_heating_w), pump_kw: kw(DesignThermal.heatPumpPerformance(concept, -30).capacity_kw * 1000),
+      wall_mm: concept.envelope.layers.find((l) => l.role === 'insulation').thickness_mm,
+      need_kw: kw(cold.peak_heating_w), first_kw: kw(DesignThermal.demandAt(DesignThermal.firstVersion(concept), { outdoor_c: -30, monthIndex: 0, includeSolar: false }).peak_heating_w), pump_kw: kw(DesignThermal.heatPumpPerformance(concept, -30).capacity_kw * 1000),
       january_kwh: Math.round(DesignThermal.heatPumpMonthly(concept).months[0].heating_electric_kwh_day),
       setpoints: DesignThermal.thermalFor(concept).setpoints
     };

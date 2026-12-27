@@ -82,10 +82,10 @@ try {
   await page.page.waitForTimeout(250);
   ok(parseFloat(await page.page.locator('#hp-out-electric').textContent()) < electric30, 'ground-source electricity is lower than air-source at −30 °C');
   await page.page.selectOption('#hp-type', 'air-source');
-  await page.page.selectOption('#hp-envelope', 'passive');
+  await page.page.selectOption('#hp-envelope', 'first');
   await page.page.waitForTimeout(250);
-  ok(parseFloat(await page.page.locator('#hp-out-demand').textContent()) < demand30, 'the improved envelope reduces heating demand');
-  await page.page.selectOption('#hp-envelope', 'baseline');
+  ok(parseFloat(await page.page.locator('#hp-out-demand').textContent()) > demand30, 'the first version, with thinner insulation, needs more heat');
+  await page.page.selectOption('#hp-envelope', 'drawn');
   await page.page.selectOption('#hp-wood', 'yes');
   await page.page.waitForTimeout(250);
   ok(parseFloat(await page.page.locator('#hp-out-electric').textContent()) >= 0, 'wood backup reduces or leaves the heat-pump electricity at a positive value');

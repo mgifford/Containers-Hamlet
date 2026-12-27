@@ -551,20 +551,18 @@
     var d = normalized(input);
     var t = d.__thermal;
     if (!t) return null;
-    var baseline = monthly(d, opts);
-    var improved = clone(d);
-    improved.energy.thermal.u_values.wall = num(t.passive.wall_u, 0.14);
-    improved.energy.thermal.u_values.roof = num(t.passive.roof_u, 0.09);
-    improved.energy.thermal.u_values.window = num(t.passive.window_u, 0.75);
-    improved.energy.thermal.airtightness_ach50 = num(t.passive.ach50, 1.0);
-    improved.energy.thermal.ventilation.hrv_efficiency = num(t.passive.hrv_efficiency, 0.9);
-    improved.energy.thermal.solar.shading_factor = num(t.passive.shading_factor, 0.45);
+    /* A home that records its first version is compared with that. Any other design is compared with a package it could adopt. */
+    var first = t.first_version ? firstVersion(input) : null;
+    var from = first ? normalized(first) : d;
+    var improved = first ? clone(d) : applyPassive(d);
+    t = from.__thermal;
+    var baseline = monthly(from, opts);
     delete improved.__thermal;
     var ip = thermalFor(improved);
     var better = monthly(improved, opts);
-    var hpBase = heatPumpMonthly(d, { type: 'air-source' });
+    var hpBase = heatPumpMonthly(from, { type: 'air-source' });
     var hpBetter = heatPumpMonthly(improved, { type: 'air-source' });
-    var basePanels = additionalPanels(d, hpBase);
+    var basePanels = additionalPanels(from, hpBase);
     var betterPanels = additionalPanels(improved, hpBetter);
     return {
       baseline: { annual_heating_kwh: baseline.annual_heating_kwh, design_load_w: baseline.design_heat_load_w, hp_electric_kwh: hpBase.annual_heating_electric_kwh, additional_panels: basePanels.additional_panels },
@@ -581,9 +579,10 @@
         { id: 'window', label: 'Improve window performance', change: 'U-window ' + t.u_values.window + ' → ' + ip.u_values.window + ' W/m²K' },
         { id: 'air', label: 'Improve airtightness', change: 'ACH50 ' + t.airtightness_ach50 + ' → ' + ip.airtightness_ach50 },
         { id: 'hrv', label: 'Improve heat-recovery efficiency', change: 'HRV ' + Math.round(t.ventilation.hrv_efficiency * 100) + '% → ' + Math.round(ip.ventilation.hrv_efficiency * 100) + '%' },
-        { id: 'shade', label: 'Improve summer shading without blocking winter sun', change: 'Shading factor ' + t.solar.shading_factor + ' → ' + ip.solar.shading_factor }
+        first ? { id: 'floor', label: 'Increase floor insulation', change: 'U-floor ' + t.u_values.floor + ' → ' + ip.u_values.floor + ' W/m²K' }
+          : { id: 'shade', label: 'Improve summer shading without blocking winter sun', change: 'Shading factor ' + t.solar.shading_factor + ' → ' + ip.solar.shading_factor }
       ],
-      note: 'The passive package is illustrative. It is not costed, does not model overheating or moisture, and assumes careful detailing and commissioning.'
+      note: first ? 'Compares the first version of the home with the home as now drawn. It is not costed, does not model overheating or moisture, and assumes careful detailing and commissioning.' : 'The passive package is illustrative. It is not costed, does not model overheating or moisture, and assumes careful detailing and commissioning.'
     };
   }
 
@@ -648,6 +647,18 @@
       scenarios: rows,
       note: 'Synthetic daily scenarios. Household load is prioritised over heat-pump load when allocating unserved electricity. Wood heat is thermal and is limited by the recorded stove capacity. Heat-pump failure assumes wood backup is available.'
     };
+  }
+
+  /* The same home with the thinner insulation it was first drawn with. */
+  function firstVersion(input) {
+    var d = clone(input), t = d.energy && d.energy.thermal, v = t && t.first_version;
+    if (!v) return d;
+    delete d.__thermal;
+    t.u_values = Object.assign({}, v.u_values);
+    t.thermal_bridge_allowance = v.thermal_bridge_allowance;
+    t.airtightness_ach50 = v.airtightness_ach50;
+    t.ventilation.hrv_efficiency = v.hrv_efficiency;
+    return d;
   }
 
   function applyPassive(input) {
@@ -738,7 +749,7 @@
     inverterRequirement: inverterRequirement,
     strategies: strategies,
     passiveMeasures: passiveMeasures,
-    applyPassive: applyPassive,
+    applyPassive: applyPassive, firstVersion: firstVersion,
     resilience: resilience,
     summary: summary,
     validate: validate,

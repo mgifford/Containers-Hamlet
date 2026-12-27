@@ -99,8 +99,8 @@ const FACE = ['north', 'east', 'south', 'west']; /* outline edge order used by r
 
 /* Position along an outline edge for an opening measured from the west or north end. */
 function onFace(m, face, at) {
-  const L = m.nominal.length_m / 2, W = m.nominal.width_m / 2;
-  return face === 'north' ? local(m, -L + at, -W) : face === 'south' ? local(m, -L + at, W) : face === 'east' ? local(m, L, -W + at) : local(m, -L, -W + at);
+  const e = Energy.skinOf(m), L = m.nominal.length_m / 2, W = m.nominal.width_m / 2;
+  return face === 'north' ? local(m, -L + at, -W - e) : face === 'south' ? local(m, -L + at, W + e) : face === 'east' ? local(m, L + e, -W + at) : local(m, -L - e, -W + at);
 }
 
 function buildWhole(d, solids) {
@@ -109,12 +109,13 @@ function buildWhole(d, solids) {
   const terraces = d.roof_form.terraces || [];
   const colour = d.roof_form.colour || '#2f5a49';
   d.modules.forEach((m) => {
-    const L = m.nominal.length_m / 2, W = m.nominal.width_m / 2, z0 = Model.moduleBase(m), z1 = Model.moduleTop(m);
+    const e = Energy.skinOf(m), L = m.nominal.length_m / 2 + e, W = m.nominal.width_m / 2 + e, box = Model.moduleBox3D(m), z0 = box.minZ, z1 = m.insulation.lower_roof_mm ? Model.moduleTop(m) : box.maxZ;
     solids.push(solid(rect(m, -L, L, -W, W), z0, z1, { kind: 'module', module: m, fill: m.cladding.colour, piles: m.storey === 0, top: '#8b8d80' }));
   });
+  Energy.soffits(d).forEach((s) => solids.push(solid([[s.x0, s.y0], [s.x1, s.y0], [s.x1, s.y1], [s.x0, s.y1]], s.z0, s.z1, { kind: 'band', fill: tone(s.module.cladding.colour, 0.62) })));
   /* The floor zone between a stacked pair, so the upper module visibly rests on something. */
   d.modules.filter((u) => u.storey > 0).forEach((u) => d.modules.filter((m) => m.storey === 0).forEach((m) => {
-    const box = (q) => { const c = Model.moduleCorners(q); return [0, 1].flatMap((i) => [Math.min(...c.map((p) => p[i])), Math.max(...c.map((p) => p[i]))]); };
+    const box = (q) => { const c = Energy.skinCorners(q); return [0, 1].flatMap((i) => [Math.min(...c.map((p) => p[i])), Math.max(...c.map((p) => p[i]))]); };
     const a = box(u), b = box(m), x0 = Math.max(a[0], b[0]) + 0.1, x1 = Math.min(a[1], b[1]) - 0.1, y0 = Math.max(a[2], b[2]) + 0.02, y1 = Math.min(a[3], b[3]) - 0.02;
     if (x1 > x0 && y1 > y0) solids.push(solid([[x0, y0], [x1, y0], [x1, y1], [x0, y1]], Model.moduleTop(m), Model.moduleBase(u), { kind: 'band', fill: '#3b3a35' }));
   }));
@@ -122,16 +123,16 @@ function buildWhole(d, solids) {
     const turn = (p) => (g.rotation_deg ? Energy.turnAbout(p, g.pivot, g.rotation_deg) : p);
     const flat = g.type === 'flat' || g.type === 'canopy' || g.type === 'green';
     const quad = (x0, x1, y0, y1) => [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(turn);
-    const b = g.base_m, tan = Math.tan(g.pitch_deg * RAD), mid = (g.minY + g.maxY) / 2;
+    const b = g.base_m, low = g.lift ? g.top_m - g.lift : b, tan = Math.tan(g.pitch_deg * RAD), mid = (g.minY + g.maxY) / 2;
     const slab = (x0, x1, y0, y1, f, extra) => { const o = quad(x0, x1, y0, y1), z = [f(y0), f(y0), f(y1), f(y1)]; solids.push(solid(o, z, z.map((v) => v + 0.16), { kind: 'roof', fill: colour, ...extra })); };
     if (g.terrace && terraces.includes(g.module)) {
-      solids.push(solid(quad(g.minX, g.maxX, g.minY, g.maxY), b, b + 0.12, { kind: 'terrace', fill: '#a98a5f', top: DECK, rail: true, roofs: g }));
+      solids.push(solid(quad(g.minX, g.maxX, g.minY, g.maxY), low, g.lift ? g.top_m : b + 0.12, { kind: 'terrace', fill: '#a98a5f', top: DECK, rail: true, roofs: g }));
       return;
     }
     if (flat) {
       const canopy = g.type === 'canopy';
       if (canopy) solids.push(solid(quad(g.minX + 0.85, g.maxX - 0.85, g.minY + 0.85, g.maxY - 0.85), b, b + 0.22, { kind: 'infill', fill: '#5a4a3a' }));
-      solids.push(solid(quad(g.minX, g.maxX, g.minY, g.maxY), b + (canopy ? 0.22 : 0), b + (canopy ? 0.4 : 0.28), { kind: 'roof', fill: canopy ? '#6d5a45' : '#5c4c3b', top: rg.green && !g.terrace ? '#8fae6d' : canopy ? colour : '#7d8276', sedum: rg.green && !g.terrace }));
+      solids.push(solid(quad(g.minX, g.maxX, g.minY, g.maxY), canopy ? b + 0.22 : low, g.lift ? g.top_m : b + (canopy ? 0.4 : 0.28), { kind: 'roof', fill: canopy ? '#6d5a45' : '#5c4c3b', top: rg.green && !g.terrace ? '#8fae6d' : canopy ? colour : '#7d8276', sedum: rg.green && !g.terrace }));
       return;
     }
     const oh = g.overhang_m, f = g.type === 'gable' ? (y) => b + (g.depth / 2 - Math.abs(y - mid)) * tan : g.type === 'butterfly' ? (y) => b + Math.abs(y - mid) * tan : (y) => b + (g.maxY - y) * tan;
@@ -148,7 +149,9 @@ function buildWhole(d, solids) {
     if (c.glazed) {
       const under = !rg.segments; /* a continuous roof covers the link */
       solids.push(solid(o, base - 0.16, base, { kind: 'deck', fill: '#8a6a44', top: DECK }));
-      solids.push(solid(o, base, under ? rg.base_m : 3.3, { kind: 'glass', roofed: under }));
+      const head = under && Energy.skinOf(d.modules[0]) ? 3.3 : null;
+      solids.push(solid(o, base, head || (under ? rg.base_m : 3.3), { kind: 'glass', roofed: under }));
+      if (head) solids.push(solid(o, head, rg.base_m, { kind: 'infill', fill: tone(d.modules[0].cladding.colour, 0.9) })); /* insulated header over the link */
     } else solids.push(solid(o, 0, c.top_m || 2.65, { kind: 'pier', fill: '#7c6248', top: '#6d5a45' }));
     (c.landings || []).forEach((l) => solids.push(solid(Model.landingCorners(c, l), base - 0.16, base - 0.02, { kind: 'deck', fill: '#8a6a44', top: DECK, posts: true })));
   });
@@ -186,22 +189,22 @@ function outsideStairs(d, solids, labels) {
 
 function buildCut(d, storey, solids, labels) {
   d.modules.filter((m) => m.storey < storey).forEach((m) => {
-    const L = m.nominal.length_m / 2, W = m.nominal.width_m / 2;
-    solids.push(solid(rect(m, -L, L, -W, W), Model.moduleBase(m), Model.moduleTop(m), { kind: 'ghost', fill: '#c9c6b8', top: '#dcd9cc', piles: true }));
+    const e = Energy.skinOf(m), L = m.nominal.length_m / 2 + e, W = m.nominal.width_m / 2 + e;
+    solids.push(solid(rect(m, -L, L, -W, W), Model.moduleBox3D(m).minZ, Model.moduleTop(m), { kind: 'ghost', fill: '#c9c6b8', top: '#dcd9cc', piles: true }));
   });
   if (storey > 0) d.connections.filter((c) => !c.glazed).forEach((c) => solids.push(solid(Model.connectionCorners(c), 0, c.top_m || 2.65, { kind: 'ghost', fill: '#c9c6b8', top: '#dcd9cc' })));
   d.modules.filter((m) => m.storey === storey).forEach((m) => {
-    const L = m.nominal.length_m / 2, W = m.nominal.width_m / 2, z = Model.moduleBase(m), t = 0.13;
-    solids.push(solid(rect(m, -L, L, -W, W), z - 0.2, z, { kind: 'floor', fill: tone(m.cladding.colour, 0.7), top: '#ece6d6', piles: storey === 0, rooms: homeRooms(d).filter((r) => r.module === m.id) }));
+    const L = m.nominal.length_m / 2, W = m.nominal.width_m / 2, z = Model.moduleBase(m), t = 0.13, e = Energy.skinOf(m);
+    solids.push(solid(rect(m, -L - e, L + e, -W - e, W + e), z - 0.2, z, { kind: 'floor', fill: tone(m.cladding.colour, 0.7), top: '#ece6d6', piles: storey === 0, rooms: homeRooms(d).filter((r) => r.module === m.id) }));
     const wall = (face, len) => {
       const cuts = m.openings.filter((o) => o.face === face).map((o) => ({ a: o.position_m - o.width_m / 2, b: o.position_m + o.width_m / 2, sill: o.sill_m, glass: o.type === 'window' })).sort((x, y) => x.a - y.a);
       const strip = (a, b, h, extra) => {
         if (b - a < 0.02) return;
-        const o = face === 'north' ? rect(m, -L + a, -L + b, -W, -W + t) : face === 'south' ? rect(m, -L + a, -L + b, W - t, W) : face === 'east' ? rect(m, L - t, L, -W + a, -W + b) : rect(m, -L, -L + t, -W + a, -W + b);
+        const o = face === 'north' ? rect(m, -L + a, -L + b, -W - e, -W + t) : face === 'south' ? rect(m, -L + a, -L + b, W - t, W + e) : face === 'east' ? rect(m, L - t, L + e, -W + a, -W + b) : rect(m, -L - e, -L + t, -W + a, -W + b);
         solids.push(solid(o, z + (extra ? extra.from : 0), z + h, { kind: 'wall', fill: m.cladding.colour, top: '#4a4238', ...extra }));
       };
       const side = face === 'east' || face === 'west';
-      let at = side ? t : 0; const end = side ? len - t : len;
+      let at = side ? t : -e; const end = side ? len - t : len + e;
       cuts.forEach((c) => { strip(at, c.a, CUT); if (c.glass) strip(c.a, c.b, Math.min(CUT, c.sill)); if (c.glass && c.sill < CUT - 0.15) strip(c.a, c.b, CUT, { from: c.sill, kind: 'pane' }); at = c.b; });
       strip(at, end, CUT);
     };
@@ -244,8 +247,8 @@ function buildCut(d, storey, solids, labels) {
     outsideStairs(d, solids, labels);
     (Model.roofGeometry(d).segments || []).filter((g) => g.terrace && (d.roof_form.terraces || []).includes(g.module)).forEach((g) => {
       const o = [[g.minX, g.minY], [g.maxX, g.minY], [g.maxX, g.maxY], [g.minX, g.maxY]];
-      solids.push(solid(o, g.base_m, g.base_m + 0.12, { kind: 'terrace', fill: '#a98a5f', top: DECK, rail: true, roofs: g }));
-      labels.push({ at: [(g.minX + g.maxX) / 2, (g.minY + g.maxY) / 2, g.base_m + 0.2], text: 'Roof terrace' });
+      solids.push(solid(o, g.lift ? g.top_m - g.lift : g.base_m, g.lift ? g.top_m : g.base_m + 0.12, { kind: 'terrace', fill: '#a98a5f', top: DECK, rail: true, roofs: g }));
+      labels.push({ at: [(g.minX + g.maxX) / 2, (g.minY + g.maxY) / 2, g.top_m], text: 'Roof terrace' });
     });
   }
 }
@@ -361,7 +364,7 @@ function paint(s, S, view, light) {
   }
   if (s.rail) {
     let q = ''; const cut = s.railOpen;
-    high.forEach((from, i) => { const r = high[(i + 1) % 4]; if (i === cut) return; const p = s.gate && i === s.gate.edge ? mix(from, r, s.gate.until) : from; const up = (v, h) => [v[0], v[1], v[2] + h]; q += line(up(p, 1.05), up(r, 1.05)) + line(up(p, 0.55), up(r, 0.55)); const k = Math.max(1, Math.round(Math.hypot(...sub(r, p)) / 1.2)); for (let j = 0; j <= k; j++) q += line(mix(p, r, j / k), up(mix(p, r, j / k), 1.05)); });
+    high.flatMap((a, i) => { const b = high[(i + 1) % 4]; return i === cut ? [] : s.gate && i === s.gate.edge ? [[a, mix(a, b, s.gate.from)], [mix(a, b, s.gate.until), b]] : [[a, b]]; }).forEach(([p, r]) => { const up = (v, h) => [v[0], v[1], v[2] + h]; q += line(up(p, 1.05), up(r, 1.05)) + line(up(p, 0.55), up(r, 0.55)); const k = Math.max(1, Math.round(Math.hypot(...sub(r, p)) / 1.2)); for (let j = 0; j <= k; j++) q += line(mix(p, r, j / k), up(mix(p, r, j / k), 1.05)); });
     out += `<path d="${q}" stroke="#39433f" stroke-width="1.6" fill="none"/>`;
   }
   return out;
@@ -391,7 +394,7 @@ export function homePortrait(design, options = {}) {
   const S = (p) => { const q = cam.flat(p); return [n(ox + q[0] * k), n(oy + q[1] * k)]; };
   const id = options.id || `${d.id}-${cut ? 'level-' + options.storey : 'portrait'}`;
   const light = unit([cam.view[0] * 0.95 - cam.right[0] * 0.5, cam.view[1] * 0.95 - cam.right[1] * 0.5, 0.8]);
-  solids.forEach((s) => { s.host = (mid) => Model.moduleById(d, mid); if (s.rail) s.railOpen = s.roofs.maxX <= d.modules[1].position_m[0] ? 1 : 3; if (s.rail && (d.external_stairs || []).some((e) => e.serves === 'Roof terrace')) s.gate = { edge: 3, until: 0.43 }; /* the outside stair arrives here */ });
+  solids.forEach((s) => { s.host = (mid) => Model.moduleById(d, mid); if (s.rail) s.railOpen = s.roofs.maxX <= d.modules[1].position_m[0] ? 1 : 3; if (s.rail && (d.external_stairs || []).some((e) => e.serves === 'Roof terrace')) { const y = d.external_stairs[0].landings[0].center_m[1], span = s.roofs.maxY - s.roofs.minY; s.gate = { edge: 3, from: (s.roofs.maxY - y - 0.5) / span, until: (s.roofs.maxY - y + 0.5) / span }; } /* the outside stair arrives here */ });
   const out = [`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-labelledby="${id}-t ${id}-d"><title id="${id}-t">${esc(options.title || d.name)}</title><desc id="${id}-d">${esc(options.description || d.tagline)} Concept drawing, not for construction. Containers Hamlet, CC BY-SA 4.0.</desc>`];
   /* The address fragment names the room to highlight, for example inside-0.svg#w-bed. */
   if (cut) out.push(`<style>path:target{fill:#ffd34d;stroke:#1d392c;stroke-width:5}</style><rect width="${W}" height="${H}" fill="#faf8f2"/>`);
@@ -404,7 +407,7 @@ export function homePortrait(design, options = {}) {
     let a = d.visual_seed || 7; const rnd = () => { a = (a * 16807) % 2147483647; return a / 2147483647; };
     for (let i = 0; i < 22; i++) { const x = (i + rnd()) * W / 22, edge = Math.abs(x / W - 0.5) * 2; if (options.water && edge < 0.35 && i % 3) continue; out.push(conifer(x, horizon + 6 + edge * 34 * rnd(), 110 + rnd() * 90 + edge * 70, ['#5d7d62', '#6d8b6c', '#4c6d55'][i % 3])); }
   }
-  const shade = d.modules.map((m) => Model.moduleCorners(m).map((p) => { const lift = m.storey ? 1.6 : 0.5; return [p[0] - light[0] * lift, p[1] - light[1] * lift, 0]; }));
+  const shade = d.modules.map((m) => Energy.skinCorners(m).map((p) => { const lift = m.storey ? 1.6 : 0.5; return [p[0] - light[0] * lift, p[1] - light[1] * lift, 0]; }));
   out.push(`<path d="${shade.map((q) => 'M' + q.map((p) => S(p).join(' ')).join('L') + 'Z').join('')}" fill="#5f6f4c" fill-opacity=".3"/>`);
   /* Face outlines are set once here, not on every face, to keep the files small. */
   out.push('<g stroke="#2f2a24" stroke-width=".8" stroke-linejoin="round">');

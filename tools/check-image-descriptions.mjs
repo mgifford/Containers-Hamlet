@@ -67,11 +67,11 @@ ok(/first-flush chamber/i.test(water.generation.prompt), 'water-edge prompt desc
 const core = ready.find((i) => i.id === 'woodland-cottage-service-core');
 ok(/no chimney, no flue/i.test(core.generation.prompt), 'service-core prompt states no chimney or flue in the positive text');
 ok(ready.filter((i) => /interior-hero$/.test(i.id)).every((i) => i.interior.provenance === 'authored' && /Show only these modeled rooms, doors and fixtures/.test(i.generation.prompt)), 'interior prompts follow the authored plan and add nothing to it');
-ok(Object.values(data.designs).every((d) => d.envelope && d.envelope.addedExterior_mm === 205 && d.envelope.modules.every((m) => m.finished_m[0] > m.nominal_m[0])), 'every design records the 205 mm envelope and finished module dimensions');
+ok(Object.values(data.designs).every((d) => d.envelope && d.envelope.addedExterior_mm === 375 && d.envelope.modules.every((m) => m.finished_m[0] > m.nominal_m[0])), 'every design records the 375 mm envelope and finished module dimensions');
 const env = ready.find((i) => i.id === 'woodland-cottage-envelope-reveal');
 ok(!!env && env.generation && env.generation.reference === 'section.svg', 'Woodland has an envelope-reveal detail tied to the wall section');
-ok(!!env && env.mustShow.some((x) => /150 mm mineral wool/i.test(x.item)) && env.mustShow.some((x) => /205 mm/i.test(x.item)), 'envelope-reveal records the insulation and the added wall thickness');
-ok(ready.filter((i) => i.view === 'exterior-three-quarter').every((i) => /finished|205 mm/i.test(i.generation.prompt)), 'exterior prompts describe the finished envelope, not only the container');
+ok(!!env && env.mustShow.some((x) => /320 mm wood-fibre/i.test(x.item)) && env.mustShow.some((x) => /375 mm/i.test(x.item)), 'envelope-reveal records the insulation and the added wall thickness');
+ok(ready.filter((i) => i.view === 'exterior-three-quarter').every((i) => /finished|375 mm/i.test(i.generation.prompt)), 'exterior prompts describe the finished envelope, not only the container');
 
 const defaults = data.patternDefaults || {};
 ok([112, 127, 159, 163, 180].every((n) => (defaults.primary || []).includes(n)), 'the default set is organized around Entrance Transition, Intimacy Gradient, Light on Two Sides, Outdoor Room and Window Place');

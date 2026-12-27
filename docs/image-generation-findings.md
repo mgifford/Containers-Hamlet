@@ -30,7 +30,8 @@ plausible cabins, not model-faithful container homes.
 
 ## What this teaches the descriptions
 
-0. **The container is not the building.** The model records a 12.19 × 2.44 m
+0. **The container is not the building.** (Figures at the time of writing. The
+   homes were redrawn in December 2026 with 375 mm outside the steel.) The model records a 12.19 × 2.44 m
    module, but the finished wall adds 205 mm per side (150 mm mineral wool,
    10 mm thermal break, 25 mm drained cavity, 20 mm cladding). The finished
    envelope is about 12.60 × 2.85 m, or roughly 4.4:1, not 5:1. Window reveals

@@ -41,6 +41,27 @@ The three two-storey homes each have two stairs. Both are concepts.
 
 Each concept records outside stairs in `external_stairs` as landings and flights in world metres. The home pictures, plans, elevations, axonometric drawings and site map all read them. Snow, ice, handrails, foundations and use as an escape route are not designed.
 
+## Insulation
+
+The homes were redrawn in December 2026 with the thicker insulation from the [winter heating plan](https://mgifford.github.io/Containers-Hamlet/design-lab/winter-heat/). Each container records it in `insulation`:
+
+| Field | Value | Where |
+|---|---|---|
+| `thickness_mm` | 330 | walls: 320 mm wood fibre and a 10 mm thermal break. The 25 mm cavity and 20 mm cladding bring the finished face to 375 mm outside the steel. |
+| `roof_mm` | 490 | wood fibre above an exposed roof |
+| `lower_roof_mm` | 380 | roof or terrace beside an upper storey: about 275 mm foam board, then drainage and decking |
+| `floor_mm` | 220 or 390 | 220 mm foam board under a ground-floor container; 390 mm wood fibre under an overhang |
+
+`roof_mm` switches on the outer shape (`Energy.skinOf`, `skinCorners`, `roofLift`, `soffits`). Concepts without it draw as before. Rooms, floor area and stacking checks still use the steel box.
+
+- The floor stays 0.6 m above the ground, so ramps do not get longer. About 380 mm stays open underneath, below the project's own 450 mm check, so the model raises a warning.
+- Foam board is used only where space is tight. It usually has a higher carbon cost to make than wood fibre. No carbon figure has been calculated.
+- A container with finished walls is about 3.19 m wide. It needs an oversize-load permit, or insulation fitted on site.
+- Cedar, Pine and Moss moved less than a metre on the site to stay clear of a stream, a path and a rock outcrop.
+- `energy.thermal.first_version` keeps the earlier values so the saving can still be shown.
+
+Fixings through 320 mm of board, damp control, snow load on the thicker roofs and drainage of the terraces are not designed.
+
 ## Heating
 
 Each container is one heating zone with one low heat-pump console, recorded as a `heater` fixture. The heating section on each home page takes its numbers from `site/js/design-thermal.js`. Deep-winter heat and power are not solved. See [`heat-pump-energy-assessment.md`](heat-pump-energy-assessment.md).

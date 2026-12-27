@@ -51,7 +51,7 @@
     $('hp-battery').value = s.additional.battery_ashp.existing_nominal_kwh;
     $('hp-consumption').value = s.household.consumption.summer_daily_kwh;
     $('hp-solar').value = '25';
-    $('hp-envelope').value = 'baseline';
+    $('hp-envelope').value = 'drawn';
     $('hp-wood').value = 'no';
     $('hp-shared').value = 'yes';
     $('hp-days').value = '3';
@@ -76,7 +76,7 @@
     d.energy.thermal.solar.shading_factor = parseFloat($('hp-shading').value) || 0.55;
     d.energy.thermal.heat_pump.cop_factor = Math.max(0.6, Math.min(1.4, (parseFloat($('hp-cop').value) || 100) / 100));
     d.energy.shared.primary_configuration = $('hp-shared').value === 'yes' ? 'community-backup' : 'independent';
-    if ($('hp-envelope').value === 'passive') d = T.applyPassive(d);
+    if ($('hp-envelope').value === 'first') d = T.firstVersion(d);
     return d;
   }
 
