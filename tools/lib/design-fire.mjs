@@ -44,10 +44,10 @@ export function firePage() {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Fire-resilience best practices for a forest container home: defensible space, ember-resistant detailing, access, water and the limits of a steel hull.">
 <title>Fire resilience · Containers Hamlet Design Lab</title>
-<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../style.css">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../architecture.css">
-<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 </head>
 <body class="lab-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -144,7 +144,7 @@ ${designShellNav(2, 'guides')}
 
   <p><a class="action" href="../editor/">Open the editor</a> <a class="action secondary" href="../ground/">Ground and access</a></p>
 </main>
-<footer class="site-footer"><p><a href="../../../index.html">Containers Hamlet</a> · <a href="../index.html">Design Lab</a> · <a href="../LICENSE.txt">AGPL-3.0-or-later</a> · <a href="../CONTENT-LICENSE.md">CC BY-SA 4.0 content</a></p></footer>
+<footer class="site-footer"><p><a href="../../index.html">Containers Hamlet</a> · <a href="../index.html">Design Lab</a> · <a href="../LICENSE.txt">AGPL-3.0-or-later</a> · <a href="../CONTENT-LICENSE.md">CC BY-SA 4.0 content</a></p></footer>
 </body>
 </html>`;
 }

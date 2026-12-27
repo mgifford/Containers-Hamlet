@@ -169,7 +169,7 @@ export function heatPumpPage(entries) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A quantified heat-pump assessment for the six Containers Hamlet residences: heating and cooling demand, incremental electricity, additional solar panels, battery storage, inverter capacity, resilience, hybrid and passive alternatives.">
   <title>Heat-pump assessment · Containers Hamlet Design Lab</title>
-  <link rel="stylesheet" href="../../../style.css">
+  <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="heat-pumps.css">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -188,6 +188,7 @@ ${designShellNav(2, 'heat-pumps')}
     <p>For the six homes, full-time winter heat-pump heating would add roughly <strong>${minAdditional}–${maxAdditional} panels</strong> beyond the existing reference arrays when sized for the winter-critical month. That is ${minAdditional === maxAdditional ? 'a consistent' : 'a large'} increase on arrays of 8–16 panels, and it does not include the additional battery, inverter and enclosure work.</p>
     <p>The annual energy total alone is misleading. Summer and shoulder-season surplus can run a heat pump for cooling, dehumidification or occasional heating, and a hybrid wood/heat-pump strategy is much smaller. The winter-critical result is the one that determines whether a home can operate off-grid through a cold, cloudy week.</p>
     <p><strong>Recommendation:</strong> do not size the reference arrays for full-time electric heating. Treat heat pumps as a hybrid or surplus-solar service, improve the envelope and airtightness first, and keep a non-electric heating path. The Accessible Garden Home needs a specific solution because wood handling cannot be assumed.</p>
+    <p><a href="../winter-heat/">Read the winter heating plan</a> for the next step: better insulation, then power for the whole hamlet.</p>
   </section>
 
   <section aria-labelledby="compare-title">
@@ -212,19 +213,19 @@ ${designShellNav(2, 'heat-pumps')}
   <section aria-labelledby="charts-title">
     <h2 id="charts-title">The scale of the change</h2>
     <p>Each chart has a title and description, and the values are repeated in the comparison table and the chart data below. None of the charts is needed to understand the result.</p>
-    <figure class="hp-figure" tabindex="0" role="region" aria-label="Scrollable heat-pump chart">
+    <figure class="hp-figure" tabindex="0" aria-label="Scrollable heat-pump chart">
       <figcaption><strong>Annual electricity by service.</strong> Household electricity stays the baseline; heat-pump heating and cooling are additional.</figcaption>
       ${barChart(electricityItems, { id: 'hp-chart-electricity', title: 'Annual household and heat-pump electricity by residence', desc: 'Grouped bars for each residence showing annual baseline household electricity, additional heat-pump heating electricity and additional cooling electricity in kilowatt-hours. The values are in the table below.', unit: 'kWh per year', legend: [{ label: 'Household', colour: '#245a73' }, { label: 'HP heating', colour: '#b45e1c' }, { label: 'Cooling', colour: '#6f9d5b' }] })}
     </figure>
-    <figure class="hp-figure" tabindex="0" role="region" aria-label="Scrollable heat-pump chart">
+    <figure class="hp-figure" tabindex="0" aria-label="Scrollable heat-pump chart">
       <figcaption><strong>Panels: existing, additional and total required.</strong> The total is a winter-critical count, not a recommendation to build it.</figcaption>
       ${barChart(panelItems, { id: 'hp-chart-panels', title: 'Existing, additional and total required solar panels', desc: 'Grouped bars for each residence showing the existing panel count, the additional winter-critical panels for an air-source heat pump and the total required count. The values are in the comparison table.', unit: 'panels', legend: [{ label: 'Existing', colour: '#245a73' }, { label: 'Additional', colour: '#b45e1c' }, { label: 'Total required', colour: '#6f9d5b' }] })}
     </figure>
-    <figure class="hp-figure" tabindex="0" role="region" aria-label="Scrollable heat-pump chart">
+    <figure class="hp-figure" tabindex="0" aria-label="Scrollable heat-pump chart">
       <figcaption><strong>Battery: existing and additional for one, three and five days.</strong> Nominal capacity; usable capacity is lower.</figcaption>
       ${barChart(batteryItems, { id: 'hp-chart-battery', title: 'Existing and additional battery capacity for heat-pump heating', desc: 'Grouped bars for each residence showing the existing nominal battery capacity and the additional nominal capacity for one, three and five days of heat-pump electricity.', unit: 'kWh nominal', legend: [{ label: 'Existing', colour: '#245a73' }, { label: '+1 day', colour: '#8a6a4a' }, { label: '+3 days', colour: '#b45e1c' }, { label: '+5 days', colour: '#6f9d5b' }] })}
     </figure>
-    <figure class="hp-figure" tabindex="0" role="region" aria-label="Scrollable heat-pump chart">
+    <figure class="hp-figure" tabindex="0" aria-label="Scrollable heat-pump chart">
       <figcaption><strong>Conditioned floor area compared with photovoltaic surface area.</strong> When the bars cross, the solar infrastructure is larger than the home.</figcaption>
       ${barChart(areaItems, { id: 'hp-chart-area', title: 'Conditioned floor area and photovoltaic surface area', desc: 'Grouped bars for each residence comparing conditioned floor area, the area of the existing installed panels and the total panel area required for full-time air-source heat-pump heating. The values are in the comparison table.', unit: 'm²', legend: [{ label: 'Floor area', colour: '#8a9a83' }, { label: 'Existing PV', colour: '#245a73' }, { label: 'Total PV required', colour: '#b45e1c' }] })}
     </figure>
@@ -262,7 +263,7 @@ ${designShellNav(2, 'heat-pumps')}
   <section aria-labelledby="seasonal-title">
     <h2 id="seasonal-title">Seasonal balance</h2>
     <p>The monthly chart and table for Woodland Cottage show the shape of the problem: household demand is fairly flat, heat-pump electricity peaks in winter, and generation peaks in summer. The battery has to bridge the mismatch.</p>
-    <figure class="hp-figure" tabindex="0" role="region" aria-label="Scrollable seasonal heat-pump chart">
+    <figure class="hp-figure" tabindex="0" aria-label="Scrollable seasonal heat-pump chart">
       <figcaption><strong>Monthly household, heat-pump and generation balance for Woodland Cottage.</strong> Stacked bars are demand; the line is existing generation.</figcaption>
       ${monthlyChart(first)}
     </figure>

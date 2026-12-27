@@ -30,10 +30,10 @@ export function waterPage() {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Rainwater harvesting, greywater, blackwater and a separate fire reserve for a small forest hamlet.">
 <title>Water cycle · Containers Hamlet Design Lab</title>
-<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../style.css">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../architecture.css">
-<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 <script src="water.js" defer></script>
 </head>
 <body class="lab-page">
@@ -147,7 +147,7 @@ ${nav('Water')}
 
   <p><a class="action" href="../resilience/">Community resilience</a> <a class="action secondary" href="../fire/">Fire resilience</a></p>
 </main>
-<footer class="site-footer"><p><a href="../../../index.html">Containers Hamlet</a> · <a href="../index.html">Design Lab</a> · <a href="../LICENSE.txt">AGPL-3.0-or-later</a> · <a href="../CONTENT-LICENSE.md">CC BY-SA 4.0 content</a></p></footer>
+<footer class="site-footer"><p><a href="../../index.html">Containers Hamlet</a> · <a href="../index.html">Design Lab</a> · <a href="../LICENSE.txt">AGPL-3.0-or-later</a> · <a href="../CONTENT-LICENSE.md">CC BY-SA 4.0 content</a></p></footer>
 </body>
 </html>`;
 }

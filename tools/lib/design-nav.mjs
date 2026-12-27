@@ -23,6 +23,7 @@ export function designSubnav(depth, current) {
   ${link(p + 'design-lab/residences/', 'Residences', 'residences')}
   ${link(p + 'design-lab/energy/', 'Energy', 'energy')}
   ${link(p + 'design-lab/heat-pumps/', 'Heat pumps', 'heat-pumps')}
+  ${link(p + 'design-lab/winter-heat/', 'Winter heat', 'winter-heat')}
   ${link(p + 'design-lab/scenarios/', 'Scenarios', 'scenarios')}
   ${link(p + 'design-lab/evaluation/', 'Evaluation', 'evaluation')}
   ${link(p + 'design-lab/illustration/', 'Illustrate', 'illustrate')}

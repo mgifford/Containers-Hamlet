@@ -92,7 +92,7 @@ export function energyPage(entries, options = {}) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Compare and explore the solar, battery and seasonal electricity systems of the six Containers Hamlet residences. Transparent load assumptions, monthly generation, autonomy and winter resilience scenarios.">
   <title>Residential energy explorer · Containers Hamlet Design Lab</title>
-  <link rel="stylesheet" href="../../../style.css">
+  <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="energy.css">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">

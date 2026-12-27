@@ -104,11 +104,11 @@ export function residencesPage(profiles, concepts, alternatives, siteReconciliat
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Compare the six Containers Hamlet residences: storeys, massing, floor area, ground coverage, roof, accessibility, structural review concerns and sustainability assumptions. Sort and filter the accessible table.">
   <title>Compare the six hamlet residences · Containers Hamlet Design Lab</title>
-  <link rel="stylesheet" href="../../../style.css">
+  <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../compare.css">
   <link rel="stylesheet" href="residences.css">
-  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 </head>
 <body class="lab-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -271,7 +271,7 @@ ${designShellNav(2, 'residences')}
     <p class="small">The project preserves the fictional 15-acre Canadian Shield setting, six residential sites and the common lodge. Site assignments are illustrative and are not a planning application.</p>
   </section>
 </main>
-<footer class="site-footer"><p><a href="../../../index.html">Containers Hamlet</a> · <a href="../index.html">Design Lab</a> · <a href="../LICENSE.txt">AGPL-3.0-or-later</a> · <a href="../CONTENT-LICENSE.md">CC BY-SA 4.0 content</a></p></footer>
+<footer class="site-footer"><p><a href="../../index.html">Containers Hamlet</a> · <a href="../index.html">Design Lab</a> · <a href="../LICENSE.txt">AGPL-3.0-or-later</a> · <a href="../CONTENT-LICENSE.md">CC BY-SA 4.0 content</a></p></footer>
 <script src="residences.js"></script>
 </body>
 </html>`;

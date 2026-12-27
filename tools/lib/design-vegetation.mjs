@@ -25,7 +25,7 @@ export function vegetationPage(concepts) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Vegetation systems for the Containers Hamlet Design Lab: independent trellis, modular living wall, edible planter wall and evergreen privacy screen, with benefits, limitations, open questions and sources.">
   <title>Vegetation systems · Containers Hamlet Design Lab</title>
-  <link rel="stylesheet" href="../../../style.css">
+  <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../architecture.css">
 </head>
@@ -98,7 +98,7 @@ ${designShellNav(2, 'guides')}
 
   <p><a class="action" href="../index.html">Back to the design gallery</a> <a class="action secondary" href="../compare/">Compare concepts</a></p>
 </main>
-<footer class="site-footer"><p><a href="../../../index.html">Containers Hamlet</a> · <a href="../index.html">Design Lab</a> · <a href="../LICENSE.txt">AGPL-3.0-or-later</a> · <a href="../CONTENT-LICENSE.md">CC BY-SA 4.0 content</a></p></footer>
+<footer class="site-footer"><p><a href="../../index.html">Containers Hamlet</a> · <a href="../index.html">Design Lab</a> · <a href="../LICENSE.txt">AGPL-3.0-or-later</a> · <a href="../CONTENT-LICENSE.md">CC BY-SA 4.0 content</a></p></footer>
 </body>
 </html>`;
 }

@@ -343,6 +343,21 @@ const enhance = [...strip.matchAll(/<[^>]*data-enhance[^>]*>/g)].map((x) => x[0]
 ok(enhance.length > 0 && enhance.every((t) => /\shidden(\s|>|=)/.test(t)), 'script-only controls are hidden until the script runs');
 
 /* ------------------------------------------------------------------ */
+/* The landing page passing is not enough: 13 Design Lab pages once lost their stylesheet to a wrong path. */
+{
+  const siteRoot = path.join(ROOT, 'site'), broken = [];
+  const pages = fs.readdirSync(siteRoot, { recursive: true }).map(String).filter((f) => f.endsWith('.html'));
+  pages.forEach((f) => {
+    const text = fs.readFileSync(path.join(siteRoot, f), 'utf8');
+    for (const m of text.matchAll(/<(?:link|script|a|img)\b[^>]*?\s(?:href|src)="([^"]+)"/g)) {
+      if (/^([a-z]+:|#)/i.test(m[1])) continue;
+      const target = path.resolve(siteRoot, path.dirname(f), m[1].split(/[?#]/)[0]);
+      if (!(target + path.sep).startsWith(siteRoot + path.sep) || !fs.existsSync(target)) broken.push(`${f} -> ${m[1]}`);
+    }
+  });
+  ok(broken.length === 0, `every page's stylesheets, scripts, images and links exist inside the site (${pages.length} pages)${broken.length ? ': ' + broken.slice(0, 5).join(', ') : ''}`);
+}
+
 section('Licences and attribution');
 ok(/MIT License/.test(read('LICENSE')), 'LICENSE is MIT');
 ok(/Creative Commons Attribution 4\.0/.test(read('CONTENT-LICENSE.md')), 'CONTENT-LICENSE.md is CC BY 4.0');
