@@ -6,6 +6,8 @@
 
 **Question:** if a modest woodland home already has a solar array and battery for ordinary household services, what additional electricity, panels, storage and supporting equipment would a heat pump require — and can passive design or a hybrid strategy avoid some or all of it?
 
+> **Update, December 2026.** The six homes are now drawn with thicker insulation. Sections 1, 5 and 6 and the tables in them describe the first version of the homes. The [heat-pump page](https://mgifford.github.io/Containers-Hamlet/design-lab/heat-pumps/) is recalculated at each build and has the current figures.
+
 ## 1. Answer in plain language
 
 Full-time winter heat-pump heating is **not a drop-in addition** to these off-grid homes. On the modelled assumptions it would add roughly **30–56 panels** beyond the existing 8–16 panel arrays when the system is sized for the winter-critical month. It would also add tens of kilowatt-hours of battery capacity and a larger inverter. The additional photovoltaic area is often larger than the remaining roof area and, in several homes, larger than the conditioned floor area.
@@ -52,16 +54,16 @@ Shared party walls are approximated with a factor. This is not a measured envelo
 
 ### 3.2 Heat-loss assumptions
 
-| Element | U-value (W/m²K) | Note |
-|---|---:|---|
-| Wall | 0.18 | Continuous exterior insulation, assumed |
-| Roof | 0.12 | Assumed |
-| Floor | 0.15 | Elevated floor, assumed |
-| Window | 0.95 | Triple glazed, assumed |
-| Door | 1.20 | Assumed |
-| Thermal bridges | +10% of opaque UA | Allowance, not a calculated psi-value |
+| Element | As drawn now (W/m²K) | First version (W/m²K) | Note |
+|---|---:|---:|---|
+| Wall | 0.12 | 0.18 | Continuous exterior insulation, assumed |
+| Roof | 0.08 | 0.12 | Assumed |
+| Floor | 0.10 | 0.15 | Elevated floor, assumed |
+| Window | 0.75 | 0.95 | Triple glazed, assumed |
+| Door | 0.80 | 1.20 | Assumed |
+| Thermal bridges | +5% of opaque UA | +10% | Allowance, not a calculated psi-value |
 
-Airtightness is 1.0–1.5 ACH50 depending on the home. Effective infiltration is approximated as ACH50 ÷ 20. Mechanical ventilation is 0.35 ACH with 85% heat recovery, giving an effective ventilation rate of about 0.0525 ACH. Both are combined into a ventilation heat-loss coefficient:
+Airtightness is 0.6 ACH50 in every home (first version: 1.0–1.5). Effective infiltration is approximated as ACH50 ÷ 20. Mechanical ventilation is 0.35 ACH with 90% heat recovery (first version: 85%), giving an effective ventilation rate of about 0.035 ACH. Both are combined into a ventilation heat-loss coefficient:
 
 ```text
 Q_vent = 0.33 × volume × effective ACH × ΔT
@@ -237,7 +239,7 @@ The full-time strategies are not presented as recommendations. They are the uppe
 
 ## 11. Passive design
 
-The passive package tested here:
+This package was tested before the homes were redrawn. The current drawings go further, with the values in section 3.2:
 
 - wall U 0.18 → 0.14 W/m²K;
 - roof U 0.12 → 0.09 W/m²K;
@@ -313,4 +315,4 @@ The public assessment is at `/design-lab/heat-pumps/`. The six-home comparison i
 
 ## Winter heating plan
 
-`tools/lib/winter-plan.mjs` tests better insulation and four ways to power the hamlet in winter, and builds [the winter heating plan](https://mgifford.github.io/Containers-Hamlet/design-lab/winter-heat/). All its assumptions are in the `WINTER` object. It is a proposal: the baseline homes keep their original envelope values until the owner adopts it.
+`tools/lib/winter-plan.mjs` compares the first version of the homes with the insulation now drawn, tests four ways to power the hamlet in winter, and builds [the winter heating plan](https://mgifford.github.io/Containers-Hamlet/design-lab/winter-heat/). All its assumptions are in the `WINTER` object. The insulation is in the home drawings. The power supply is still a proposal.

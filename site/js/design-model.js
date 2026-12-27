@@ -50,7 +50,7 @@
   }
   function outdoorRect(module, face, start, length, depth, offset) {
     var L = module.nominal.length_m, W = module.nominal.width_m;
-    var o = offset || 0;
+    var o = (offset || 0) + Energy.skinOf(module);
     var x0, y0, x1, y1;
     if (face === 'south') { x0 = -L / 2 + start; x1 = x0 + length; y0 = W / 2 + o; y1 = y0 + depth; }
     else if (face === 'north') { x0 = -L / 2 + start; x1 = x0 + length; y1 = -W / 2 - o; y0 = y1 - depth; }
@@ -92,7 +92,7 @@
 
   function moduleBase(m) { return num(m.elevation_m, 0); }
   function moduleTop(m) { return moduleBase(m) + num(m.nominal && m.nominal.height_m, 2.896); }
-  function envelopeThickness(m) { return num(m.insulation && m.insulation.thickness_mm, 150) / 1000 + 0.03; }
+  function envelopeThickness(m) { return Energy.skinOf(m) || num(m.insulation && m.insulation.thickness_mm, 150) / 1000 + 0.03; }
   function moduleBox3D(m) {
     var t = envelopeThickness(m);
     var L = m.nominal.length_m + 2 * t, W = m.nominal.width_m + 2 * t;
@@ -102,7 +102,7 @@
       id: m.id, storey: num(m.storey, 0),
       minX: Math.min.apply(null, xs), maxX: Math.max.apply(null, xs),
       minY: Math.min.apply(null, ys), maxY: Math.max.apply(null, ys),
-      minZ: moduleBase(m), maxZ: moduleTop(m),
+      minZ: moduleBase(m) - (Energy.skinOf(m) && !num(m.storey, 0) ? num(m.insulation.floor_mm, 0) / 1000 : 0), maxZ: moduleTop(m) + Energy.roofLift(m),
       corners: corners
     };
   }
@@ -137,6 +137,8 @@
     var polys = d.modules.map(moduleCorners).concat(d.connections.filter(function (c) { return c.glazed; }).map(connectionCorners));
     return unionArea(polys);
   }
+  /* Ground covered by the finished building, insulation and cladding included. */
+  function outerFootprint(d) { return unionArea(d.modules.map(function (m) { return moduleBox3D(m).corners; }).concat(d.connections.filter(function (c) { return c.glazed; }).map(connectionCorners))); }
   function floorAreaByStorey(d) {
     var out = {};
     d.modules.forEach(function (m) { var s = num(m.storey, 0); out[s] = (out[s] || 0) + moduleArea(m); });
@@ -191,6 +193,7 @@
       floorAreaByStorey: Object.keys(byStorey).sort().map(function (k) { return { storey: Number(k), area_m2: round(byStorey[k], 2) }; }),
       groundCoverage_m2: round(footprintArea(d), 2),
       buildingFootprint_m2: round(footprintArea(d), 2),
+      outerFootprint_m2: round(outerFootprint(d), 2),
       upperFloorArea_m2: round(byStorey[1] || 0, 2),
       envelopeArea_m2: round(envelope, 1),
       roofArea_m2: round(rg.roofArea_m2, 1),
@@ -210,13 +213,13 @@
     var rf = d.roof_form;
     var parts = Energy && Energy.roofSegments ? Energy.roofSegments(d) : null;
     if (parts && parts.length) return Object.assign(Energy.segmentedInfo(d, parts), { green: !!rf.green_roof || rf.type === 'green', drainage: rf.drainage, snow: rf.snow, wind: rf.wind, maintenance: rf.maintenance });
-    var polys = d.modules.map(moduleCorners).concat(d.connections.filter(function (c) { return c.glazed; }).map(connectionCorners));
+    var polys = d.modules.map(Energy.skinCorners).concat(d.connections.filter(function (c) { return c.glazed; }).map(connectionCorners));
     if (!polys.length) return { type: rf.type, top_m: 0, pitch_deg: rf.pitch_deg, roofArea_m2: 0, solarArea_m2: 0, minX: 0, maxX: 0, minY: 0, maxY: 0 };
     var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
     polys.forEach(function (poly) { poly.forEach(function (p) { minX = Math.min(minX, p[0]); minY = Math.min(minY, p[1]); maxX = Math.max(maxX, p[0]); maxY = Math.max(maxY, p[1]); }); });
     var oh = num(rf.overhang_m, 0.6);
     minX -= oh; minY -= oh; maxX += oh; maxY += oh;
-    var base = d.modules.reduce(function (t, m) { return Math.max(t, moduleTop(m)); }, 0);
+    var base = d.modules.reduce(function (t, m) { return Math.max(t, moduleTop(m) + Energy.roofLift(m)); }, 0);
     var width = maxX - minX, depth = maxY - minY;
     var pitch = Math.max(0, Math.min(45, num(rf.pitch_deg, 0)));
     var rise = Math.tan(pitch * DEG);
@@ -692,7 +695,7 @@
 
   function bounds(d) {
     var polys = [];
-    d.modules.forEach(function (m) { polys.push(moduleCorners(m)); });
+    d.modules.forEach(function (m) { polys.push(Energy.skinCorners(m)); });
     d.connections.forEach(function (c) { polys.push(connectionCorners(c)); (c.landings || []).forEach(function (l) { polys.push(landingCorners(c, l)); }); });
     d.porches.forEach(function (p) { var m = moduleById(d, p.module); if (m) polys.push(porchCorners(m, p)); });
     d.decks.forEach(function (dk) { var p = porchById(d, dk.porch); if (p) { var m = moduleById(d, p.module); if (m) polys.push(deckCorners(m, p, dk)); } });
@@ -779,9 +782,9 @@
       });
       if (m.roof && m.roof.green) warn('green-roof', m.id + ' has a green roof. Saturated weight, snow, drainage, waterproofing and fire need engineering review.', 'engineering');
       if (m.insulation.thickness_mm < 100) warn('thin-insulation', m.id + ' has less than 100 mm of external insulation; thermal bridging and condensation need review.', 'engineering');
-      var transportWidth = m.nominal.width_m + 2 * (m.insulation.thickness_mm / 1000 + 0.03);
-      var transportHeight = m.nominal.height_m + m.insulation.thickness_mm / 1000 + 0.25;
-      if (transportWidth > 3.0 || transportHeight > 3.2) warn('transport', m.id + ' is about ' + n(transportWidth) + ' m wide and ' + n(transportHeight) + ' m high after insulation and roof. Oversize transport permits and route surveys are likely.', 'engineering');
+      var transportWidth = m.nominal.width_m + 2 * envelopeThickness(m);
+      var transportHeight = m.nominal.height_m + (Energy.roofLift(m) || m.insulation.thickness_mm / 1000) + 0.25;
+      if (transportWidth > 3.0 || transportHeight > 3.2) warn('transport', m.id + ' is about ' + n(transportWidth) + ' m wide and ' + n(transportHeight) + ' m high after insulation and roof. Oversize transport permits and route surveys are likely' + (Energy.skinOf(m) ? ', or the insulation is fitted on site.' : '.'), 'engineering');
       if (m.openings.some(function (o) { return o.type === 'door' && o.width_m < 0.86; })) warn('door-width', m.id + ' has a door narrower than the 0.86 m project target.', 'accessibility');
       (m.zones || []).filter(function (z) { return z.type === 'bathroom'; }).forEach(function (z) {
         if (z.end_m - z.start_m < 2.4) warn('bathroom-clearance', (z.name === 'Bathroom' ? 'Bathroom' : 'Bathroom ' + z.name) + ' is ' + n(z.end_m - z.start_m) + ' m long. Verify a 1.5 m turning circle, transfer space, grab bars and door clearance against CSA B651 and the applicable code.', 'accessibility');
@@ -862,7 +865,8 @@
     if (d.thermal && d.thermal.heat_recovery_ventilation === false) warn('no-hrv', 'No heat-recovery ventilation is selected. Winter ventilation and moisture control need a designed strategy.', 'engineering');
     if (d.foundation) {
       warn('foundation-geotech', 'Foundation type, soil, bedrock, groundwater, frost depth, uplift and lateral capacity need geotechnical and structural review for the ' + d.foundation.system + ' option.', 'engineering');
-      if (d.foundation.clearance_m < 0.45) warn('foundation-clearance', 'The floor clearance is below 450 mm; ventilation, inspection, snow, water and maintenance access need review.', 'engineering');
+      var underfloor = Math.max.apply(null, [0].concat(d.modules.filter(function (m) { return Energy.skinOf(m) && !num(m.storey, 0); }).map(function (m) { return num(m.insulation.floor_mm, 0) / 1000; })));
+      if (d.foundation.clearance_m - underfloor < 0.45) warn('foundation-clearance', 'The floor clearance is ' + (underfloor ? 'about ' + Math.round((d.foundation.clearance_m - underfloor) * 1000) + ' mm under the insulation' : 'below 450 mm') + '; ventilation, inspection, snow, water and maintenance access need review.', 'engineering');
       if (!d.foundation.no_compaction) warn('foundation-compaction', 'No-compaction is not confirmed; root protection, fill, grading and construction access need an arborist and erosion-control plan.', 'engineering');
       if (!d.foundation.independent_deck) warn('foundation-deck', 'Decks and porches are not marked independent; connecting them to the container frame can transfer movement and loads.', 'engineering');
       if (d.foundation.system === 'ground-screws' || d.foundation.system === 'timber-posts') warn('foundation-light-system', 'Ground screws and timber posts are best for light decks, boardwalks or porches; a house needs an engineered primary foundation.', 'engineering');
@@ -1217,7 +1221,7 @@
     d.modules.forEach(function (m) {
       var onFilter = storeyFilter === 'all' || num(m.storey, 0) === storeyFilter;
       var showSolid = storeyFilter === 'all' ? (levelCount === 1 || num(m.storey, 0) === 0) : onFilter;
-      var ins = m.insulation.thickness_mm / 1000 + 0.03;
+      var ins = envelopeThickness(m);
       var outer = [[-m.nominal.length_m / 2 - ins, -m.nominal.width_m / 2 - ins], [m.nominal.length_m / 2 + ins, -m.nominal.width_m / 2 - ins], [m.nominal.length_m / 2 + ins, m.nominal.width_m / 2 + ins], [-m.nominal.length_m / 2 - ins, m.nominal.width_m / 2 + ins]].map(function (q) { return transform(m, q); });
       if (!showSolid) {
         out.push('<path d="' + path(outer) + '" fill="#f1ecdf" fill-opacity="' + (num(m.storey, 0) > storeyFilter || storeyFilter === 'all' ? '0' : '0.55') + '" stroke="#7d8b73" stroke-width="1.4" stroke-dasharray="8 5"/>');
@@ -1244,8 +1248,9 @@
         var seg = openingSegment(m, o);
         var a = P(seg[0]), b2 = P(seg[1]);
         var colour = o.type === 'window' ? '#1c7ca2' : '#7b4a2b';
-        var width = o.type === 'window' ? 7 : 11;
-        out.push('<line x1="' + n(a[0]) + '" y1="' + n(a[1]) + '" x2="' + n(b2[0]) + '" y2="' + n(b2[1]) + '" stroke="' + colour + '" stroke-width="' + width + '" stroke-linecap="butt"/>');
+        var width = o.type === 'window' ? 7 : 11, deep = Energy.skinOf(m), face = faceNormalWorld(m, o.face);
+        if (deep) out.push('<path d="' + path([seg[0], seg[1]].concat([seg[1], seg[0]].map(function (q) { return [q[0] + face[0] * deep, q[1] + face[1] * deep]; }))) + '" fill="' + (o.type === 'window' ? '#d5ebf1' : '#faf8f2') + '" stroke="#7d8b73" stroke-width="0.8"/>');
+        out.push('<line x1="' + n(a[0]) + '" y1="' + n(a[1]) + '" x2="' + n(b2[0]) + '" y2="' + n(b2[1]) + '" stroke="' + colour + '" stroke-width="' + width + '"/>');
         var mid = P(seg[0].map(function (v, i) { return (v + seg[1][i]) / 2; }));
         var nrm = faceNormalWorld(m, o.face), off = 12;
         out.push(text(mid[0] + nrm[0] * off - 8, mid[1] + nrm[1] * off + 4, o.id, 8.5, ' fill="' + colour + '" font-weight="700"'));
@@ -1806,6 +1811,9 @@
         return s;
       } });
     });
+    if (!cut) Energy.soffits(d).forEach(function (s) {
+      objects.push({ kind: 'soffit', storey: 0.5, depth: 0, draw: function () { return boxFaces((s.x0 + s.x1) / 2, (s.y0 + s.y1) / 2, s.x1 - s.x0, s.y1 - s.y0, s.z0, s.z1, 0).filter(visible).map(function (f) { return '<path d="M' + polyScreen(f.pts, S) + 'Z" fill="#6f5a3f" stroke="#3a342d" stroke-width="0.8"/>'; }).join(''); } });
+    });
     d.modules.forEach(function (m) {
       var centreDepth = m.position_m[0] + m.position_m[1];
       objects.push({ kind: 'module', storey: num(m.storey, 0), depth: centreDepth, draw: function () { return moduleDraw(d, m, cut, S, winter); } });
@@ -1851,6 +1859,7 @@
     var w = axis === 'x' ? rg.width : rg.depth;
     var eave = rg.base_m + 0.12;
     var top = rg.top_m;
+    if (rg.lift) return { points: [[0, top - 0.3], [w, top - 0.3], [w, top], [0, top]], eave: top, top: top, w: w };
     if (axis === 'x') return { points: [[0, eave], [w, eave], [w, top], [0, top]], eave: eave, top: top, w: w };
     if (rg.type === 'gable') return { points: [[0, eave], [w / 2, top], [w, eave]], eave: eave, top: top, w: w };
     if (rg.type === 'butterfly') return { points: [[0, top], [w / 2, eave], [w, top], [w, eave - 0.12], [0, eave - 0.12]], eave: eave, top: top, valley: eave, w: w };
@@ -1866,7 +1875,10 @@
       var ground = d.modules.filter(function (m) { return num(m.storey, 0) === 0; });
       var top = c.top_m || (wet && !rg.segments ? rg.base_m : Math.max.apply(null, ground.map(moduleTop)) - 0.2);
       return { u0: Math.min.apply(null, us), u1: Math.max.apply(null, us), z0: c.top_m ? 0 : num(d.foundation.clearance_m, 0.6), z1: top, fill: wet ? '#d3e9ee' : '#8d7355', stroke: wet ? '#2d6b78' : '#4a3b2a' };
-    });
+    }).concat(Energy.soffits(d).map(function (s) {
+      var us = [[s.x0, s.y0], [s.x1, s.y1]].map(uOf);
+      return { u0: Math.min.apply(null, us), u1: Math.max.apply(null, us), z0: s.z0, z1: s.z1, fill: '#d8bd87', stroke: '#4a3b2a' };
+    }));
   }
   function connectionRects(bands, X, Y, scale) {
     return bands.map(function (b) { return '<rect x="' + n(X(b.u0)) + '" y="' + n(Y(b.z1)) + '" width="' + n((b.u1 - b.u0) * scale) + '" height="' + n((b.z1 - b.z0) * scale) + '" fill="' + b.fill + '" stroke="' + b.stroke + '" stroke-width="1.6"/>'; }).join('');
@@ -1919,9 +1931,7 @@
     boxes.filter(function (b) { return b.storey === 0 && b.minZ > 0.05; }).forEach(function (b) {
       var u0 = Math.min(uOf([b.minX, b.minY]), uOf([b.maxX, b.maxY]));
       var u1 = Math.max(uOf([b.minX, b.minY]), uOf([b.maxX, b.maxY]));
-      [u0 + 0.12, (u0 + u1) / 2, u1 - 0.12].forEach(function (u) {
-        out.push('<line x1="' + n(X(u)) + '" y1="' + n(Y(0)) + '" x2="' + n(X(u)) + '" y2="' + n(Y(b.minZ)) + '" stroke="#5d6f6a" stroke-width="4"/>');
-      });
+      out.push('<path d="' + [u0 + 0.12, (u0 + u1) / 2, u1 - 0.12].map(function (u) { return 'M' + n(X(u)) + ' ' + n(Y(0)) + 'V' + n(Y(b.minZ)); }).join('') + '" stroke="#5d6f6a" stroke-width="4"/>');
     });
     out.push(connectionRects(connectionBands(d, rg, uOf), X, Y, scale));
     /* A stair on the far side of a container it lines up with is drawn first, so the container hides it. */
@@ -2302,11 +2312,12 @@
 
   function moduleDraw(d, m, cut, S, winter) {
     var colour = m.cladding.colour || CC[m.cladding.type] || '#9a7350';
-    var ins = m.insulation.thickness_mm / 1000;
+    var ins = envelopeThickness(m);
     var baseZ = moduleBase(m);
-    var zTop = baseZ + (cut ? 1.2 : m.nominal.height_m);
-    var L = m.nominal.length_m + 2 * (ins + 0.03), W = m.nominal.width_m + 2 * (ins + 0.03);
-    var faces = boxFaces(m.position_m[0], m.position_m[1], L, W, baseZ, zTop, m.rotation_deg || 0);
+    var skin = Energy.skinOf(m), under = skin && !num(m.storey, 0) ? num(m.insulation.floor_mm, 0) / 1000 : 0;
+    var zTop = baseZ + (cut ? 1.2 : m.nominal.height_m + Energy.roofLift(m));
+    var L = m.nominal.length_m + 2 * ins, W = m.nominal.width_m + 2 * ins;
+    var faces = boxFaces(m.position_m[0], m.position_m[1], L, W, baseZ - under, zTop, m.rotation_deg || 0);
     var s = '';
     // shadow
     var base = moduleCorners(m).map(function (p) { return [p[0] + 0.35, p[1] + 0.35, 0]; });
@@ -2316,11 +2327,13 @@
         [(moduleCorners(m)[0][0] + moduleCorners(m)[1][0]) / 2, (moduleCorners(m)[0][1] + moduleCorners(m)[1][1]) / 2],
         [(moduleCorners(m)[2][0] + moduleCorners(m)[3][0]) / 2, (moduleCorners(m)[2][1] + moduleCorners(m)[3][1]) / 2]
       ]);
+      var piles = '', feet = '';
       pilePts.forEach(function (pp) {
-        var g = S([pp[0], pp[1], 0]), t = S([pp[0], pp[1], baseZ]);
-        s += '<line x1="' + n(g[0]) + '" y1="' + n(g[1]) + '" x2="' + n(t[0]) + '" y2="' + n(t[1]) + '" stroke="#5d6f6a" stroke-width="4"/>';
-        s += '<circle cx="' + n(g[0]) + '" cy="' + n(g[1]) + '" r="3" fill="#455955"/>';
+        var g = S([pp[0], pp[1], 0]), t = S([pp[0], pp[1], baseZ - under]);
+        piles += 'M' + n(g[0]) + ' ' + n(g[1]) + 'L' + n(t[0]) + ' ' + n(t[1]);
+        feet += '<circle cx="' + n(g[0]) + '" cy="' + n(g[1]) + '" r="3" fill="#455955"/>';
       });
+      s += '<path d="' + piles + '" stroke="#5d6f6a" stroke-width="4"/>' + feet;
     }
     if (cut && num(m.storey, 0) > 0) {
       var lab = S([m.position_m[0], m.position_m[1], zTop + 0.1]);
@@ -2348,9 +2361,9 @@
         var nrm = faceNormalWorld(m, o.face);
         if (nrm[0] + nrm[1] <= 0) return;
         var seg = openingSegment(m, o);
-        var a = seg[0], b = seg[1];
+        var out = skin + 0.03, a = seg[0], b = seg[1];
         var z0 = baseZ + (o.sill_m || 0) + 0.06, z1 = z0 + o.height_m;
-        var q = [[a[0] + nrm[0] * 0.03, a[1] + nrm[1] * 0.03, z0], [b[0] + nrm[0] * 0.03, b[1] + nrm[1] * 0.03, z0], [b[0] + nrm[0] * 0.03, b[1] + nrm[1] * 0.03, z1], [a[0] + nrm[0] * 0.03, a[1] + nrm[1] * 0.03, z1]];
+        var q = [[a[0] + nrm[0] * out, a[1] + nrm[1] * out, z0], [b[0] + nrm[0] * out, b[1] + nrm[1] * out, z0], [b[0] + nrm[0] * out, b[1] + nrm[1] * out, z1], [a[0] + nrm[0] * out, a[1] + nrm[1] * out, z1]];
         s += '<path d="M' + polyScreen(q, S) + 'Z" fill="' + (o.type === 'window' ? '#9fd3e0' : '#5d432c') + '" stroke="' + (m.frame_colour || '#2d3a35') + '" stroke-width="2.2"/>';
       });
     }

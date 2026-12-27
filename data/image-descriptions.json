@@ -16,7 +16,7 @@
     "services": "A service element may appear only where the visible-services layer records a modeled or conceptual placement for that image. Elements marked not-resolved or excluded must not appear as resolved. Conceptual placements must be captioned.",
     "claim": "No image may claim fire resistance, WUI approval, potable water, water independence, full accessibility, structural capacity or code compliance.",
     "generation": "The mustShow and mustNotShow lists are the review contract. The generation.prompt is a compact model-facing brief; it must agree with the lists and must not introduce an element that the record excludes. Negative prompts are model-dependent: guidance-1 distilled models often ignore them, so critical exclusions must also appear in the positive prompt as positive constraints. A reference drawing is required for geometry-critical images; text alone is not enough. Any generated image is a draft, not a model-verified drawing, and its caption must record known deviations.",
-    "envelope": "The design model records the container module dimensions. The finished building adds external insulation, a thermal break, a drained cavity and cladding outside the steel wall. All six homes use 150 mm mineral wool + 10 mm thermal break + 25 mm ventilated drained cavity + 20 mm cladding: about 205 mm added per side (209 mm including the 3 mm steel and 1 mm air/vapour layers). A 40 ft module is 12.19 x 2.44 m nominal but about 12.60 x 2.85 m finished; the visual proportion is about 4.4:1, not 5:1. Images must show the finished envelope: deep window reveals, a thick roof edge, a rainscreen and a clad wall, not a bare container. The roof adds 250 mm insulation and the floor 200 mm; both affect the visible edge and the undercroft."
+    "envelope": "The design model records the container module dimensions. The finished building adds external insulation, a thermal break, a drained cavity and cladding outside the steel wall. All six homes use 320 mm wood-fibre board + 10 mm thermal break + 25 mm ventilated drained cavity + 20 mm cladding: about 375 mm added per side (379 mm including the 3 mm steel and 1 mm air/vapour layers). A 40 ft module is 12.19 x 2.44 m nominal but about 12.94 x 3.19 m finished; the visual proportion is about 4:1, not 5:1. Images must show the finished envelope: deep window reveals, a thick roof edge, a rainscreen and a clad wall, not a bare container. The roof adds 490 mm insulation and the floor 220 mm of foam board; both affect the visible edge and the undercroft."
   },
   "designs": {
     "hamlet-woodland-cottage": {
@@ -280,7 +280,7 @@
               "evidence": "porches[p1]; connections[c1].landings"
             },
             {
-              "item": "finished external envelope: 150 mm mineral wool + 10 mm thermal break + 25 mm drained cavity + 20 mm cladding (about 205 mm added per side), with deep window reveals and a clad wall, not a bare container",
+              "item": "finished external envelope: 320 mm wood-fibre board + 10 mm thermal break + 25 mm drained cavity + 20 mm cladding (about 375 mm added per side), with deep window reveals and a clad wall, not a bare container",
               "status": "modeled",
               "evidence": "envelope.layers; thermal.wall_insulation_strategy"
             },
@@ -332,12 +332,12 @@
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "2305db9b",
-            "sceneHash": "cb921c23",
+            "designHash": "6617846a",
+            "sceneHash": "13544cdf",
             "reference": "site-facing.svg"
           },
           "generation": {
-            "prompt": "Photorealistic architectural visualization of Woodland Cottage: two 20 ft container modules set end to end, 3.1 m apart, under one long gable roof, with a glazed breezeway filling the gap. Camera at 1.6 m eye level from the south-west garden approach, 35 mm lens. Through the breezeway glass the forest behind is visible. Timber-clad modules on a 0.6 m exposed helical-pile base, no stone foundation; one simple 24-degree gable with two roof planes, no dormer or cross-gable; PV panels on the south slope; a level deck in front of the breezeway joins a covered 5.4 x 2.8 m porch on the right-hand module. Conceptual gutter, downspout, fine-mesh ember vent and low-fuel planting near the walls. The lake is only a glimpse through trunks, not a waterfront. Each 20 ft module is finished about 6.47 x 2.85 m with 205 mm external insulation, drained cavity and rainscreen; deep reveals; not a bare container. Clear late-afternoon summer light. No people, no text, no watermark.",
+            "prompt": "Photorealistic architectural visualization of Woodland Cottage: two 20 ft container modules set end to end, 3.1 m apart, under one long gable roof, with a glazed breezeway filling the gap. Camera at 1.6 m eye level from the south-west garden approach, 35 mm lens. Through the breezeway glass the forest behind is visible. Timber-clad modules on a 0.6 m exposed helical-pile base, no stone foundation; one simple 24-degree gable with two roof planes, no dormer or cross-gable; PV panels on the south slope; a level deck in front of the breezeway joins a covered 5.4 x 2.8 m porch on the right-hand module. Conceptual gutter, downspout, fine-mesh ember vent and low-fuel planting near the walls. The lake is only a glimpse through trunks, not a waterfront. Each 20 ft module is finished about 6.47 x 2.85 m with 375 mm external insulation, drained cavity and rainscreen; deep reveals; not a bare container. Clear late-afternoon summer light. No people, no text, no watermark.",
             "negativePrompt": "second storey, second module, balcony, chimney, wood stove, hydrant, fire cistern, potable water label, drinking water claim, rain barrel, battery, inverter, off-grid plant, noncombustible deck claim, firewood, snow guards, accessible ramp, lift, handrail, waterfront lawn, lake against the house, extra buildings, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "medium",
             "reference": "site-facing.svg",
@@ -402,7 +402,7 @@
               "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
             {
-              "item": "finished external envelope: about 205 mm added per side, with deep window reveals",
+              "item": "finished external envelope: about 375 mm added per side, with deep window reveals",
               "status": "modeled",
               "evidence": "envelope"
             },
@@ -443,8 +443,8 @@
             "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "2305db9b",
-            "sceneHash": "cb921c23",
+            "designHash": "6617846a",
+            "sceneHash": "13544cdf",
             "reference": "interior-plan.svg"
           },
           "patterns": [
@@ -459,7 +459,7 @@
             "risk": "medium",
             "referenceRequired": true,
             "seed": 65106,
-            "prompt": "Photorealistic interior visualization, following the interior plan, of the living room, kitchen and hall of Woodland Cottage, one narrow 20 ft container. Camera at 1.5 m with a 24 mm lens at the east end, looking west. The room is 2.3 m wide with a flat ceiling. On the right, a sofa stands against the north wall. On the left, 2 m wide sliding garden doors open south to a covered porch at floor level. Ahead, a partition with a 0.9 m door opening leads to the kitchen, where a 1.6 m counter runs along the south wall under a window, and a second opening leads to the entrance hall and the glazed breezeway. Continuous level floor, neutral pale lining, exposed steel at the reveals. Late-afternoon light from the south doors. A low heat-pump console stands under the kitchen's north window. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 205 mm external envelope. No people, no text, no watermark.",
+            "prompt": "Photorealistic interior visualization, following the interior plan, of the living room, kitchen and hall of Woodland Cottage, one narrow 20 ft container. Camera at 1.5 m with a 24 mm lens at the east end, looking west. The room is 2.3 m wide with a flat ceiling. On the right, a sofa stands against the north wall. On the left, 2 m wide sliding garden doors open south to a covered porch at floor level. Ahead, a partition with a 0.9 m door opening leads to the kitchen, where a 1.6 m counter runs along the south wall under a window, and a second opening leads to the entrance hall and the glazed breezeway. Continuous level floor, neutral pale lining, exposed steel at the reveals. Late-afternoon light from the south doors. A low heat-pump console stands under the kitchen's north window. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 375 mm external envelope. No people, no text, no watermark.",
             "reference": "interior-plan.svg",
             "negativePrompt": "extra rooms, extra windows, extra doors, second table, rug, lamp, loose furniture, range hood, stove, chimney, service core, balcony, vaulted ceiling, sloping ceiling, room wider than the plan, bare corrugated steel lining, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements"
           }
@@ -489,7 +489,7 @@
               "evidence": "roof_form"
             },
             {
-              "item": "finished external envelope: 150 mm mineral wool + 10 mm thermal break + 25 mm drained cavity + 20 mm cladding (about 205 mm added per side), with deep window reveals and a clad wall, not a bare container",
+              "item": "finished external envelope: 320 mm wood-fibre board + 10 mm thermal break + 25 mm drained cavity + 20 mm cladding (about 375 mm added per side), with deep window reveals and a clad wall, not a bare container",
               "status": "modeled",
               "evidence": "envelope.layers; thermal.wall_insulation_strategy"
             },
@@ -575,12 +575,12 @@
             "The deck and undercroft storage remain unresolved fire risks."
           ],
           "source": {
-            "designHash": "2305db9b",
-            "sceneHash": "cb921c23",
+            "designHash": "6617846a",
+            "sceneHash": "13544cdf",
             "reference": "elevation-south.svg"
           },
           "generation": {
-            "prompt": "Photorealistic wide detail of the Woodland Cottage south-west roof edge and immediate ground plane. Camera at 1.6 m with a 50 mm lens, three-quarter view; the lower third of the frame is ground and wall base, the roof edge sits in the upper third. Standing-seam gable roof with a 0.8 m overhang, closed noncombustible soffit and fascia, one fine stainless-mesh ember-resistant vent (not a louver), tempered glazing, conceptual gutter and downspout, low-fuel ground cover within 1.5 m and reduced fuel to 10 m, exposed helical piles and a clear undercroft, no stone foundation. Soft raking daylight; The wall is a thick clad and insulated assembly with a deep ~205 mm reveal, not a thin bare container edge. No people, no text, no watermark.",
+            "prompt": "Photorealistic wide detail of the Woodland Cottage south-west roof edge and immediate ground plane. Camera at 1.6 m with a 50 mm lens, three-quarter view; the lower third of the frame is ground and wall base, the roof edge sits in the upper third. Standing-seam gable roof with a 0.8 m overhang, closed noncombustible soffit and fascia, one fine stainless-mesh ember-resistant vent (not a louver), tempered glazing, conceptual gutter and downspout, low-fuel ground cover within 1.5 m and reduced fuel to 10 m, exposed helical piles and a clear undercroft, no stone foundation. Soft raking daylight; The wall is a thick clad and insulated assembly with a deep ~375 mm reveal, not a thin bare container edge. No people, no text, no watermark.",
             "negativePrompt": "fire resistance rating, fireproof label, WUI approval sign, chimney, wood stove, hydrant, fire cistern, firewood, underfloor storage, noncombustible deck claim, snow guards, balcony, accessible ramp, second storey, second module, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "medium",
             "reference": "elevation-south.svg",
@@ -620,7 +620,7 @@
               "evidence": "water.catchment.roof; water.collection.gutters; v-leaf-guard"
             },
             {
-              "item": "finished external envelope: 150 mm mineral wool + 10 mm thermal break + 25 mm drained cavity + 20 mm cladding (about 205 mm added per side), with deep window reveals and a clad wall, not a bare container",
+              "item": "finished external envelope: 320 mm wood-fibre board + 10 mm thermal break + 25 mm drained cavity + 20 mm cladding (about 375 mm added per side), with deep window reveals and a clad wall, not a bare container",
               "status": "modeled",
               "evidence": "envelope.layers; thermal.wall_insulation_strategy"
             },
@@ -698,12 +698,12 @@
             "Fire-service water access and the separate fire reserve are unverified."
           ],
           "source": {
-            "designHash": "2305db9b",
-            "sceneHash": "cb921c23",
+            "designHash": "6617846a",
+            "sceneHash": "13544cdf",
             "reference": "elevation-south.svg"
           },
           "generation": {
-            "prompt": "Photorealistic close view of the Woodland Cottage rainwater-collection edge. Camera at 1.6 m with a 50 mm lens, looking up the south-east downspout and along the garden edge. Standing-seam metal roof, gutter with a fine mesh leaf guard, one downspout at the east end of the south eave, a vertical cylindrical first-flush chamber with a screw cap at its base, and a small inlet pipe turning into the garden soil beyond frame. Timber wall on a 0.6 m exposed pile base, no stone foundation, no splash block. Conceptual collection hardware in clear late-afternoon summer light; The wall is a thick clad and insulated assembly with a deep ~205 mm reveal, not a thin bare container edge. No people, no text, no watermark.",
+            "prompt": "Photorealistic close view of the Woodland Cottage rainwater-collection edge. Camera at 1.6 m with a 50 mm lens, looking up the south-east downspout and along the garden edge. Standing-seam metal roof, gutter with a fine mesh leaf guard, one downspout at the east end of the south eave, a vertical cylindrical first-flush chamber with a screw cap at its base, and a small inlet pipe turning into the garden soil beyond frame. Timber wall on a 0.6 m exposed pile base, no stone foundation, no splash block. Conceptual collection hardware in clear late-afternoon summer light; The wall is a thick clad and insulated assembly with a deep ~375 mm reveal, not a thin bare container edge. No people, no text, no watermark.",
             "negativePrompt": "cistern in view, water tank, rain barrel, hydrant, fire cistern, draft point, potable tap, water filter, drinking water label, pump, pressure tank, treatment plant, chimney, wood stove, battery, inverter, snow guards, balcony, second storey, second module, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "medium",
             "reference": "elevation-south.svg",
@@ -752,7 +752,7 @@
               "evidence": "visualisation-v2-brief service-core requirements; v-service-wall"
             },
             {
-              "item": "finished external envelope: 150 mm mineral wool + 10 mm thermal break + 25 mm drained cavity + 20 mm cladding (about 205 mm added per side), with deep window reveals and a clad wall, not a bare container",
+              "item": "finished external envelope: 320 mm wood-fibre board + 10 mm thermal break + 25 mm drained cavity + 20 mm cladding (about 375 mm added per side), with deep window reveals and a clad wall, not a bare container",
               "status": "modeled",
               "evidence": "envelope.layers; thermal.wall_insulation_strategy"
             },
@@ -838,12 +838,12 @@
             "Clearances around panels are a design target, not a verified measurement."
           ],
           "source": {
-            "designHash": "2305db9b",
-            "sceneHash": "cb921c23",
+            "designHash": "6617846a",
+            "sceneHash": "13544cdf",
             "reference": "interior-plan.svg"
           },
           "generation": {
-            "prompt": "Photorealistic interior visualization of the Woodland Cottage service core. Camera at 1.5 m with a 24 mm lens, standing in the entrance hall of the kitchen module with a three-quarter view of a compact utility wall beside the kitchen. Neutral pale lining with exposed container steel at the reveals; accessible labelled panels, a rectangular wall-mounted heat-recovery ventilator with two insulated ducts, replaceable filter, frost control and condensate drain, a small electrical panel, and an electric heat-pump water heater with drain and relief valve. Low 200 mm fresh-air intake, high 200 mm exhaust, clear floor in front of every panel. Sealed electric appliances only: no chimney, no flue, no gas vent. Soft interior daylight; The wall is a thick clad and insulated assembly with a deep ~205 mm reveal, not a thin bare container edge. No people, no text, no watermark.",
+            "prompt": "Photorealistic interior visualization of the Woodland Cottage service core. Camera at 1.5 m with a 24 mm lens, standing in the entrance hall of the kitchen module with a three-quarter view of a compact utility wall beside the kitchen. Neutral pale lining with exposed container steel at the reveals; accessible labelled panels, a rectangular wall-mounted heat-recovery ventilator with two insulated ducts, replaceable filter, frost control and condensate drain, a small electrical panel, and an electric heat-pump water heater with drain and relief valve. Low 200 mm fresh-air intake, high 200 mm exhaust, clear floor in front of every panel. Sealed electric appliances only: no chimney, no flue, no gas vent. Soft interior daylight; The wall is a thick clad and insulated assembly with a deep ~375 mm reveal, not a thin bare container edge. No people, no text, no watermark.",
             "negativePrompt": "wood stove, chimney, stove outside air kit, gas supply, propane tank, combustion appliance, battery, inverter, off-grid plant, recirculating microwave hood, sealed service wall, concealed equipment, equipment brand, pipe route, electrical layout, loose furniture, rug, lamp, indoor plant, wall art, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "high",
             "reference": "interior-plan.svg",
@@ -880,7 +880,7 @@
               "evidence": "access.entrance_threshold_m = 0; decks[d1]"
             },
             {
-              "item": "finished external envelope: 150 mm mineral wool + 10 mm thermal break + 25 mm drained cavity + 20 mm cladding (about 205 mm added per side), with deep window reveals and a clad wall, not a bare container",
+              "item": "finished external envelope: 320 mm wood-fibre board + 10 mm thermal break + 25 mm drained cavity + 20 mm cladding (about 375 mm added per side), with deep window reveals and a clad wall, not a bare container",
               "status": "modeled",
               "evidence": "envelope.layers; thermal.wall_insulation_strategy"
             },
@@ -949,12 +949,12 @@
             "Grab bars, transfer space and fixture clearances are not modeled beyond the bathroom turning circle."
           ],
           "source": {
-            "designHash": "2305db9b",
-            "sceneHash": "cb921c23",
+            "designHash": "6617846a",
+            "sceneHash": "13544cdf",
             "reference": "elevation-south.svg"
           },
           "generation": {
-            "prompt": "Photorealistic eye-level view of the Woodland Cottage step-free entrance. Camera at 1.5 m with a 35 mm lens from the south garden, centred on the glazed breezeway between two timber-clad modules, with its insulated sliding doors open. Level deck and flush threshold, no step, a clear route at least 1.2 m wide through the breezeway, and a covered 5.4 x 2.8 m porch with posts at the right, all at one level. Continuous slip-resistant surface. Timber cladding and deep window reveals; the wall is a thick clad and insulated assembly, about 205 mm outside the steel, not a bare container edge. The forest is visible through the far side of the breezeway. Clear late-afternoon daylight through cedar and pine. No people, no text, no watermark.",
+            "prompt": "Photorealistic eye-level view of the Woodland Cottage step-free entrance. Camera at 1.5 m with a 35 mm lens from the south garden, centred on the glazed breezeway between two timber-clad modules, with its insulated sliding doors open. Level deck and flush threshold, no step, a clear route at least 1.2 m wide through the breezeway, and a covered 5.4 x 2.8 m porch with posts at the right, all at one level. Continuous slip-resistant surface. Timber cladding and deep window reveals; the wall is a thick clad and insulated assembly, about 375 mm outside the steel, not a bare container edge. The forest is visible through the far side of the breezeway. Clear late-afternoon daylight through cedar and pine. No people, no text, no watermark.",
             "negativePrompt": "ramp, lift, stair, level change, grab bar, handrail, doormat, loose furniture, potted plant, fully accessible claim, code compliance label, snow bank, ice, chimney, wood stove, hydrant, fire cistern, potable tap, battery, inverter, balcony, second storey, second module, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "medium",
             "reference": "elevation-south.svg",
@@ -989,12 +989,12 @@
           },
           "mustShow": [
             {
-              "item": "3 mm steel container wall, 1 mm air/vapour control, 150 mm mineral wool, 10 mm thermal break, 25 mm ventilated drained cavity and 20 mm timber rainscreen",
+              "item": "3 mm steel container wall, 1 mm air/vapour control, 320 mm wood-fibre board, 10 mm thermal break, 25 mm ventilated drained cavity and 20 mm timber rainscreen",
               "status": "modeled",
               "evidence": "envelope.layers"
             },
             {
-              "item": "about 205 mm added outside the steel wall (209 mm total wall), producing a deep window reveal",
+              "item": "about 375 mm added outside the steel wall (379 mm total wall), producing a deep window reveal",
               "status": "modeled",
               "evidence": "envelope.layers"
             },
@@ -1009,12 +1009,12 @@
               "evidence": "envelope.rainscreen"
             },
             {
-              "item": "a roof edge with 250 mm insulation and a standing-seam metal finish",
+              "item": "a roof edge with 490 mm insulation and a standing-seam metal finish",
               "status": "modeled",
               "evidence": "thermal.roof_insulation_mm; water.catchment.roof"
             },
             {
-              "item": "a floor with 200 mm insulation over exposed helical piles and a 0.6 m undercroft",
+              "item": "a floor 0.6 m above the ground with 220 mm foam-board insulation under it, leaving about 0.38 m of open undercroft around exposed helical piles",
               "status": "modeled",
               "evidence": "thermal.floor_insulation_mm; foundation"
             },
@@ -1037,7 +1037,7 @@
             },
             {
               "item": "a thin wall, an uninsulated wall or exposed spray foam",
-              "reason": "The assembly is 150 mm mineral wool with a thermal break; spray foam is not selected.",
+              "reason": "The assembly is 320 mm wood-fibre board with a thermal break; spray foam is not selected.",
               "check": "custom"
             },
             {
@@ -1057,8 +1057,8 @@
             }
           ],
           "servicesVisible": [],
-          "caption": "Wall build-up study for Woodland Cottage. The finished wall adds about 205 mm outside the steel: 150 mm mineral wool, a 10 mm thermal break, a 25 mm drained cavity and a 20 mm timber rainscreen, producing deep window reveals. The roof adds 250 mm insulation and the floor 200 mm over helical piles. The interior lining is illustrative, not specified. Not a construction drawing.",
-          "alt": "Conceptual close view of a deep window reveal cut through a timber-clad container wall, showing mineral-wool insulation, a thermal break, a drained cavity and a rainscreen, with the metal roof edge above and an exposed pile below. No bare steel or stone base is visible.",
+          "caption": "Wall build-up study for Woodland Cottage. The finished wall adds about 375 mm outside the steel: 320 mm wood-fibre board, a 10 mm thermal break, a 25 mm drained cavity and a 20 mm timber rainscreen, producing deep window reveals. The roof adds 490 mm insulation and the floor 220 mm of foam board over helical piles. The interior lining is illustrative, not specified. Not a construction drawing.",
+          "alt": "Conceptual close view of a deep window reveal cut through a timber-clad container wall, showing wood-fibre insulation, a thermal break, a drained cavity and a rainscreen, with the metal roof edge above and an exposed pile below. No bare steel or stone base is visible.",
           "limitations": [
             "The wall, roof and floor build-ups are modeled as layers, not as a tested assembly.",
             "Thermal bridging, moisture performance, fire and air-tightness are not verified.",
@@ -1066,7 +1066,7 @@
             "The reveal depth is the sum of the modeled layers; the window fixing and sill detail are unresolved."
           ],
           "generation": {
-            "prompt": "Photorealistic close three-quarter detail of the Woodland Cottage south window reveal and wall build-up. Camera at 1.6 m with a 50 mm lens, from outside at the porch. The reveal is deep, about 205 mm. From the interior out: neutral lining, 3 mm steel container wall, 1 mm air/vapour control, 150 mm mineral wool, 10 mm thermal break, 25 mm ventilated drained cavity and 20 mm vertical timber rainscreen. Show the continuous insulation, a clean thermal break at the opening, the drained cavity, the 250 mm roof edge above and the 200 mm floor over an exposed helical pile below; one steel corner casting at the module joint. No visible thermal bridge, no bare steel, no spray foam, no stone base, no chimney. Clear late-afternoon light. No people, no text, no watermark.",
+            "prompt": "Photorealistic close three-quarter detail of the Woodland Cottage south window reveal and wall build-up. Camera at 1.6 m with a 50 mm lens, from outside at the porch. The reveal is deep, about 375 mm. From the interior out: neutral lining, 3 mm steel container wall, 1 mm air/vapour control, 320 mm wood-fibre board, 10 mm thermal break, 25 mm ventilated drained cavity and 20 mm vertical timber rainscreen. Show the continuous insulation, a clean thermal break at the opening, the drained cavity, the 490 mm roof edge above and the 220 mm floor insulation over an exposed helical pile below; one steel corner casting at the module joint. No visible thermal bridge, no bare steel, no spray foam, no stone base, no chimney. Clear late-afternoon light. No people, no text, no watermark.",
             "negativePrompt": "bare steel container wall, thin wall, missing insulation, exposed spray foam, thermal bridge, stone foundation, concrete plinth, chimney, flue, wood stove, dormer, second gable, extra storey, extra module, timber feature wall, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects",
             "risk": "medium",
             "reference": "section.svg",
@@ -1075,8 +1075,8 @@
             "referencePath": "site/design-lab/systems/wall-mineral-wool.svg"
           },
           "source": {
-            "designHash": "2305db9b",
-            "sceneHash": "cb921c23",
+            "designHash": "6617846a",
+            "sceneHash": "13544cdf",
             "reference": "section.svg"
           },
           "patterns": [
@@ -1089,18 +1089,18 @@
         }
       ],
       "envelope": {
-        "addedExterior_mm": 205,
+        "addedExterior_mm": 375,
         "layers_mm": {
           "structure": 3,
           "air-vapour": 1,
-          "insulation": 150,
+          "insulation": 320,
           "thermal break": 10,
           "rainscreen": 25,
           "cladding": 20
         },
-        "totalWall_mm": 209,
-        "roofInsulation_mm": 250,
-        "floorInsulation_mm": 200,
+        "totalWall_mm": 379,
+        "roofInsulation_mm": 490,
+        "floorInsulation_mm": 220,
         "cladding": [
           "timber"
         ],
@@ -1112,8 +1112,8 @@
               2.438
             ],
             "finished_m": [
-              6.468,
-              2.848
+              6.808,
+              3.188
             ]
           },
           {
@@ -1123,8 +1123,8 @@
               2.438
             ],
             "finished_m": [
-              6.468,
-              2.848
+              6.808,
+              3.188
             ]
           }
         ],
@@ -1294,7 +1294,7 @@
               "evidence": "roof_form.terraces"
             },
             {
-              "item": "finished external envelope: 150 mm mineral wool + 10 mm thermal break + 25 mm drained cavity + 20 mm cladding (about 205 mm added per side), with deep window reveals and a clad wall, not a bare container",
+              "item": "finished external envelope: 320 mm wood-fibre board + 10 mm thermal break + 25 mm drained cavity + 20 mm cladding (about 375 mm added per side), with deep window reveals and a clad wall, not a bare container",
               "status": "modeled",
               "evidence": "envelope.layers; thermal.wall_insulation_strategy"
             },
@@ -1351,12 +1351,12 @@
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "1891edcf",
-            "sceneHash": "b45e6485",
+            "designHash": "e702a232",
+            "sceneHash": "1f0b56dc",
             "reference": "site-facing.svg"
           },
           "generation": {
-            "prompt": "Photorealistic architectural visualization of the Offset Stack, two 40 ft container modules stacked into two storeys. Camera at 1.6 m on the birch glade approach at the south-east corner, 35 mm lens, framing the whole stack. Timber lower module at 0.6 m; blue-grey metal upper module slid 3.6 m east, so its glazed end hangs over a porch and the east entry door, with exposed structural steel under the overhang. The uncovered west end of the lower module is a guarded roof terrace, reached from the ground by a straight 1 m wide outside stair at that end. One simple 8-degree shed roof on the upper module with six PV panels, no dormer or cross-gable; an open south deck; a small ground-mounted array beyond the west end. Exposed helical piles, no stone base; visible steel corner castings. Conceptual gutter, downspout, fine-mesh ember vent and low-fuel planting near the walls. Birch trunks and a rock shoulder, low sun, no lake or meadow. Each 40 ft module is finished about 12.60 x 2.85 m with 205 mm external insulation, drained cavity and rainscreen; deep reveals; not a bare container. No people, no text, no watermark.",
+            "prompt": "Photorealistic architectural visualization of the Offset Stack, two 40 ft container modules stacked into two storeys. Camera at 1.6 m on the birch glade approach at the south-east corner, 35 mm lens, framing the whole stack. Timber lower module at 0.6 m; blue-grey metal upper module slid 3.6 m east, so its glazed end hangs over a porch and the east entry door, with exposed structural steel under the overhang. The uncovered west end of the lower module is a guarded roof terrace, reached from the ground by a straight 1 m wide outside stair at that end. One simple 8-degree shed roof on the upper module with six PV panels, no dormer or cross-gable; an open south deck; a small ground-mounted array beyond the west end. Exposed helical piles, no stone base; visible steel corner castings. Conceptual gutter, downspout, fine-mesh ember vent and low-fuel planting near the walls. Birch trunks and a rock shoulder, low sun, no lake or meadow. Each 40 ft module is finished about 12.60 x 2.85 m with 375 mm external insulation, drained cavity and rainscreen; deep reveals; not a bare container. No people, no text, no watermark.",
             "negativePrompt": "third module, third storey, balcony, upper balcony railing, chimney, wood stove, hydrant, fire cistern, noncombustible deck claim, firewood, snow guards, lake, meadow, potable water label, battery, inverter, off-grid plant, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "medium",
             "reference": "site-facing.svg",
@@ -1420,7 +1420,7 @@
               "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
             {
-              "item": "finished external envelope: about 205 mm added per side, with deep window reveals",
+              "item": "finished external envelope: about 375 mm added per side, with deep window reveals",
               "status": "modeled",
               "evidence": "envelope"
             },
@@ -1461,12 +1461,12 @@
             "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "1891edcf",
-            "sceneHash": "b45e6485",
+            "designHash": "e702a232",
+            "sceneHash": "1f0b56dc",
             "reference": "interior-plan.svg"
           },
           "generation": {
-            "prompt": "Photorealistic interior visualization, following the interior plan, of the kitchen and dining room of the Offset Stack ground floor. Camera at 1.5 m with a 24 mm lens at the west end of the kitchen, looking east. The room is 2.3 m wide with a flat ceiling. A 2.7 m counter runs along the left-hand north wall under a window. One small dining table stands at the right near 2.4 m wide sliding doors that open south to a deck. Ahead, a straight stair 0.9 m wide rises along the north wall, away from the camera, beside the entry door at the far east end. Neutral pale lining, exposed steel at the reveals. Daylight from the south doors. A low heat-pump console stands against the south wall opposite the stair. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 205 mm external envelope. No people, no text, no watermark.",
+            "prompt": "Photorealistic interior visualization, following the interior plan, of the kitchen and dining room of the Offset Stack ground floor. Camera at 1.5 m with a 24 mm lens at the west end of the kitchen, looking east. The room is 2.3 m wide with a flat ceiling. A 2.7 m counter runs along the left-hand north wall under a window. One small dining table stands at the right near 2.4 m wide sliding doors that open south to a deck. Ahead, a straight stair 0.9 m wide rises along the north wall, away from the camera, beside the entry door at the far east end. Neutral pale lining, exposed steel at the reveals. Daylight from the south doors. A low heat-pump console stands against the south wall opposite the stair. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 375 mm external envelope. No people, no text, no watermark.",
             "negativePrompt": "extra rooms, extra windows, extra doors, second table, rug, lamp, loose furniture, range hood, stove, chimney, service core, balcony, vaulted ceiling, sloping ceiling, room wider than the plan, bare corrugated steel lining, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "high",
             "reference": "interior-plan.svg",
@@ -1484,18 +1484,18 @@
         }
       ],
       "envelope": {
-        "addedExterior_mm": 205,
+        "addedExterior_mm": 375,
         "layers_mm": {
           "structure": 3,
           "air-vapour": 1,
-          "insulation": 150,
+          "insulation": 320,
           "thermal break": 10,
           "rainscreen": 25,
           "cladding": 20
         },
-        "totalWall_mm": 209,
-        "roofInsulation_mm": 250,
-        "floorInsulation_mm": 200,
+        "totalWall_mm": 379,
+        "roofInsulation_mm": 490,
+        "floorInsulation_mm": 220,
         "cladding": [
           "metal",
           "timber"
@@ -1508,8 +1508,8 @@
               2.438
             ],
             "finished_m": [
-              12.602,
-              2.848
+              12.942,
+              3.188
             ]
           },
           {
@@ -1519,8 +1519,8 @@
               2.438
             ],
             "finished_m": [
-              12.602,
-              2.848
+              12.942,
+              3.188
             ]
           }
         ],
@@ -1690,7 +1690,7 @@
               "evidence": "roof_form"
             },
             {
-              "item": "finished external envelope: 150 mm mineral wool + 10 mm thermal break + 25 mm drained cavity + 20 mm cladding (about 205 mm added per side), with deep window reveals and a clad wall, not a bare container",
+              "item": "finished external envelope: 320 mm wood-fibre board + 10 mm thermal break + 25 mm drained cavity + 20 mm cladding (about 375 mm added per side), with deep window reveals and a clad wall, not a bare container",
               "status": "modeled",
               "evidence": "envelope.layers; thermal.wall_insulation_strategy"
             },
@@ -1745,12 +1745,12 @@
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "63239228",
-            "sceneHash": "3b4a17f5",
+            "designHash": "e162ed40",
+            "sceneHash": "ce5a2ffe",
             "reference": "site-facing.svg"
           },
           "generation": {
-            "prompt": "Photorealistic architectural visualization of the Courtyard Residence, an L-shaped single-storey home of two 40 ft modules. Camera at 1.6 m in the clearing south-east of the building, 35 mm lens, looking into the courtyard at both arms of the L. The two modules meet at a glass corner; wide sliding doors and windows face the courtyard; a covered 6 x 2.4 m timber edge runs along one arm. The courtyard is open to the sky. Flat planted roofs with a small overhang, no dormer, PV panels on the north arm and a small solar canopy to the east. One arm warm timber, the other dark green. Exposed helical piles, no stone base; visible steel corner castings. Conceptual gutter, downspout, fine-mesh ember vent and low-fuel planting near the walls. Pine trunks around the clearing and a narrow strip of lake light beyond, no waterfront. Soft daylight. Each 40 ft module is finished about 12.60 x 2.85 m with 205 mm external insulation, drained cavity and rainscreen; deep reveals; not a bare container. No people, no text, no watermark.",
+            "prompt": "Photorealistic architectural visualization of the Courtyard Residence, an L-shaped single-storey home of two 40 ft modules. Camera at 1.6 m in the clearing south-east of the building, 35 mm lens, looking into the courtyard at both arms of the L. The two modules meet at a glass corner; wide sliding doors and windows face the courtyard; a covered 6 x 2.4 m timber edge runs along one arm. The courtyard is open to the sky. Flat planted roofs with a small overhang, no dormer, PV panels on the north arm and a small solar canopy to the east. One arm warm timber, the other dark green. Exposed helical piles, no stone base; visible steel corner castings. Conceptual gutter, downspout, fine-mesh ember vent and low-fuel planting near the walls. Pine trunks around the clearing and a narrow strip of lake light beyond, no waterfront. Soft daylight. Each 40 ft module is finished about 12.60 x 2.85 m with 375 mm external insulation, drained cavity and rainscreen; deep reveals; not a bare container. No people, no text, no watermark.",
             "negativePrompt": "green roof drainage outlet, gutter, downspout, installed PV array, solar panels, second storey, third module, warm roof claim, dry roof claim, chimney, wood stove, hydrant, fire cistern, noncombustible deck claim, potable water label, battery, inverter, extra buildings, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "medium",
             "reference": "site-facing.svg",
@@ -1814,7 +1814,7 @@
               "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
             {
-              "item": "finished external envelope: about 205 mm added per side, with deep window reveals",
+              "item": "finished external envelope: about 375 mm added per side, with deep window reveals",
               "status": "modeled",
               "evidence": "envelope"
             },
@@ -1855,12 +1855,12 @@
             "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "63239228",
-            "sceneHash": "3b4a17f5",
+            "designHash": "e162ed40",
+            "sceneHash": "ce5a2ffe",
             "reference": "interior-plan.svg"
           },
           "generation": {
-            "prompt": "Photorealistic interior visualization, following the interior plan, of the living and dining rooms of the Courtyard Residence. Camera at 1.5 m with a 24 mm lens in the dining area, looking west. The room is 2.3 m wide and open from end to end, with a flat ceiling. On the left, 2.8 m wide sliding doors open south to a covered edge and an open courtyard. On the right, a sofa stands under a north window. One small dining table is in the foreground at the left. At the far end an opening leads into a glazed corner, and the second arm of the house is visible across the courtyard through the glass. Neutral pale lining, exposed steel at the reveals. Soft daylight from the courtyard. A low heat-pump console stands against the north wall beside the sofa. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 205 mm external envelope. No people, no text, no watermark.",
+            "prompt": "Photorealistic interior visualization, following the interior plan, of the living and dining rooms of the Courtyard Residence. Camera at 1.5 m with a 24 mm lens in the dining area, looking west. The room is 2.3 m wide and open from end to end, with a flat ceiling. On the left, 2.8 m wide sliding doors open south to a covered edge and an open courtyard. On the right, a sofa stands under a north window. One small dining table is in the foreground at the left. At the far end an opening leads into a glazed corner, and the second arm of the house is visible across the courtyard through the glass. Neutral pale lining, exposed steel at the reveals. Soft daylight from the courtyard. A low heat-pump console stands against the north wall beside the sofa. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 375 mm external envelope. No people, no text, no watermark.",
             "negativePrompt": "extra rooms, extra windows, extra doors, second table, rug, lamp, loose furniture, range hood, stove, chimney, service core, balcony, vaulted ceiling, sloping ceiling, room wider than the plan, bare corrugated steel lining, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "high",
             "reference": "interior-plan.svg",
@@ -1878,18 +1878,18 @@
         }
       ],
       "envelope": {
-        "addedExterior_mm": 205,
+        "addedExterior_mm": 375,
         "layers_mm": {
           "structure": 3,
           "air-vapour": 1,
-          "insulation": 150,
+          "insulation": 320,
           "thermal break": 10,
           "rainscreen": 25,
           "cladding": 20
         },
-        "totalWall_mm": 209,
-        "roofInsulation_mm": 250,
-        "floorInsulation_mm": 200,
+        "totalWall_mm": 379,
+        "roofInsulation_mm": 490,
+        "floorInsulation_mm": 220,
         "cladding": [
           "timber"
         ],
@@ -1901,8 +1901,8 @@
               2.438
             ],
             "finished_m": [
-              12.602,
-              2.848
+              12.942,
+              3.188
             ]
           },
           {
@@ -1912,8 +1912,8 @@
               2.438
             ],
             "finished_m": [
-              12.602,
-              2.848
+              12.942,
+              3.188
             ]
           }
         ],
@@ -2096,7 +2096,7 @@
               "evidence": "roof_form"
             },
             {
-              "item": "finished external envelope: 150 mm mineral wool + 10 mm thermal break + 25 mm drained cavity + 20 mm cladding (about 205 mm added per side), with deep window reveals and a clad wall, not a bare container",
+              "item": "finished external envelope: 320 mm wood-fibre board + 10 mm thermal break + 25 mm drained cavity + 20 mm cladding (about 375 mm added per side), with deep window reveals and a clad wall, not a bare container",
               "status": "modeled",
               "evidence": "envelope.layers; thermal.wall_insulation_strategy"
             },
@@ -2148,12 +2148,12 @@
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "072dba9e",
-            "sceneHash": "919ed848",
+            "designHash": "3df2ba8d",
+            "sceneHash": "01f0afb4",
             "reference": "site-facing.svg"
           },
           "generation": {
-            "prompt": "Photorealistic architectural visualization of the Cross-Stacked Retreat, a two-storey cross of two 40 ft modules. Camera at 1.6 m on the beaver-meadow side at the south-east corner, 35 mm lens, framing the whole cross. Dark metal lower module at 0.6 m; cedar-coloured timber upper module at 3.896 m turned 90 degrees, its glazed end reaching about 2.9 m past the lower wall above an open porch, its far end resting on a timber-clad store that acts as a support pier. Butterfly roof at 12 degrees, high at both ends with a central valley, sixteen PV panels, no dormer or second gable. From this side the upper module shows windows only; an outside stair on its far west side is hidden. Exposed helical piles, no stone base; visible steel corner castings. Conceptual gutter, downspout, fine-mesh ember vent and low-fuel planting near the walls. Beaver meadow, sedge, alder and standing water, no lake. Clear late-afternoon light. Each 40 ft module is finished about 12.60 x 2.85 m with 205 mm external insulation, drained cavity and rainscreen; deep reveals; not a bare container. No people, no text, no watermark.",
+            "prompt": "Photorealistic architectural visualization of the Cross-Stacked Retreat, a two-storey cross of two 40 ft modules. Camera at 1.6 m on the beaver-meadow side at the south-east corner, 35 mm lens, framing the whole cross. Dark metal lower module at 0.6 m; cedar-coloured timber upper module at 3.896 m turned 90 degrees, its glazed end reaching about 2.9 m past the lower wall above an open porch, its far end resting on a timber-clad store that acts as a support pier. Butterfly roof at 12 degrees, high at both ends with a central valley, sixteen PV panels, no dormer or second gable. From this side the upper module shows windows only; an outside stair on its far west side is hidden. Exposed helical piles, no stone base; visible steel corner castings. Conceptual gutter, downspout, fine-mesh ember vent and low-fuel planting near the walls. Beaver meadow, sedge, alder and standing water, no lake. Clear late-afternoon light. Each 40 ft module is finished about 12.60 x 2.85 m with 375 mm external insulation, drained cavity and rainscreen; deep reveals; not a bare container. No people, no text, no watermark.",
             "negativePrompt": "balcony, upper balcony railing, interior butterfly ridge, interior valley, sloping interior ceiling, third module, third storey, chimney, wood stove, hydrant, fire cistern, noncombustible deck claim, firewood, lake, boreal waterfront, snow guards, potable water label, battery, inverter, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "medium",
             "reference": "site-facing.svg",
@@ -2217,7 +2217,7 @@
               "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
             {
-              "item": "finished external envelope: about 205 mm added per side, with deep window reveals",
+              "item": "finished external envelope: about 375 mm added per side, with deep window reveals",
               "status": "modeled",
               "evidence": "envelope"
             },
@@ -2258,12 +2258,12 @@
             "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "072dba9e",
-            "sceneHash": "919ed848",
+            "designHash": "3df2ba8d",
+            "sceneHash": "01f0afb4",
             "reference": "interior-plan-upper.svg"
           },
           "generation": {
-            "prompt": "Photorealistic interior visualization, following the interior plan, of the upper landing and meadow room of the Cross-Stacked Retreat. Camera at 1.5 m with a 24 mm lens on the landing, looking along the upper container to its south end. The room is 2.3 m wide. On the left, in the foreground, a guarded opening in the floor shows the stair below, with a 0.85 m passage beside it on the right. Beyond it is the meadow room: one small sofa against the left-hand wall, a 2 m window on each long side and a 1.9 m window at the end that looks over a beaver meadow with sedge, alder and standing water. The end wall window is fixed glass, with no door and no balcony. Neutral pale lining. Clear late-afternoon light. A low heat-pump console stands under the west side window. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 205 mm external envelope. No people, no text, no watermark.",
+            "prompt": "Photorealistic interior visualization, following the interior plan, of the upper landing and meadow room of the Cross-Stacked Retreat. Camera at 1.5 m with a 24 mm lens on the landing, looking along the upper container to its south end. The room is 2.3 m wide. On the left, in the foreground, a guarded opening in the floor shows the stair below, with a 0.85 m passage beside it on the right. Beyond it is the meadow room: one small sofa against the left-hand wall, a 2 m window on each long side and a 1.9 m window at the end that looks over a beaver meadow with sedge, alder and standing water. The end wall window is fixed glass, with no door and no balcony. Neutral pale lining. Clear late-afternoon light. A low heat-pump console stands under the west side window. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 375 mm external envelope. No people, no text, no watermark.",
             "negativePrompt": "extra rooms, extra windows, extra doors, second table, rug, lamp, loose furniture, range hood, stove, chimney, service core, balcony, vaulted ceiling, sloping ceiling, room wider than the plan, bare corrugated steel lining, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "high",
             "reference": "interior-plan-upper.svg",
@@ -2281,18 +2281,18 @@
         }
       ],
       "envelope": {
-        "addedExterior_mm": 205,
+        "addedExterior_mm": 375,
         "layers_mm": {
           "structure": 3,
           "air-vapour": 1,
-          "insulation": 150,
+          "insulation": 320,
           "thermal break": 10,
           "rainscreen": 25,
           "cladding": 20
         },
-        "totalWall_mm": 209,
-        "roofInsulation_mm": 250,
-        "floorInsulation_mm": 200,
+        "totalWall_mm": 379,
+        "roofInsulation_mm": 490,
+        "floorInsulation_mm": 220,
         "cladding": [
           "metal",
           "timber"
@@ -2305,8 +2305,8 @@
               2.438
             ],
             "finished_m": [
-              12.602,
-              2.848
+              12.942,
+              3.188
             ]
           },
           {
@@ -2316,8 +2316,8 @@
               2.438
             ],
             "finished_m": [
-              12.602,
-              2.848
+              12.942,
+              3.188
             ]
           }
         ],
@@ -2501,7 +2501,7 @@
               "evidence": "porches[p1,p2]"
             },
             {
-              "item": "finished external envelope: 150 mm mineral wool + 10 mm thermal break + 25 mm drained cavity + 20 mm cladding (about 205 mm added per side), with deep window reveals and a clad wall, not a bare container",
+              "item": "finished external envelope: 320 mm wood-fibre board + 10 mm thermal break + 25 mm drained cavity + 20 mm cladding (about 375 mm added per side), with deep window reveals and a clad wall, not a bare container",
               "status": "modeled",
               "evidence": "envelope.layers; thermal.wall_insulation_strategy"
             },
@@ -2553,12 +2553,12 @@
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "9ac7bde4",
-            "sceneHash": "c845ce11",
+            "designHash": "17739a17",
+            "sceneHash": "64514c55",
             "reference": "site-facing.svg"
           },
           "generation": {
-            "prompt": "Photorealistic architectural visualization of the Accessible Garden Home, a single-storey home of two 20 ft modules turned 22 degrees either side of a shared garden, like an open book. Camera at 1.6 m in the garden south of the building, 35 mm lens. A glazed garden room with visible plants joins the two wings. Each wing has a covered 4.6 x 2.8 m terrace, level with the floor, facing the same garden. One wing is warm timber, the other pale grey-green. A thin canopy roof on each wing with a 1 m overhang and low PV panels, no dormer. Level decks and flush thresholds. Exposed helical piles, no stone base; visible steel corner castings. Conceptual gutter, downspout, fine-mesh ember vent and low-fuel planting near the walls. Fern, hemlock and distant lake light, no waterfront. Soft daylight. Each 20 ft module is finished about 6.47 x 2.85 m with 205 mm external insulation, drained cavity and rainscreen; deep reveals; not a bare container. No people, no text, no watermark.",
+            "prompt": "Photorealistic architectural visualization of the Accessible Garden Home, a single-storey home of two 20 ft modules turned 22 degrees either side of a shared garden, like an open book. Camera at 1.6 m in the garden south of the building, 35 mm lens. A glazed garden room with visible plants joins the two wings. Each wing has a covered 4.6 x 2.8 m terrace, level with the floor, facing the same garden. One wing is warm timber, the other pale grey-green. A thin canopy roof on each wing with a 1 m overhang and low PV panels, no dormer. Level decks and flush thresholds. Exposed helical piles, no stone base; visible steel corner castings. Conceptual gutter, downspout, fine-mesh ember vent and low-fuel planting near the walls. Fern, hemlock and distant lake light, no waterfront. Soft daylight. Each 20 ft module is finished about 6.47 x 2.85 m with 375 mm external insulation, drained cavity and rainscreen; deep reveals; not a bare container. No people, no text, no watermark.",
             "negativePrompt": "third module, second storey, ramp, lift, stair, level change, fully accessible claim, code compliance label, grab bar, handrail, chimney, wood stove, hydrant, fire cistern, installed PV array, solar panels, noncombustible deck claim, potable water label, battery, inverter, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "medium",
             "reference": "site-facing.svg",
@@ -2623,7 +2623,7 @@
               "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
             {
-              "item": "finished external envelope: about 205 mm added per side, with deep window reveals",
+              "item": "finished external envelope: about 375 mm added per side, with deep window reveals",
               "status": "modeled",
               "evidence": "envelope"
             },
@@ -2664,8 +2664,8 @@
             "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "9ac7bde4",
-            "sceneHash": "c845ce11",
+            "designHash": "17739a17",
+            "sceneHash": "64514c55",
             "reference": "interior-plan.svg"
           },
           "patterns": [
@@ -2680,25 +2680,25 @@
             "risk": "medium",
             "referenceRequired": true,
             "seed": 87738,
-            "prompt": "Photorealistic interior visualization, following the interior plan, of the living wing of the Accessible Garden Home, one narrow 20 ft container. Camera at 1.5 m with a 24 mm lens in the kitchen, looking east. The room is 2.3 m wide with a flat ceiling. A 1.8 m counter runs along the right-hand south wall. Beyond a partition with a 0.9 m door opening is the living room with one small square table, a 1.4 m garden window and a terrace door on the right, and a north window on the left. At the far end a 1.4 m opening leads into a glazed garden room with plants. Continuous level floor with flush thresholds, neutral pale lining. Soft daylight from both sides. A low heat-pump console stands under the north window. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 205 mm external envelope. No people, no text, no watermark.",
+            "prompt": "Photorealistic interior visualization, following the interior plan, of the living wing of the Accessible Garden Home, one narrow 20 ft container. Camera at 1.5 m with a 24 mm lens in the kitchen, looking east. The room is 2.3 m wide with a flat ceiling. A 1.8 m counter runs along the right-hand south wall. Beyond a partition with a 0.9 m door opening is the living room with one small square table, a 1.4 m garden window and a terrace door on the right, and a north window on the left. At the far end a 1.4 m opening leads into a glazed garden room with plants. Continuous level floor with flush thresholds, neutral pale lining. Soft daylight from both sides. A low heat-pump console stands under the north window. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 375 mm external envelope. No people, no text, no watermark.",
             "reference": "interior-plan.svg",
             "negativePrompt": "extra rooms, extra windows, extra doors, second table, rug, lamp, loose furniture, range hood, stove, chimney, service core, balcony, vaulted ceiling, sloping ceiling, room wider than the plan, bare corrugated steel lining, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements"
           }
         }
       ],
       "envelope": {
-        "addedExterior_mm": 205,
+        "addedExterior_mm": 375,
         "layers_mm": {
           "structure": 3,
           "air-vapour": 1,
-          "insulation": 150,
+          "insulation": 320,
           "thermal break": 10,
           "rainscreen": 25,
           "cladding": 20
         },
-        "totalWall_mm": 209,
-        "roofInsulation_mm": 250,
-        "floorInsulation_mm": 200,
+        "totalWall_mm": 379,
+        "roofInsulation_mm": 490,
+        "floorInsulation_mm": 220,
         "cladding": [
           "timber"
         ],
@@ -2710,8 +2710,8 @@
               2.438
             ],
             "finished_m": [
-              6.468,
-              2.848
+              6.808,
+              3.188
             ]
           },
           {
@@ -2721,8 +2721,8 @@
               2.438
             ],
             "finished_m": [
-              6.468,
-              2.848
+              6.808,
+              3.188
             ]
           }
         ],
@@ -2905,7 +2905,7 @@
               "evidence": "roof_form.terraces"
             },
             {
-              "item": "finished external envelope: 150 mm mineral wool + 10 mm thermal break + 25 mm drained cavity + 20 mm cladding (about 205 mm added per side), with deep window reveals and a clad wall, not a bare container",
+              "item": "finished external envelope: 320 mm wood-fibre board + 10 mm thermal break + 25 mm drained cavity + 20 mm cladding (about 375 mm added per side), with deep window reveals and a clad wall, not a bare container",
               "status": "modeled",
               "evidence": "envelope.layers; thermal.wall_insulation_strategy"
             },
@@ -2962,12 +2962,12 @@
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "64074eea",
-            "sceneHash": "65696f6f",
+            "designHash": "dd04fb37",
+            "sceneHash": "b857f98f",
             "reference": "site-facing.svg"
           },
           "generation": {
-            "prompt": "Photorealistic architectural visualization of the Solar Studio Stack, a small two-storey home of two 20 ft modules. Camera at 1.6 m on the cove side at the south-east corner, 35 mm lens. Timber lower module at 0.6 m; rust-red metal upper module at 3.896 m slid 1.6 m east over the entry door, with a wide corner of studio glass facing the cove. The uncovered west end of the lower module is a small guarded roof terrace, reached from the ground by a straight 1 m wide outside stair at that end. One 12-degree shed roof with a 0.9 m overhang and six PV panels, no dormer or cross-gable; an open south terrace 5.4 x 2.4 m; a separate steep solar canopy to the west. Exposed helical piles, no stone base; visible steel corner castings. Conceptual gutter, downspout, fine-mesh ember vent and low-fuel planting near the walls. Juniper, cedar and a rocky cove shore. Soft daylight. Each 20 ft module is finished about 6.47 x 2.85 m with 205 mm external insulation, drained cavity and rainscreen; deep reveals; not a bare container. No people, no text, no watermark.",
+            "prompt": "Photorealistic architectural visualization of the Solar Studio Stack, a small two-storey home of two 20 ft modules. Camera at 1.6 m on the cove side at the south-east corner, 35 mm lens. Timber lower module at 0.6 m; rust-red metal upper module at 3.896 m slid 1.6 m east over the entry door, with a wide corner of studio glass facing the cove. The uncovered west end of the lower module is a small guarded roof terrace, reached from the ground by a straight 1 m wide outside stair at that end. One 12-degree shed roof with a 0.9 m overhang and six PV panels, no dormer or cross-gable; an open south terrace 5.4 x 2.4 m; a separate steep solar canopy to the west. Exposed helical piles, no stone base; visible steel corner castings. Conceptual gutter, downspout, fine-mesh ember vent and low-fuel planting near the walls. Juniper, cedar and a rocky cove shore. Soft daylight. Each 20 ft module is finished about 6.47 x 2.85 m with 375 mm external insulation, drained cavity and rainscreen; deep reveals; not a bare container. No people, no text, no watermark.",
             "negativePrompt": "balcony, upper balcony railing, third module, third storey, wide cabin, single storey bungalow, snow guards, chimney, wood stove, hydrant, fire cistern, noncombustible deck claim, potable water label, battery, inverter, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "medium",
             "reference": "site-facing.svg",
@@ -3028,7 +3028,7 @@
               "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
             {
-              "item": "finished external envelope: about 205 mm added per side, with deep window reveals",
+              "item": "finished external envelope: about 375 mm added per side, with deep window reveals",
               "status": "modeled",
               "evidence": "envelope"
             },
@@ -3069,12 +3069,12 @@
             "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "64074eea",
-            "sceneHash": "65696f6f",
+            "designHash": "dd04fb37",
+            "sceneHash": "b857f98f",
             "reference": "interior-plan-upper.svg"
           },
           "generation": {
-            "prompt": "Photorealistic interior visualization, following the interior plan, of the upper studio of the Solar Studio Stack. Camera at 1.5 m with a 24 mm lens at the bedroom door, looking east. The room is 3.5 m long and 2.3 m wide with a flat ceiling. On the left, along the north wall, a guarded opening in the floor shows a steep alternating-tread stair below. On the right, a 1.6 m desk stands under a 2.8 m wide south window. One armchair-sized seat stands at the far left, beside a 1.7 m wide end window with juniper and cove light beyond. Neutral pale lining, exposed steel at the reveals. Soft daylight from the south and east. A low heat-pump console stands against the north wall beside the seat. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 205 mm external envelope. No people, no text, no watermark.",
+            "prompt": "Photorealistic interior visualization, following the interior plan, of the upper studio of the Solar Studio Stack. Camera at 1.5 m with a 24 mm lens at the bedroom door, looking east. The room is 3.5 m long and 2.3 m wide with a flat ceiling. On the left, along the north wall, a guarded opening in the floor shows a steep alternating-tread stair below. On the right, a 1.6 m desk stands under a 2.8 m wide south window. One armchair-sized seat stands at the far left, beside a 1.7 m wide end window with juniper and cove light beyond. Neutral pale lining, exposed steel at the reveals. Soft daylight from the south and east. A low heat-pump console stands against the north wall beside the seat. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 375 mm external envelope. No people, no text, no watermark.",
             "negativePrompt": "extra rooms, extra windows, extra doors, second table, rug, lamp, loose furniture, range hood, stove, chimney, service core, balcony, vaulted ceiling, sloping ceiling, room wider than the plan, bare corrugated steel lining, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "high",
             "reference": "interior-plan-upper.svg",
@@ -3092,18 +3092,18 @@
         }
       ],
       "envelope": {
-        "addedExterior_mm": 205,
+        "addedExterior_mm": 375,
         "layers_mm": {
           "structure": 3,
           "air-vapour": 1,
-          "insulation": 150,
+          "insulation": 320,
           "thermal break": 10,
           "rainscreen": 25,
           "cladding": 20
         },
-        "totalWall_mm": 209,
-        "roofInsulation_mm": 250,
-        "floorInsulation_mm": 200,
+        "totalWall_mm": 379,
+        "roofInsulation_mm": 490,
+        "floorInsulation_mm": 220,
         "cladding": [
           "metal",
           "timber"
@@ -3116,8 +3116,8 @@
               2.438
             ],
             "finished_m": [
-              6.468,
-              2.848
+              6.808,
+              3.188
             ]
           },
           {
@@ -3127,8 +3127,8 @@
               2.438
             ],
             "finished_m": [
-              6.468,
-              2.848
+              6.808,
+              3.188
             ]
           }
         ],

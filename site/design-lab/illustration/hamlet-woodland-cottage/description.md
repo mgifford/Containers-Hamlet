@@ -1,6 +1,6 @@
 # Woodland Cottage — illustration reference
 
-Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 2305db9b
+Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 6617846a
 
 This description is generated from the canonical design model. The reference SVG is the authoritative geometric reference. The illustration prompt is an interpretation.
 
@@ -10,7 +10,7 @@ This description is generated from the canonical design model. The reference SVG
 - gable roof at 24 degrees
 - 37 m2 gross floor area
 - 37 m2 ground coverage
-- 4.39 m to the roof
+- 5.05 m to the roof
 
 ## Modules
 - **m1** — storey 1, 6.058 × 2.438 m, base 0.6 m, rotation 0°, timber cladding.

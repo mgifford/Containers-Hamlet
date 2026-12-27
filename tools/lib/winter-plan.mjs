@@ -1,5 +1,5 @@
 // Winter heating plan: insulation first, then a power supply sized for the whole hamlet.
-// A build-time study only. It does not change the baseline homes. Code: MIT. Content: CC BY-SA 4.0.
+// The homes are drawn with the better insulation; each keeps its first version only for comparison. Code: MIT. Content: CC BY-SA 4.0.
 import { createRequire } from 'node:module';
 import { designShellNav } from './design-nav.mjs';
 const require = createRequire(import.meta.url);
@@ -8,8 +8,7 @@ const Energy = require('../../site/js/design-energy.js');
 
 /* Every figure here is an assumption or a cited value, not a specification. */
 export const WINTER = {
-  envelope: { u: { wall: 0.12, roof: 0.08, floor: 0.10, window: 0.75, door: 0.8 }, bridge: 0.05, ach50: 0.6, hrv: 0.9 },
-  board_w_mk: 0.04, surface_r: 0.17,
+  board: { wood_fibre_w_mk: 0.04, foam_w_mk: 0.022 },
   panel: { kw: 0.45, area_m2: 1.997, slope_m: 2, width_m: 1, tilt_deg: 60, shade: 0.1 },
   battery: { usable: 0.8, discharge: 0.96, cold: 0.9 }, dark_days: 5, dark_panel_kwh: 0.15,
   pellet: { kwh_kg: 4.6, efficiency: 0.85, electric_w: 60, bag_kg: 18, months: [0, 1, 10, 11] },
@@ -18,14 +17,6 @@ export const WINTER = {
   no_pellets: ['hamlet-accessible-garden-home']
 };
 const sum = (a, f) => a.reduce((t, x) => t + f(x), 0);
-
-export function improved(concept) {
-  const d = JSON.parse(JSON.stringify(concept)), t = d.energy.thermal, w = WINTER.envelope;
-  Object.assign(t.u_values, w.u);
-  t.thermal_bridge_allowance = w.bridge; t.airtightness_ach50 = w.ach50; t.ventilation.hrv_efficiency = w.hrv;
-  return d;
-}
-const boardMm = (u) => Math.round((1 / u - WINTER.surface_r) * WINTER.board_w_mk * 100) * 10;
 
 /* Shortest set of straight pipe runs that joins every building. Real trenches would be longer. */
 export function pipeRun(buildings) {
@@ -38,6 +29,17 @@ export function pipeRun(buildings) {
   return total;
 }
 
+/* What the six homes share, read from the model so the page cannot drift from the drawings. */
+function drawnEnvelope(concepts) {
+  const c = concepts[0], stacked = concepts.find((x) => x.levels.length > 1), t = c.energy.thermal, low = c.modules[0].insulation;
+  return {
+    u: t.u_values, ach50: t.airtightness_ach50, hrv: t.ventilation.hrv_efficiency, bridge: t.thermal_bridge_allowance,
+    wall_mm: c.envelope.layers.find((l) => l.role === 'insulation').thickness_mm, roof_mm: low.roof_mm, floor_mm: low.floor_mm, lower_roof_mm: stacked.modules[0].insulation.lower_roof_mm,
+    skin_mm: Math.round(Energy.skinOf(c.modules[0]) * 1000), was_skin_mm: 205, clearance_m: c.foundation.clearance_m, gap_mm: Math.round(c.foundation.clearance_m * 1000 - low.floor_mm),
+    transport_m: c.modules[0].nominal.width_m + 2 * Energy.skinOf(c.modules[0])
+  };
+}
+
 export function winterPlan(concepts, buildings) {
   const W = WINTER, homes = concepts.map((c) => {
     const measure = (d) => {
@@ -47,7 +49,7 @@ export function winterPlan(concepts, buildings) {
     const s = Energy.summary(c), gen = Energy.monthlyGeneration(c).months, use = s.consumption;
     const cold = Thermal.heatPumpPerformance(c, -30);
     return {
-      id: c.id, before: measure(c), after: measure(improved(c)), pump_kw: cold.capacity_kw, cold_factor: cold.capacity_factor,
+      id: c.id, before: measure(Thermal.firstVersion(c)), after: measure(c), pump_kw: cold.capacity_kw, cold_factor: cold.capacity_factor,
       battery_kwh: s.battery.usable_kwh, panels: s.panels, days: gen.map((g) => g.days), gen_day: gen.map((g) => g.kwh / g.days),
       house_day: gen.map((g) => ({ summer: use.summer_daily_kwh, winter: use.winter_full_time_daily_kwh }[g.season] ?? use.shoulder_daily_kwh)),
       loss: gen.map((g) => g.loss_factor), snow: gen.map((g) => g.snow_availability)
@@ -76,7 +78,7 @@ export function winterPlan(concepts, buildings) {
     generated_january: generated[0], today: supply(all('before')), insulated: supply(all('after')), mixed: supply(mixed),
     pellets: { kg: pellets, kg_home: pellets / burners, bags_home: Math.ceil(pellets / burners / W.pellet.bag_kg) },
     pipe: { run_m: run, loss_kwh: run * wm * 24 * W.pipe.heating_days / 1000 },
-    board: { wall: [0.18, W.envelope.u.wall].map(boardMm), roof: [0.12, W.envelope.u.roof].map(boardMm), floor: [0.15, W.envelope.u.floor].map(boardMm) }
+    drawn: drawnEnvelope(concepts)
   };
 }
 
@@ -86,7 +88,7 @@ const ten = (v) => (Math.round(v / 10) * 10).toLocaleString('en-CA');
 const hundred = (v) => (Math.round(v / 100) * 100).toLocaleString('en-CA');
 
 export function winterPlanPage(p, names) {
-  const pct = (a, b) => Math.round((1 - b / a) * 100), W = WINTER;
+  const pct = (a, b) => Math.round((1 - b / a) * 100), W = WINTER, D = p.drawn;
   const covered = p.homes.filter((h) => h.pump_kw >= h.after.load_kw).length;
   const table = (label, caption, head, rows) => `<div class="table-wrap" tabindex="0" role="region" aria-label="${label}"><table>
       <caption>${caption}</caption>
@@ -110,32 +112,38 @@ ${designShellNav(2, 'winter-heat')}
 <main id="main" class="lab-main">
   <p class="eyebrow">Heating the six homes</p>
   <h1>Winter heating plan</h1>
-  <p class="lede">Insulate first. That cuts the heat the homes need in a year by about ${pct(p.need_before, p.need)}%. Then choose between a grid connection and pellet heaters for the darkest months. Solar panels alone are a poor fit.</p>
-  <p class="notice"><strong>A proposal, not a design.</strong> The homes on this site are still modelled with their original insulation. These are estimates from average weather. A mechanical and an electrical designer need to check them.</p>
+  <p class="lede">Insulate first. The homes are now drawn with thicker insulation, which cuts the heat they need in a year by about ${pct(p.need_before, p.need)}%. The next step is to choose between a grid connection and pellet heaters for the darkest months. Solar panels alone are a poor fit.</p>
+  <p class="notice"><strong>A proposal, not a design.</strong> The drawings show the thicker walls, roofs and floors, but nobody has engineered them. These are estimates from average weather. A mechanical and an electrical designer need to check them.</p>
 
   <section aria-labelledby="insulate-title">
     <h2 id="insulate-title">Step 1: better insulation</h2>
-    <p>At −30 °C the six homes together need about ${n1(p.load_before)} kW of heat. With better insulation they need about ${n1(p.load)} kW.</p>
-    ${table('Heat needed by each home', 'Heat needed before and after better insulation', ['Home', 'At −30 °C now', 'At −30 °C insulated', 'Heat pump gives at −30 °C', 'Pump size needed (rated)', 'Heat in a year now', 'Heat in a year insulated'],
+    <p>As first drawn, the six homes together needed about ${n1(p.load_before)} kW of heat at −30 °C. As drawn now, they need about ${n1(p.load)} kW.</p>
+    ${table('Heat needed by each home', 'Heat needed as first drawn and as drawn now', ['Home', 'At −30 °C, first', 'At −30 °C, now', 'Heat pump gives at −30 °C', 'Pump size needed (rated)', 'Heat in a year, first', 'Heat in a year, now'],
     p.homes.map((h) => [esc(names[h.id]), n1(h.before.load_kw) + ' kW', n1(h.after.load_kw) + ' kW', n1(h.pump_kw) + ' kW', n1(h.after.load_kw / h.cold_factor) + ' kW', hundred(h.before.annual_kwh) + ' kWh', hundred(h.after.annual_kwh) + ' kWh']))}
-    <p>After insulating, the heat pump now modelled is big enough at −30 °C in ${covered} of the 6 homes. The others need a larger one, or a second heater.</p>
-    <h3>What it takes</h3>
+    <p>The heat pump modelled is big enough at −30 °C in ${covered} of the 6 homes. The others need a larger one, or a second heater.</p>
+    <h3>What changed in the drawings</h3>
     <ul>
-      <li><strong>Walls:</strong> about ${p.board.wall[1]} mm of wood-fibre board outside the steel, up from about ${p.board.wall[0]} mm.</li>
-      <li><strong>Roof:</strong> about ${p.board.roof[1]} mm, up from about ${p.board.roof[0]} mm.</li>
-      <li><strong>Floor:</strong> about ${p.board.floor[1]} mm, up from about ${p.board.floor[0]} mm. The homes sit only 0.6 m above the ground, to keep ramps short, so this may not fit.</li>
-      <li><strong>Windows and doors:</strong> triple glazing and insulated doors.</li>
-      <li><strong>Air leaks:</strong> about half of today's assumption, proved with a blower-door test.</li>
+      <li><strong>Walls:</strong> ${D.wall_mm} mm of wood-fibre board outside the steel. The finished wall now reaches ${D.skin_mm} mm past the steel, up from ${D.was_skin_mm} mm.</li>
+      <li><strong>Roofs:</strong> ${D.roof_mm} mm of wood fibre, so the homes are about half a metre taller.</li>
+      <li><strong>Lower roofs and terraces:</strong> ${D.lower_roof_mm} mm in all, using thinner foam board. The two roof terraces are now almost level with the upper floor, which removes a step.</li>
+      <li><strong>Windows and doors:</strong> triple glazing and insulated doors, set in deep reveals.</li>
+      <li><strong>Air leaks:</strong> ${D.ach50} air changes an hour at 50 Pa, which a blower-door test must prove.</li>
     </ul>
-    <p>The rooms stay the same size because the insulation goes outside. The homes get wider, so stairs, porches and roof edges would need to move. A certified building in Ottawa has reached a similar wall, window and airtightness level.</p>
+    <p>The rooms are the same size, because the insulation goes outside. Porches, outside stairs and roof edges moved out to fit. Cedar, Pine and Moss also moved less than a metre on the site, to stay clear of a stream, a path and a rock outcrop.</p>
+    <h3>Does the floor fit?</h3>
+    <p>Yes, with a trade-off. The floor stays ${D.clearance_m} m above the ground, so ramps do not get longer. That works only with ${D.floor_mm} mm of foam board, which leaves about ${D.gap_mm} mm of open space below. The same warmth in wood fibre would need about 390 mm and leave about 210 mm, too little to check for damp or leaks. Raising the homes to fit it would add several metres to each ramp.</p>
+    <p>Foam board is made from oil and usually has a higher carbon cost to make than wood fibre. It is used only where space is tight.</p>
+    <p>This project's own check asks for 450 mm of space under a home, so ${D.gap_mm} mm still needs a designer's review.</p>
+    <h3>Getting them here</h3>
+    <p>A finished wall makes each container about ${n1(D.transport_m)} m wide. That likely needs an oversize-load permit. The other choice is to fit the insulation on site.</p>
   </section>
 
   <section aria-labelledby="power-title">
     <h2 id="power-title">Step 2: power for the hamlet</h2>
     <p>On an average January day the six insulated homes would use about ${ten(p.insulated.january_day)} kWh, counting heat pumps and everyday use. Their own panels make about ${ten(p.generated_january)} kWh.</p>
     ${table('Ways to supply the hamlet in winter', `Extra supply for all six homes. Battery size covers ${W.dark_days} dark days.`, ['Option', 'Extra panels', 'Open ground for them', 'Extra battery', 'Bought in each year'], [
-      ['Solar only, insulation as now', ten(p.today.panels), ten(p.today.ground_m2) + ' m²', ten(p.today.battery_kwh) + ' kWh', 'Nothing'],
-      ['Solar only, better insulation', ten(p.insulated.panels), ten(p.insulated.ground_m2) + ' m²', ten(p.insulated.battery_kwh) + ' kWh', 'Nothing'],
+      ['Solar only, homes as first drawn', ten(p.today.panels), ten(p.today.ground_m2) + ' m²', ten(p.today.battery_kwh) + ' kWh', 'Nothing'],
+      ['Solar only, homes as drawn now', ten(p.insulated.panels), ten(p.insulated.ground_m2) + ' m²', ten(p.insulated.battery_kwh) + ' kWh', 'Nothing'],
       ['Pellet heaters November to February, heat pumps the rest of the year', ten(p.mixed.panels), ten(p.mixed.ground_m2) + ' m²', ten(p.mixed.battery_kwh) + ' kWh', `About ${n1(p.pellets.kg / 1000)} tonnes of pellets`],
       ['Grid connection, heat pumps all year', 'None', 'None', 'None for heating', `About ${hundred(p.insulated.short_year)} kWh of electricity`]
     ])}
@@ -151,7 +159,7 @@ ${designShellNav(2, 'winter-heat')}
   <section aria-labelledby="advice-title">
     <h2 id="advice-title">Recommendation</h2>
     <ol>
-      <li>Adopt the better insulation. Every option gets smaller.</li>
+      <li>Keep the better insulation now drawn. It makes every option smaller.</li>
       <li>Ask the electricity utility for a price to connect the hamlet.</li>
       <li>If that is affordable, use heat pumps all year and keep a heated refuge in the lodge.</li>
       <li>If not, use pellet heaters in the darkest months, with a small shared solar array.</li>
@@ -169,7 +177,8 @@ ${designShellNav(2, 'winter-heat')}
     </ul>
     <details><summary>Assumptions and sources</summary>
       <ul>
-        <li>Insulated U-values in W/m²K: wall ${W.envelope.u.wall}, roof ${W.envelope.u.roof.toFixed(2)}, floor ${W.envelope.u.floor.toFixed(2)}, window ${W.envelope.u.window}, door ${W.envelope.u.door}. Air leakage ${W.envelope.ach50} air changes an hour at 50 Pa. Ventilator recovers ${W.envelope.hrv * 100}% of heat. Heat lost through joints adds ${W.envelope.bridge * 100}%.</li>
+        <li>U-values now drawn, in W/m²K: wall ${D.u.wall}, roof ${D.u.roof.toFixed(2)}, floor ${D.u.floor.toFixed(2)}, window ${D.u.window}, door ${D.u.door}. Air leakage ${D.ach50} air changes an hour at 50 Pa. Ventilator recovers ${D.hrv * 100}% of heat. Heat lost through joints adds ${D.bridge * 100}%.</li>
+        <li>Board thickness assumes ${W.board.wood_fibre_w_mk} W/mK for wood fibre and ${W.board.foam_w_mk} W/mK for foil-faced foam board. Real products vary, and foam insulates less well when cold.</li>
         <li>The Ottawa building is <a href="https://database.passivehouse.com/en/persons/buildingdocumentation/documentation/download/295/">Karen's Place</a>: wall 0.106, window 0.8, 0.3 air changes. It is an apartment building, so it is easier to keep warm than a long, narrow home.</li>
         <li>Extra panels are 450 W, on the ground, facing south at ${W.panel.tilt_deg}°, with ${W.panel.shade * 100}% shade. Rows are spaced so they do not shade each other at noon in December.</li>
         <li>Pellets hold ${W.pellet.kwh_kg} kWh/kg, the lower limit in <a href="https://publications.gc.ca/collections/collection_2016/rncan-nrcan/M153-1-4-eng.pdf">Natural Resources Canada's pellet guide</a>. Heaters are assumed ${W.pellet.efficiency * 100}% efficient and to use ${W.pellet.electric_w} W.</li>

@@ -160,7 +160,7 @@ function heatPumpSection(c) {
     <h3>Operating strategies</h3>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Heat-pump operating strategies"><table class="exposure-table"><caption>Annual energy balances for six strategies. Strategy D is the full-electric case; it is not the recommended default.</caption><thead><tr><th scope="col">Strategy</th><th scope="col">HP electricity (kWh/yr)</th><th scope="col">Additional panels</th><th scope="col">Additional battery (kWh)</th><th scope="col">Wood heat (kWh thermal)</th><th scope="col">Unserved heat (kWh thermal)</th></tr></thead><tbody>${stratRows}</tbody></table></div>
     <h3>Passive design and resilience</h3>
-    <p>A plausible passive package would reduce annual heating by ${f0(s.passive.reduction.annual_heating_kwh)} kWh, avoid about ${f0(s.passive.reduction.hp_electric_kwh)} kWh/year of heat-pump electricity and avoid ${s.passive.reduction.panels_avoided} additional panels. It does not remove the winter cloud risk.</p>
+    <p>${c.energy.thermal.first_version ? 'Compared with the first version of this home, the insulation now drawn reduces' : 'A plausible passive package would reduce'} annual heating by ${f0(s.passive.reduction.annual_heating_kwh)} kWh, heat-pump electricity by about ${f0(s.passive.reduction.hp_electric_kwh)} kWh/year and the additional panels by ${s.passive.reduction.panels_avoided}. It does not remove the winter cloud risk.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Heat-pump resilience scenarios"><table class="exposure-table"><caption>Synthetic heat-pump resilience scenarios. Household electricity is prioritised over heating when supply is short.</caption><thead><tr><th scope="col">Scenario</th><th scope="col">Days</th><th scope="col">Outdoor</th><th scope="col">HP electricity (kWh/day)</th><th scope="col">Generation (kWh/day)</th><th scope="col">End SOC</th><th scope="col">Household unserved</th><th scope="col">Heat unserved</th><th scope="col">Status</th></tr></thead><tbody>${resilRows}</tbody></table></div>
     <p class="small">${esc(s.note)} Wood heat is a design intent and is not appropriate for every resident. See <a href="../../heat-pumps/">the heat-pump assessment</a> for the method, charts and the interactive explorer.</p>
   </section>`;
@@ -201,7 +201,7 @@ export function architecturePage(c, sizes, profile, annotationData, patterns) {
     ['Storeys', `${c.levels.length} occupied storey${c.levels.length === 1 ? '' : 's'}${multi ? ' (' + c.levels.map((l) => l.name + ' at +' + n(l.elevation_m) + ' m').join('; ') + ')' : ''}`],
     ['Containers', `${c.modules.length} × ${c.modules.map((m) => m.type).join(' + ')}`],
     ['Gross floor area', `${n(met.grossFloorArea_m2)} m² nominal modules plus glazed links`],
-    ['Ground coverage', `${n(met.groundCoverage_m2)} m² projected footprint`],
+    ['Ground coverage', `${n(met.groundCoverage_m2)} m² of containers and links; ${n(met.outerFootprint_m2)} m² with insulation and cladding`],
     ['Building height', `${n(met.buildingHeight_m)} m to the roof`],
     ['Roof', `${c.roof_form.type.replace(/-/g, ' ')} · ${c.roof_form.pitch_deg}° pitch · ${n(c.roof_form.overhang_m)} m overhang${c.roof_form.green_roof ? ' · green roof concept' : ''}`],
     ['Nominal conditioned area', `${n(profile.thermal.conditioned_area_m2)} m² (modules plus glazed hall)`],

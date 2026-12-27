@@ -404,7 +404,7 @@
         if (typeof m.support.verified !== 'boolean') err('Module ' + m.id + ' support.verified must be boolean.');
         if (m.support.verified && !hasProfessionalAssessment(m.support)) err('Module ' + m.id + ' claims verified support without a documented, attributable professional assessment.');
       }
-      if (!m.insulation || !isNum(m.insulation.thickness_mm) || m.insulation.thickness_mm < 50 || m.insulation.thickness_mm > 300) err('Module ' + m.id + ' insulation must be 50–300 mm.');
+      if (!m.insulation || !isNum(m.insulation.thickness_mm) || m.insulation.thickness_mm < 50 || m.insulation.thickness_mm > 450) err('Module ' + m.id + ' insulation must be 50–450 mm.');
       if (!m.cladding || CLADDING.indexOf(m.cladding.type) < 0) err('Module ' + m.id + ' needs a known cladding type.');
       if (!m.roof || ROOFS.indexOf(m.roof.type) < 0) err('Module ' + m.id + ' needs a known roof type.');
       if (!m.solar || typeof m.solar !== 'object') err('Module ' + m.id + ' needs a solar configuration object.');

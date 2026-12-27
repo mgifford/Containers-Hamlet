@@ -135,22 +135,22 @@ wall and 1 mm air/vapour layer:
 
 | Layer | Thickness |
 | --- | ---: |
-| Mineral-wool insulation | 150 mm |
+| Wood-fibre board insulation | 320 mm |
 | Continuous thermal break | 10 mm |
 | Ventilated, drained cavity | 25 mm |
 | Timber rainscreen / cladding | 20 mm |
-| **Added outside the steel wall** | **205 mm** |
+| **Added outside the steel wall** | **375 mm** |
 
-The finished wall is about **209 mm** thick including the steel and air/vapour
+The finished wall is about **379 mm** thick including the steel and air/vapour
 layers. A 40 ft module is **12.19 × 2.44 m nominal** but about
-**12.60 × 2.85 m finished**, so its visual proportion is about **4.4:1**, not
-5:1. A 20 ft module is about 6.47 × 2.85 m. The roof adds 250 mm of insulation
-and the floor 200 mm, so the roof edge and undercroft are visibly thicker than a
+**12.94 × 3.19 m finished**, so its visual proportion is about **4:1**, not
+5:1. A 20 ft module is about 6.81 × 3.19 m. The roof adds 490 mm of insulation
+and the floor 220 mm of foam board, so the roof edge and undercroft are visibly thicker than a
 bare container.
 
 This matters for every exterior and every window detail:
 
-- window and door reveals are about **205 mm deep**;
+- window and door reveals are about **375 mm deep**;
 - the roof edge shows insulation, a metal or green finish and a fascia, not a
   thin container top;
 - the wall base shows the insulated floor edge and exposed helical piles, not a
@@ -161,7 +161,7 @@ This matters for every exterior and every window detail:
 The new `woodland-cottage-envelope-reveal` detail image exists to make that
 build-up visible. It follows the wall section and shows the layer sequence at a
 deep window reveal. The other exterior prompts now state the finished dimensions
-and the 205 mm envelope so the model does not default to a bare container or a
+and the 375 mm envelope so the model does not default to a bare container or a
 thin cabin wall.
 
 ## Interior policy

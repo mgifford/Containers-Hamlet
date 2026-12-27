@@ -398,6 +398,31 @@
     var L = m.nominal.length_m, W = m.nominal.width_m;
     return [[-L / 2, -W / 2], [L / 2, -W / 2], [L / 2, W / 2], [-L / 2, W / 2]].map(function (p) { return transformLocal(m, p); });
   }
+  /* How far the finished building reaches beyond the steel box: insulation, a 25 mm
+     drained cavity and 20 mm of cladding. Recorded only where
+     insulation.roof_mm is set; other concepts keep their steel-box drawings. */
+  function skinOf(m) { return m.insulation && m.insulation.roof_mm ? num(m.insulation.thickness_mm, 0) / 1000 + 0.045 : 0; }
+  function skinCorners(m) {
+    var s = skinOf(m), L = m.nominal.length_m / 2 + s, W = m.nominal.width_m / 2 + s;
+    return [[-L, -W], [L, -W], [L, W], [-L, W]].map(function (p) { return transformLocal(m, p); });
+  }
+  /* Insulation above the steel roof; a lower roof beside an upper storey has less room. */
+  function roofLift(m) { return skinOf(m) ? num(m.insulation.lower_roof_mm, m.insulation.roof_mm) / 1000 : 0; }
+  /* Insulation under the parts of an upper module that overhang the storey below, as boxes in plan. */
+  function soffits(design) {
+    var box = function (m) { var c = skinCorners(m), x = c.map(function (p) { return p[0]; }), y = c.map(function (p) { return p[1]; }); return { x0: Math.min.apply(null, x), x1: Math.max.apply(null, x), y0: Math.min.apply(null, y), y1: Math.max.apply(null, y) }; };
+    var out = [];
+    (design.modules || []).filter(function (u) { return num(u.storey, 0) > 0 && skinOf(u); }).forEach(function (u) {
+      var b = box(u), z1 = moduleBase(u), z0 = z1 - num(u.insulation.floor_mm, 0) / 1000;
+      var add = function (x0, x1, y0, y1) { if (x1 - x0 > 0.05 && y1 - y0 > 0.05) out.push({ module: u, x0: x0, x1: x1, y0: y0, y1: y1, z0: z0, z1: z1 }); };
+      design.modules.filter(function (m) { return num(m.storey, 0) === 0; }).slice(0, 1).forEach(function (m) {
+        var o = box(m), a = Math.max(b.x0, o.x0), c = Math.min(b.x1, o.x1);
+        if (a >= c) { add(b.x0, b.x1, b.y0, b.y1); return; }
+        add(b.x0, a, b.y0, b.y1); add(c, b.x1, b.y0, b.y1); add(a, c, b.y0, Math.min(b.y1, o.y0)); add(a, c, Math.max(b.y0, o.y1), b.y1);
+      });
+    });
+    return out;
+  }
   function moduleBase(m) { return num(m.elevation_m, 0); }
   function moduleTop(m) { return moduleBase(m) + num(m.nominal && m.nominal.height_m, 2.896); }
 
@@ -423,14 +448,14 @@
     var out = [];
     (design.modules || []).forEach(function (m) {
       var frame = roofFrame(m, view);
-      var L = m.nominal.length_m / 2, W = m.nominal.width_m / 2;
+      var skin = skinOf(m), L = m.nominal.length_m / 2 + skin, W = m.nominal.width_m / 2 + skin;
       var hx = frame.swap ? W : L, hy = frame.swap ? L : W;
       var cx = m.position_m[0], cy = m.position_m[1];
       var pieces = [{ x0: cx - hx, x1: cx + hx, y0: cy - hy, y1: cy + hy, cut: {} }];
       var covered = false;
       (design.modules || []).forEach(function (u) {
         if (u.id === m.id || moduleBase(u) < moduleTop(m) - 0.01) return;
-        var c = moduleCorners(u).map(function (p) { return turnAbout(p, [cx, cy], -frame.deg); }), xs = c.map(function (p) { return p[0]; }), ys = c.map(function (p) { return p[1]; });
+        var c = skinCorners(u).map(function (p) { return turnAbout(p, [cx, cy], -frame.deg); }), xs = c.map(function (p) { return p[0]; }), ys = c.map(function (p) { return p[1]; });
         var o = { x0: Math.min.apply(null, xs), x1: Math.max.apply(null, xs), y0: Math.min.apply(null, ys), y1: Math.max.apply(null, ys) };
         var next = [];
         pieces.forEach(function (r) {
@@ -447,11 +472,11 @@
       var eave = covered ? Math.min(oh, 0.25) : oh;
       var type = covered ? 'flat' : rf.type, p = covered ? 0 : pitch;
       var minX = box.x0 - (box.cut.x0 ? 0 : eave), maxX = box.x1 + (box.cut.x1 ? 0 : eave), minY = box.y0 - (box.cut.y0 ? 0 : eave), maxY = box.y1 + (box.cut.y1 ? 0 : eave);
-      var width = maxX - minX, depth = maxY - minY, base = moduleTop(m), rise = Math.tan(p * DEG);
+      var width = maxX - minX, depth = maxY - minY, base = moduleTop(m) + roofLift(m) - (covered && skin ? 0.3 : 0), rise = Math.tan(p * DEG);
       var top = type === 'gable' || type === 'butterfly' ? base + (depth / 2) * rise : type === 'shed' || type === 'solar-ready' ? base + depth * rise : base + (type === 'flat' ? 0.3 : type === 'green' ? 0.4 : 0.25);
       var plan = width * depth, isFlat = type === 'flat' || type === 'canopy' || type === 'green';
       out.push({
-        module: m.id, terrace: covered, type: type, pitch_deg: p, overhang_m: oh,
+        module: m.id, terrace: covered, lift: covered ? roofLift(m) : 0, type: type, pitch_deg: p, overhang_m: oh,
         minX: minX, maxX: maxX, minY: minY, maxY: maxY, width: width, depth: depth, ridgeY: (minY + maxY) / 2,
         base_m: base, eave_m: base, top_m: top, ridge_m: top,
         rotation_deg: frame.deg, pivot: [cx, cy],
@@ -495,13 +520,13 @@
     var parts = roofSegments(d);
     if (parts && parts.length) return segmentedInfo(d, parts);
     var rf = d.roof_form || { type: 'gable', pitch_deg: 24, overhang_m: 0.6 };
-    var polys = (d.modules || []).map(moduleCorners);
+    var polys = (d.modules || []).map(skinCorners);
     if (!polys.length) return { type: rf.type, top_m: 0, base_m: 0, pitch_deg: num(rf.pitch_deg, 0), minX: 0, maxX: 0, minY: 0, maxY: 0, width: 0, depth: 0, ridgeY: 0, solarArea_m2: 0 };
     var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
     polys.forEach(function (poly) { poly.forEach(function (p) { minX = Math.min(minX, p[0]); minY = Math.min(minY, p[1]); maxX = Math.max(maxX, p[0]); maxY = Math.max(maxY, p[1]); }); });
     var oh = num(rf.overhang_m, 0.6);
     minX -= oh; minY -= oh; maxX += oh; maxY += oh;
-    var base = (d.modules || []).reduce(function (t, m) { return Math.max(t, moduleTop(m)); }, 0);
+    var base = (d.modules || []).reduce(function (t, m) { return Math.max(t, moduleTop(m) + roofLift(m)); }, 0);
     var width = maxX - minX, depth = maxY - minY;
     var pitch = clamp(num(rf.pitch_deg, 0), 0, 45);
     var rise = Math.tan(pitch * DEG);
@@ -552,7 +577,7 @@
         var p = (design.porches || []).filter(function (x) { return x.id === surface.porch; })[0];
         var m = p && (design.modules || []).filter(function (x) { return x.id === p.module; })[0];
         if (!p || !m) return null;
-        var L = m.nominal.length_m, W = m.nominal.width_m;
+        var L = m.nominal.length_m, W = m.nominal.width_m + 2 * skinOf(m);
         var pts = [[-L / 2 + p.start_m, W / 2], [-L / 2 + p.start_m + p.length_m, W / 2], [-L / 2 + p.start_m + p.length_m, W / 2 + p.depth_m], [-L / 2 + p.start_m, W / 2 + p.depth_m]].map(function (q) { return transformLocal(m, q); });
         return polyRect(pts, { kind: 'porch', height_m: moduleBase(m) + 2.65, porch: p.id, module: m.id });
       }
@@ -1354,7 +1379,7 @@
     segmentCorners: segmentCorners,
     turnAbout: turnAbout,
     roofHeightAt: roofHeightAt,
-    moduleCorners: moduleCorners,
+    moduleCorners: moduleCorners, skinOf: skinOf, skinCorners: skinCorners, roofLift: roofLift, soffits: soffits,
     panelDimensions: panelDimensions,
     dailyGeometry: dailyGeometry,
     monthlyIrradiance: monthlyIrradiance,

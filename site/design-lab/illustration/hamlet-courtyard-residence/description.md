@@ -1,6 +1,6 @@
 # Courtyard Residence — illustration reference
 
-Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 63239228
+Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash e162ed40
 
 This description is generated from the canonical design model. The reference SVG is the authoritative geometric reference. The illustration prompt is an interpretation.
 
@@ -10,7 +10,7 @@ This description is generated from the canonical design model. The reference SVG
 - flat roof at 0 degrees
 - 65.2 m2 gross floor area
 - 65.2 m2 ground coverage
-- 3.8 m to the roof
+- 4.29 m to the roof
 
 ## Modules
 - **m1** — storey 1, 12.192 × 2.438 m, base 0.6 m, rotation 0°, timber cladding.

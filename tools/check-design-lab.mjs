@@ -10,6 +10,7 @@ import { fromCabinA, toCabinAProposal } from './lib/design-adapter.mjs';
 const require = createRequire(import.meta.url);
 const Schema = require('../site/js/design-schema.js');
 const Model = require('../site/js/design-model.js');
+const Energy = require('../site/js/design-energy.js');
 const Illustration = require('../site/js/design-illustration.js');
 const Interior = require('../site/js/design-interior.js');
 const { validatePatterns, validateSiteElements, validateExtensions, VERIFIED_TITLES } = require('./lib/patterns.mjs');
@@ -508,7 +509,7 @@ ok(authoredHomes.length === 6 && authoredHomes.every((c) => c.interior.partition
 for (const c of selectedHomes) ok(c.modules.every((m) => c.interior.fixtures.filter((f) => f.type === 'heater' && c.interior.rooms.find((r) => r.id === f.room).module === m.id).length === 1), `${c.id}: every container has one heater`);
 for (const c of selectedHomes.filter((h) => h.levels.length > 1)) {
   const parts = Model.externalStairParts(c), flights = parts.filter((s) => s.kind === 'flight'), heights = flights.flatMap((s) => s.z);
-  const target = c.external_stairs[0].serves === 'Roof terrace' ? Model.moduleTop(c.modules[0]) + 0.12 : Model.moduleBase(c.modules[1]);
+  const target = c.external_stairs[0].serves === 'Roof terrace' ? Model.roofGeometry(c).segments.find((g) => g.terrace).top_m : Model.moduleBase(c.modules[1]);
   ok(Math.min(...heights) === 0 && Math.abs(Math.max(...heights) - target) < 0.03, `${c.id}: the outside stair runs from the ground to the upper level`);
   ok(flights.every((s) => { const run = Math.hypot(s.poly[1][0] - s.poly[0][0], s.poly[1][1] - s.poly[0][1]), rise = s.z[1] - s.z[0]; return rise / s.steps <= 0.2 && run / s.steps >= 0.25; }), `${c.id}: outside treads are at least 0.25 m deep and risers at most 0.2 m`);
   ok(!flights.some((s) => c.modules.some((m) => Model.overlapArea(s.poly, Model.moduleCorners(m)) > 0.01)), `${c.id}: the outside stair stays clear of the containers`);
@@ -520,6 +521,24 @@ for (const c of selectedHomes.filter((h) => h.levels.length > 1)) {
   const cutOff = clone(c); cutOff.interior.links = cutOff.interior.links.filter((l) => l.type !== 'stair');
   ok(Interior.validate(cutOff).invalid.some((i) => i.code === 'room-connectivity'), `${c.id}: upper rooms without a stair are rejected`);
 }
+section('Thicker insulation in the six homes');
+for (const c of selectedHomes) {
+  const added = c.envelope.layers.filter((l) => !['structure', 'air/vapour'].includes(l.role)).reduce((t, l) => t + l.thickness_mm, 0);
+  ok(c.modules.every((m) => near(Energy.skinOf(m) * 1000, added, 0.5)), `${c.id}: the drawn wall reaches as far as its recorded layers (${added} mm)`);
+  ok(c.foundation.clearance_m === 0.6 && c.modules.filter((m) => m.storey === 0).every((m) => m.elevation_m === 0.6), `${c.id}: the floor height, and so the ramp length, is unchanged`);
+  ok(Model.validateGeometry(c).warnings.some((w) => w.code === 'foundation-clearance'), `${c.id}: the reduced space under the floor is reported, not hidden`);
+  ok(!c.modules.some((a, i) => c.modules.slice(i + 1).some((b) => a.storey === b.storey && Model.overlapArea(Energy.skinCorners(a), Energy.skinCorners(b)) > 0.001)), `${c.id}: finished walls of neighbouring containers do not overlap`);
+  ok(!Model.externalStairParts(c).some((s) => s.kind === 'flight' && c.modules.some((m) => Model.overlapArea(s.poly, Energy.skinCorners(m)) > 0.01)), `${c.id}: outside stairs clear the finished walls`);
+  const terrace = (Model.roofGeometry(c).segments || []).find((g) => g.terrace);
+  if (terrace) ok(terrace.top_m <= c.modules[1].elevation_m && c.modules[1].elevation_m - terrace.top_m < 0.03, `${c.id}: the lower roof finishes just below the upper floor`);
+}
+for (const page of ['compare', 'heat-pumps', 'editor']) {
+  const html = fs.readFileSync(new URL(`../site/design-lab/${page}/index.html`, import.meta.url), 'utf8');
+  const energyAt = html.indexOf('js/design-energy.js'), modelAt = html.indexOf('js/design-model.js');
+  ok(energyAt > 0 && energyAt < modelAt, `${page}: the page loads the energy module before the model that needs it`);
+}
+const plainModule = data.concepts.find((c) => c.role !== 'hamlet-selected').modules[0];
+ok(Energy.skinOf(plainModule) === 0 && Energy.roofLift(plainModule) === 0, 'other concepts keep their earlier drawings');
 const offsetInterior = selectedHomes.find((c) => c.id === 'hamlet-woodland-cottage').interior;
 ok(offsetInterior.rooms.length === 5 && offsetInterior.doors.length === 5 && offsetInterior.fixtures.length >= 5, 'Woodland Cottage has rooms, doors and fixtures');
 const eHome = selectedHomes.find((c) => c.id === 'hamlet-accessible-garden-home');
@@ -643,7 +662,7 @@ ok(near(illCottageScene.camera.azimuth_deg, (245 + 35) % 360, 0.2) && near(illOf
 ok(illOffsetScene.outdoor.some((o) => o.type === 'terrace' && o.module === 'm1') && illOffset.modules[1].openings.some((o) => o.type === 'door' && o.face === 'west'), 'Offset Stack records a roof terrace on the lower module, reached by an upper door');
 ok(!illOffsetScene.unresolved.some((u) => u.code === 'unmodeled-balcony' || u.code === 'balcony-access') && illOffsetScene.building.storeys === 2, 'Offset Stack is two-storey and no longer has an upper balcony without a door');
 ok(illCourtyardScene.building.moduleTypes.every((t) => t === '40ft'), 'Courtyard Residence is described as two 40-foot modules');
-ok(illCross.modules[1].openings.filter((o) => o.type !== 'window').every((o) => { const mid = [0, 1].map((k) => Model.openingSegment(illCross.modules[1], o).reduce((t, p) => t + p[k] / 2, 0)); return Model.externalStairParts(illCross).some((s) => s.kind === 'landing' && Math.abs(s.z[0] - Model.moduleBase(illCross.modules[1])) < 0.05 && Math.hypot(mid[0] - (s.poly[0][0] + s.poly[2][0]) / 2, mid[1] - (s.poly[0][1] + s.poly[2][1]) / 2) < 0.7); }) && illCrossScene.unresolved.some((u) => u.code === 'interior-ceiling') && illCrossScene.building.storeys === 2, 'Cross-Stacked Retreat is two-storey, has no upper door that opens onto nothing, and keeps its butterfly-ceiling limitation explicit');
+ok(illCross.modules[1].openings.filter((o) => o.type !== 'window').every((o) => { const mid = [0, 1].map((k) => Model.openingSegment(illCross.modules[1], o).reduce((t, p) => t + p[k] / 2, 0) + Model.faceNormalWorld(illCross.modules[1], o.face)[k] * Energy.skinOf(illCross.modules[1])); return Model.externalStairParts(illCross).some((s) => s.kind === 'landing' && Math.abs(s.z[0] - Model.moduleBase(illCross.modules[1])) < 0.05 && Math.hypot(mid[0] - (s.poly[0][0] + s.poly[2][0]) / 2, mid[1] - (s.poly[0][1] + s.poly[2][1]) / 2) < 0.7); }) && illCrossScene.unresolved.some((u) => u.code === 'interior-ceiling') && illCrossScene.building.storeys === 2, 'Cross-Stacked Retreat is two-storey, has no upper door that opens onto nothing, and keeps its butterfly-ceiling limitation explicit');
 ok(!/fully accessible/i.test(illAccessibleScene.prompt.text) && illAccessibleScene.interior.accessibilityEvidence.bathroomTurningCircle && !illAccessibleScene.interior.validation.unresolved.some((u) => u.code === 'bathroom-turning-circle'), 'Accessible Garden Home prompt does not claim full accessibility and its accessible bathroom is modeled');
 ok(illSolarScene.building.installedPv === true && /installed PV array/i.test(illSolarScene.prompt.text), 'Solar Studio Stack prompt may show installed PV');
 ok(illSolarScene.building.storeys === 2 && illSolarScene.unresolved.some((u) => u.code === 'alternating-tread-stair'), 'Solar Studio Stack is two-storey and carries the alternating-stair usability concern');
