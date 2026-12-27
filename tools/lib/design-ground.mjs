@@ -48,7 +48,7 @@ export function groundPage(concepts) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Ontario-appropriate alternatives to poured foundations for the Containers Hamlet: engineered helical piles, ground screws, concrete piers, timber posts and bedrock anchors, no-compaction construction and a conceptual footbridge.">
 <title>Foundations, no-compaction and footbridge · Containers Hamlet Design Lab</title>
-<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../style.css">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../architecture.css">
 </head>
@@ -132,7 +132,7 @@ ${designShellNav(2, 'guides')}
 
   <p><a class="action" href="../index.html">Back to the design gallery</a> <a class="action secondary" href="../editor/">Open the editor</a></p>
 </main>
-<footer class="site-footer"><p><a href="../../../index.html">Containers Hamlet</a> · <a href="../index.html">Design Lab</a> · <a href="../LICENSE.txt">AGPL-3.0-or-later</a> · <a href="../CONTENT-LICENSE.md">CC BY-SA 4.0 content</a></p></footer>
+<footer class="site-footer"><p><a href="../../index.html">Containers Hamlet</a> · <a href="../index.html">Design Lab</a> · <a href="../LICENSE.txt">AGPL-3.0-or-later</a> · <a href="../CONTENT-LICENSE.md">CC BY-SA 4.0 content</a></p></footer>
 </body>
 </html>`;
 }

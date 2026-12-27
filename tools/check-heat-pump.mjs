@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { winterPlan } from './lib/winter-plan.mjs';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -135,6 +136,18 @@ for (const h of homes) {
   const five = r.find((x) => x.id === 'cloud-5');
   ok(five.unserved_electric_kwh >= 0, `${h.name}: the five-day cloud scenario has a bounded result`);
   ok(r.every((x) => ['served', 'heating shortfall', 'household shortfall'].indexOf(x.status) >= 0), `${h.name}: scenarios use the documented status labels`);
+}
+
+section('Winter heating plan');
+{
+  const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/site.json'), 'utf8'));
+  const plan = winterPlan(homes, site.buildings);
+  ok(plan.homes.length === 6 && plan.homes.every((h) => h.after.load_kw < h.before.load_kw && h.after.annual_kwh < h.before.annual_kwh), 'better insulation lowers the cold-day load and yearly heat in every home');
+  ok(plan.mixed.panels < plan.insulated.panels && plan.insulated.panels < plan.today.panels, 'insulation, then pellet heaters, each shrink the extra solar array');
+  ok([plan.today, plan.insulated, plan.mixed].every((s) => s.battery_kwh >= 0 && s.short_day.every((x) => x >= 0)), 'battery and shortfall figures are never negative');
+  ok(plan.pipe.loss_kwh > plan.need, 'the reason given against a shared boiler still holds: pipe loss exceeds the heat needed');
+  const page = fs.readFileSync(path.join(ROOT, 'site/design-lab/winter-heat/index.html'), 'utf8');
+  ok(!/NaN|undefined|Infinity/.test(page) && /A proposal, not a design/.test(page), 'the winter plan page has real numbers and states that it is a proposal');
 }
 
 section('Data hygiene, schema and documentation');

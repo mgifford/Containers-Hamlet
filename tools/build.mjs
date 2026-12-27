@@ -45,6 +45,7 @@ import { comparePage } from './lib/design-compare.mjs';
 import { residencesPage } from './lib/design-residences.mjs';
 import { energyPage } from './lib/design-energy-page.mjs';
 import { heatPumpPage } from './lib/design-heat-pump-page.mjs';
+import { improved, winterPlan, winterPlanPage } from './lib/winter-plan.mjs';
 import { illustrationPage } from './lib/design-illustration-page.mjs';
 import { visualisationsPage } from './lib/design-visualisations-page.mjs';
 import {
@@ -228,7 +229,7 @@ export function generate() {
         return { rooms: mine.map((r) => r.name), unit: mine.find((r) => r.id === unit.room).name, storey: m.storey };
       }),
       link: concept.connections.some((c) => c.glazed),
-      need_kw: kw(cold.peak_heating_w), pump_kw: kw(DesignThermal.heatPumpPerformance(concept, -30).capacity_kw * 1000),
+      need_kw: kw(cold.peak_heating_w), insulated_kw: kw(DesignThermal.demandAt(improved(concept), { outdoor_c: -30, monthIndex: 0, includeSolar: false }).peak_heating_w), pump_kw: kw(DesignThermal.heatPumpPerformance(concept, -30).capacity_kw * 1000),
       january_kwh: Math.round(DesignThermal.heatPumpMonthly(concept).months[0].heating_electric_kwh_day),
       setpoints: DesignThermal.thermalFor(concept).setpoints
     };
@@ -365,6 +366,7 @@ export function generate() {
   put('site/design-lab/residences/index.html', residencesPage(hamletProfiles, hamletSelected, alternatives, siteReconciliation, heatPumpByHome).replace(/[ \t]+$/gm, ''));
   put('site/design-lab/energy/index.html', energyPage(energyEntries, { heatPumpByHome: heatPumpByHome }).replace(/[ \t]+$/gm, ''));
   put('site/design-lab/heat-pumps/index.html', heatPumpPage(heatPumpEntries).replace(/[ \t]+$/gm, ''));
+  put('site/design-lab/winter-heat/index.html', winterPlanPage(winterPlan(hamletSelected, site.buildings), Object.fromEntries(homesPublic.buildings.filter((h) => h.design_lab_home).map((h) => [h.design_lab_home, `${h.name}, ${HOME_META[h.id].name}`]))).replace(/[ \t]+$/gm, ''));
   put('site/design-lab/vegetation/index.html', vegetationPage(designLab.concepts));
   put('site/design-lab/ground/index.html', groundPage(designLab.concepts));
   put('site/design-lab/patterns/index.html', patternsPage());

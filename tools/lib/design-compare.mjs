@@ -75,7 +75,7 @@ export function comparePage(profiles, concepts) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Compare two container-home concepts side by side: container count, approximate floor and porch areas, glazing, envelope options, accessibility, thermal strengths and risks, and structural review prompts.">
   <title>Compare container concepts · Containers Hamlet Design Lab</title>
-  <link rel="stylesheet" href="../../../style.css">
+  <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="../compare.css">
 </head>
@@ -105,7 +105,7 @@ ${designShellNav(2, 'compare')}
   </details>
   <p class="small">The comparison is qualitative. It does not calculate heating load, energy use, carbon, cost, structural capacity or code compliance. A support reference is design intent, not a verified load path. Existing authoritative one-container and lodge models are unchanged.</p>
 </main>
-<footer class="site-footer"><p><a href="../../../index.html">Containers Hamlet</a> · <a href="../index.html">Design Lab</a> · <a href="../LICENSE.txt">AGPL-3.0-or-later</a> · <a href="../CONTENT-LICENSE.md">CC BY-SA 4.0 content</a></p></footer>
+<footer class="site-footer"><p><a href="../../index.html">Containers Hamlet</a> · <a href="../index.html">Design Lab</a> · <a href="../LICENSE.txt">AGPL-3.0-or-later</a> · <a href="../CONTENT-LICENSE.md">CC BY-SA 4.0 content</a></p></footer>
 <script src="../../js/design-schema.js"></script>
 <script src="../../js/design-model.js"></script>
 <script src="../concepts-selected.js"></script>

@@ -233,7 +233,7 @@ function heatingSection(h, m) {
       <li><strong>Fresh air.</strong> A ventilator passes heat from the stale air going out to the fresh air coming in.</li>
       <li><strong>Controls.</strong> Thermostats should be within reach from a seat, with buttons you can feel, and should work without a phone.</li>
     </ul>
-    <p><strong>Not solved yet: deep winter.</strong> At −30 °C this home needs about ${q.need_kw} kW of heat, and the heat pump modelled can give about ${q.pump_kw} kW. In an average January it would use about ${q.january_kwh} kWh of electricity a day, more than the solar panels can spare after household use. The home needs a second heat source and a winter power supply. A wood stove is possible, but no safe place for one has been designed.</p>
+    <p><strong>Not solved yet: deep winter.</strong> At −30 °C this home needs about ${q.need_kw} kW of heat, and the heat pump modelled can give about ${q.pump_kw} kW. In an average January it would use about ${q.january_kwh} kWh of electricity a day, more than the solar panels can spare after household use. Better insulation would cut the need to about ${q.insulated_kw} kW. The home would still need winter power, or a second heater. No safe place for a stove or pellet heater has been designed. <a href="../../design-lab/winter-heat/">Read the winter heating plan</a>.</p>
     <p class="small">These are estimates, not a heating design. <a href="../../design-lab/heat-pumps/">See the heat-pump study</a>.</p>
   </section>
 

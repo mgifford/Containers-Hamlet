@@ -18,9 +18,9 @@ export function guidesPage() {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Design Lab guides: vegetation, ground and access, arrangements, fire, two-storey, resilience and water.">
 <title>Design Lab guides · Containers Hamlet</title>
-<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../style.css">
 <link rel="stylesheet" href="../style.css">
-<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 </head>
 <body class="lab-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -34,7 +34,7 @@ ${designShellNav(2, 'guides')}
   </div>
   <p><a class="action" href="../">Back to the gallery</a> <a class="action secondary" href="../editor/">Open the editor</a></p>
 </main>
-<footer class="site-footer"><p><a href="../../../index.html">Containers Hamlet</a> · <a href="../">Design Lab</a> · <a href="../../living/">Living Here</a> · <a href="../../participate/">Participate</a></p></footer>
+<footer class="site-footer"><p><a href="../../index.html">Containers Hamlet</a> · <a href="../">Design Lab</a> · <a href="../../living/">Living Here</a> · <a href="../../participate/">Participate</a></p></footer>
 </body>
 </html>`;
 }

@@ -34,7 +34,7 @@ export function illustrationPage(entries, lab) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Reproducible architectural illustration pipeline for Containers Hamlet: deterministic schematics and reference views, generated prompts, scene specifications and illustration packages.">
   <title>Illustration pipeline · Containers Hamlet Design Lab</title>
-  <link rel="stylesheet" href="../../../style.css">
+  <link rel="stylesheet" href="../../style.css">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="illustration.css">
 </head>
@@ -50,7 +50,7 @@ ${designShellNav(2, 'illustrate')}
 
   <section aria-labelledby="what-title">
     <h2 id="what-title">What is deterministic and what is generative</h2>
-    <div class="table-wrap"><table><caption>Output types and their authority.</caption><thead><tr><th scope="col">Output</th><th scope="col">Source</th><th scope="col">Authority</th></tr></thead><tbody>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Output types"><table><caption>Output types and their authority.</caption><thead><tr><th scope="col">Output</th><th scope="col">Source</th><th scope="col">Authority</th></tr></thead><tbody>
       <tr><th scope="row">Container schematic</th><td>Design geometry</td><td>Deterministic concept schematic</td></tr>
       <tr><th scope="row">Plans, elevations, section, roof plan</th><td>Design geometry</td><td>Deterministic concept drawings</td></tr>
       <tr><th scope="row">Interior floor plan</th><td>Room polygons, partitions, doors, fixtures, clearances</td><td>Deterministic concept spatial model; inferred rooms are marked</td></tr>
@@ -84,7 +84,7 @@ ${designShellNav(2, 'illustrate')}
     </ul>
   </section>
 </main>
-<footer class="site-footer"><p><a href="../../../index.html">Containers Hamlet</a> · <a href="../index.html">Design Lab</a> · <a href="../LICENSE.txt">AGPL-3.0-or-later</a> · <a href="../CONTENT-LICENSE.md">CC BY-SA 4.0 content</a></p></footer>
+<footer class="site-footer"><p><a href="../../index.html">Containers Hamlet</a> · <a href="../index.html">Design Lab</a> · <a href="../LICENSE.txt">AGPL-3.0-or-later</a> · <a href="../CONTENT-LICENSE.md">CC BY-SA 4.0 content</a></p></footer>
 </body>
 </html>`;
 }

@@ -310,3 +310,7 @@ node tools/heat-pump-browser-check.mjs
 ```
 
 The public assessment is at `/design-lab/heat-pumps/`. The six-home comparison is also on `/design-lab/residences/` and each architecture page. The interactive explorer keeps the baseline installation fixed and reports the incremental burden.
+
+## Winter heating plan
+
+`tools/lib/winter-plan.mjs` tests better insulation and four ways to power the hamlet in winter, and builds [the winter heating plan](https://mgifford.github.io/Containers-Hamlet/design-lab/winter-heat/). All its assumptions are in the `WINTER` object. It is a proposal: the baseline homes keep their original envelope values until the owner adopts it.

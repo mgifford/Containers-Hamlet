@@ -14,10 +14,10 @@ export function resiliencePage() {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Hamlet-scale climate resilience: fire response beyond one house, heat, flooding, drought, power, water and social capacity at Containers Hamlet.">
 <title>Community resilience · Containers Hamlet Design Lab</title>
-<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../style.css">
 <link rel="stylesheet" href="../style.css">
 <link rel="stylesheet" href="../architecture.css">
-<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
 </head>
 <body class="lab-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -110,7 +110,7 @@ ${nav('Resilience')}
 
   <p><a class="action" href="../water/">Water cycle</a> <a class="action secondary" href="../fire/">Fire resilience</a> <a class="action secondary" href="../two-storey/">Two-storey study</a></p>
 </main>
-<footer class="site-footer"><p><a href="../../../index.html">Containers Hamlet</a> · <a href="../index.html">Design Lab</a> · <a href="../LICENSE.txt">AGPL-3.0-or-later</a> · <a href="../CONTENT-LICENSE.md">CC BY-SA 4.0 content</a></p></footer>
+<footer class="site-footer"><p><a href="../../index.html">Containers Hamlet</a> · <a href="../index.html">Design Lab</a> · <a href="../LICENSE.txt">AGPL-3.0-or-later</a> · <a href="../CONTENT-LICENSE.md">CC BY-SA 4.0 content</a></p></footer>
 </body>
 </html>`;
 }
