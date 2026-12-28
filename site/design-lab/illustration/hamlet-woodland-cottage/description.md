@@ -1,6 +1,6 @@
 # Woodland Cottage — illustration reference
 
-Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 6617846a
+Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash c3319d8a
 
 This description is generated from the canonical design model. The reference SVG is the authoritative geometric reference. The illustration prompt is an interpretation.
 
@@ -8,8 +8,8 @@ This description is generated from the canonical design model. The reference SVG
 - 1 occupied storey
 - 2 container modules (20ft, 20ft)
 - gable roof at 24 degrees
-- 37 m2 gross floor area
-- 37 m2 ground coverage
+- 33.7 m2 gross floor area
+- 33.7 m2 ground coverage
 - 5.05 m to the roof
 
 ## Modules
@@ -21,29 +21,27 @@ This description is generated from the canonical design model. The reference SVG
 - pv-a: 8 panels, 1 × 8, 24° tilt, 180° from north, roof-flush, roof surface, group string-a. Snow sheds south behind guards.
 
 ## Openings
-- m1 / Opening to breezeway — east opening, 1 × 2.1 m, sill 0 m.
+- m1 / Doorway to the hall — east opening, 1 × 2.1 m, sill 0 m.
 - m1 / Bedroom window — north window, 1.2 × 1 m, sill 1.2 m.
 - m1 / Bathroom window — south window, 0.8 × 1 m, sill 1.4 m.
 - m1 / Bedroom view window — south window, 1.6 × 1.3 m, sill 0.9 m.
 - m1 / Bathroom end window — west window, 0.6 × 0.8 m, sill 1.5 m.
-- m2 / Opening to breezeway — west opening, 1.2 × 2.1 m, sill 0 m.
+- m2 / Doorway to the hall — west opening, 1 × 2.1 m, sill 0 m.
 - m2 / Kitchen window — north window, 1.2 × 1.2 m, sill 1.1 m.
 - m2 / Kitchen view window — south window, 1.2 × 1.2 m, sill 1 m.
 - m2 / Garden doors — south sliding-door, 2 × 2.1 m, sill 0 m.
-- m2 / Porch door — south door, 0.95 × 2.1 m, sill 0 m.
 - m2 / Living window — east window, 1.4 × 1.4 m, sill 0.7 m.
 
 ## Rooms and zones
 - m1 / Bathroom — bathroom, 0–2.88 m. Adaptable bathroom intent with a modeled 1.5 m turning circle; verify transfer space, grab-bar blocking and door clearance.
 - m1 / Bedroom — sleeping, 2.88–6 m. Ground-floor bedroom. With a double bed the route past it is about 0.9 m; a single bed gives more turning space.
-- m2 / Entrance hall — circulation, 0–1.48 m. Level with the breezeway floor.
-- m2 / Kitchen — kitchen, 1.48–3.48 m. Provide a lowered work section and clear approach.
-- m2 / Living — living, 3.48–6 m. Direct step-free garden doors.
+- m2 / Kitchen — kitchen, 0–2.579 m. Provide a lowered work section and clear approach.
+- m2 / Living — living, 2.579–6 m. Direct step-free garden doors.
 
 ## Outdoor spaces
 - p1: 5.4 × 2.8 m covered porch on the south face of m2.
 - d1: deck beyond p1, 1 m.
-- c1: glazed  connection between m1 and m2.
+- c1:  connection between m1 and m2.
 
 ## Site and camera
 - Assigned site: Cabin A (site rotation 65°).
@@ -54,11 +52,11 @@ This description is generated from the canonical design model. The reference SVG
 ## Interior schedule
 - Bedroom (sleeping) — 7.12 m², m1, authored, fixtures: bed, heater.
 - Bathroom (bathroom) — 6.43 m², m1, authored, fixtures: wc, sink, shower.
-- Entrance hall (entry) — 3.22 m², m2, authored.
-- Kitchen (kitchen) — 4.6 m², m2, authored, fixtures: counter, heater.
-- Living (living) — 5.75 m², m2, authored, fixtures: sofa.
-- Partitions: 5 · doors: 5 · fixtures: 8.
-- Validation: 0 invalid, 0 unresolved, 6 review.
+- Entrance hall (circulation) — 3.12 m², m1, authored.
+- Kitchen (kitchen) — 5.75 m², m2, authored, fixtures: counter, heater.
+- Living (living) — 7.81 m², m2, authored, fixtures: sofa, table.
+- Partitions: 3 · doors: 3 · fixtures: 9.
+- Validation: 0 invalid, 0 unresolved, 7 review.
 
 ## Fire and water services
 - Fire intent: roof class A; noncombustible deck: false; fire-water access confirmed: false; defensible space: 10 m (conceptual).

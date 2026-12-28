@@ -72,7 +72,7 @@ ${items.map((c, i) => {
         <dl class="concept-facts">
           <div><dt>Storeys</dt><dd>${esc(storeyLabel(c))}${upper ? ' · ' + c.modules.filter((m) => m.storey > 0).length + ' upper module' + (c.modules.filter((m) => m.storey > 0).length === 1 ? '' : 's') : ''}</dd></div>
           <div><dt>Containers</dt><dd>${esc(containerLabel(c))}</dd></div>
-          <div><dt>Gross floor area</dt><dd>${n(s.grossFloorArea_m2 != null ? s.grossFloorArea_m2 : s.nominalFootprint_m2)} m² nominal modules plus glazed links</dd></div>
+          <div><dt>Gross floor area</dt><dd>${n(s.grossFloorArea_m2 != null ? s.grossFloorArea_m2 : s.nominalFootprint_m2)} m² nominal modules plus links and halls</dd></div>
           <div><dt>Ground coverage</dt><dd>${n(s.groundCoverage_m2 != null ? s.groundCoverage_m2 : s.nominalFootprint_m2)} m² projected footprint</dd></div>
           <div><dt>Roof</dt><dd>${esc(roofLabel(c))}${c.roof_form ? ' · ' + c.roof_form.pitch_deg + '° pitch · ' + n(c.roof_form.overhang_m, 2) + ' m overhang' : ''}</dd></div>
           <div><dt>Interior uses</dt><dd>${esc((c.features.interior_uses || []).join(', '))}</dd></div>

@@ -29,6 +29,7 @@ const tone = (hex, f) => '#' + [1, 3, 5].map((i) => ('0' + Math.max(0, Math.min(
 
 const ROOM = { sleeping: '#d9d2ea', bathroom: '#c9e2ec', kitchen: '#f3dcae', living: '#d7e5c4', dining: '#efd9bf', work: '#e6e0b4', storage: '#dcd8cd', circulation: '#ece6d6', entry: '#ece6d6' };
 const GLASS = '#a9d3dc';
+const HALL = '#9a7448'; /* timber cladding of an enclosed hall */
 const DECK = '#c79f6b';
 
 /* A prism with a flat outline and a top and bottom that may slope. */
@@ -67,15 +68,16 @@ function inFront(a, b, view) {
   if (b.kind === 'ghost' && a.kind !== 'ghost') return -1;
   if (a.kind === 'floor' && stands(b)) return 1;
   if (b.kind === 'floor' && stands(a)) return -1;
-  let best = -0.45, order = 0;
+  let best = -0.45, order = 0; const clear = new Set();
   const test = (from, to, sign) => from.faces.forEach((f) => {
     const facing = dot(f.normal, view);
     if (Math.abs(facing) < 0.02) return;
     const gap = Math.min(...to.pts.map((p) => dot(f.normal, p))) - f.offset;
+    if (gap > -1e-4) clear.add(facing > 0 ? sign : -sign);
     if (gap > best + 1e-6) { best = gap; order = facing > 0 ? sign : -sign; }
   });
   test(a, b, 1); test(b, a, -1);
-  return order;
+  return clear.size > 1 ? 0 : order; /* either order is right when one plane says before and another says after */
 }
 function paintOrder(solids, view) {
   const waits = solids.map(() => new Set());
@@ -103,14 +105,21 @@ function onFace(m, face, at) {
   return face === 'north' ? local(m, -L + at, -W - e) : face === 'south' ? local(m, -L + at, W + e) : face === 'east' ? local(m, L + e, -W + at) : local(m, -L - e, -W + at);
 }
 
+/* A partition that only holds the door in an open container end or a shared wall. The opening there is drawn instead. */
+export function atOpening(m, p) {
+  const end = p.from[0] === p.to[0] && Math.abs(p.from[0]) >= m.nominal.length_m / 2 - 0.3;
+  return end || (!!m.shared_face && p.from[1] === p.to[1] && (m.shared_face === 'north' ? -1 : 1) * p.from[1] > m.nominal.width_m / 2 - 0.3);
+}
+
 function buildWhole(d, solids) {
   const rg = Model.roofGeometry(d);
   const roofs = rg.segments || [rg];
   const terraces = d.roof_form.terraces || [];
   const colour = d.roof_form.colour || '#2f5a49';
   d.modules.forEach((m) => {
-    const e = Energy.skinOf(m), L = m.nominal.length_m / 2 + e, W = m.nominal.width_m / 2 + e, box = Model.moduleBox3D(m), z0 = box.minZ, z1 = m.insulation.lower_roof_mm ? Model.moduleTop(m) : box.maxZ;
-    solids.push(solid(rect(m, -L, L, -W, W), z0, z1, { kind: 'module', module: m, fill: m.cladding.colour, piles: m.storey === 0, top: '#8b8d80' }));
+    const e = Energy.skinOf(m), L = m.nominal.length_m / 2, W = m.nominal.width_m / 2, box = Model.moduleBox3D(m), z0 = box.minZ, z1 = m.insulation.lower_roof_mm ? Model.moduleTop(m) : box.maxZ;
+    solids.push(solid(rect(m, -L - Energy.skinAt(m, 'west'), L + Energy.skinAt(m, 'east'), -W - Energy.skinAt(m, 'north'), W + Energy.skinAt(m, 'south')), z0, z1, { kind: 'module', module: m, bare: m.shared_face, fill: m.cladding.colour, piles: m.storey === 0, top: '#8b8d80' }));
+    if (Energy.skinStrip(m)) { const r = Energy.skinStrip(m); solids.push(solid(rect(m, r.x0, r.x1, r.y0, r.y1), z0, z1, { kind: 'module', module: m, only: m.shared_face, fill: m.cladding.colour, top: '#8b8d80' })); }
   });
   Energy.soffits(d).forEach((s) => solids.push(solid([[s.x0, s.y0], [s.x1, s.y0], [s.x1, s.y1], [s.x0, s.y1]], s.z0, s.z1, { kind: 'band', fill: tone(s.module.cladding.colour, 0.62) })));
   /* The floor zone between a stacked pair, so the upper module visibly rests on something. */
@@ -152,6 +161,8 @@ function buildWhole(d, solids) {
       const head = under && Energy.skinOf(d.modules[0]) ? 3.3 : null;
       solids.push(solid(o, base, head || (under ? rg.base_m : 3.3), { kind: 'glass', roofed: under }));
       if (head) solids.push(solid(o, head, rg.base_m, { kind: 'infill', fill: tone(d.modules[0].cladding.colour, 0.9) })); /* insulated header over the link */
+    } else if (c.enclosed) {
+      solids.push(solid(o, base - 0.2, rg.segments ? c.top_m : rg.base_m, { kind: 'pier', fill: HALL, top: '#6d5a45', hall: c, zFloor: base }));
     } else solids.push(solid(o, 0, c.top_m || 2.65, { kind: 'pier', fill: '#7c6248', top: '#6d5a45' }));
     (c.landings || []).forEach((l) => solids.push(solid(Model.landingCorners(c, l), base - 0.16, base - 0.02, { kind: 'deck', fill: '#8a6a44', top: DECK, posts: true })));
   });
@@ -166,6 +177,7 @@ function buildWhole(d, solids) {
     }
   });
   d.decks.forEach((dk) => { const p = Model.porchById(d, dk.porch), m = p && Model.moduleById(d, p.module); if (m) solids.push(solid(Model.deckCorners(m, p, dk), Model.moduleBase(m) - 0.18, Model.moduleBase(m) - 0.04, { kind: 'deck', fill: '#8a6a44', top: '#d3b384', posts: true })); });
+  (d.roof_form.posts || []).forEach(([x, y]) => solids.push(solid([[x - 0.08, y - 0.08], [x + 0.08, y - 0.08], [x + 0.08, y + 0.08], [x - 0.08, y + 0.08]], 0, rg.base_m, { kind: 'post', fill: '#7a5f41' })));
   outsideStairs(d, solids);
   const pv = Energy.panelGeometry(d);
   pv.arrays.forEach((a) => {
@@ -192,11 +204,14 @@ function buildCut(d, storey, solids, labels) {
     const e = Energy.skinOf(m), L = m.nominal.length_m / 2 + e, W = m.nominal.width_m / 2 + e;
     solids.push(solid(rect(m, -L, L, -W, W), Model.moduleBox3D(m).minZ, Model.moduleTop(m), { kind: 'ghost', fill: '#c9c6b8', top: '#dcd9cc', piles: true }));
   });
-  if (storey > 0) d.connections.filter((c) => !c.glazed).forEach((c) => solids.push(solid(Model.connectionCorners(c), 0, c.top_m || 2.65, { kind: 'ghost', fill: '#c9c6b8', top: '#dcd9cc' })));
+  if (storey > 0) d.connections.filter((c) => !c.glazed).forEach((c) => solids.push(solid(Model.connectionCorners(c), c.enclosed ? d.foundation.clearance_m - 0.2 : 0, c.top_m || 2.65, { kind: 'ghost', fill: '#c9c6b8', top: '#dcd9cc' })));
   d.modules.filter((m) => m.storey === storey).forEach((m) => {
     const L = m.nominal.length_m / 2, W = m.nominal.width_m / 2, z = Model.moduleBase(m), t = 0.13, e = Energy.skinOf(m);
-    solids.push(solid(rect(m, -L - e, L + e, -W - e, W + e), z - 0.2, z, { kind: 'floor', fill: tone(m.cladding.colour, 0.7), top: '#ece6d6', piles: storey === 0, rooms: homeRooms(d).filter((r) => r.module === m.id) }));
-    const wall = (face, len) => {
+    solids.push(solid(rect(m, -L - Energy.skinAt(m, 'west'), L + Energy.skinAt(m, 'east'), -W - Energy.skinAt(m, 'north'), W + Energy.skinAt(m, 'south')), z - 0.2, z, { kind: 'floor', fill: tone(m.cladding.colour, 0.7), top: '#ece6d6', piles: storey === 0, rooms: homeRooms(d).filter((r) => r.module === m.id && !r.connection) }));
+    const bare = Energy.skinStrip(m);
+    if (bare) solids.push(solid(rect(m, bare.x0, bare.x1, bare.y0, bare.y1), z - 0.2, z, { kind: 'floor', fill: tone(m.cladding.colour, 0.7), top: '#ece6d6' }));
+    const wall = (face, len, only) => {
+      const e = only ? Energy.skinOf(m) : Energy.skinAt(m, face), e0 = Energy.skinAt(m, 'west'), e1 = Energy.skinAt(m, 'east');
       const cuts = m.openings.filter((o) => o.face === face).map((o) => ({ a: o.position_m - o.width_m / 2, b: o.position_m + o.width_m / 2, sill: o.sill_m, glass: o.type === 'window' })).sort((x, y) => x.a - y.a);
       const strip = (a, b, h, extra) => {
         if (b - a < 0.02) return;
@@ -204,13 +219,14 @@ function buildCut(d, storey, solids, labels) {
         solids.push(solid(o, z + (extra ? extra.from : 0), z + h, { kind: 'wall', fill: m.cladding.colour, top: '#4a4238', ...extra }));
       };
       const side = face === 'east' || face === 'west';
-      let at = side ? t : -e; const end = side ? len - t : len + e;
-      cuts.forEach((c) => { strip(at, c.a, CUT); if (c.glass) strip(c.a, c.b, Math.min(CUT, c.sill)); if (c.glass && c.sill < CUT - 0.15) strip(c.a, c.b, CUT, { from: c.sill, kind: 'pane' }); at = c.b; });
+      let at = only ? only[0] : side ? t : -e0; const end = only ? only[1] : side ? len - t : len + e1;
+      cuts.filter((c) => c.b > at && c.a < end).forEach((c) => { strip(at, c.a, CUT); if (c.glass) strip(c.a, c.b, Math.min(CUT, c.sill)); if (c.glass && c.sill < CUT - 0.15) strip(c.a, c.b, CUT, { from: c.sill, kind: 'pane' }); at = c.b; });
       strip(at, end, CUT);
     };
     wall('north', m.nominal.length_m); wall('south', m.nominal.length_m); wall('east', m.nominal.width_m); wall('west', m.nominal.width_m);
+    if (bare) wall(m.shared_face, m.nominal.length_m, [bare.x0 + L, bare.x1 + L]);
     if (d.interior && d.interior.status === 'authored') {
-      d.interior.partitions.filter((p) => p.module === m.id && (p.from[0] !== p.to[0] || Math.abs(p.from[0]) < L - 0.3)).forEach((p) => {
+      d.interior.partitions.filter((p) => p.module === m.id && !atOpening(m, p)).forEach((p) => {
         const along = p.from[0] !== p.to[0] ? 0 : 1, fixed = p.from[1 - along];
         const door = d.interior.doors.find((x) => x.partition === p.id), y0 = p.from[along], y1 = p.to[along], at = door ? y0 + (y1 - y0) * door.position_m : null;
         const run = (a, b) => { if (b - a > 0.05) solids.push(solid(along ? rect(m, fixed - 0.05, fixed + 0.05, a, b) : rect(m, a, b, fixed - 0.05, fixed + 0.05), z, z + CUT, { kind: 'wall', fill: '#cfc6b2', top: '#4a4238' })); };
@@ -238,6 +254,7 @@ function buildCut(d, storey, solids, labels) {
     const base = d.foundation.clearance_m;
     d.connections.forEach((c) => {
       const o = Model.connectionCorners(c);
+      if (c.enclosed) { hallCut(d, c, base, solids); (c.landings || []).forEach((l) => solids.push(solid(Model.landingCorners(c, l), base - 0.16, base - 0.02, { kind: 'deck', fill: '#8a6a44', top: DECK, posts: true }))); return; }
       if (c.glazed) { solids.push(solid(o, base - 0.2, base, { kind: 'deck', fill: '#8a6a44', top: '#dcecee' })); solids.push(solid(o, base, base + CUT, { kind: 'glass', open: true })); } else solids.push(solid(o, 0, base + CUT, { kind: 'pier', fill: '#7c6248', top: '#4a4238' }));
       labels.push({ at: [...c.position_m, base + (c.glazed ? 0.05 : CUT)], text: c.name || 'Link' });
       (c.landings || []).forEach((l) => solids.push(solid(Model.landingCorners(c, l), base - 0.16, base - 0.02, { kind: 'deck', fill: '#8a6a44', top: DECK, posts: true })));
@@ -251,6 +268,17 @@ function buildCut(d, storey, solids, labels) {
       labels.push({ at: [(g.minX + g.maxX) / 2, (g.minY + g.maxY) / 2, g.top_m], text: 'Roof terrace' });
     });
   }
+}
+
+/* An enclosed hall with the roof off: floor, walls to the cutting height, doorways and window panes. */
+function hallCut(d, c, z, solids) {
+  const m = d.modules.find((x) => x.storey === 0);
+  solids.push(solid(Model.connectionCorners(c), z - 0.2, z, { kind: 'floor', fill: tone(HALL, 0.7), top: '#ece6d6', rooms: homeRooms(d).filter((r) => r.connection === c.id), module: m, piles: true }));
+  Model.hallWalls(c).forEach((w) => {
+    let at = w.from; const put = (a, b, h, extra = {}) => { if (b - a > 0.02) solids.push(solid(w.strip(a, b), z + (extra.from || 0), z + h, { kind: 'wall', fill: HALL, top: '#4a4238', ...extra })); };
+    w.openings.forEach((o) => { const a = o.position_m - o.width_m / 2, b = o.position_m + o.width_m / 2; put(at, a, CUT); if (o.type === 'sliding-door') put(a, b, CUT, { from: 0.05, kind: 'pane' }); if (o.type === 'window') { put(a, b, Math.min(CUT, o.sill_m)); if (o.sill_m < CUT - 0.15) put(a, b, CUT, { from: o.sill_m, kind: 'pane' }); } at = b; });
+    put(at, w.to, CUT);
+  });
 }
 
 /* The opening above a stair: treads going down into shade, with a guard on the open sides. */
@@ -267,11 +295,12 @@ function stairOpening(m, f, z, solids) {
 function stairSteps(m, f, z, solids) {
   const [x, y] = f.position_m, [w, h] = f.size_m, [from, to] = f.rise_m;
   const alongX = f.direction[1] === 'x', up = f.direction[0] === '+' ? 1 : -1, len = alongX ? w : h;
-  const count = Math.max(1, Math.round((to - from) / 0.29)), tread = len / count;
+  const count = f.steps || Math.max(1, Math.round((to - from) / 0.29)), tread = len / count;
   for (let i = 0; i < count; i++) {
     const a = up * (-len / 2 + i * tread), b = up * (-len / 2 + (i + 1) * tread), lo = Math.min(a, b), hi = Math.max(a, b);
     const box = alongX ? rect(m, x + lo, x + hi, y - h / 2, y + h / 2) : rect(m, x - w / 2, x + w / 2, y + lo, y + hi);
-    solids.push(solid(box, z, z + Math.min(CUT, from + ((to - from) * (i + 1)) / count), { kind: 'fixture', fill: '#a98a5f' }));
+    const top = from + ((to - from) * (i + 1)) / count, under = f.steps ? Math.max(0, top - 0.4) : 0; /* recorded steps are open below */
+    if (under < CUT - 0.02) solids.push(solid(box, z + under, z + Math.min(CUT, top), { kind: 'fixture', fill: '#a98a5f' }));
   }
 }
 
@@ -280,7 +309,7 @@ export function homeRooms(design) {
   const d = Schema.canonicalize(design);
   const authored = d.interior && d.interior.status === 'authored';
   const rooms = authored
-    ? d.interior.rooms.map((r) => { const xs = r.polygon.map((p) => p[0]), ys = r.polygon.map((p) => p[1]); return { id: r.id, name: r.name, type: r.type, module: r.module, x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) }; })
+    ? d.interior.rooms.map((r) => { const xs = r.polygon.map((p) => p[0]), ys = r.polygon.map((p) => p[1]); return { id: r.id, name: r.name, type: r.type, module: r.module, connection: r.connection, x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) }; })
     : d.modules.flatMap((m) => m.zones.map((z) => ({ id: z.id, name: z.name, type: z.type, module: m.id, x0: -m.nominal.length_m / 2 + z.start_m, x1: Math.min(m.nominal.length_m / 2, -m.nominal.length_m / 2 + z.end_m) })));
   return rooms.map((r) => {
     const m = Model.moduleById(d, r.module);
@@ -304,6 +333,18 @@ function decals(m, face, S) {
   if (bars) frame += `<path d="${bars}" stroke="#2b3632" stroke-width="1.4"/>`;
   if (door) frame += `<path d="${door}" fill="#c8923f" stroke="#2b3632" stroke-width="2"/>`;
   return frame;
+}
+
+/* Doors and windows on the outside of an enclosed hall. */
+function hallDecals(s, face, S) {
+  const w = Model.hallWalls(s.hall).find((x) => x.face === face);
+  if (!w) return '';
+  const z = s.zFloor;
+  return w.openings.map((o) => {
+    const q = w.strip(o.position_m - o.width_m / 2, o.position_m + o.width_m / 2), [a, b] = { north: [q[0], q[1]], east: [q[1], q[2]], south: [q[3], q[2]], west: [q[0], q[3]] }[face];
+    const at = (p, h) => S([p[0], p[1], h]).join(' '), z0 = z + o.sill_m + 0.05;
+    return `<path d="M${[at(a, z0), at(b, z0), at(b, z0 + o.height_m), at(a, z0 + o.height_m)].join('L')}Z" fill="${o.type === 'door' ? '#c8923f' : GLASS}" stroke="#2b3632" stroke-width="2"/>${o.type === 'sliding-door' ? `<path d="M${at(mix(a, b, 0.5), z0)}L${at(mix(a, b, 0.5), z0 + o.height_m)}" stroke="#2b3632" stroke-width="1.4"/>` : ''}`;
+  }).join('');
 }
 
 function paint(s, S, view, light) {
@@ -346,7 +387,8 @@ function paint(s, S, view, light) {
       const w = Math.hypot(...sub(f.pts[1], f.pts[0])), k = Math.round(w / (s.kind === 'pier' ? 0.24 : 0.42)); let q = '';
       for (let i = 1; i < k; i++) q += line(mix(f.pts[0], f.pts[1], i / k), mix(f.pts[3], f.pts[2], i / k));
       out += `<path d="${q}" stroke="${tone(base, lit(f) * 0.8)}" stroke-width="1"/>`;
-      if (s.module) out += decals(s.module, FACE[f.side], S);
+      if (s.module && FACE[f.side] !== s.bare && (!s.only || FACE[f.side] === s.only)) out += decals(s.module, FACE[f.side], S);
+      if (s.hall) out += hallDecals(s, FACE[f.side], S);
     }
     if (s.steps && top) { let q = ''; for (let i = 1; i < s.steps; i++) q += line(mix(f.pts[0], f.pts[1], i / s.steps), mix(f.pts[3], f.pts[2], i / s.steps)); out += `<path d="${q}" stroke="#6b5233" stroke-width="1.4"/>`; }
     if (s.cells && top) { let q = ''; for (let i = 1; i < s.cells; i++) q += line(mix(f.pts[0], f.pts[1], i / s.cells), mix(f.pts[3], f.pts[2], i / s.cells)); out += `<path d="${q}" stroke="#7fa6b5" stroke-width="1"/>`; }
@@ -354,7 +396,7 @@ function paint(s, S, view, light) {
   });
   if (s.rooms) s.rooms.forEach((r) => {
     const m = r.module && s.host(r.module), W = m.nominal.width_m / 2 - 0.1, z = Model.moduleBase(m);
-    out += `<path id="${esc(r.id)}" data-room="${esc(r.id)}" d="${poly(rect(m, r.x0, r.x1, Math.max(-W, r.y0), Math.min(W, r.y1)).map((p) => [...p, z]))}" fill="${ROOM[r.type] || '#e8e2d2'}" stroke="#7d7461" stroke-width=".9"/>`;
+    out += `<path id="${esc(r.id)}" data-room="${esc(r.id)}" d="${poly(rect(m, r.x0, r.x1, r.connection ? r.y0 : Math.max(-W, r.y0), r.connection ? r.y1 : Math.min(W, r.y1)).map((p) => [...p, z]))}" fill="${ROOM[r.type] || '#e8e2d2'}" stroke="#7d7461" stroke-width=".9"/>`;
   });
   if (s.kind === 'stair') {
     const up = (v, h) => [v[0], v[1], v[2] + h];

@@ -1,6 +1,6 @@
 # Cross-Stacked Retreat — illustration reference
 
-Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 3df2ba8d
+Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 01471532
 
 This description is generated from the canonical design model. The reference SVG is the authoritative geometric reference. The illustration prompt is an interpretation.
 
@@ -8,8 +8,8 @@ This description is generated from the canonical design model. The reference SVG
 - 2 occupied storeys
 - 2 container modules (40ft, 40ft)
 - butterfly roof at 12 degrees
-- 59.5 m2 gross floor area
-- 53.5 m2 ground coverage
+- 74.1 m2 gross floor area
+- 56.3 m2 ground coverage
 - 8.85 m to the roof
 
 ## Modules
@@ -24,10 +24,10 @@ This description is generated from the canonical design model. The reference SVG
 ## Openings
 - m1 / Bathroom window — north window, 0.8 × 1 m, sill 1.4 m.
 - m1 / Kitchen window — north window, 1.4 × 1.2 m, sill 1.1 m.
-- m1 / Entry door — north door, 0.95 × 2.1 m, sill 0 m.
+- m1 / Door to stair hall — north door, 0.95 × 2.1 m, sill 0 m.
 - m1 / Dining doors — south sliding-door, 2.8 × 2.1 m, sill 0 m.
 - m1 / Bedroom window — south window, 1.6 × 1.4 m, sill 0.8 m.
-- m1 / Stair window — south window, 1 × 1.6 m, sill 0.6 m.
+- m1 / Sitting room window — south window, 1 × 1.6 m, sill 0.6 m.
 - m1 / Store door — east door, 0.95 × 2.1 m, sill 0 m.
 - m1 / West window — west window, 1.2 × 1.3 m, sill 0.9 m.
 - m2 / Meadow window — east window, 1.9 × 2 m, sill 0.2 m.
@@ -42,8 +42,8 @@ This description is generated from the canonical design model. The reference SVG
 - m1 / Bedroom — sleeping, 0–3 m. Ground floor, no steps. Clear widths are concept values.
 - m1 / Bathroom — bathroom, 3–5 m. Ground floor, no steps. Clear widths are concept values.
 - m1 / Kitchen and dining — kitchen, 5–8.4 m. Ground floor, no steps. Clear widths are concept values.
-- m1 / Entry and stair — circulation, 8.4–10.9 m. Ground floor, no steps. Clear widths are concept values.
-- m1 / Gear store — storage, 10.9–12 m. Entered from outside only. The stair closes off this end of the container.
+- m1 / Sitting room — living, 8.4–10.9 m. Ground floor, no steps. Clear widths are concept values.
+- m1 / Gear store — storage, 10.9–12 m. Entered from outside only.
 - m2 / Second bedroom — sleeping, 0–3.8 m. Upper floor, reached by stairs only.
 - m2 / Upper bathroom — bathroom, 3.8–5.8 m. Upper floor, reached by stairs only.
 - m2 / Landing and studio — work, 5.8–9.3 m. Upper floor, reached by stairs only.
@@ -52,6 +52,7 @@ This description is generated from the canonical design model. The reference SVG
 ## Outdoor spaces
 - p1: 5.6 × 2.8 m covered porch on the south face of m1.
 - c1:  connection between m1 and m2.
+- c2:  connection between m1 and m2.
 
 ## Site and camera
 - Assigned site: Cabin D (site rotation 16°).
@@ -64,15 +65,16 @@ This description is generated from the canonical design model. The reference SVG
 - Bathroom (bathroom) — 2.8 m², m1, authored, fixtures: shower, wc, sink.
 - Passage (circulation) — 1.8 m², m1, authored.
 - Kitchen and dining (kitchen) — 7.81 m², m1, authored, fixtures: counter, table, heater.
-- Entry and stair (circulation) — 5.86 m², m1, authored, fixtures: stair, stair, stair.
+- Sitting room (living) — 5.86 m², m1, authored, fixtures: sofa.
+- Stair hall (circulation) — 9.66 m², m1, authored, fixtures: stair, stair, stair.
 - Gear store (storage) — 2.69 m², m1, authored.
-- Second bedroom (sleeping) — 8.57 m², m2, authored, fixtures: bed, wardrobe.
-- Upper bathroom (bathroom) — 2.8 m², m2, authored, fixtures: shower, wc, sink.
-- Upper passage (circulation) — 1.8 m², m2, authored.
-- Landing and studio (work) — 8.04 m², m2, authored, fixtures: desk, stair-void, stair-void.
+- Second bedroom (sleeping) — 7.44 m², m2, authored, fixtures: bed, wardrobe.
+- Upper bathroom (bathroom) — 2.66 m², m2, authored, fixtures: shower, wc, sink.
+- Upper passage (circulation) — 1.71 m², m2, authored.
+- Landing and studio (work) — 9.41 m², m2, authored, fixtures: desk, stair-void.
 - Meadow room (living) — 6.48 m², m2, authored, fixtures: sofa, heater.
-- Partitions: 7 · doors: 4 · fixtures: 21.
-- Validation: 0 invalid, 0 unresolved, 11 review.
+- Partitions: 8 · doors: 4 · fixtures: 21.
+- Validation: 0 invalid, 0 unresolved, 12 review.
 
 ## Fire and water services
 - Fire intent: roof class A; noncombustible deck: false; fire-water access confirmed: false; defensible space: 10 m (conceptual).

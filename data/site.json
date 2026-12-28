@@ -1671,13 +1671,13 @@
         "path": "The walking path arrives from the east at the north entry. No path crosses the south-west porch or its lake view.",
         "winter": "Cedar and pine keep the lake edge screened in winter. Leaf-off opens a clearer view through the birch, and the low sun reaches the porch."
       },
-      "design_note": "The breezeway is the heart of this home: arrive from the forest, see through to the water, then turn to rest or to cook. A single bed leaves more turning space than a double.",
+      "design_note": "The hall is the heart of this home: arrive from the forest, see through the glass door to the water, then turn to rest or to cook. A single bed leaves more turning space than a double.",
       "character": "A cedar-screened bench above the lake, with the porch turned to the water and the entry tucked behind.",
       "design_lab_home": "hamlet-woodland-cottage",
       "design_lab_note": "The map, view diagram, floor area, drawings and siting checks for this home all come from this Design Lab design.",
-      "configuration": "Two 20-ft containers · breezeway",
-      "arrangement_note": "Two short containers under one long roof, with a glazed breezeway between them that frames the lake.",
-      "trade_off": "Two short containers have more end wall than one long one, and the glazed breezeway loses more heat than an insulated wall. Both need pricing against a single 40-ft module.",
+      "configuration": "Two 20-ft containers · entrance hall",
+      "arrangement_note": "Two short containers under one long roof, with a slim entrance hall between them that frames the lake.",
+      "trade_off": "The hall is extra building work, with two joints to seal. It needs pricing against a single 40-ft container.",
       "access_note": "One level throughout, designed as a wheelchair-accessible target. Not professionally verified."
     },
     {
@@ -1764,7 +1764,7 @@
           "description": "The north ridge shows through the canopy to the right of the porch."
         },
         "nearby": "Cabin A is about 57 m north-west and may be glimpsed through the pines in winter; Cabin E is about 76 m north-east and screened by mixed wood.",
-        "path": "The path leaves the west spine and arrives at the east entry. Bedroom and living windows face west and south, away from it.",
+        "path": "The path leaves the west spine and arrives at the east entry. The bedroom windows and courtyard doors face west and south, away from it.",
         "winter": "Pine and hemlock hold their needles, so the long view stays framed but private. Leaf-off reveals more of the lake and the ridge."
       },
       "design_note": "The courtyard is an outdoor room among the pines: closed to the path, open to the sun and to the long view west.",
@@ -1772,8 +1772,8 @@
       "design_lab_home": "hamlet-courtyard-residence",
       "design_lab_note": "The map, view diagram, floor area, drawings and siting checks for this home all come from this Design Lab design.",
       "configuration": "Two 40-ft containers · courtyard L",
-      "arrangement_note": "Two containers turn a glazed corner to shelter a courtyard that is open to the sky.",
-      "trade_off": "An L has more outside wall and roof than a compact plan of the same floor area, and the green roof adds weight that needs engineering.",
+      "arrangement_note": "The end of one container stands against the side of the other. Together they shelter a courtyard that is open to the sky.",
+      "trade_off": "An L has more outside wall and roof than a compact plan of the same floor area, and the green roof adds weight that needs engineering. The joint at the corner has to be sealed.",
       "access_note": "One level throughout. Courtyard thresholds and bathroom layout still need accessible detailing."
     },
     {
@@ -1812,7 +1812,7 @@
           "description": "The south knoll and a rock shoulder catch the afternoon sun above the meadow."
         },
         "nearby": "Cabin E is about 45 m north-east and screened by cedar; the lodge is about 45 m north and partly visible through trees in winter.",
-        "path": "The south path approaches from the north and ends at the north entry. It stays outside the 30 m wetland buffer, so nobody walks between the porch and the meadow.",
+        "path": "The south path approaches from the north and ends at the stair hall, whose door faces west. It stays outside the 30 m wetland buffer, so nobody walks between the porch and the meadow.",
         "winter": "The meadow opens completely when the alder drops its leaves, and the low sun reaches the porch. Cedar on the east side screens the lodge."
       },
       "design_note": "The wetland view is the reason for this site. Lifting one room above the alder gives a long look over the meadow without building closer to it.",
@@ -1820,9 +1820,9 @@
       "configuration": "Two 40-ft containers · cross-stack",
       "design_lab_home": "hamlet-cross-stacked-retreat",
       "design_lab_note": "The map, view diagram, floor area, drawings and siting checks for this home all come from this Design Lab design.",
-      "arrangement_note": "The upper container crosses the lower one, reaches out over the porch and lands on a store at the back.",
-      "trade_off": "This is the most demanding structure of the six. Containers are strongest at their corners, so a crossing near the middle needs added steel, a support pier and its own foundation.",
-      "access_note": "Bedroom, bathroom, kitchen and dining table are on the ground floor. One stair is inside. A second runs outside, to a door in the upper passage. Nothing upstairs is step-free."
+      "arrangement_note": "The upper container crosses the lower one, reaches out over the porch and lands on a stair hall and store at the back.",
+      "trade_off": "This is the most demanding structure of the six. Containers are strongest at their corners, so a crossing near the middle needs added steel, a support pier and its own foundation. The stair hall adds outside wall to insulate.",
+      "access_note": "Bedroom, bathroom, kitchen, dining table and a sitting room are on the ground floor. One stair is inside, in an enclosed hall. A second runs outside, to a door on the upper landing. Nothing upstairs is step-free."
     },
     {
       "id": "e",
@@ -1840,7 +1840,7 @@
       "clearing_radius_m": 11,
       "clearing_note": "A ferny opening between rock and mixed wood, close enough to the lodge for a short walk but screened from it by a cedar clump.",
       "orientation": {
-        "reason": "The porch turns west into the fern and hemlock understory, with a lake glimpse beyond. The entrance is on the east, toward the lodge and the path.",
+        "reason": "The porch turns west into the fern and hemlock understory, with a lake glimpse beyond. The entrance porch is at the south-east corner and opens east, toward the lodge and the path.",
         "path_approach": "east"
       },
       "views": {
@@ -1860,16 +1860,16 @@
           "description": "The east rock shelf and the entrance clearing sit behind the home, seen from the path rather than the porch."
         },
         "nearby": "Cabin C is about 76 m west-south-west and may be glimpsed through fern and hemlock; Cabin A is about 110 m west across the slope. The lake light dominates the view.",
-        "path": "The east spur reaches the east entry. The porch, bedroom and living windows face west, away from the lodge and the path.",
+        "path": "The east spur reaches the east entry. The terrace, living room doors and kitchen window face west, away from the lodge and the path.",
         "winter": "Hemlock and cedar keep the lodge screened. Leaf-off opens the lake glimpse and makes the east rock shelf more visible from the path."
       },
-      "design_note": "As the community rental, this home needs robust finishes and a locked owner's store. Living and sleeping are in separate wings, so guests can keep different hours.",
+      "design_note": "As the community rental, this home needs robust finishes and a locked owner's cupboard. The bedroom is in one container and the living room in the other, so guests can keep different hours.",
       "character": "A small rental tucked into fern and hemlock, a short walk from the lodge.",
-      "configuration": "Two 20-ft containers · garden wings",
+      "configuration": "Two 20-ft containers · side by side",
       "design_lab_home": "hamlet-accessible-garden-home",
       "design_lab_note": "The map, view diagram, floor area, drawings and siting checks for this home all come from this Design Lab design.",
-      "arrangement_note": "Two wings open like a book around a glazed garden room, all on one level.",
-      "trade_off": "The angled joints are custom work, the wings share no walls, and the glazed garden room needs shading in summer and insulation at night in winter.",
+      "arrangement_note": "Two containers stand side by side and share a wall, with one slid past the other to make a sheltered porch at each open corner.",
+      "trade_off": "The rooms are narrow, and the home is smaller than one with a link between the containers. The shared wall needs a sealed joint and steel frames around its two doorways.",
       "access_note": "One level throughout, designed as a wheelchair-accessible target. Not professionally verified."
     },
     {
@@ -1916,8 +1916,8 @@
       "design_lab_home": "hamlet-solar-studio-stack",
       "design_lab_note": "The map, view diagram, floor area, drawings and siting checks for this home all come from this Design Lab design.",
       "arrangement_note": "A small tower: the upper studio slides out over the entry and leaves a roof terrace behind it.",
-      "trade_off": "A small two-storey home has a lot of wall for its floor area, and the stair takes space from every room.",
-      "access_note": "The inside stair is steep and saves space. The outside stair, up to the roof terrace, is an ordinary one. This home is not suitable for someone who needs step-free access to a bedroom."
+      "trade_off": "A small two-storey home has a lot of wall for its floor area, and an ordinary stair takes a strip along most of both floors. The bed and desk share one room.",
+      "access_note": "The inside stair has a landing and ordinary steps. A second stair runs outside, up to the roof terrace. The bed is upstairs, so this home is not suitable for someone who needs step-free access to a bedroom."
     },
     {
       "id": "lodge",

@@ -58,7 +58,9 @@ export function toIFC({ design, elements, storeys }, meta) {
   };
   const shape = (items, extra = []) => put(`IFCPRODUCTDEFINITIONSHAPE($,$,${list([...extra, put(`IFCSHAPEREPRESENTATION(${body},'Body','SweptSolid',${list(items.map(solid))})`)])})`);
   const material = (name) => one(`IFCMATERIAL(${text(name)},$,$)`);
-  const layerSet = (layers) => one(`IFCMATERIALLAYERSET(${list(layers.map((l) => one(`IFCMATERIALLAYER(${material(l.material)},${real(l.thickness_mm / 1000)},${l.role === 'rainscreen' ? '.T.' : '.F.'},${text(l.role)},$,$,$)`)))},$,$)`);
+  /* A layer may belong to one set only, so layers are shared through their set and not by themselves. */
+  const sets = new Map();
+  const layerSet = (layers) => { const key = JSON.stringify(layers); if (!sets.has(key)) sets.set(key, put(`IFCMATERIALLAYERSET(${list(layers.map((l) => put(`IFCMATERIALLAYER(${material(l.material)},${real(l.thickness_mm / 1000)},${l.role === 'rainscreen' ? '.T.' : '.F.'},${text(l.role)},$,$,$)`)))},$,$)`)); return sets.get(key); };
   const groups = new Map(), assign = (def, el) => groups.set(def, [...(groups.get(def) || []), el]);
   const psets = new Map();
   const properties = (name, values, el) => {

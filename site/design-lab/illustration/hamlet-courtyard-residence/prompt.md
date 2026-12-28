@@ -11,12 +11,11 @@ Solar: exactly 12 installed 450 W panels (5.4 kWp, 24 m²) in total. This viewpo
 - Solar canopy canopy-east: 6 × 2.8 m at 2.5 m, panels at 20°.
 Panel snow: pv-a sheds to south without snow guards; pv-b sheds to south with snow guards. Do not draw snow discharging onto an entrance or accessible route.
 Openings:
-- m1: south sliding-door "Courtyard doors" at 3.4 m, 2.8 x 2.1 m, sill 0 m; south window "Bedroom courtyard window" at 10 m, 1.6 x 1.4 m, sill 0.8 m; north door "Entry door" at 5 m, 0.95 x 2.1 m, sill 0 m; north window "Living window" at 2 m, 1.4 x 1 m, sill 1.2 m; north window "Bathroom window" at 7.2 m, 0.8 x 1 m, sill 1.4 m; east window "Bedroom end window" at 1.219 m, 1.2 x 1.4 m, sill 0.8 m; west opening "Opening to glazed corner" at 1.219 m, 1.4 x 2.1 m, sill 0 m.
-- m2: west opening "Opening to glazed corner" at 1.219 m, 1.4 x 2.1 m, sill 0 m; north window "Kitchen courtyard window" at 2 m, 1.6 x 1.2 m, sill 1 m; north sliding-door "Workspace doors" at 5.4 m, 2.4 x 2.1 m, sill 0 m; north window "Studio courtyard window" at 9.6 m, 1.8 x 1.4 m, sill 0.7 m; south window "Kitchen window" at 1.8 m, 1 x 1 m, sill 1.2 m; south window "Workspace window" at 5.4 m, 1.4 x 1.3 m, sill 0.9 m; east window "View window" at 1.219 m, 1.7 x 1.9 m, sill 0.3 m.
+- m1: south sliding-door "Courtyard doors" at 4.35 m, 2.4 x 2.1 m, sill 0 m; south window "Bedroom courtyard window" at 10 m, 1.6 x 1.4 m, sill 0.8 m; north door "Entry door" at 5 m, 0.95 x 2.1 m, sill 0 m; north window "Living window" at 2 m, 1.4 x 1 m, sill 1.2 m; north window "Bathroom window" at 7.2 m, 0.8 x 1 m, sill 1.4 m; east window "Bedroom end window" at 1.219 m, 1.2 x 1.4 m, sill 0.8 m; west window "Living end window" at 1.219 m, 1.2 x 1.3 m, sill 0.8 m; south opening "Kitchen doorway" at 1.219 m, 1.2 x 2.1 m, sill 0 m.
+- m2: west opening "Kitchen doorway" at 1.219 m, 1.2 x 2.1 m, sill 0 m; north window "Kitchen courtyard window" at 2 m, 1.6 x 1.2 m, sill 1 m; north sliding-door "Workspace doors" at 5.4 m, 2.4 x 2.1 m, sill 0 m; north window "Studio courtyard window" at 9.6 m, 1.8 x 1.4 m, sill 0.7 m; south window "Kitchen window" at 1.8 m, 1 x 1 m, sill 1.2 m; south window "Workspace window" at 5.4 m, 1.4 x 1.3 m, sill 0.9 m; east window "View window" at 1.219 m, 1.7 x 1.9 m, sill 0.3 m.
 Outdoor spaces:
-- p1: 6 m x 2.4 m covered porch on the south face of m1, roofed.
+- p1: 5.4 m x 2.4 m covered porch on the south face of m1, roofed.
 - d1: deck beyond p1, projecting 1.4 m.
-- c1: glazed connection between m1 and m2.
 Site: Cabin C. Principal view: A long view west between pine trunks to a narrow strip of lake, more water than sky. Path approach recorded as east.
 Camera: exterior three-quarter view, 1.6 m eye height, 35 mm lens, world bearing 297 degrees.
 Presentation: late summer, late afternoon, clear, no people.

@@ -6,12 +6,37 @@ Each of the six cabins uses the same kit, two containers, in a different arrange
 
 | Cabin | Containers | Arrangement | What it gives | What it costs |
 |---|---|---|---|---|
-| A Cedar | two 20-ft | end to end with a glazed breezeway, one long gable roof | a view through the house, quiet bedroom side | more outside wall than one 40-ft container |
+| A Cedar | two 20-ft | end to end with a slim insulated entrance hall between them, one long gable roof | a view through the hall to the lake, quiet bedroom side | more outside wall than one 40-ft container |
 | B Birch | two 40-ft | stacked, the upper one slid 3.6 m | sheltered entry below, roof terrace above | steel under the overhang, stairs |
-| C Pine | two 40-ft | L-shape around a courtyard | private outdoor room, all on one level | most outside wall, snow in the corner |
+| C Pine | two 40-ft | L-shape around a courtyard, the end of one against the side of the other | private outdoor room, all on one level | most outside wall, snow in the corner |
 | D Moss | two 40-ft | upper one crosses at 90 degrees | meadow view, covered porch and entry | the most structural steel, stairs |
-| E Fern | two 20-ft | wings turned 22 degrees either side of a garden room | two terraces facing one garden, step-free by design | an awkward joint to seal and roof |
-| F Juniper | two 20-ft | small tower, the upper one slid 1.6 m | smallest footprint, studio above the cove | steep stair, no bedroom on the ground floor |
+| E Fern | two 20-ft | side by side, one slid 1.6 m past the other, under one roof | a sheltered entrance and a bedroom porch in the open corners, step-free by design | narrow rooms, and a long joint to seal |
+| F Juniper | two 20-ft | small tower, the upper one slid 1.9 m | smallest footprint, studio above the cove | stair takes a strip of both floors, no bedroom on the ground floor |
+
+## Joins between containers
+
+A join should add as little outside surface as possible. Every extra square metre of wall, roof, floor or glass loses heat and costs money to build. In order of preference:
+
+1. **Share a wall or a floor.** Stand containers side by side, or stack them. The shared part needs no insulation or cladding.
+2. **Use a short, insulated link** when the containers have to stand apart.
+3. **Use glass only where it earns its place.** In the heating figures, a square metre of glass loses about six times more heat than a square metre of insulated wall.
+
+Fern used to be two angled containers with a glazed garden room between them. It is now a slipped pair that shares 4.5 m of wall. A container that shares a wall records it in `shared_face` and `shared_m`, the part of that face that touches, measured from its west end. No insulation or cladding is drawn there.
+
+Pine used to turn a 2.4 m glass corner. The end of one container now stands directly against the long side of the other, so it needs no link. Cedar had a 3.1 m glass breezeway. It now has a 1.7 m insulated hall with a solid entry door and a narrow window on the path side, and one glass door on the lake side. Cedar's hall is smaller than the breezeway, so it has a little more outside surface for each square metre of floor than before (4.8 m², not 4.7 m²). It still loses less heat, because insulated wall replaced most of the glass.
+
+`outsideSurface()` in `site/js/design-model.js` measures each home from its drawing. The heating figures use the same areas.
+
+| Cabin | Floor inside | Outside surface | Outside surface for each m² of floor | Join |
+|---|---|---|---|---|
+| A Cedar | 34 m² | 162 m² | 4.8 m² | slim insulated hall |
+| B Birch | 59 m² | 246 m² | 4.1 m² | stacked |
+| C Pine | 59 m² | 274 m² | 4.6 m² | shared wall at the corner |
+| D Moss | 74 m² | 308 m² | 4.2 m² | stacked, with an insulated stair hall |
+| E Fern | 30 m² | 132 m² | 4.5 m² | shared wall |
+| F Juniper | 30 m² | 137 m² | 4.6 m² | stacked |
+
+"Outside surface" is walls, windows, doors, roof and lowest floor. "Floor inside" includes links. Smaller homes always have more surface for their floor area, so compare homes of a similar size. The sealed joints are not designed.
 
 None of this is engineered. The stacks need a structural engineer for the load path, the overhangs, the foundations and wind and earthquake loads. More complex shapes have more outside wall for the same floor area, so they lose more heat and use more material. The main page says this too.
 
@@ -35,9 +60,19 @@ The three two-storey homes each have two stairs. Both are concepts.
 
 | Home | Inside | Outside |
 |---|---|---|
-| Birch | straight, 0.9 m wide | ground to the west edge of the roof terrace |
-| Moss | quarter-turn, 0.85 m wide | two flights and a landing, up to a door in the upper passage |
-| Juniper | steep alternating-tread, 0.75 m wide | ground to the west edge of the roof terrace |
+| Birch | quarter-turn, 0.86 m wide, 194 mm risers, 255 mm treads | ground to the west edge of the roof terrace |
+| Moss | in an enclosed hall: quarter-turn, 0.86 m wide, 194 mm risers, 255 mm treads | two flights and a landing, up to a door on the upper landing |
+| Juniper | quarter-turn, 0.86 m wide, 194 mm risers, 255 mm treads | ground to the west edge of the roof terrace |
+
+In all three homes, the opening in the upper floor gives about 2.1 m of headroom over the steps, before ceiling linings. Glass beside a stair needs safety glazing. To make room:
+
+- Birch lost 0.1 m of its upper bathroom, and its upper sofa moved east.
+- Birch's dining table, heater and upstairs desk moved, so the ways between the front door, the stair and every room stay at least 0.84 m wide.
+- Juniper's upper container slides 1.9 m, not 1.6 m, so there is room to pass the bed at the top of the stair.
+- Juniper lost the wall between its upper bedroom and studio, and an armchair. The kitchen counter moved under the stair, where cooking needs a fire and ventilation review.
+- Moss has an enclosed, insulated stair hall under the upper container, between the house and the support pier. Its containers cross at right angles, so a normal stair at the crossing would block the upstairs passage. The front door is now in the hall. The old stair corner became a sitting room. The pier and the outside stair moved about 0.6 m north, and the upstairs bathroom moved south.
+
+The stair hall is new building work. Its foundations, joints with the containers and details are not designed. It has no heater. The energy figures count it as a heated room, which overstates its heat loss a little.
 
 Each concept records outside stairs in `external_stairs` as landings and flights in world metres. The home pictures, plans, elevations, axonometric drawings and site map all read them. Snow, ice, handrails, foundations and use as an escape route are not designed.
 

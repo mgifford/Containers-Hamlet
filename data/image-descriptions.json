@@ -247,15 +247,15 @@
       "images": [
         {
           "id": "woodland-cottage-exterior-hero",
-          "title": "Woodland Cottage — two containers and a glazed breezeway",
+          "title": "Woodland Cottage — two containers and a slim entrance hall",
           "view": "exterior-three-quarter",
           "status": "ready",
-          "purpose": "Show the arrangement: Two short containers under one long roof, with a glazed breezeway between them that frames the lake.",
+          "purpose": "Show the arrangement: Two short containers under one long roof, with a slim entrance hall between them that frames the lake.",
           "camera": {
             "position": "on the garden approach at the south-west corner, eye level",
             "height_m": 1.6,
             "lens_mm": 35,
-            "framing": "whole house with the breezeway near the centre, the south porch and the west gable end"
+            "framing": "whole house with the hall near the centre, the south porch and the west gable end"
           },
           "geometry": {
             "storeys": 1,
@@ -265,17 +265,17 @@
           },
           "mustShow": [
             {
-              "item": "two 20 ft timber-clad modules end to end with a 3.1 m glazed breezeway between them",
+              "item": "two 20 ft timber-clad modules end to end with a 1.7 m wide, slightly recessed entrance hall between them",
               "status": "modeled",
               "evidence": "modules[m1,m2]; connections[c1]"
             },
             {
-              "item": "one continuous 24-degree gable roof over both modules and the breezeway",
+              "item": "one continuous 24-degree gable roof over both modules and the hall",
               "status": "modeled",
               "evidence": "roof_form"
             },
             {
-              "item": "covered 5.4 x 2.8 m south porch on the east module, level with the breezeway deck",
+              "item": "covered 5.4 x 2.8 m south porch on the east module, level with the deck outside the hall",
               "status": "modeled",
               "evidence": "porches[p1]; connections[c1].landings"
             },
@@ -302,8 +302,8 @@
           ],
           "mustNotShow": [
             {
-              "item": "a single long container or a closed wall where the breezeway is",
-              "reason": "The breezeway is the main idea of the home.",
+              "item": "a glass room or a wide gap between the modules",
+              "reason": "The hall is insulated and narrow, to cut heat loss and cost.",
               "check": "custom"
             },
             {
@@ -324,20 +324,20 @@
             "v-ember-vent",
             "v-defensible-space"
           ],
-          "caption": "Conceptual exterior of Woodland Cottage. Two short containers under one long roof, with a glazed breezeway between them that frames the lake. Structure, guards and foundations are not engineered. Not a construction drawing.",
-          "alt": "Conceptual illustration. Two timber-clad containers stand end to end under one long green pitched roof. A glazed gap between them opens onto a deck, and a covered porch runs along the right-hand container.",
+          "caption": "Conceptual exterior of Woodland Cottage. Two short containers under one long roof, with a slim entrance hall between them that frames the lake. Structure, guards and foundations are not engineered. Not a construction drawing.",
+          "alt": "Conceptual illustration. Two timber-clad containers stand end to end under one long green pitched roof. A slim entrance hall with a glass door joins them and opens onto a deck, and a covered porch runs along the right-hand container.",
           "limitations": [
             "No part of the arrangement has been engineered.",
             "Gutter and downspout positions are conceptual.",
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "6617846a",
-            "sceneHash": "13544cdf",
+            "designHash": "c3319d8a",
+            "sceneHash": "af71d0ed",
             "reference": "site-facing.svg"
           },
           "generation": {
-            "prompt": "Photorealistic architectural visualization of Woodland Cottage: two 20 ft container modules set end to end, 3.1 m apart, under one long gable roof, with a glazed breezeway filling the gap. Camera at 1.6 m eye level from the south-west garden approach, 35 mm lens. Through the breezeway glass the forest behind is visible. Timber-clad modules on a 0.6 m exposed helical-pile base, no stone foundation; one simple 24-degree gable with two roof planes, no dormer or cross-gable; PV panels on the south slope; a level deck in front of the breezeway joins a covered 5.4 x 2.8 m porch on the right-hand module. Conceptual gutter, downspout, fine-mesh ember vent and low-fuel planting near the walls. The lake is only a glimpse through trunks, not a waterfront. Each 20 ft module is finished about 6.47 x 2.85 m with 375 mm external insulation, drained cavity and rainscreen; deep reveals; not a bare container. Clear late-afternoon summer light. No people, no text, no watermark.",
+            "prompt": "Photorealistic architectural visualization of Woodland Cottage: two 20 ft container modules set end to end, 1.7 m apart, under one long gable roof, with a timber-clad insulated entrance hall closing the gap, recessed about 0.4 m from the cladding. Camera at 1.6 m eye level from the south-west garden approach, 35 mm lens. The hall has a 1.4 m wide glass sliding door facing the camera. Timber-clad modules on a 0.6 m exposed helical-pile base, no stone foundation; one simple 24-degree gable with two roof planes, no dormer or cross-gable; PV panels on the south slope; a level deck in front of the hall joins a covered 5.4 x 2.8 m porch on the right-hand module. Conceptual gutter, downspout, fine-mesh ember vent and low-fuel planting near the walls. The lake is only a glimpse through trunks, not a waterfront. Each 20 ft module is finished about 6.47 x 2.85 m with 375 mm external insulation, drained cavity and rainscreen; deep reveals; not a bare container. Clear late-afternoon summer light. No people, no text, no watermark.",
             "negativePrompt": "second storey, second module, balcony, chimney, wood stove, hydrant, fire cistern, potable water label, drinking water claim, rain barrel, battery, inverter, off-grid plant, noncombustible deck claim, firewood, snow guards, accessible ramp, lift, handrail, waterfront lawn, lake against the house, extra buildings, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "medium",
             "reference": "site-facing.svg",
@@ -382,7 +382,8 @@
               "m2-s1",
               "m2-s2",
               "m2-e1",
-              "m2-n1"
+              "m2-n1",
+              "m2-w1"
             ]
           },
           "mustShow": [
@@ -392,12 +393,12 @@
               "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
             {
-              "item": "the kitchen counter under the south window, beyond a partition with a door opening",
+              "item": "the kitchen counter under the south window, at the far end of the same open room",
               "status": "modeled",
               "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
             {
-              "item": "the level route from living room through kitchen to entrance hall and breezeway",
+              "item": "the level route from living room through kitchen to the entrance hall",
               "status": "modeled",
               "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
@@ -436,15 +437,15 @@
           ],
           "servicesVisible": [],
           "caption": "Conceptual interior: living room and kitchen. The layout follows the concept interior plan; clearances, services and finishes are not designed or verified. Not a construction drawing.",
-          "alt": "Conceptual interior, not yet made. It will show the sofa on the north side and the 2 m garden doors on the south side of the living room; the kitchen counter under the south window, beyond a partition with a door opening; the level route from living room through kitchen to entrance hall and breezeway.",
+          "alt": "Conceptual interior, not yet made. It will show the sofa on the north side and the 2 m garden doors on the south side of the living room; the kitchen counter under the south window, at the far end of the same open room; the level route from living room through kitchen to the entrance hall.",
           "limitations": [
             "No interior camera or perspective renderer exists; the view is an interpretation of the plan.",
             "Finishes are illustrative.",
             "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "6617846a",
-            "sceneHash": "13544cdf",
+            "designHash": "c3319d8a",
+            "sceneHash": "af71d0ed",
             "reference": "interior-plan.svg"
           },
           "patterns": [
@@ -459,7 +460,7 @@
             "risk": "medium",
             "referenceRequired": true,
             "seed": 65106,
-            "prompt": "Photorealistic interior visualization, following the interior plan, of the living room, kitchen and hall of Woodland Cottage, one narrow 20 ft container. Camera at 1.5 m with a 24 mm lens at the east end, looking west. The room is 2.3 m wide with a flat ceiling. On the right, a sofa stands against the north wall. On the left, 2 m wide sliding garden doors open south to a covered porch at floor level. Ahead, a partition with a 0.9 m door opening leads to the kitchen, where a 1.6 m counter runs along the south wall under a window, and a second opening leads to the entrance hall and the glazed breezeway. Continuous level floor, neutral pale lining, exposed steel at the reveals. Late-afternoon light from the south doors. A low heat-pump console stands under the kitchen's north window. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 375 mm external envelope. No people, no text, no watermark.",
+            "prompt": "Photorealistic interior visualization, following the interior plan, of the living room, kitchen and hall of Woodland Cottage, one narrow 20 ft container. Camera at 1.5 m with a 24 mm lens at the east end, looking west. The room is 2.3 m wide with a flat ceiling. On the right, a sofa stands against the north wall. On the left, 2 m wide sliding garden doors open south to a covered porch at floor level. A small table stands beyond the sofa against the north wall. Ahead, in the same open room, a 1.9 m counter runs along the south wall under a window, and a doorway in the end wall leads to the entrance hall. Continuous level floor, neutral pale lining, exposed steel at the reveals. Late-afternoon light from the south doors. A low heat-pump console stands under the kitchen's north window. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 375 mm external envelope. No people, no text, no watermark.",
             "reference": "interior-plan.svg",
             "negativePrompt": "extra rooms, extra windows, extra doors, second table, rug, lamp, loose furniture, range hood, stove, chimney, service core, balcony, vaulted ceiling, sloping ceiling, room wider than the plan, bare corrugated steel lining, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements"
           }
@@ -575,8 +576,8 @@
             "The deck and undercroft storage remain unresolved fire risks."
           ],
           "source": {
-            "designHash": "6617846a",
-            "sceneHash": "13544cdf",
+            "designHash": "c3319d8a",
+            "sceneHash": "af71d0ed",
             "reference": "elevation-south.svg"
           },
           "generation": {
@@ -698,8 +699,8 @@
             "Fire-service water access and the separate fire reserve are unverified."
           ],
           "source": {
-            "designHash": "6617846a",
-            "sceneHash": "13544cdf",
+            "designHash": "c3319d8a",
+            "sceneHash": "af71d0ed",
             "reference": "elevation-south.svg"
           },
           "generation": {
@@ -838,12 +839,12 @@
             "Clearances around panels are a design target, not a verified measurement."
           ],
           "source": {
-            "designHash": "6617846a",
-            "sceneHash": "13544cdf",
+            "designHash": "c3319d8a",
+            "sceneHash": "af71d0ed",
             "reference": "interior-plan.svg"
           },
           "generation": {
-            "prompt": "Photorealistic interior visualization of the Woodland Cottage service core. Camera at 1.5 m with a 24 mm lens, standing in the entrance hall of the kitchen module with a three-quarter view of a compact utility wall beside the kitchen. Neutral pale lining with exposed container steel at the reveals; accessible labelled panels, a rectangular wall-mounted heat-recovery ventilator with two insulated ducts, replaceable filter, frost control and condensate drain, a small electrical panel, and an electric heat-pump water heater with drain and relief valve. Low 200 mm fresh-air intake, high 200 mm exhaust, clear floor in front of every panel. Sealed electric appliances only: no chimney, no flue, no gas vent. Soft interior daylight; The wall is a thick clad and insulated assembly with a deep ~375 mm reveal, not a thin bare container edge. No people, no text, no watermark.",
+            "prompt": "Photorealistic interior visualization of the Woodland Cottage service core. Camera at 1.5 m with a 24 mm lens, standing in the entrance hall beside the kitchen module with a three-quarter view of a compact utility wall beside the kitchen. Neutral pale lining with exposed container steel at the reveals; accessible labelled panels, a rectangular wall-mounted heat-recovery ventilator with two insulated ducts, replaceable filter, frost control and condensate drain, a small electrical panel, and an electric heat-pump water heater with drain and relief valve. Low 200 mm fresh-air intake, high 200 mm exhaust, clear floor in front of every panel. Sealed electric appliances only: no chimney, no flue, no gas vent. Soft interior daylight; The wall is a thick clad and insulated assembly with a deep ~375 mm reveal, not a thin bare container edge. No people, no text, no watermark.",
             "negativePrompt": "wood stove, chimney, stove outside air kit, gas supply, propane tank, combustion appliance, battery, inverter, off-grid plant, recirculating microwave hood, sealed service wall, concealed equipment, equipment brand, pipe route, electrical layout, loose furniture, rug, lamp, indoor plant, wall art, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "high",
             "reference": "interior-plan.svg",
@@ -857,15 +858,15 @@
         },
         {
           "id": "woodland-cottage-accessible-entry",
-          "title": "Woodland Cottage — step-free breezeway and porch",
+          "title": "Woodland Cottage — step-free hall and porch",
           "view": "detail",
           "status": "ready",
           "purpose": "Show the level entrance, the covered porch and the clear route into the hall, without claiming a verified accessible home.",
           "camera": {
-            "position": "eye-level view from the south garden, centred on the breezeway deck with the covered porch at the right",
+            "position": "eye-level view from the south garden, centred on the deck outside the hall with the covered porch at the right",
             "height_m": 1.5,
             "lens_mm": 35,
-            "framing": "deck, threshold, glazed breezeway, porch posts and roof; no ramp"
+            "framing": "deck, threshold, glass garden door, porch posts and roof; no ramp"
           },
           "geometry": {
             "storeys": 1,
@@ -885,9 +886,9 @@
               "evidence": "envelope.layers; thermal.wall_insulation_strategy"
             },
             {
-              "item": "the 0.95 m entrance door, open, with a clear approach",
+              "item": "the 1.4 m glass garden door of the hall, open, with a clear approach",
               "status": "modeled",
-              "evidence": "modules[0].openings[m1-s3]; access.entrance_door_width_m"
+              "evidence": "connections[c1].openings[c1-s1]"
             },
             {
               "item": "the covered porch 5.4 x 2.8 m with a roof and posts",
@@ -905,9 +906,9 @@
               "evidence": "access.path_connection; the surface is not specified"
             },
             {
-              "item": "the hall and the glazed breezeway beside it",
+              "item": "the hall behind the glass door, with the entry door on its far side",
               "status": "modeled",
-              "evidence": "interior.rooms[w-hall]; interior.doors[w-d3]"
+              "evidence": "interior.rooms[w-hall]; connections[c1].openings"
             }
           ],
           "mustNotShow": [
@@ -941,20 +942,20 @@
             "v-accessible-threshold",
             "v-accessible-route"
           ],
-          "caption": "Conceptual view of the step-free breezeway entrance and covered porch. The level threshold and clear route are design intents, not a verified accessibility assessment. Winter clearing and surface slip resistance are unresolved. Not a construction drawing.",
-          "alt": "Conceptual eye-level view of a level timber deck leading to a glazed breezeway between two container modules, with a covered porch beside it. The threshold is flush; no ramp, grab bar or loose furniture is shown.",
+          "caption": "Conceptual view of the step-free garden entrance and covered porch. The level threshold and clear route are design intents, not a verified accessibility assessment. Winter clearing and surface slip resistance are unresolved. Not a construction drawing.",
+          "alt": "Conceptual eye-level view of a level timber deck leading to a glass door in a slim entrance hall between two container modules, with a covered porch beside it. The threshold is flush; no ramp, grab bar or loose furniture is shown.",
           "limitations": [
             "The step-free entrance and 1.2 m route are design intents, not surveyed or professionally verified.",
             "The deck surface, slip resistance and winter clearing are not designed.",
             "Grab bars, transfer space and fixture clearances are not modeled beyond the bathroom turning circle."
           ],
           "source": {
-            "designHash": "6617846a",
-            "sceneHash": "13544cdf",
+            "designHash": "c3319d8a",
+            "sceneHash": "af71d0ed",
             "reference": "elevation-south.svg"
           },
           "generation": {
-            "prompt": "Photorealistic eye-level view of the Woodland Cottage step-free entrance. Camera at 1.5 m with a 35 mm lens from the south garden, centred on the glazed breezeway between two timber-clad modules, with its insulated sliding doors open. Level deck and flush threshold, no step, a clear route at least 1.2 m wide through the breezeway, and a covered 5.4 x 2.8 m porch with posts at the right, all at one level. Continuous slip-resistant surface. Timber cladding and deep window reveals; the wall is a thick clad and insulated assembly, about 375 mm outside the steel, not a bare container edge. The forest is visible through the far side of the breezeway. Clear late-afternoon daylight through cedar and pine. No people, no text, no watermark.",
+            "prompt": "Photorealistic eye-level view of the Woodland Cottage step-free entrance. Camera at 1.5 m with a 35 mm lens from the south garden, centred on the slim, slightly recessed entrance hall between two timber-clad modules, with its 1.4 m glass sliding door open. Level deck and flush threshold, no step, a clear route through the hall, and a covered 5.4 x 2.8 m porch with posts at the right, all at one level. Continuous slip-resistant surface. Timber cladding and deep window reveals; the wall is a thick clad and insulated assembly, about 375 mm outside the steel, not a bare container edge. The forest shows through a narrow window beside the entry door on the far side of the hall. Clear late-afternoon daylight through cedar and pine. No people, no text, no watermark.",
             "negativePrompt": "ramp, lift, stair, level change, grab bar, handrail, doormat, loose furniture, potted plant, fully accessible claim, code compliance label, snow bank, ice, chimney, wood stove, hydrant, fire cistern, potable tap, battery, inverter, balcony, second storey, second module, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "medium",
             "reference": "elevation-south.svg",
@@ -1075,8 +1076,8 @@
             "referencePath": "site/design-lab/systems/wall-mineral-wool.svg"
           },
           "source": {
-            "designHash": "6617846a",
-            "sceneHash": "13544cdf",
+            "designHash": "c3319d8a",
+            "sceneHash": "af71d0ed",
             "reference": "section.svg"
           },
           "patterns": [
@@ -1351,8 +1352,8 @@
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "e702a232",
-            "sceneHash": "1f0b56dc",
+            "designHash": "e857d7af",
+            "sceneHash": "3ac99f21",
             "reference": "site-facing.svg"
           },
           "generation": {
@@ -1410,7 +1411,7 @@
               "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
             {
-              "item": "the straight stair rising east along the north wall",
+              "item": "the stair along the north wall: two steps, a quarter landing, then a flight rising east",
               "status": "modeled",
               "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
@@ -1454,19 +1455,19 @@
           ],
           "servicesVisible": [],
           "caption": "Conceptual interior: kitchen, dining and stair. The layout follows the concept interior plan; clearances, services and finishes are not designed or verified. Not a construction drawing.",
-          "alt": "Conceptual interior, not yet made. It will show the counter on the north wall and one table near the south doors; the straight stair rising east along the north wall; the entry door at the far end, beside the stair.",
+          "alt": "Conceptual interior, not yet made. It will show the counter on the north wall and one table near the south doors; the stair along the north wall, with a quarter landing near the bottom and a flight rising east; the entry door at the far end, beside the stair.",
           "limitations": [
             "No interior camera or perspective renderer exists; the view is an interpretation of the plan.",
             "Finishes are illustrative.",
             "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "e702a232",
-            "sceneHash": "1f0b56dc",
+            "designHash": "e857d7af",
+            "sceneHash": "3ac99f21",
             "reference": "interior-plan.svg"
           },
           "generation": {
-            "prompt": "Photorealistic interior visualization, following the interior plan, of the kitchen and dining room of the Offset Stack ground floor. Camera at 1.5 m with a 24 mm lens at the west end of the kitchen, looking east. The room is 2.3 m wide with a flat ceiling. A 2.7 m counter runs along the left-hand north wall under a window. One small dining table stands at the right near 2.4 m wide sliding doors that open south to a deck. Ahead, a straight stair 0.9 m wide rises along the north wall, away from the camera, beside the entry door at the far east end. Neutral pale lining, exposed steel at the reveals. Daylight from the south doors. A low heat-pump console stands against the south wall opposite the stair. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 375 mm external envelope. No people, no text, no watermark.",
+            "prompt": "Photorealistic interior visualization, following the interior plan, of the kitchen and dining room of the Offset Stack ground floor. Camera at 1.5 m with a 24 mm lens at the west end of the kitchen, looking east. The room is 2.3 m wide with a flat ceiling. A 2.7 m counter runs along the left-hand north wall under a window. One small dining table stands at the right near 2.4 m wide sliding doors that open south to a deck. Ahead, past the counter, two steps lead up to a small quarter landing in the north corner, and from there a flight 0.86 m wide rises along the north wall, away from the camera, beside the entry door at the far east end. Neutral pale lining, exposed steel at the reveals. Daylight from the south doors. A low heat-pump console stands against the south wall opposite the stair. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 375 mm external envelope. No people, no text, no watermark.",
             "negativePrompt": "extra rooms, extra windows, extra doors, second table, rug, lamp, loose furniture, range hood, stove, chimney, service core, balcony, vaulted ceiling, sloping ceiling, room wider than the plan, bare corrugated steel lining, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "high",
             "reference": "interior-plan.svg",
@@ -1660,12 +1661,12 @@
           "title": "Courtyard Residence — two modules around an open courtyard",
           "view": "exterior-three-quarter",
           "status": "ready",
-          "purpose": "Show the arrangement: Two containers turn a glazed corner to shelter a courtyard that is open to the sky.",
+          "purpose": "Show the arrangement: The end of one container stands against the side of the other, and together they shelter a courtyard that is open to the sky.",
           "camera": {
             "position": "in the courtyard clearing south-east of the building, eye level",
             "height_m": 1.6,
             "lens_mm": 35,
-            "framing": "both arms of the L, the glazed corner, the covered edge and the open sky above the courtyard"
+            "framing": "both arms of the L, the corner where they touch, the covered edge and the open sky above the courtyard"
           },
           "geometry": {
             "storeys": 1,
@@ -1675,9 +1676,9 @@
           },
           "mustShow": [
             {
-              "item": "two 40 ft modules at right angles, joined by a glazed corner",
+              "item": "two 40 ft modules at right angles, the end of one touching the side of the other",
               "status": "modeled",
-              "evidence": "modules[m1,m2]; connections[c1]"
+              "evidence": "modules.position_m; modules.shared_face"
             },
             {
               "item": "openings facing a courtyard that is open to the sky",
@@ -1737,20 +1738,20 @@
             "c-ember-vent",
             "c-defensible-space"
           ],
-          "caption": "Conceptual exterior of Courtyard Residence. Two containers turn a glazed corner to shelter a courtyard that is open to the sky. Structure, guards and foundations are not engineered. Not a construction drawing.",
-          "alt": "Conceptual illustration. Two long containers with planted flat roofs meet at a glass corner and form an L. A covered deck and wide doors face the open courtyard between them.",
+          "caption": "Conceptual exterior of Courtyard Residence. The end of one container stands against the side of the other, and together they shelter a courtyard that is open to the sky. Structure, guards and foundations are not engineered. Not a construction drawing.",
+          "alt": "Conceptual illustration. Two long containers with planted flat roofs meet directly at the corner and form an L. A covered deck and wide doors face the open courtyard between them.",
           "limitations": [
             "No part of the arrangement has been engineered.",
             "Gutter and downspout positions are conceptual.",
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "e162ed40",
-            "sceneHash": "ce5a2ffe",
+            "designHash": "8a72b5cc",
+            "sceneHash": "df0e9015",
             "reference": "site-facing.svg"
           },
           "generation": {
-            "prompt": "Photorealistic architectural visualization of the Courtyard Residence, an L-shaped single-storey home of two 40 ft modules. Camera at 1.6 m in the clearing south-east of the building, 35 mm lens, looking into the courtyard at both arms of the L. The two modules meet at a glass corner; wide sliding doors and windows face the courtyard; a covered 6 x 2.4 m timber edge runs along one arm. The courtyard is open to the sky. Flat planted roofs with a small overhang, no dormer, PV panels on the north arm and a small solar canopy to the east. One arm warm timber, the other dark green. Exposed helical piles, no stone base; visible steel corner castings. Conceptual gutter, downspout, fine-mesh ember vent and low-fuel planting near the walls. Pine trunks around the clearing and a narrow strip of lake light beyond, no waterfront. Soft daylight. Each 40 ft module is finished about 12.60 x 2.85 m with 375 mm external insulation, drained cavity and rainscreen; deep reveals; not a bare container. No people, no text, no watermark.",
+            "prompt": "Photorealistic architectural visualization of the Courtyard Residence, an L-shaped single-storey home of two 40 ft modules. Camera at 1.6 m in the clearing south-east of the building, 35 mm lens, looking into the courtyard at both arms of the L. The end of one module stands directly against the long side of the other, with no glass link; wide sliding doors and windows face the courtyard; a covered 5.4 x 2.4 m timber edge runs along one arm. The courtyard is open to the sky. Flat planted roofs with a small overhang, no dormer, PV panels on the north arm and a small solar canopy to the east. One arm warm timber, the other dark green. Exposed helical piles, no stone base; visible steel corner castings. Conceptual gutter, downspout, fine-mesh ember vent and low-fuel planting near the walls. Pine trunks around the clearing and a narrow strip of lake light beyond, no waterfront. Soft daylight. Each 40 ft module is finished about 12.60 x 2.85 m with 375 mm external insulation, drained cavity and rainscreen; deep reveals; not a bare container. No people, no text, no watermark.",
             "negativePrompt": "green roof drainage outlet, gutter, downspout, installed PV array, solar panels, second storey, third module, warm roof claim, dry roof claim, chimney, wood stove, hydrant, fire cistern, noncombustible deck claim, potable water label, battery, inverter, extra buildings, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "medium",
             "reference": "site-facing.svg",
@@ -1773,10 +1774,10 @@
           "status": "ready",
           "purpose": "Show the living and dining beside the courtyard as planned in the current interior.",
           "camera": {
-            "position": "in the dining area, looking west through the living room to the glazed corner",
+            "position": "in the dining area, looking west through the living room to the end window",
             "height_m": 1.5,
             "lens_mm": 24,
-            "framing": "courtyard doors on the left, sofa and north window on the right, glazed corner at the end"
+            "framing": "courtyard doors on the left, sofa and north window on the right, kitchen doorway at the far left, end window ahead"
           },
           "geometry": {
             "storeys": 1,
@@ -1794,7 +1795,8 @@
               "m1-s1",
               "m1-n1",
               "m1-n2",
-              "m1-w1"
+              "m1-w1",
+              "m1-s3"
             ]
           },
           "mustShow": [
@@ -1804,12 +1806,12 @@
               "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
             {
-              "item": "the 2.8 m courtyard doors on the south side",
+              "item": "the 2.4 m courtyard doors on the south side",
               "status": "modeled",
               "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
             {
-              "item": "the glazed corner at the west end, leading to the second arm",
+              "item": "the doorway at the west end of the south wall, leading to the kitchen in the second arm",
               "status": "modeled",
               "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
@@ -1848,19 +1850,19 @@
           ],
           "servicesVisible": [],
           "caption": "Conceptual interior: living and dining beside the courtyard. The layout follows the concept interior plan; clearances, services and finishes are not designed or verified. Not a construction drawing.",
-          "alt": "Conceptual interior, not yet made. It will show one open living and dining room with a sofa on the north wall and a small table; the 2.8 m courtyard doors on the south side; the glazed corner at the west end, leading to the second arm.",
+          "alt": "Conceptual interior, not yet made. It will show one open living and dining room with a sofa on the north wall and a small table; the 2.4 m courtyard doors on the south side; the doorway at the west end of the south wall, leading to the kitchen in the second arm.",
           "limitations": [
             "No interior camera or perspective renderer exists; the view is an interpretation of the plan.",
             "Finishes are illustrative.",
             "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "e162ed40",
-            "sceneHash": "ce5a2ffe",
+            "designHash": "8a72b5cc",
+            "sceneHash": "df0e9015",
             "reference": "interior-plan.svg"
           },
           "generation": {
-            "prompt": "Photorealistic interior visualization, following the interior plan, of the living and dining rooms of the Courtyard Residence. Camera at 1.5 m with a 24 mm lens in the dining area, looking west. The room is 2.3 m wide and open from end to end, with a flat ceiling. On the left, 2.8 m wide sliding doors open south to a covered edge and an open courtyard. On the right, a sofa stands under a north window. One small dining table is in the foreground at the left. At the far end an opening leads into a glazed corner, and the second arm of the house is visible across the courtyard through the glass. Neutral pale lining, exposed steel at the reveals. Soft daylight from the courtyard. A low heat-pump console stands against the north wall beside the sofa. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 375 mm external envelope. No people, no text, no watermark.",
+            "prompt": "Photorealistic interior visualization, following the interior plan, of the living and dining rooms of the Courtyard Residence. Camera at 1.5 m with a 24 mm lens in the dining area, looking west. The room is 2.3 m wide and open from end to end, with a flat ceiling. On the left, 2.4 m wide sliding doors open south to a covered edge and an open courtyard. On the right, a sofa stands under a north window. One small dining table is in the foreground at the right. At the far end of the left wall a 1.2 m doorway leads to the kitchen in the second arm of the house. The end wall has one 1.2 m window. Neutral pale lining, exposed steel at the reveals. Soft daylight from the courtyard. A low heat-pump console stands against the north wall beside the sofa. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 375 mm external envelope. No people, no text, no watermark.",
             "negativePrompt": "extra rooms, extra windows, extra doors, second table, rug, lamp, loose furniture, range hood, stove, chimney, service core, balcony, vaulted ceiling, sloping ceiling, room wider than the plan, bare corrugated steel lining, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "high",
             "reference": "interior-plan.svg",
@@ -2071,7 +2073,7 @@
             "position": "on the beaver-meadow side at the south-east corner, eye level",
             "height_m": 1.6,
             "lens_mm": 35,
-            "framing": "whole cross, butterfly roof, overhanging meadow room, porch and the rear store"
+            "framing": "whole cross, butterfly roof, overhanging meadow room, porch and the rear stair hall and store"
           },
           "geometry": {
             "storeys": 2,
@@ -2086,9 +2088,9 @@
               "evidence": "modules[m2].rotation_deg"
             },
             {
-              "item": "the far end of the upper module resting on a store and support pier",
+              "item": "the far end of the upper module resting on a store and support pier, with a timber-clad stair hall between it and the lower module",
               "status": "modeled",
-              "evidence": "connections[c1]"
+              "evidence": "connections[c1]; connections[c2]"
             },
             {
               "item": "butterfly roof on the upper module, high at both ends",
@@ -2141,19 +2143,19 @@
             "x-defensible-space"
           ],
           "caption": "Conceptual exterior of Cross Stacked Retreat. The upper container crosses the lower one, reaches out over the porch and lands on a store at the back. Structure, guards and foundations are not engineered. Not a construction drawing.",
-          "alt": "Conceptual illustration. A cedar-coloured container with a V-shaped roof crosses above a dark one at right angles. Its glazed end hangs over the porch, and its far end rests on a timber-clad store.",
+          "alt": "Conceptual illustration. A cedar-coloured container with a V-shaped roof crosses above a dark one at right angles. Its glazed end hangs over the porch, and its far end rests on a timber-clad stair hall and store.",
           "limitations": [
             "No part of the arrangement has been engineered.",
             "Gutter and downspout positions are conceptual.",
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "3df2ba8d",
-            "sceneHash": "01f0afb4",
+            "designHash": "01471532",
+            "sceneHash": "0a2e9151",
             "reference": "site-facing.svg"
           },
           "generation": {
-            "prompt": "Photorealistic architectural visualization of the Cross-Stacked Retreat, a two-storey cross of two 40 ft modules. Camera at 1.6 m on the beaver-meadow side at the south-east corner, 35 mm lens, framing the whole cross. Dark metal lower module at 0.6 m; cedar-coloured timber upper module at 3.896 m turned 90 degrees, its glazed end reaching about 2.9 m past the lower wall above an open porch, its far end resting on a timber-clad store that acts as a support pier. Butterfly roof at 12 degrees, high at both ends with a central valley, sixteen PV panels, no dormer or second gable. From this side the upper module shows windows only; an outside stair on its far west side is hidden. Exposed helical piles, no stone base; visible steel corner castings. Conceptual gutter, downspout, fine-mesh ember vent and low-fuel planting near the walls. Beaver meadow, sedge, alder and standing water, no lake. Clear late-afternoon light. Each 40 ft module is finished about 12.60 x 2.85 m with 375 mm external insulation, drained cavity and rainscreen; deep reveals; not a bare container. No people, no text, no watermark.",
+            "prompt": "Photorealistic architectural visualization of the Cross-Stacked Retreat, a two-storey cross of two 40 ft modules. Camera at 1.6 m on the beaver-meadow side at the south-east corner, 35 mm lens, framing the whole cross. Dark metal lower module at 0.6 m; cedar-coloured timber upper module at 3.896 m turned 90 degrees, its glazed end reaching about 2.9 m past the lower wall above an open porch, its far end resting on a timber-clad store that acts as a support pier, with a closed timber-clad stair hall between the store and the lower module. Butterfly roof at 12 degrees, high at both ends with a central valley, sixteen PV panels, no dormer or second gable. From this side the upper module shows windows only; an outside stair on its far west side is hidden. Exposed helical piles, no stone base; visible steel corner castings. Conceptual gutter, downspout, fine-mesh ember vent and low-fuel planting near the walls. Beaver meadow, sedge, alder and standing water, no lake. Clear late-afternoon light. Each 40 ft module is finished about 12.60 x 2.85 m with 375 mm external insulation, drained cavity and rainscreen; deep reveals; not a bare container. No people, no text, no watermark.",
             "negativePrompt": "balcony, upper balcony railing, interior butterfly ridge, interior valley, sloping interior ceiling, third module, third storey, chimney, wood stove, hydrant, fire cistern, noncombustible deck claim, firewood, lake, boreal waterfront, snow guards, potable water label, battery, inverter, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "medium",
             "reference": "site-facing.svg",
@@ -2179,7 +2181,7 @@
             "position": "on the upper landing, looking toward the meadow window",
             "height_m": 1.5,
             "lens_mm": 24,
-            "framing": "stair opening in the foreground, sofa and side windows beyond, meadow window at the end"
+            "framing": "stair opening in the foreground, bathroom and passage beyond, meadow room and its window at the end"
           },
           "geometry": {
             "storeys": 2,
@@ -2191,18 +2193,20 @@
             "provenance": "authored",
             "rooms": [
               "d-landing",
+              "d-passage2",
               "d-meadow"
             ],
             "openings": [
               "m2-e1",
               "m2-n1",
               "m2-s1",
+              "m2-s2",
               "m2-s2"
             ]
           },
           "mustShow": [
             {
-              "item": "the guarded stair opening with a narrow passage beside it",
+              "item": "the guarded stair opening with the landing and desk beside it",
               "status": "modeled",
               "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
@@ -2251,19 +2255,19 @@
           ],
           "servicesVisible": [],
           "caption": "Conceptual interior: meadow room. The layout follows the concept interior plan; clearances, services and finishes are not designed or verified. Not a construction drawing.",
-          "alt": "Conceptual interior, not yet made. It will show the guarded stair opening with a narrow passage beside it; the meadow room with windows on both long sides and at the end; one small sofa against the side wall.",
+          "alt": "Conceptual interior, not yet made. It will show the guarded stair opening with the landing and desk beside it; the meadow room with windows on both long sides and at the end; one small sofa against the side wall.",
           "limitations": [
             "No interior camera or perspective renderer exists; the view is an interpretation of the plan.",
             "Finishes are illustrative.",
             "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "3df2ba8d",
-            "sceneHash": "01f0afb4",
+            "designHash": "01471532",
+            "sceneHash": "0a2e9151",
             "reference": "interior-plan-upper.svg"
           },
           "generation": {
-            "prompt": "Photorealistic interior visualization, following the interior plan, of the upper landing and meadow room of the Cross-Stacked Retreat. Camera at 1.5 m with a 24 mm lens on the landing, looking along the upper container to its south end. The room is 2.3 m wide. On the left, in the foreground, a guarded opening in the floor shows the stair below, with a 0.85 m passage beside it on the right. Beyond it is the meadow room: one small sofa against the left-hand wall, a 2 m window on each long side and a 1.9 m window at the end that looks over a beaver meadow with sedge, alder and standing water. The end wall window is fixed glass, with no door and no balcony. Neutral pale lining. Clear late-afternoon light. A low heat-pump console stands under the west side window. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 375 mm external envelope. No people, no text, no watermark.",
+            "prompt": "Photorealistic interior visualization, following the interior plan, of the upper landing and meadow room of the Cross-Stacked Retreat. Camera at 1.5 m with a 24 mm lens on the landing, looking along the upper container to its south end. The room is 2.3 m wide. On the left, in the foreground, a long guarded opening in the floor shows the stair below, with a 1.4 m wide landing beside it and a small desk against the right-hand wall. Beyond it, a closed bathroom stands on the left with a 0.9 m passage on its right, which opens into the meadow room: one small sofa against the left-hand wall, a 2 m window on each long side and a 1.9 m window at the end that looks over a beaver meadow with sedge, alder and standing water. The end wall window is fixed glass, with no door and no balcony. Neutral pale lining. Clear late-afternoon light. A low heat-pump console stands under the west side window. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 375 mm external envelope. No people, no text, no watermark.",
             "negativePrompt": "extra rooms, extra windows, extra doors, second table, rug, lamp, loose furniture, range hood, stove, chimney, service core, balcony, vaulted ceiling, sloping ceiling, room wider than the plan, bare corrugated steel lining, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "high",
             "reference": "interior-plan-upper.svg",
@@ -2468,37 +2472,37 @@
       "images": [
         {
           "id": "accessible-garden-home-exterior-hero",
-          "title": "Accessible Garden Home — two wings around a garden room",
+          "title": "Accessible Garden Home — two containers sharing a wall",
           "view": "exterior-three-quarter",
           "status": "ready",
-          "purpose": "Show the arrangement: Two wings open like a book around a glazed garden room, all on one level.",
+          "purpose": "Show the arrangement: Two containers stand side by side under one gable roof, one slid 1.6 m past the other.",
           "camera": {
-            "position": "in the garden south of the building, eye level",
+            "position": "in the garden south-west of the building, eye level",
             "height_m": 1.6,
             "lens_mm": 35,
-            "framing": "both wings, the glazed garden room between them and the two covered terraces"
+            "framing": "the covered terrace, the open south-west corner and the single gable roof over both containers"
           },
           "geometry": {
             "storeys": 1,
             "modules": 2,
-            "roofType": "canopy",
-            "roofPitch_deg": 0
+            "roofType": "gable",
+            "roofPitch_deg": 22
           },
           "mustShow": [
             {
-              "item": "two 20 ft modules angled 22 degrees either side of the garden",
+              "item": "two 20 ft modules side by side, touching along the long wall, one slid 1.6 m past the other",
               "status": "modeled",
-              "evidence": "modules.rotation_deg"
+              "evidence": "modules.position_m; modules.shared_m"
             },
             {
-              "item": "glazed garden room between the wings",
+              "item": "one gable roof over both modules and both open corners",
               "status": "modeled",
-              "evidence": "connections[c1]"
+              "evidence": "roof_form"
             },
             {
-              "item": "a covered, level terrace on each wing",
+              "item": "a covered, level terrace on the south side and a porch in the open corner",
               "status": "modeled",
-              "evidence": "porches[p1,p2]"
+              "evidence": "porches[p1,p3]"
             },
             {
               "item": "finished external envelope: 320 mm wood-fibre board + 10 mm thermal break + 25 mm drained cavity + 20 mm cladding (about 375 mm added per side), with deep window reveals and a clad wall, not a bare container",
@@ -2506,15 +2510,15 @@
               "evidence": "envelope.layers; thermal.wall_insulation_strategy"
             },
             {
-              "item": "a gutter and one downspout at the canopy edge",
+              "item": "a gutter and one downspout at the roof edge",
               "status": "conceptual",
               "evidence": "a-gutter; a-downspout"
             }
           ],
           "mustNotShow": [
             {
-              "item": "two modules side by side as one wide block",
-              "reason": "The angled wings are the main idea of the home.",
+              "item": "a gap, glass link or courtyard between the modules",
+              "reason": "The modules share a wall to cut heat loss and cost.",
               "check": "custom"
             },
             {
@@ -2545,21 +2549,21 @@
             "a-defensible-space",
             "a-threshold"
           ],
-          "caption": "Conceptual exterior of Accessible Garden Home. Two wings open like a book around a glazed garden room, all on one level. Structure, guards and foundations are not engineered. Not a construction drawing.",
-          "alt": "Conceptual illustration. Two short containers angle away from each other like an open book, joined by a glass garden room. Each has a covered terrace facing the same garden.",
+          "caption": "Conceptual exterior of Accessible Garden Home. Two containers stand side by side under one gable roof, one slid 1.6 m past the other. Structure, guards and foundations are not engineered. Not a construction drawing.",
+          "alt": "Conceptual illustration. Two short containers stand side by side under one pitched roof. One is slid past the other, leaving a sheltered porch at the open corner, and a covered terrace runs along the front.",
           "limitations": [
             "No part of the arrangement has been engineered.",
             "Gutter and downspout positions are conceptual.",
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "17739a17",
-            "sceneHash": "64514c55",
+            "designHash": "19141536",
+            "sceneHash": "9c15d8b6",
             "reference": "site-facing.svg"
           },
           "generation": {
-            "prompt": "Photorealistic architectural visualization of the Accessible Garden Home, a single-storey home of two 20 ft modules turned 22 degrees either side of a shared garden, like an open book. Camera at 1.6 m in the garden south of the building, 35 mm lens. A glazed garden room with visible plants joins the two wings. Each wing has a covered 4.6 x 2.8 m terrace, level with the floor, facing the same garden. One wing is warm timber, the other pale grey-green. A thin canopy roof on each wing with a 1 m overhang and low PV panels, no dormer. Level decks and flush thresholds. Exposed helical piles, no stone base; visible steel corner castings. Conceptual gutter, downspout, fine-mesh ember vent and low-fuel planting near the walls. Fern, hemlock and distant lake light, no waterfront. Soft daylight. Each 20 ft module is finished about 6.47 x 2.85 m with 375 mm external insulation, drained cavity and rainscreen; deep reveals; not a bare container. No people, no text, no watermark.",
-            "negativePrompt": "third module, second storey, ramp, lift, stair, level change, fully accessible claim, code compliance label, grab bar, handrail, chimney, wood stove, hydrant, fire cistern, installed PV array, solar panels, noncombustible deck claim, potable water label, battery, inverter, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
+            "prompt": "Photorealistic architectural visualization of the Accessible Garden Home, a compact single-storey home of two 20 ft modules standing side by side and touching along their long walls. The rear module is slid 1.6 m to the left of the front one, which leaves an open corner used as a porch, with a timber post holding the roof. Camera at 1.6 m in the garden south-west of the building, 35 mm lens. One simple 22 degree gable roof covers both modules and both open corners, with low PV panels and no dormer. A covered 5.6 x 2.8 m terrace, level with the floor, runs along the front. The front module is pale grey-green, the rear one warm timber. Level decks and flush thresholds. Exposed helical piles, no stone base; visible steel corner castings. Conceptual gutter, downspout, fine-mesh ember vent and low-fuel planting near the walls. Fern, hemlock and distant lake light, no waterfront. Soft daylight. The outside walls carry 375 mm of insulation, drained cavity and rainscreen; deep reveals; not a bare container. No people, no text, no watermark.",
+            "negativePrompt": "glass link, courtyard, gap between modules, third module, second storey, ramp, lift, stair, level change, fully accessible claim, code compliance label, grab bar, handrail, chimney, wood stove, hydrant, fire cistern, noncombustible deck claim, potable water label, battery, inverter, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "medium",
             "reference": "site-facing.svg",
             "referenceRequired": true,
@@ -2576,49 +2580,49 @@
         },
         {
           "id": "accessible-garden-home-interior-hero",
-          "title": "Accessible Garden Home — living room toward the garden room",
+          "title": "Accessible Garden Home — kitchen toward the living room",
           "view": "interior",
           "status": "ready",
-          "purpose": "Show the living room toward the garden room as planned in the current interior.",
+          "purpose": "Show the kitchen toward the living room as planned in the current interior.",
           "camera": {
-            "position": "in the kitchen, looking east through the living room to the glazed garden room",
+            "position": "at the east end of the kitchen, looking west through the living room",
             "height_m": 1.5,
             "lens_mm": 24,
-            "framing": "table in the living room, terrace door and garden window on the right, garden room glass at the end"
+            "framing": "table on the left, counter on the right, terrace doors and west window beyond"
           },
           "geometry": {
             "storeys": 1,
             "modules": 2,
-            "roofType": "canopy",
-            "roofPitch_deg": 0
+            "roofType": "gable",
+            "roofPitch_deg": 22
           },
           "interior": {
             "provenance": "authored",
             "rooms": [
-              "e-living",
-              "e-kitchen"
+              "e-kitchen",
+              "e-living"
             ],
             "openings": [
-              "m1-e1",
-              "m1-s1",
-              "m1-s2",
-              "m1-n1",
-              "m1-n2"
+              "m2-s1",
+              "m2-s2",
+              "m2-w1",
+              "m2-n1",
+              "m2-n2"
             ]
           },
           "mustShow": [
             {
-              "item": "the living room with one table between a south garden window and a north window",
+              "item": "one open room with a table by the south kitchen window and a counter on the north wall",
               "status": "modeled",
               "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
             {
-              "item": "the glazed garden room visible through the opening at the east end",
+              "item": "the living end with a sofa on the north wall, south terrace doors and a west window",
               "status": "modeled",
               "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
             {
-              "item": "one continuous level floor from kitchen to garden room",
+              "item": "one continuous level floor from the kitchen to the terrace doors",
               "status": "modeled",
               "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
@@ -2656,16 +2660,16 @@
             }
           ],
           "servicesVisible": [],
-          "caption": "Conceptual interior: living room toward the garden room. The layout follows the concept interior plan; clearances, services and finishes are not designed or verified. Not a construction drawing.",
-          "alt": "Conceptual interior, not yet made. It will show the living room with one table between a south garden window and a north window; the glazed garden room visible through the opening at the east end; one continuous level floor from kitchen to garden room.",
+          "caption": "Conceptual interior: kitchen toward the living room. The layout follows the concept interior plan; clearances, services and finishes are not designed or verified. Not a construction drawing.",
+          "alt": "Conceptual interior, not yet made. It will show one open room with a table by the south kitchen window and a counter on the north wall; the living end with a sofa on the north wall, south terrace doors and a west window; one continuous level floor from the kitchen to the terrace doors.",
           "limitations": [
             "No interior camera or perspective renderer exists; the view is an interpretation of the plan.",
             "Finishes are illustrative.",
             "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "17739a17",
-            "sceneHash": "64514c55",
+            "designHash": "19141536",
+            "sceneHash": "9c15d8b6",
             "reference": "interior-plan.svg"
           },
           "patterns": [
@@ -2680,7 +2684,7 @@
             "risk": "medium",
             "referenceRequired": true,
             "seed": 87738,
-            "prompt": "Photorealistic interior visualization, following the interior plan, of the living wing of the Accessible Garden Home, one narrow 20 ft container. Camera at 1.5 m with a 24 mm lens in the kitchen, looking east. The room is 2.3 m wide with a flat ceiling. A 1.8 m counter runs along the right-hand south wall. Beyond a partition with a 0.9 m door opening is the living room with one small square table, a 1.4 m garden window and a terrace door on the right, and a north window on the left. At the far end a 1.4 m opening leads into a glazed garden room with plants. Continuous level floor with flush thresholds, neutral pale lining. Soft daylight from both sides. A low heat-pump console stands under the north window. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 375 mm external envelope. No people, no text, no watermark.",
+            "prompt": "Photorealistic interior visualization, following the interior plan, of the south container of the Accessible Garden Home, one narrow 20 ft container open from end to end. Camera at 1.5 m with a 24 mm lens at the east end, looking west. The room is 2.3 m wide with a flat ceiling. In the foreground a 1.7 m counter runs along the right-hand north wall, and a small table stands on the left under a 1.4 m south window. Beyond the counter a doorway on the right leads to the entrance hall. Further on, a sofa stands against the right-hand wall, opposite wide south terrace doors on the left. A second doorway on the right, past the sofa, leads to the bedroom. The west end wall has a 1.2 m window with a low heat-pump console under it. Continuous level floor with flush thresholds, neutral pale lining. Soft daylight. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 375 mm external envelope. No people, no text, no watermark.",
             "reference": "interior-plan.svg",
             "negativePrompt": "extra rooms, extra windows, extra doors, second table, rug, lamp, loose furniture, range hood, stove, chimney, service core, balcony, vaulted ceiling, sloping ceiling, room wider than the plan, bare corrugated steel lining, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements"
           }
@@ -2737,15 +2741,15 @@
           {
             "id": "pv-a",
             "panels": 8,
-            "tilt_deg": 20,
-            "azimuth_deg": 158,
-            "mounting": "roof-ballasted"
+            "tilt_deg": 22,
+            "azimuth_deg": 180,
+            "mounting": "roof-flush"
           },
           {
             "id": "pv-b",
             "panels": 4,
             "tilt_deg": 15,
-            "azimuth_deg": 202,
+            "azimuth_deg": 180,
             "mounting": "porch-canopy"
           }
         ]
@@ -2890,7 +2894,7 @@
           },
           "mustShow": [
             {
-              "item": "red metal upper module offset 1.6 m east of the timber lower module",
+              "item": "red metal upper module offset 1.9 m east of the timber lower module",
               "status": "modeled",
               "evidence": "modules[m2].position_m"
             },
@@ -2962,12 +2966,12 @@
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "dd04fb37",
-            "sceneHash": "b857f98f",
+            "designHash": "991e0216",
+            "sceneHash": "77bbe614",
             "reference": "site-facing.svg"
           },
           "generation": {
-            "prompt": "Photorealistic architectural visualization of the Solar Studio Stack, a small two-storey home of two 20 ft modules. Camera at 1.6 m on the cove side at the south-east corner, 35 mm lens. Timber lower module at 0.6 m; rust-red metal upper module at 3.896 m slid 1.6 m east over the entry door, with a wide corner of studio glass facing the cove. The uncovered west end of the lower module is a small guarded roof terrace, reached from the ground by a straight 1 m wide outside stair at that end. One 12-degree shed roof with a 0.9 m overhang and six PV panels, no dormer or cross-gable; an open south terrace 5.4 x 2.4 m; a separate steep solar canopy to the west. Exposed helical piles, no stone base; visible steel corner castings. Conceptual gutter, downspout, fine-mesh ember vent and low-fuel planting near the walls. Juniper, cedar and a rocky cove shore. Soft daylight. Each 20 ft module is finished about 6.47 x 2.85 m with 375 mm external insulation, drained cavity and rainscreen; deep reveals; not a bare container. No people, no text, no watermark.",
+            "prompt": "Photorealistic architectural visualization of the Solar Studio Stack, a small two-storey home of two 20 ft modules. Camera at 1.6 m on the cove side at the south-east corner, 35 mm lens. Timber lower module at 0.6 m; rust-red metal upper module at 3.896 m slid 1.9 m east over the entry door, with a wide corner of studio glass facing the cove. The uncovered west end of the lower module is a small guarded roof terrace, reached from the ground by a straight 1 m wide outside stair at that end. One 12-degree shed roof with a 0.9 m overhang and six PV panels, no dormer or cross-gable; an open south terrace 5.4 x 2.4 m; a separate steep solar canopy to the west. Exposed helical piles, no stone base; visible steel corner castings. Conceptual gutter, downspout, fine-mesh ember vent and low-fuel planting near the walls. Juniper, cedar and a rocky cove shore. Soft daylight. Each 20 ft module is finished about 6.47 x 2.85 m with 375 mm external insulation, drained cavity and rainscreen; deep reveals; not a bare container. No people, no text, no watermark.",
             "negativePrompt": "balcony, upper balcony railing, third module, third storey, wide cabin, single storey bungalow, snow guards, chimney, wood stove, hydrant, fire cistern, noncombustible deck claim, potable water label, battery, inverter, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "medium",
             "reference": "site-facing.svg",
@@ -2985,15 +2989,15 @@
         },
         {
           "id": "solar-studio-stack-interior-hero",
-          "title": "Solar Studio Stack — upper studio",
+          "title": "Solar Studio Stack — upper studio bedroom",
           "view": "interior",
           "status": "ready",
-          "purpose": "Show the upper studio as planned in the current interior.",
+          "purpose": "Show the upper studio bedroom as planned in the current interior.",
           "camera": {
-            "position": "at the bedroom door, looking east across the studio",
+            "position": "at the terrace door, looking east across the room",
             "height_m": 1.5,
             "lens_mm": 24,
-            "framing": "stair opening on the left, desk under the south window, seat near the end window"
+            "framing": "stair opening on the left, desk under the south window on the right, bed beyond it near the end window"
           },
           "geometry": {
             "storeys": 2,
@@ -3004,9 +3008,11 @@
           "interior": {
             "provenance": "authored",
             "rooms": [
-              "f-studio"
+              "f-studio",
+              "f-bed"
             ],
             "openings": [
+              "m2-n1",
               "m2-s1",
               "m2-e1"
             ]
@@ -3023,7 +3029,7 @@
               "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
             {
-              "item": "the seat beside the east end window",
+              "item": "one double bed beyond the desk, across the east end by the window",
               "status": "modeled",
               "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
@@ -3040,7 +3046,7 @@
           ],
           "mustNotShow": [
             {
-              "item": "the bed in the same room",
+              "item": "a wall or door between the desk and the bed",
               "reason": "It is not in the interior model for this view.",
               "check": "custom"
             },
@@ -3061,20 +3067,20 @@
             }
           ],
           "servicesVisible": [],
-          "caption": "Conceptual interior: upper studio. The layout follows the concept interior plan; clearances, services and finishes are not designed or verified. Not a construction drawing.",
-          "alt": "Conceptual interior, not yet made. It will show the desk under the 2.8 m south window; the guarded stair opening along the north wall; the seat beside the east end window.",
+          "caption": "Conceptual interior: upper studio bedroom. The layout follows the concept interior plan; clearances, services and finishes are not designed or verified. Not a construction drawing.",
+          "alt": "Conceptual interior, not yet made. It will show the desk under the 2.8 m south window; the guarded stair opening along the north wall; one double bed near the east end window.",
           "limitations": [
             "No interior camera or perspective renderer exists; the view is an interpretation of the plan.",
             "Finishes are illustrative.",
             "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "dd04fb37",
-            "sceneHash": "b857f98f",
+            "designHash": "991e0216",
+            "sceneHash": "77bbe614",
             "reference": "interior-plan-upper.svg"
           },
           "generation": {
-            "prompt": "Photorealistic interior visualization, following the interior plan, of the upper studio of the Solar Studio Stack. Camera at 1.5 m with a 24 mm lens at the bedroom door, looking east. The room is 3.5 m long and 2.3 m wide with a flat ceiling. On the left, along the north wall, a guarded opening in the floor shows a steep alternating-tread stair below. On the right, a 1.6 m desk stands under a 2.8 m wide south window. One armchair-sized seat stands at the far left, beside a 1.7 m wide end window with juniper and cove light beyond. Neutral pale lining, exposed steel at the reveals. Soft daylight from the south and east. A low heat-pump console stands against the north wall beside the seat. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 375 mm external envelope. No people, no text, no watermark.",
+            "prompt": "Photorealistic interior visualization, following the interior plan, of the upper studio bedroom of the Solar Studio Stack. Camera at 1.5 m with a 24 mm lens at the terrace door, looking east. The room is 5.9 m long and 2.3 m wide with a flat ceiling. On the left, along the north wall, a long guarded opening in the floor shows the stair below. On the right, a 1.6 m desk stands under a 2.8 m wide south window. Beyond the desk, one double bed stands crosswise at the east end, under a 1.7 m wide end window with juniper and cove light beyond, with a clear passage between the stair opening and the bed. Neutral pale lining, exposed steel at the reveals. Soft daylight from the south and east. A low heat-pump console stands against the north wall opposite the bed. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 375 mm external envelope. No people, no text, no watermark.",
             "negativePrompt": "extra rooms, extra windows, extra doors, second table, rug, lamp, loose furniture, range hood, stove, chimney, service core, balcony, vaulted ceiling, sloping ceiling, room wider than the plan, bare corrugated steel lining, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "high",
             "reference": "interior-plan-upper.svg",

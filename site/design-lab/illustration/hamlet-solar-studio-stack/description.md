@@ -1,6 +1,6 @@
 # Solar Studio Stack — illustration reference
 
-Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash dd04fb37
+Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 991e0216
 
 This description is generated from the canonical design model. The reference SVG is the authoritative geometric reference. The illustration prompt is an interpretation.
 
@@ -9,12 +9,12 @@ This description is generated from the canonical design model. The reference SVG
 - 2 container modules (20ft, 20ft)
 - solar-ready roof at 12 degrees
 - 29.5 m2 gross floor area
-- 18.7 m2 ground coverage
+- 19.4 m2 ground coverage
 - 8.34 m to the roof
 
 ## Modules
 - **m1** — storey 1, 6.058 × 2.438 m, base 0.6 m, rotation 0°, timber cladding.
-- **m2** — storey 2, 6.058 × 2.438 m, base 3.896 m, rotation 0°, metal cladding. m2 is offset 1.6 m east relative to m1.
+- **m2** — storey 2, 6.058 × 2.438 m, base 3.896 m, rotation 0°, metal cladding. m2 is offset 1.9 m east relative to m1.
 
 ## Solar array
 - Installed: 10 × 450 W = 4.5 kWp; 20 m² of module surface; 0 visible from this viewpoint.
@@ -30,15 +30,14 @@ This description is generated from the canonical design model. The reference SVG
 - m1 / Entry door — east door, 0.95 × 2.1 m, sill 0 m.
 - m2 / Studio glazing — south window, 2.8 × 1.8 m, sill 0.5 m.
 - m2 / Studio end window — east window, 1.7 × 1.8 m, sill 0.5 m.
-- m2 / Bedroom window — north window, 1 × 1 m, sill 1.1 m.
+- m2 / Stair window — north window, 1 × 1 m, sill 1.1 m.
 - m2 / Terrace door — west door, 0.9 × 2.1 m, sill 0 m.
 
 ## Rooms and zones
 - m1 / Bathroom — bathroom, 0–1.4 m. Ground floor, no steps. Clear widths are concept values.
-- m1 / Living and kitchen — living, 1.4–4 m. Ground floor, no steps. Clear widths are concept values.
-- m1 / Entry and stair — circulation, 4–6 m. Ground floor, no steps. Clear widths are concept values.
-- m2 / Sleeping — sleeping, 0–2.5 m. Upper floor, reached by stairs only.
-- m2 / Studio — work, 2.5–6 m. Upper floor, reached by stairs only.
+- m1 / Living, kitchen and stair — living, 1.4–6 m. Ground floor, no steps. Clear widths are concept values.
+- m2 / Studio — work, 0–3.73 m. Upper floor, reached by stairs only.
+- m2 / Sleeping area — sleeping, 3.73–6 m. Upper floor, reached by stairs only.
 
 ## Outdoor spaces
 - p1: 5.4 × 2.4 m covered porch on the south face of m1.
@@ -53,11 +52,10 @@ This description is generated from the canonical design model. The reference SVG
 
 ## Interior schedule
 - Bathroom (bathroom) — 3.06 m², m1, authored, fixtures: shower, wc, sink.
-- Living and kitchen (living) — 5.97 m², m1, authored, fixtures: counter, table.
-- Entry and stair (circulation) — 4.57 m², m1, authored, fixtures: stair, heater.
-- Sleeping (sleeping) — 5.58 m², m2, authored, fixtures: bed.
-- Studio (work) — 8.02 m², m2, authored, fixtures: desk, sofa, stair-void, heater.
-- Partitions: 2 · doors: 2 · fixtures: 12.
+- Living, kitchen and stair (living) — 10.54 m², m1, authored, fixtures: counter, table, stair, stair, stair, heater.
+- Studio (work) — 8.41 m², m2, authored, fixtures: desk, stair-void.
+- Sleeping area (sleeping) — 5.19 m², m2, authored, fixtures: bed, heater.
+- Partitions: 1 · doors: 1 · fixtures: 13.
 - Validation: 0 invalid, 0 unresolved, 6 review.
 
 ## Fire and water services
@@ -73,7 +71,6 @@ This description is generated from the canonical design model. The reference SVG
 
 ## Unresolved matters
 - **interior-partitions**: Interior partitions, fixtures and camera geometry are conceptual or provisional. Do not claim a spatially accurate perspective or verified clearance.
-- **alternating-tread-stair**: The alternating-tread stair is recorded but its usability and code acceptability are unresolved. Do not present it as an acceptable permanent-residence solution.
 - **water-system-conceptual**: Rainwater collection is a conceptual intent only. Tank size, location, yield, freeze protection, overflow, filtration and treatment are not designed.
 - **fire-water-not-verified**: The fire reserve is separate in intent but no volume, connection or fire-service verification is recorded. Do not show a confirmed hydrant or cistern.
 - **non-potable-water**: The rainwater system is not recorded as potable. Do not imply drinking-water safety; treatment and testing are unresolved.

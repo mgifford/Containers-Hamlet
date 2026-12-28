@@ -461,6 +461,7 @@
       if (!Array.isArray(c.position_m) || c.position_m.length !== 2 || !c.position_m.every(isNum)) err('Connection ' + c.id + ' needs a position.');
       if (![c.length_m, c.width_m].every(isNum) || c.length_m <= 0 || c.width_m <= 0) err('Connection ' + c.id + ' has invalid dimensions.');
       if (c.door_type && ['none','insulated-sliding','folding','garage'].indexOf(c.door_type) < 0) err('Connection ' + c.id + ' has an unknown door type.');
+      if (c.enclosed && (!isNum(c.wall_m) || c.wall_m <= 0 || !isNum(c.top_m) || c.rotation_deg)) err('Hall ' + c.id + ' needs a wall thickness and a top height, and cannot be rotated.');
       if (!isNum(c.glazing_area_m2) || c.glazing_area_m2 < 0) err('Connection ' + c.id + ' has an invalid glazing area.');
     });
     if (d.water !== undefined && d.water !== null) {
@@ -660,7 +661,7 @@
       levels: d.levels,
       types: modules.map(function (m) { return m.type; }),
       nominalFootprint_m2: round(nominal, 1),
-      grossFloorArea_m2: round(nominal + d.connections.filter(function (c) { return c.glazed; }).reduce(function (t, c) { return t + c.length_m * c.width_m; }, 0), 1),
+      grossFloorArea_m2: round(nominal + d.connections.filter(function (c) { return c.glazed || c.enclosed; }).reduce(function (t, c) { return t + c.length_m * c.width_m; }, 0), 1),
       groundFloorArea_m2: round(modules.filter(function (m) { return m.storey === 0; }).reduce(function (s, m) { return s + m.nominal.length_m * m.nominal.width_m; }, 0), 1),
       upperFloorArea_m2: round(modules.filter(function (m) { return m.storey > 0; }).reduce(function (s, m) { return s + m.nominal.length_m * m.nominal.width_m; }, 0), 1),
       zoneCount: zones,

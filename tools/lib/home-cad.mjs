@@ -17,6 +17,8 @@ const Model = require('../../site/js/design-model.js');
 const Schema = require('../../site/js/design-schema.js');
 const Energy = require('../../site/js/design-energy.js');
 
+import { atOpening } from './home-portrait.mjs';
+
 const RAD = Math.PI / 180;
 export const LINING = 0.07; /* steel face to room face, from the authored rooms */
 export const CUT = 1.2;
@@ -89,26 +91,37 @@ export function homeElements(design) {
 
   d.modules.forEach((m, mi) => {
     const L = m.nominal.length_m / 2, W = m.nominal.width_m / 2, e = Energy.skinOf(m), F = frameOf(m), base = Model.moduleBase(m), H = Model.moduleTop(m) - base;
-    const st = m.storey, label = `Container ${mi + 1}`, li = LINING, full = box(-L - e, L + e, -W - e, W + e);
+    const st = m.storey, label = `Container ${mi + 1}`, li = LINING, ew = Energy.skinAt(m, 'west'), ee = Energy.skinAt(m, 'east'), full = box(-L - ew, L + ee, -W - Energy.skinAt(m, 'south'), W + Energy.skinAt(m, 'north')), bare = Energy.skinStrip(m);
     const place = (x, y, a) => ({ o: toWorld(F, [x, y, 0]), a: F.a + a });
     /* Wall frame: x along the wall, y from the room face outwards. */
     const WALLS = {
-      north: { f: place(-L - e, W - li, 0), len: 2 * (L + e), at: (p) => p + e },
-      south: { f: place(L + e, -W + li, Math.PI), len: 2 * (L + e), at: (p) => 2 * L - p + e }
+      north: { f: place(-L - ew, W - li, 0), len: 2 * L + ew + ee, at: (p) => p + ew },
+      south: { f: place(L + ee, -W + li, Math.PI), len: 2 * L + ew + ee, at: (p) => 2 * L - p + ee }
     };
     const side = 2 * (W - li);
     WALLS.east = { f: place(L - li, W - li, -Math.PI / 2), len: side, at: (p) => p - li };
     WALLS.west = { f: place(-L + li, -W + li, Math.PI / 2), len: side, at: (p) => 2 * W - p - li };
     for (const face of ['north', 'east', 'south', 'west']) {
-      const w = WALLS[face], t = li + e;
-      const wall = add({ cls: 'IfcWall', id: `${m.id}-wall-${face}`, name: `${label}, ${face} wall`, storey: st, frame: w.f, length: w.len, thickness: t, height: H, layers, items: [up(box(0, w.len, 0, t), 0, H, m.cladding.colour)], uValue: u.wall, external: true, attrs: { predefined: 'SOLIDWALL' }, plan: [{ wall: true }] });
+      const joint = face === m.shared_face, w = WALLS[face], t = li + (joint ? 0 : e);
+      const wall = add({ cls: 'IfcWall', id: `${m.id}-wall-${face}`, name: `${label}, ${face} wall${joint ? (m.shared_m ? ', shared with the other container' : ', shared with the hall') : ''}`, storey: st, frame: w.f, length: w.len, thickness: t, height: H, layers: joint ? [{ material: 'steel container wall and lining (not detailed)', thickness_mm: li * 1000, role: 'wall' }] : layers, items: [up(box(0, w.len, 0, t), 0, H, m.cladding.colour)], uValue: joint ? undefined : u.wall, external: !joint, attrs: { predefined: 'SOLIDWALL' }, plan: [{ wall: true }] });
       m.openings.filter((o) => o.face === face).forEach((o) => {
         /* a room door drawn at an open container end belongs in that opening */
         const end = face === 'east' ? 1 : face === 'west' ? -1 : 0;
-        const link = o.type === 'opening' && end && interior.partitions.find((p) => p.module === m.id && p.from[0] === p.to[0] && Math.abs(p.from[0] - end * L) < 0.3);
+        const link = o.type === 'opening' && end && interior.partitions.find((p) => p.module === m.id && p.from[0] === p.to[0] && Math.abs(p.from[0] - end * L) < 0.3)
+          || (joint && o.type === 'opening' && interior.partitions.find((p) => p.module === m.id && atOpening(m, p) && o.position_m - L > Math.min(p.from[0], p.to[0]) && o.position_m - L < Math.max(p.from[0], p.to[0])));
         const s = w.at(o.position_m);
         openingIn(wall, `${m.id}-${o.id}`, link ? o.name.replace(/^Opening/, 'Door') : o.name, link ? 'door' : o.type, s, o.width_m, o.height_m, o.sill_m, t);
       });
+    }
+
+    if (bare) {
+      /* Insulation where this container runs past the other one, built around any door */
+      const cuts = m.openings.filter((o) => o.face === m.shared_face && o.type !== 'opening').map((o) => ({ a: o.position_m - L - o.width_m / 2, b: o.position_m - L + o.width_m / 2, z0: o.sill_m, z1: o.sill_m + o.height_m })).filter((c) => c.a > bare.x0 && c.b < bare.x1).sort((p, q) => p.a - q.a), items = []; let at = bare.x0;
+      const put = (a, b, z0, z1) => { if (b - a > 0.01 && z1 - z0 > 0.01) items.push(up(box(a, b, -bare.y1, -bare.y0), z0, z1, m.cladding.colour)); };
+      cuts.forEach((c) => { put(at, c.a, 0, H); put(c.a, c.b, 0, c.z0); put(c.a, c.b, c.z1, H); at = c.b; }); put(at, bare.x1, 0, H);
+      add({ cls: 'IfcCovering', id: `${m.id}-skin-${m.shared_face}`, name: `${label}, ${m.shared_face} insulation past the other container`, storey: st, frame: F, items, layers: layers.slice(1), uValue: u.wall, external: true, attrs: { predefined: 'CLADDING' }, plan: [bare.x0, ...cuts.flatMap((c) => [c.a, c.b]), bare.x1].reduce((l, x, i, all) => (i % 2 ? [...l, { layer: 'A-WALL', poly: box(all[i - 1], x, -bare.y1, -bare.y0) }] : l), []) });
+      const strip = box(bare.x0, bare.x1, -bare.y1, -bare.y0);
+      add({ cls: 'IfcCovering', id: `${m.id}-skin-floor`, name: `${label}, insulation under and over that part`, storey: st, frame: F, items: [up(strip, -m.insulation.floor_mm / 1000, 0, COLOUR.floor), up(strip, H, H + m.insulation.roof_mm / 1000, m.cladding.colour)], material: 'insulation (not detailed)', external: true, attrs: { predefined: 'INSULATION' } });
     }
 
     /* Floor. Ground floors carry foam board below; upper floors get soffits. */
@@ -129,7 +142,7 @@ export function homeElements(design) {
     });
 
     /* Partitions, trimmed where one meets the middle of another */
-    const parts = interior.partitions.filter((p) => p.module === m.id && !(p.from[0] === p.to[0] && Math.abs(p.from[0]) > L - 0.3));
+    const parts = interior.partitions.filter((p) => p.module === m.id && !atOpening(m, p));
     parts.forEach((p, i) => {
       const t = p.thickness_m || 0.1, a = flip(p.from), b = flip(p.to), len = Math.hypot(b[0] - a[0], b[1] - a[1]), dir = [(b[0] - a[0]) / len, (b[1] - a[1]) / len];
       const meets = (pt) => parts.some((q, j) => {
@@ -153,26 +166,27 @@ export function homeElements(design) {
     });
   });
 
-  /* Inside stairs. The drawn rise is stretched to meet the upper floor. */
+  /* Inside stairs. Flights with recorded steps are used as they are; the floor above is the last step. Older ones are stretched to meet the upper floor. */
   const flights = interior.fixtures.filter((f) => f.type === 'stair');
   if (flights.length) {
     const lower = d.modules.find((m) => m.id === room[flights[0].room].module), upper = d.modules.find((m) => m.storey === 1);
-    const F = frameOf(lower), toFloor = Model.moduleBase(upper) - Model.moduleBase(lower), drawn = Math.max(...flights.map((f) => f.rise_m[1])), k = toFloor / drawn;
+    const F = frameOf(lower), toFloor = Model.moduleBase(upper) - Model.moduleBase(lower), drawn = Math.max(...flights.map((f) => f.rise_m[1])), fixed = flights.every((f) => f.steps), k = fixed ? 1 : toFloor / drawn;
     const riser = toFloor / Math.round(toFloor / 0.2);
     flights.forEach((f) => {
       const from = f.rise_m[0] * k, to = f.rise_m[1] * k, alongX = f.direction[1] === 'x', sign = f.direction[0] === '+' ? 1 : -1;
       const len = alongX ? f.size_m[0] : f.size_m[1], w = alongX ? f.size_m[1] : f.size_m[0];
-      const count = Math.max(1, Math.round((to - from) / riser)), going = len / count, rise = (to - from) / count;
+      const count = f.steps || Math.max(1, Math.round((to - from) / riser)), going = len / count, rise = (to - from) / count;
       /* design y is south, so "-y" climbs north */
       const ang = alongX ? (sign > 0 ? 0 : Math.PI) : sign > 0 ? -Math.PI / 2 : Math.PI / 2;
       const local = { o: toWorld(F, [f.position_m[0], -f.position_m[1], 0]), a: F.a + ang };
-      const xz = [[-len / 2, 0]];
+      const WAIST = 0.2, foot = fixed ? from - WAIST + rise : 0, head = fixed ? to - WAIST : 0, bottom = Math.max(0, head), cross = foot < 0 && head > 0 ? -len / 2 + (len * -foot) / (head - foot) : null;
+      const xz = [...(cross == null ? [] : [[cross, 0]]), [-len / 2, Math.max(0, foot)]];
       for (let i = 0; i < count; i++) xz.push([-len / 2 + i * going, from + (i + 1) * rise], [-len / 2 + (i + 1) * going, from + (i + 1) * rise]);
-      xz.push([len / 2, 0]);
+      xz.push([len / 2, bottom]);
       const lines = Array.from({ length: count - 1 }, (_, i) => { const x = -len / 2 + (i + 1) * going; return [[x, -w / 2], [x, w / 2]]; });
       const landing = count === 1;
       add({ cls: landing ? 'IfcSlab' : 'IfcStairFlight', id: `stair-${f.id}`, name: landing ? 'Inside stair landing' : 'Inside stair', storey: 0, frame: local, items: [across(xz, -w / 2, w / 2, COLOUR.stair)], material: 'timber (not designed)', attrs: landing ? { predefined: 'LANDING' } : { predefined: 'STRAIGHT', risers: count, riser: rise, tread: going }, external: false,
-        note: `Drawn to climb ${drawn} m; stretched here to the ${toFloor.toFixed(3)} m between floors. Needs redesign before use.`,
+        note: fixed ? 'Concept stair. Structure, handrails and code acceptance are not designed or checked.' : `Drawn to climb ${drawn} m; stretched here to the ${toFloor.toFixed(3)} m between floors. Needs redesign before use.`,
         plan: [{ layer: 'A-STRS', poly: box(-len / 2, len / 2, -w / 2, w / 2), lines, arrow: landing ? null : [[-len / 2 + 0.1, 0], [len / 2 - 0.1, 0]], text: landing ? null : 'UP' }] });
     });
   }
@@ -186,6 +200,8 @@ export function homeElements(design) {
       const F = frameOf(upM), z0 = Model.moduleTop(low), z1 = Model.moduleBase(upM), outline = box(q[0], q[1], -q[3], -q[2]);
       const slab = add({ cls: 'IfcSlab', id: `${upM.id}-floor-zone`, name: 'Floor zone between containers', storey: upM.storey, frame: { o: [0, 0, z1], a: 0 }, items: [up(outline, z0 - z1, 0, COLOUR.dark)], layers: [{ material: 'floor zone: bearing, frames and services (not designed)', thickness_mm: Math.round((z1 - z0) * 1000), role: 'floor' }], external: false, attrs: { predefined: 'FLOOR' } });
       interior.fixtures.filter((f) => f.type === 'stair-void' && room[f.room].module === upM.id).forEach((f) => {
+        const at = toWorld(F, [f.position_m[0], -f.position_m[1], 0]);
+        if (at[0] < q[0] || at[0] > q[1] || -at[1] < q[2] || -at[1] > q[3]) return; /* the opening is in the soffit, below */
         const [w, h] = f.size_m, c = toWorld(F, [f.position_m[0], -f.position_m[1], 0]);
         slab.openings.push({ id: `void-${f.id}`, name: 'Stair opening', frame: { o: [c[0], c[1], z0 - z1], a: F.a }, items: [up(box(-w / 2, w / 2, -h / 2, h / 2), 0, z1 - z0, null)] });
         slab.plan.push({ layer: 'A-STRS', world: box(-w / 2, w / 2, -h / 2, h / 2).map((p) => toWorld({ o: c, a: F.a }, p)), text: 'STAIR OPENING' });
@@ -194,7 +210,15 @@ export function homeElements(design) {
     const guards = interior.fixtures.filter((f) => f.type === 'stair-void' && room[f.room].module === upM.id).flatMap((f) => f.guard || []);
     if (guards.length) add({ cls: 'IfcRailing', id: `${upM.id}-guard`, name: 'Guard around the stair opening', storey: upM.storey, frame: frameOf(upM), items: guards.flatMap(([a, b]) => rail([...flip(a), 0], [...flip(b), 0], GUARD)), attrs: { predefined: 'GUARDRAIL' }, material: 'guard (not designed)', plan: guards.map(([a, b]) => ({ layer: 'A-FLOR-RAIL', line: [flip(a), flip(b)] })) });
   });
-  Energy.soffits(d).forEach((s, i) => add({ cls: 'IfcCovering', id: `soffit-${i + 1}`, name: 'Insulated soffit under the overhang', storey: s.module.storey, items: [up(box(s.x0, s.x1, -s.y1, -s.y0), s.z0, s.z1, s.module.cladding.colour)], layers: slabLayer('wood-fibre board', s.z1 - s.z0), uValue: u.floor, external: true, attrs: { predefined: 'INSULATION' } }));
+  Energy.soffits(d).forEach((s, i) => { const soffit = add({ cls: 'IfcCovering', id: `soffit-${i + 1}`, name: 'Insulated soffit under the overhang', storey: s.module.storey, items: [up(box(s.x0, s.x1, -s.y1, -s.y0), s.z0, s.z1, s.module.cladding.colour)], layers: slabLayer('wood-fibre board', s.z1 - s.z0), uValue: u.floor, external: true, attrs: { predefined: 'INSULATION' } });
+    /* a stair that rises through an overhang needs its opening here */
+    interior.fixtures.filter((f) => f.type === 'stair-void' && room[f.room].module === s.module.id).forEach((f) => {
+      const F = frameOf(s.module), [w, h] = f.size_m, c = toWorld(F, [f.position_m[0], -f.position_m[1], 0]);
+      if (c[0] < s.x0 || c[0] > s.x1 || -c[1] < s.y0 || -c[1] > s.y1) return;
+      soffit.openings.push({ id: `void-${f.id}`, name: 'Stair opening', frame: { o: [c[0], c[1], s.z0], a: F.a }, items: [up(box(-w / 2, w / 2, -h / 2, h / 2), 0, s.z1 - s.z0, null)] });
+      soffit.plan.push({ layer: 'A-STRS', world: box(-w / 2, w / 2, -h / 2, h / 2).map((p) => toWorld({ o: c, a: F.a }, p)), text: 'STAIR OPENING' });
+    });
+  });
 
   /* Roofs */
   roofs.forEach((g, i) => {
@@ -239,6 +263,18 @@ export function homeElements(design) {
   const floorZ = d.foundation.clearance_m;
   d.connections.forEach((c) => {
     const corners = Model.connectionCorners(c), q = corners.map(flip), name = c.name || 'Link';
+    if (c.enclosed) {
+      const x0 = c.position_m[0] - c.length_m / 2, y0 = c.position_m[1] - c.width_m / 2, x1 = x0 + c.length_m, y1 = y0 + c.width_m, t = c.wall_m, H = (rg.segments ? c.top_m : rg.base_m) - floorZ;
+      add({ cls: 'IfcSlab', id: `link-${c.id}-floor`, name: `${name}, insulated floor`, items: [up(q, floorZ - 0.22, floorZ, COLOUR.floor)], material: 'insulated floor (not detailed)', external: true, attrs: { predefined: 'FLOOR' } });
+      add({ cls: 'IfcPile', id: `link-${c.id}-piles`, name: `${name}, piles (above ground only)`, items: [[x0 + 0.1, y0 + 0.1], [x1 - 0.1, y0 + 0.1], [x0 + 0.1, y1 - 0.5], [x1 - 0.1, y1 - 0.5]].map(([x, y]) => up(box(x - 0.06, x + 0.06, -y - 0.06, -y + 0.06), 0, floorZ - 0.22, COLOUR.steel)), attrs: { predefined: 'NOTDEFINED' }, material: 'steel pile (not designed)' });
+      Model.hallWalls(c).forEach((w) => {
+        const len = w.to - w.from, F = { north: [x0 + w.from, -(y0 + t), 0], south: [x0 + w.to, -(y1 - t), Math.PI], east: [x1 - t, -(y0 + w.from), -Math.PI / 2], west: [x0 + t, -(y0 + w.to), Math.PI / 2] }[w.face], back = w.face === 'south' || w.face === 'west';
+        const wall = add({ cls: 'IfcWall', id: `link-${c.id}-wall-${w.face}`, name: `${name}, ${w.face} wall`, frame: { o: [F[0], F[1], floorZ], a: F[2] }, length: len, thickness: t, height: H, layers: [{ material: 'insulated timber-framed wall (not detailed)', thickness_mm: Math.round(t * 1000), role: 'wall' }], items: [up(box(0, len, 0, t), 0, H, '#9a7448')], external: true, attrs: { predefined: 'SOLIDWALL' }, plan: [{ wall: true }] });
+        w.openings.forEach((o) => openingIn(wall, `${c.id}-${o.id}`, o.name, o.type, back ? w.to - o.position_m : o.position_m - w.from, o.width_m, o.height_m, o.sill_m, t));
+      });
+      (c.landings || []).forEach((l, i) => deckAt(`link-${c.id}-landing-${i + 1}`, `${name}, ${l.face} deck`, Model.landingCorners(c, l), floorZ - 0.16, floorZ - 0.02, { text: 'DECK' }));
+      return;
+    }
     if (!c.glazed) {
       const s = 0.12, cx = q.reduce((t, p) => t + p[0] / 4, 0), cy = q.reduce((t, p) => t + p[1] / 4, 0), hx = c.length_m / 2, hy = c.width_m / 2, a = -(c.rotation_deg || 0) * RAD;
       add({ cls: 'IfcBuildingElementProxy', id: `link-${c.id}`, name: `${name} (not engineered)`, frame: { o: [cx, cy, 0], a }, items: [up(box(-hx, hx, -hy, hy), 0, c.top_m - s, '#7c6248', [box(-hx + s, hx - s, -hy + s, hy - s)]), up(box(-hx, hx, -hy, hy), c.top_m - s, c.top_m, '#6d5a45')], external: true, attrs: { predefined: 'ELEMENT' }, plan: [{ layer: 'A-WALL', poly: box(-hx, hx, -hy, hy) }, { layer: 'A-WALL', poly: box(-hx + s, hx - s, -hy + s, hy - s), text: name }] });
@@ -265,6 +301,7 @@ export function homeElements(design) {
   });
 
   /* Porches, decks and outside stairs */
+  (d.roof_form.posts || []).forEach(([x, y], i) => { const s = box(x - 0.08, x + 0.08, -y - 0.08, -y + 0.08); add({ cls: 'IfcColumn', id: `roof-post-${i + 1}`, name: 'Post under the main roof', items: [up(s, 0, rg.base_m, COLOUR.post)], material: 'timber (not designed)', attrs: { predefined: 'COLUMN' }, plan: [{ layer: 'A-COLS', poly: s }] }); });
   d.porches.forEach((p) => {
     const m = Model.moduleById(d, p.module), corners = Model.porchCorners(m, p), z = Model.moduleBase(m), q = corners.map(flip);
     deckAt(`porch-${p.id}`, 'Porch deck', corners, z - 0.18, z - 0.02, { text: 'PORCH' });
@@ -322,7 +359,7 @@ export function homeElements(design) {
     add({ cls: 'IfcColumn', id: `solar-${a.panels[0].array}-legs`, name: 'Solar frame legs (illustrative)', items: spots.map((v) => up(box(v[0] - 0.04, v[0] + 0.04, v[1] - 0.04, v[1] + 0.04), 0, v[2], COLOUR.steel)), material: 'steel (not designed)', attrs: { predefined: 'NOTDEFINED' } });
   });
 
-  return { design: d, elements: out, storeys: d.levels.map((l) => ({ storey: l.storey, name: l.name, elevation: l.elevation_m })), stairRise: flights.length ? { drawn: Math.max(...flights.map((f) => f.rise_m[1])), needed: Model.moduleBase(d.modules[1]) - Model.moduleBase(d.modules[0]) } : null };
+  return { design: d, elements: out, storeys: d.levels.map((l) => ({ storey: l.storey, name: l.name, elevation: l.elevation_m })), stairRise: flights.length ? { fixed: flights.every((f) => f.steps), drawn: Math.max(...flights.map((f) => f.rise_m[1])), needed: Model.moduleBase(d.modules[1]) - Model.moduleBase(d.modules[0]) } : null };
 }
 
 /* Two rails and posts between two points; posts stay upright on a slope. */

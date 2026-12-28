@@ -213,7 +213,7 @@ real turning circle and circulation route. Both accessible homes remain
 `potentially-adaptable` because shared-path grades, transfers and professional
 review are unresolved—not because the washroom is missing.
 
-### The other four homes
+### The other homes
 
 Offset Stack, Courtyard Residence, Cross-Stacked Retreat and Solar Studio Stack
 have authored concept interiors with partitions, doors, fixtures and, where
@@ -223,11 +223,16 @@ bathrooms are 1.4 m deep and are not held to accessible-washroom clearances.
 - **Offset Stack, Courtyard Residence and Cross-Stacked Retreat** put the
   bathroom on one long side with a 0.9 m passage beside it, so nobody walks
   through a bathroom to reach a bedroom.
-- **Cross-Stacked Retreat:** the stair has to fit in the square where the two
-  containers cross. It closes off the end of the lower container, which is why
-  the gear store is entered from outside.
-- **Solar Studio Stack:** the kitchen is one counter in the living room, and the
-  bedroom is reached through the studio.
+- **Cross-Stacked Retreat:** the stair stands in an enclosed hall between the
+  lower container and the support pier. The hall is a connection with
+  `enclosed: true`, a wall thickness and its own `openings`. Its room keeps a
+  `connection` id, and its polygon uses the coordinates of the lower module.
+- **Solar Studio Stack:** the kitchen counter is under the stair, and the bed
+  and desk share one open upper room.
+
+- **Accessible Garden Home:** its two containers share a long wall. Each doorway
+  through it is an `opening` in both containers, and the door belongs to a
+  partition along the shared wall.
 
 New imports without an interior still get provisional rooms from their bands.
 
@@ -236,7 +241,8 @@ New imports without an interior still get provisional rooms from their bands.
 `links` records ways between rooms that have no door:
 `{ "id", "type": "open | connection | stair", "connects": [roomA, roomB] }`.
 Stairs are fixtures of type `stair` with `rise_m: [from, to]` and a `direction`
-such as `+x`. A `stair-void` fixture marks the opening in the floor above.
+such as `+x`. An optional `steps` gives the number of treads; the floor above is then
+the last step, one riser over the top tread. A `stair-void` fixture marks the opening in the floor above.
 Validation rejects upper rooms that no stair reaches, and the static check fails
 if the opening is not over the stair. A `stair-void` also has `down`, the
 direction of descent, and `guard`, the edges that need a guard. A `heater` fixture

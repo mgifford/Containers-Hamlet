@@ -12,7 +12,6 @@ Plans are cut 1.2 m above the floor. Up is project north, not true north on the 
 Walls follow the recorded layers. The inner 66 mm stands for the lining and the steel corrugation, which are not detailed.
 Roof framing, floor frames, bearings and pile depth are not designed. They appear as simple shapes or not at all.
 Door swings, the height of inside doors, window frames, posts, legs, handrails and pile positions are illustrative.
-The inside stair is too steep to build: steps rise 206 mm with treads of only 119 mm. It needs a redesign.
 
 DXF LAYERS
 A-WALL: finished walls

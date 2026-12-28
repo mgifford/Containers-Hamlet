@@ -1,6 +1,6 @@
 # Offset Stack — illustration reference
 
-Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash e702a232
+Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash e857d7af
 
 This description is generated from the canonical design model. The reference SVG is the authoritative geometric reference. The illustration prompt is an interpretation.
 
@@ -22,7 +22,7 @@ This description is generated from the canonical design model. The reference SVG
 - pv-b: 4 panels, 1 × 4, 45° tilt, 180° from north, ground-mount, ground surface, group string-b. Snow sheds south without guards.
 
 ## Openings
-- m1 / Stair window — north window, 0.9 × 1.2 m, sill 1 m.
+- m1 / Stair window — north window, 0.9 × 1 m, sill 1.6 m.
 - m1 / Bathroom window — north window, 0.8 × 1 m, sill 1.4 m.
 - m1 / Kitchen window — north window, 1.4 × 1.2 m, sill 1.1 m.
 - m1 / Dining doors — south sliding-door, 2.4 × 2.1 m, sill 0 m.
@@ -39,12 +39,12 @@ This description is generated from the canonical design model. The reference SVG
 ## Rooms and zones
 - m1 / Bedroom — sleeping, 0–3 m. Ground floor, no steps. Clear widths are concept values.
 - m1 / Bathroom — bathroom, 3–5 m. Ground floor, no steps. Clear widths are concept values.
-- m1 / Kitchen and dining — kitchen, 5–8.3 m. Ground floor, no steps. Clear widths are concept values.
-- m1 / Entry and stair — circulation, 8.3–12 m. Ground floor, no steps. Clear widths are concept values.
+- m1 / Kitchen and dining — kitchen, 5–7.88 m. Ground floor, no steps. Clear widths are concept values.
+- m1 / Entry and stair — circulation, 7.88–12 m. Ground floor, no steps. Clear widths are concept values.
 - m2 / Second bedroom — sleeping, 0–3.4 m. Upper floor, reached by stairs only.
-- m2 / Upper bathroom — bathroom, 3.4–5.4 m. Upper floor, reached by stairs only.
-- m2 / Landing and desk — work, 5.4–8.4 m. Upper floor, reached by stairs only.
-- m2 / Upper living room — living, 8.4–12 m. Upper floor, reached by stairs only.
+- m2 / Upper bathroom — bathroom, 3.4–5.3 m. Upper floor, reached by stairs only.
+- m2 / Landing and desk — work, 5.3–8.5 m. Upper floor, reached by stairs only.
+- m2 / Upper living room — living, 8.5–12 m. Upper floor, reached by stairs only.
 
 ## Outdoor spaces
 - p1: 2.438 × 3.4 m covered porch on the east face of m1.
@@ -61,14 +61,14 @@ This description is generated from the canonical design model. The reference SVG
 - Bedroom (sleeping) — 6.73 m², m1, authored, fixtures: bed, wardrobe.
 - Bathroom (bathroom) — 2.8 m², m1, authored, fixtures: shower, wc, sink.
 - Passage (circulation) — 1.8 m², m1, authored.
-- Kitchen and dining (kitchen) — 7.58 m², m1, authored, fixtures: counter, table.
-- Entry and stair (circulation) — 8.78 m², m1, authored, fixtures: stair, heater.
+- Kitchen and dining (kitchen) — 6.61 m², m1, authored, fixtures: counter, table.
+- Entry and stair (circulation) — 9.76 m², m1, authored, fixtures: stair, stair, stair, heater.
 - Second bedroom (sleeping) — 7.65 m², m2, authored, fixtures: bed.
-- Upper bathroom (bathroom) — 2.8 m², m2, authored, fixtures: shower, wc, sink.
-- Upper passage (circulation) — 1.8 m², m2, authored.
-- Landing and desk (work) — 6.89 m², m2, authored, fixtures: desk, stair-void.
-- Upper living room (living) — 8.55 m², m2, authored, fixtures: sofa, table, heater.
-- Partitions: 6 · doors: 4 · fixtures: 18.
+- Upper bathroom (bathroom) — 2.66 m², m2, authored, fixtures: shower, wc, sink.
+- Upper passage (circulation) — 1.71 m², m2, authored.
+- Landing and desk (work) — 7.34 m², m2, authored, fixtures: desk, stair-void.
+- Upper living room (living) — 8.33 m², m2, authored, fixtures: sofa, table, heater.
+- Partitions: 6 · doors: 4 · fixtures: 20.
 - Validation: 0 invalid, 0 unresolved, 10 review.
 
 ## Fire and water services

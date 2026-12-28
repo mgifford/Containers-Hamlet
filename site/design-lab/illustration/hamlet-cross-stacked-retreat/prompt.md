@@ -10,11 +10,12 @@ Solar: exactly 16 installed 450 W panels (7.2 kWp, 32 m²) in total. This viewpo
 - pv-b: 4 panels in 2 row(s) x 2 column(s), 39° tilt, 180° from north, roof tilted on the roof surface; group string-b.
 Panel snow: pv-a sheds to south with snow guards; pv-b sheds to south with snow guards. Do not draw snow discharging onto an entrance or accessible route.
 Openings:
-- m1: north window "Bathroom window" at 4.1 m, 0.8 x 1 m, sill 1.4 m; north window "Kitchen window" at 6.8 m, 1.4 x 1.2 m, sill 1.1 m; north door "Entry door" at 9.25 m, 0.95 x 2.1 m, sill 0 m; south sliding-door "Dining doors" at 7 m, 2.8 x 2.1 m, sill 0 m; south window "Bedroom window" at 1.6 m, 1.6 x 1.4 m, sill 0.8 m; south window "Stair window" at 9.8 m, 1 x 1.6 m, sill 0.6 m; east door "Store door" at 1.219 m, 0.95 x 2.1 m, sill 0 m; west window "West window" at 1.219 m, 1.2 x 1.3 m, sill 0.9 m.
-- m2: east window "Meadow window" at 1.219 m, 1.9 x 2 m, sill 0.2 m; north window "Living room window" at 10.4 m, 2 x 1.6 m, sill 0.6 m; north window "Upper bedroom window" at 2 m, 1.6 x 1.4 m, sill 0.8 m; south window "West window" at 10.4 m, 2 x 1.6 m, sill 0.6 m; south window "Landing window" at 7.4 m, 1.2 x 1.2 m, sill 1 m; west window "Forest window" at 1.219 m, 1.2 x 1.4 m, sill 0.8 m; south door "Outside stair door" at 4.8 m, 0.9 x 2.1 m, sill 0 m.
+- m1: north window "Bathroom window" at 4.1 m, 0.8 x 1 m, sill 1.4 m; north window "Kitchen window" at 6.8 m, 1.4 x 1.2 m, sill 1.1 m; north door "Door to stair hall" at 9.25 m, 0.95 x 2.1 m, sill 0 m; south sliding-door "Dining doors" at 7 m, 2.8 x 2.1 m, sill 0 m; south window "Bedroom window" at 1.6 m, 1.6 x 1.4 m, sill 0.8 m; south window "Sitting room window" at 9.8 m, 1 x 1.6 m, sill 0.6 m; east door "Store door" at 1.219 m, 0.95 x 2.1 m, sill 0 m; west window "West window" at 1.219 m, 1.2 x 1.3 m, sill 0.9 m.
+- m2: east window "Meadow window" at 1.219 m, 1.9 x 2 m, sill 0.2 m; north window "Living room window" at 10.4 m, 2 x 1.6 m, sill 0.6 m; north window "Upper bedroom window" at 2 m, 1.6 x 1.4 m, sill 0.8 m; south window "West window" at 10.4 m, 2 x 1.6 m, sill 0.6 m; south window "Landing window" at 6.1 m, 1.2 x 1.2 m, sill 1 m; west window "Forest window" at 1.219 m, 1.2 x 1.4 m, sill 0.8 m; south door "Outside stair door" at 4.2 m, 0.9 x 2.1 m, sill 0 m.
 Outdoor spaces:
 - p1: 5.6 m x 2.8 m covered porch on the south face of m1, open.
 - c1: connection between m1 and m2.
+- c2: connection between m1 and m2.
 Site: Cabin D. Principal view: The beaver meadow: open sedge, alder and standing water, with the south knoll and its rock shoulder beyond. Path approach recorded as north.
 Camera: exterior three-quarter view, 1.6 m eye height, 35 mm lens, world bearing 231 degrees.
 Presentation: late summer, late afternoon, clear, no people.

@@ -140,9 +140,9 @@ ${designShellNav(2, 'residences')}
     <label>Arrangement
       <select id="filter-arrangement">
         <option value="all">All arrangements</option>
-        <option value="breezeway-pair">Breezeway pair</option>
+        <option value="hall-pair">Hall pair</option>
         <option value="l-shape">Courtyard L</option>
-        <option value="angled-wings">Angled wings</option>
+        <option value="slipped-pair">Slipped pair</option>
         <option value="offset-stack">Offset stack</option>
         <option value="perpendicular-stack">Perpendicular stack</option>
       </select>
@@ -155,7 +155,7 @@ ${designShellNav(2, 'residences')}
 
   <section aria-labelledby="table-title">
     <h2 id="table-title">All six residences</h2>
-    <p id="residence-table-desc" class="small">Gross floor area counts nominal module areas plus glazed links. Ground coverage is the projected union of the modules and glazed links. Height is measured to the roof. No cost or carbon figure is included; the separate energy table below records the modelled electrical assumptions.</p>
+    <p id="residence-table-desc" class="small">Gross floor area counts nominal module areas plus links and halls. Ground coverage is the projected union of the modules and glazed links. Height is measured to the roof. No cost or carbon figure is included; the separate energy table below records the modelled electrical assumptions.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Six residences comparison table"><table id="residence-table" aria-describedby="residence-table-desc">
       <caption>Six hamlet-selected residences</caption>
       <thead><tr><th scope="col">Home</th><th scope="col">Massing</th><th scope="col">Storeys</th><th scope="col">Modules</th><th scope="col">Gross m²</th><th scope="col">Ground m²</th><th scope="col">Roof / height</th><th scope="col">Ground-floor living</th><th scope="col">Accessibility</th><th scope="col">Structural review</th><th scope="col">Sustainability assumption</th><th scope="col">Maturity</th></tr></thead>

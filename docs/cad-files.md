@@ -16,7 +16,7 @@ The licence is CC BY-SA 4.0.
 - Walls with their recorded layers, and floors and roofs with their insulation.
 - Doors and windows set in real openings, with their U-values.
 - Rooms with names and floor areas, measured to the middle of partitions.
-- Glazed links, porches, decks, stairs, guards, heaters, fittings, furniture and solar panels.
+- Halls, porches, decks, stairs, guards, heaters, fittings, furniture and solar panels.
 - A note on the building that says what has not been designed.
 
 Up is project north. Each home is turned when it is placed on the hamlet map, so this is not true north.
@@ -42,16 +42,8 @@ Ids and dates are fixed, so a rebuild gives the same files. Edit the data, not t
 Structure, roof framing, bearings between containers, foundations, connections, fire and moisture control.
 The files are concepts, not construction documents.
 
-**The inside stairs do not work yet.** The three two-storey homes had stairs drawn to climb 2.9 m, but the
-upper floor is 3.296 m above the ground floor. The model stretches them to reach. The steps are then too steep:
-
-| Home | Each step rises | Shortest tread |
-|---|---|---|
-| Birch | 206 mm | 200 mm |
-| Moss | 219 mm | 178 mm |
-| Juniper | 206 mm | 119 mm |
-
-They need more length or a turn.
+The inside stairs have 194 mm risers and 255 mm treads. They are concepts: structure, handrails and code
+acceptance are not checked. See [home variation](home-variation.md#stairs).
 
 ## Checks
 

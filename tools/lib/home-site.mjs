@@ -15,7 +15,7 @@ const LINING = 0.07; /* interior lining on each side, as in the Design Lab inter
 export function homeSiteModel(concept) {
   const d = Schema.canonicalize(concept);
   const parts = d.modules.slice().sort((a, b) => a.storey - b.storey)
-    .map((m) => ({ kind: 'building', storey: m.storey, name: m.id, poly: Energy.skinCorners(m) }));
+    .flatMap((m) => [Energy.skinCorners(m), Energy.skinStripCorners(m)].filter(Boolean).map((poly) => ({ kind: 'building', storey: m.storey, name: m.id, poly })));
   d.connections.forEach((c) => {
     parts.push({ kind: 'building', storey: 0, link: true, name: c.name || c.id, poly: Model.connectionCorners(c) });
     (c.landings || []).forEach((l) => parts.push({ kind: 'porch', name: 'Deck', poly: Model.landingCorners(c, l) }));
@@ -32,12 +32,16 @@ export function homeSiteModel(concept) {
     const q = Model.landingCorners(c, l), edge = l.face === 'north' ? [q[2], q[3]] : [q[0], q[1]];
     doors.push({ id: `${c.id}-${l.face}`, name: c.name, face: l.face, arrival: l.face === 'north', at: [(edge[0][0] + edge[1][0]) / 2, (edge[0][1] + edge[1][1]) / 2] });
   }));
+  d.connections.forEach((c) => Model.hallWalls(c).forEach((w) => w.openings.filter((o) => o.type === 'door').forEach((o) => {
+    const q = w.strip(o.position_m, o.position_m), at = { north: q[0], east: q[1], south: q[2], west: q[0] }[w.face];
+    doors.push({ id: o.id, name: o.name, face: w.face, arrival: /entry/i.test(o.name), at });
+  })));
   d.modules.filter((m) => m.storey === 0).forEach((m) => m.openings.filter((o) => o.type === 'door' || o.type === 'sliding-door').forEach((o) => {
     const [a, b] = Model.openingSegment(m, o);
     doors.push({ id: o.id, name: o.name, face: o.face, arrival: /entry/i.test(o.name), at: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] });
   }));
   const area = d.modules.reduce((t, m) => t + (m.nominal.length_m - 2 * LINING) * (m.nominal.width_m - 2 * LINING), 0)
-    + d.connections.filter((c) => c.glazed).reduce((t, c) => t + c.length_m * c.width_m, 0);
+    + d.connections.filter((c) => c.glazed || c.enclosed).reduce((t, c) => t + c.length_m * c.width_m, 0);
   return {
     home: true,
     concept: d,

@@ -110,23 +110,27 @@
     var tp = Model.thermalProfile(d);
     var exp = Model.exposureProfile(d);
     var conditioned = num(tp.conditioned_area_m2, 0);
-    var grossWall = 0;
-    var doorArea = 0;
+    /* Shared walls, stacked floors and the sides of links come from the drawn geometry. */
+    var out = Model.outsideSurface(d);
+    var pick = function (list, k) { return sum(list, function (j) { return j[k]; }); };
+    var halls = out.joins.filter(function (j) { return !j.glazed; }), glass = out.joins.filter(function (j) { return j.glazed; });
+    var grossWall = out.wall_m2;
+    var doorArea = pick(halls, 'door_m2') - out.covered_door_m2;
     (d.modules || []).forEach(function (m) {
-      grossWall += 2 * (m.nominal.length_m + m.nominal.width_m) * m.nominal.height_m;
       (m.openings || []).forEach(function (o) {
         var a = num(o.width_m, 0) * num(o.height_m, 0);
-        if (o.type === 'door' || o.type === 'sliding-door') doorArea += a;
+        if (o.type === 'door') doorArea += a; /* glass doors are in the window area */
       });
     });
-    var windowArea = num(exp.glazing_total_m2, 0);
-    var wallNet = Math.max(0, grossWall * num(t.party_wall_factor, 1) - windowArea - doorArea);
-    var roofArea = conditioned * 1.05;
-    var floorArea = conditioned;
+    var windowArea = num(exp.glazing_total_m2, 0) + pick(halls, 'window_m2');
+    var linkGlass = pick(glass, 'sides_m2') + pick(glass, 'glass_roof_m2');
+    var wallNet = Math.max(0, grossWall * num(t.party_wall_factor, 1) + pick(halls, 'sides_m2') - windowArea - doorArea);
+    var roofArea = (out.roof_exposed_m2 - pick(glass, 'glass_roof_m2')) * 1.05;
+    var floorArea = out.floor_exposed_m2;
     var volume = conditioned * num(t.conditioned_height_m, 2.45);
     var u = t.u_values;
     var opaque = wallNet * u.wall + roofArea * u.roof + floorArea * u.floor;
-    var fenestration = windowArea * u.window + doorArea * u.door;
+    var fenestration = (windowArea + linkGlass) * u.window + doorArea * u.door;
     var ua = opaque * (1 + num(t.thermal_bridge_allowance, 0.1)) + fenestration;
     var infiltrationAch = Math.max(0, num(t.airtightness_ach50, 1.5)) / 20;
     var ventAch = Math.max(0, num(t.ventilation.mechanical_ach, 0.35)) * (1 - clamp(num(t.ventilation.hrv_efficiency, 0.85), 0, 0.95));
@@ -141,6 +145,9 @@
       floor_m2: round(floorArea, 1),
       window_m2: round(windowArea, 1),
       door_m2: round(doorArea, 1),
+      link_glass_m2: round(linkGlass, 1),
+      outside_m2: round(out.total_m2, 1),
+      outside_per_floor: round(out.ratio, 2),
       u_values: u,
       opaque_ua_w_k: round(opaque, 2),
       fenestration_ua_w_k: round(fenestration, 2),
@@ -151,7 +158,7 @@
       ventilation_w_k: round(ventilationWPerK, 2),
       total_ua_w_k: round(ua + ventilationWPerK, 2),
       party_wall_factor: num(t.party_wall_factor, 1),
-      note: 'Areas come from the canonical modules, roof and opening geometry. Shared party walls are approximated with a factor; wall area is not a measured quantity.'
+      note: 'Areas come from the canonical modules, roof and opening geometry. Walls shared by two containers, stacked floors and ceilings are left out, and the sides of glazed links and enclosed halls are added. Links count as heated. Wall area is not a measured quantity.'
     };
   }
 
@@ -161,10 +168,11 @@
     var d = normalized(input);
     var t = d.__thermal;
     var exp = Model.exposureProfile(d);
+    var links = Model.outsideSurface(d).joins;
     var shading = opts && opts.shading_factor != null ? opts.shading_factor : num(t.solar.shading_factor, 0.55);
     var total = 0;
     ['north', 'east', 'south', 'west'].forEach(function (face) {
-      var area = num(exp.glazing_by_face[face], 0);
+      var area = num(exp.glazing_by_face[face], 0) + sum(links, function (j) { return j.glass_by_face[face]; });
       if (area <= 0) return;
       var irr = Energy.monthlyIrradiance(LATITUDE, 90, faceAzimuth(face), monthIndex).kwh_m2_day;
       total += area * irr * num(t.solar.shgc, 0.52) * num(t.solar.frame_factor, 0.85) * shading;

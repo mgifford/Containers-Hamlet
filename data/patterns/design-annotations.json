@@ -8,7 +8,7 @@
         {
           "pattern": 127,
           "status": "conceptual",
-          "summary": "The breezeway divides the home: arrival, kitchen and living on one side, bedroom and bathroom on the other. Private rooms are never walked through.",
+          "summary": "The entrance hall divides the home: kitchen and living on one side, bedroom and bathroom on the other.",
           "selectors": [
             "#room-w-hall",
             "#room-w-kitchen",
@@ -22,37 +22,37 @@
             "#room-w-bed"
           ],
           "observations": [
-            "The bedroom opens to the breezeway and the bathroom lies beyond it.",
-            "The hall, kitchen and living room share the east container.",
+            "The bedroom opens to the hall and the bathroom lies beyond it, so visitors cross the bedroom to reach the bathroom.",
+            "The kitchen and living room share the east container.",
             "Door swings, sightlines and sound between the halves are not modelled."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Is crossing the glazed breezeway at night comfortable in January, or does it make the bedroom feel cut off?",
+          "question": "Should the bathroom open to the hall, so visitors do not cross the bedroom?",
           "geometry": "authored"
         },
         {
           "pattern": 112,
           "status": "evidence-needed",
-          "summary": "People arrive on a deck, enter a glazed breezeway and see the lake before turning toward either half of the home.",
+          "summary": "People arrive on a deck, enter a small hall and see the lake through a glass door before turning toward either half of the home.",
           "selectors": [
             "#room-w-hall"
           ],
           "observations": [
-            "The breezeway is 3.1 by 2.4 m, with a level landing on the north and south sides.",
-            "The porch also has its own door."
+            "The hall is about 1.7 by 1.8 m inside, with a level landing on the north and south sides.",
+            "A modelled 1.5 m turning circle fits in the hall, not counting door swings."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Does the view through the breezeway make arrival feel like a transition?",
+          "question": "Does the view through the hall make arrival feel like a transition?",
           "geometry": "authored"
         },
         {
           "pattern": 159,
           "status": "not-evaluated",
-          "summary": "Both containers have windows on three sides, and the breezeway brings light into the middle. No daylight study exists.",
+          "summary": "Both containers have windows on three sides, and the hall has glass on both sides. No daylight study exists.",
           "selectors": [
             "#room-w-living",
             "#room-w-bed"
@@ -70,12 +70,12 @@
         {
           "pattern": 163,
           "status": "conceptual",
-          "summary": "A covered 5.4 by 2.8 m porch runs along the living side and joins the breezeway deck at one level.",
+          "summary": "A covered 5.4 by 2.8 m porch runs along the living side and joins the deck outside the hall at one level.",
           "selectors": [
             "#room-w-living"
           ],
           "observations": [
-            "The porch is step-free and continuous with the breezeway landing.",
+            "The porch is step-free and continuous with the hall's south landing.",
             "The porch is covered but not screened in this model."
           ],
           "limits": [
@@ -109,7 +109,7 @@
         {
           "pattern": 127,
           "status": "evidence-needed",
-          "summary": "Living and sleeping are in separate wings. The garden room between them is shared, and the bathroom is at the far end of the private wing.",
+          "summary": "The living room and kitchen fill the south container. The bedroom and bathroom are in the north one, behind a shared wall.",
           "selectors": [
             "#room-e-living",
             "#room-e-kitchen",
@@ -117,77 +117,78 @@
             "#room-e-bath"
           ],
           "observations": [
-            "Living, kitchen and storage share one wing.",
-            "Bedroom and bathroom share the other wing.",
+            "The bathroom sits between the entrance hall and the bedroom, with a door to each.",
+            "The bedroom also opens to the living room.",
             "All rooms are on one level."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Is the distance from the living room to the bathroom too long for someone with limited mobility?",
+          "question": "Do visitors have a way to the bathroom that keeps the bedroom private?",
           "geometry": "authored"
         },
         {
           "pattern": 112,
           "status": "evidence-needed",
-          "summary": "The glazed garden room is the main entrance: people step from the path into light and planting before either wing.",
+          "summary": "A porch under the main roof leads to an entrance hall, then a second door leads into the kitchen.",
           "selectors": [
-            "#room-e-living"
+            "#room-e-hall"
           ],
           "observations": [
-            "The garden room is 3.2 by 3 m, with level landings on both sides.",
-            "No entrance hall is modelled in either wing, and thresholds and approach slopes are not detailed."
+            "The porch fills the corner left open where one container slides past the other.",
+            "The hall has a cupboard and a door on each side.",
+            "Thresholds and approach slopes are not detailed."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Can the garden room serve as a warm, uncluttered entrance and a planted room at once?",
+          "question": "Is a hall 1.4 m wide enough to turn a wheelchair and close the door?",
           "geometry": "authored"
         },
         {
           "pattern": 159,
           "status": "not-evaluated",
-          "summary": "Each wing has windows on three sides and the garden room is glazed. No daylight or glare study exists.",
+          "summary": "The living room has light from two sides. The kitchen has one window. No daylight or glare study exists.",
           "selectors": [
             "#room-e-living",
             "#room-e-bed"
           ],
           "observations": [
-            "The living room has north and south windows.",
-            "The bedroom has a north window and south garden doors."
+            "The living room has south terrace doors and a west window.",
+            "The bedroom has one west window and a door to its porch."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Does the angle of the wings reduce morning or evening glare?",
+          "question": "Is the kitchen end too dark in winter?",
           "geometry": "authored"
         },
         {
           "pattern": 163,
           "status": "conceptual",
-          "summary": "Two covered terraces face one sheltered garden, so there are two outdoor rooms with different sun.",
+          "summary": "A covered terrace and two smaller porches make three outdoor places with different sun.",
           "selectors": [
             "#room-e-living"
           ],
           "observations": [
-            "Each terrace is 4.6 by 2.8 m, covered and step-free.",
-            "The wings are turned 22 degrees either side of the garden."
+            "The terrace is 5.6 by 2.8 m, covered and step-free.",
+            "The bedroom porch is 1.2 m wide and joins the terrace."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Can both terraces be used at once without losing privacy between them?",
+          "question": "Is the bedroom porch wide enough to sit in, or only to pass through?",
           "geometry": "authored"
         },
         {
           "pattern": 180,
           "status": "not-evaluated",
-          "summary": "The living room looks into the garden through a wide window, but no window seat or alcove is modelled.",
+          "summary": "The living room looks west through a wide window, but no window seat or alcove is modelled.",
           "selectors": [
             "#room-e-living"
           ],
           "observations": [
-            "The living view window is 1.4 m wide.",
+            "The living room window is 1.2 m wide.",
             "No sill height was chosen with a seated person in mind."
           ],
           "limits": [
@@ -363,7 +364,7 @@
           "pattern": 127,
           "status": "evidence-needed",
           "geometry": "authored",
-          "summary": "The entry falls between the living room and the private end. The kitchen, workspace and view room are in the other arm, past the glazed corner.",
+          "summary": "The entry falls between the living room and the private end. The kitchen, workspace and view room are in the other arm, through a doorway in the shared wall.",
           "selectors": [
             "#room-c-living",
             "#room-c-dining",
@@ -374,7 +375,7 @@
           "observations": [
             "The bedroom is reached by a passage beside the bathroom.",
             "The view room is reached through the workspace and a courtyard passage.",
-            "The kitchen is on the far side of the living room from the dining table."
+            "The kitchen opens off the far end of the living room, away from the dining table."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
@@ -410,7 +411,7 @@
             "#room-c-work"
           ],
           "observations": [
-            "The living room has courtyard doors to the south and a north window.",
+            "Courtyard doors stand between the living and dining areas. The living room also has a north window and an end window.",
             "The kitchen and workspace have windows on both long sides."
           ],
           "limits": [
@@ -428,7 +429,7 @@
             "#room-c-work"
           ],
           "observations": [
-            "The covered porch is 6 by 2.4 m.",
+            "The covered porch is 5.4 by 2.4 m.",
             "The workspace also has doors to the courtyard.",
             "Snow drifting into the corner is not studied."
           ],
@@ -464,7 +465,7 @@
           "pattern": 127,
           "status": "evidence-needed",
           "geometry": "authored",
-          "summary": "Daily life fits on the ground floor. The upper container holds a second bedroom, bathroom, landing and a meadow room, reached only by stairs.",
+          "summary": "Daily life fits on the ground floor. The upper container holds a second bedroom, a landing with a desk, a bathroom and a meadow room, reached only by stairs.",
           "selectors": [
             "#room-d-bed",
             "#room-d-bath",
@@ -474,8 +475,8 @@
           ],
           "observations": [
             "The ground-floor bedroom and bathroom open off a short passage behind the kitchen.",
-            "Upstairs, the stair lands between the private end and the meadow room.",
-            "The gear store can only be entered from outside, because the stair closes off that end."
+            "Upstairs, the stair lands between the bedroom and the bathroom, with the meadow room beyond.",
+            "The gear store can only be entered from outside."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
@@ -484,21 +485,22 @@
         },
         {
           "pattern": 112,
-          "status": "trade-off-identified",
+          "status": "evidence-needed",
           "geometry": "authored",
-          "summary": "The path passes between the building and the rear store, so people arrive under the upper container.",
+          "summary": "People arrive at an insulated stair hall under the upper container, then go through a second door into the house.",
           "selectors": [
+            "#room-d-stair",
             "#room-d-hall"
           ],
           "observations": [
-            "The entry door is on the north side, beneath the crossing, beside the foot of the stair.",
-            "The store and support pier stands behind the entry.",
-            "No enclosed vestibule is modelled."
+            "The front door is on the west side of the stair hall, under the landing of the outside stair.",
+            "The hall works as a vestibule, with a door between it and the sitting room.",
+            "The stair is in the hall, so nobody goes outside to change floors."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Is the passage under the crossing clear of dripping water and sliding snow?"
+          "question": "Is there room in the hall for boots, coats and a wheelchair turn?"
         },
         {
           "pattern": 159,
@@ -513,7 +515,8 @@
           "observations": [
             "The meadow room has a south end window and windows on both long sides.",
             "The ground-floor bedroom has south and west windows.",
-            "The upper bathroom has no window."
+            "The upper bathroom has no window.",
+            "The stair hall has one window beside the door and one at the stair landing."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
@@ -524,7 +527,7 @@
           "pattern": 163,
           "status": "trade-off-identified",
           "geometry": "authored",
-          "summary": "The overhanging container partly shelters the porch, and leaves a second covered space between the entry and the store.",
+          "summary": "The overhanging container partly shelters the south porch.",
           "selectors": [
             "#room-d-kitchen",
             "#room-d-hall"
@@ -566,22 +569,22 @@
           "pattern": 127,
           "status": "trade-off-identified",
           "geometry": "authored",
-          "summary": "Living, kitchen and bathroom are on the ground floor. The bedroom and studio are upstairs, so this home does not suit someone who needs step-free sleeping.",
+          "summary": "Living, kitchen and bathroom are on the ground floor. The one bedroom is upstairs and doubles as the studio, so this home does not suit someone who needs step-free sleeping.",
           "selectors": [
             "#room-f-living",
             "#room-f-bath",
-            "#room-f-bed",
-            "#room-f-studio"
+            "#room-f-studio",
+            "#room-f-bed"
           ],
           "observations": [
-            "The kitchen is one short counter in the living room, and the bathroom opens off the same room.",
-            "The bedroom is reached through the studio.",
-            "The stair is an alternating-tread type, which many people cannot use."
+            "The kitchen is one short counter under the stair, and the bathroom opens off the living room.",
+            "The bed and the desk share the upper room, with no wall between them.",
+            "The stair has 194 mm risers and 255 mm treads. It takes a strip along most of the north wall."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Is the steep stair acceptable for daily use, even by a fit resident?"
+          "question": "Is one shared upper room private enough when a guest visits?"
         },
         {
           "pattern": 112,
@@ -589,11 +592,11 @@
           "geometry": "authored",
           "summary": "The front door is at the east end, sheltered by the studio above it.",
           "selectors": [
-            "#room-f-hall"
+            "#room-f-living"
           ],
           "observations": [
-            "The upper container overhangs the entry by 1.6 m.",
-            "The door opens into a small space beside the stair, open to the living room."
+            "The upper container overhangs the entry by 1.9 m.",
+            "The door opens into the living room, between the kitchen counter and the south wall."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
@@ -604,16 +607,16 @@
           "pattern": 159,
           "status": "not-evaluated",
           "geometry": "authored",
-          "summary": "The studio has a wide south window and an end window. The bedroom has one north window. No daylight study exists.",
+          "summary": "The upper room has a wide south window, an end window and a north window over the stair. No daylight study exists.",
           "selectors": [
             "#room-f-living",
-            "#room-f-bed",
-            "#room-f-studio"
+            "#room-f-studio",
+            "#room-f-bed"
           ],
           "observations": [
             "The studio window is 2.8 m wide and meets an end window.",
             "The living room has south doors and a small north window over the counter.",
-            "The bedroom has one north window."
+            "The north window lights the stair opening."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
@@ -624,10 +627,10 @@
           "pattern": 163,
           "status": "conceptual",
           "geometry": "authored",
-          "summary": "The home has an open south terrace on the ground and a small roof terrace beside the upper bedroom.",
+          "summary": "The home has an open south terrace on the ground and a small roof terrace beside the upper room.",
           "selectors": [
             "#room-f-living",
-            "#room-f-bed"
+            "#room-f-studio"
           ],
           "observations": [
             "The ground terrace is 5.4 by 2.4 m and has no roof.",
@@ -643,19 +646,20 @@
           "pattern": 180,
           "status": "not-evaluated",
           "geometry": "authored",
-          "summary": "The studio has glass on two sides over the cove, but no window seat or alcove is modelled.",
+          "summary": "The upper room has glass on two sides over the cove, but no window seat or alcove is modelled.",
           "selectors": [
+            "#room-f-bed",
             "#room-f-studio"
           ],
           "observations": [
             "The end window is 1.7 m wide.",
-            "An armchair-sized seat stands near the corner and a desk runs under the south window.",
+            "The bed stands across the end window and a desk runs under the south window. No armchair is drawn.",
             "No built-in seat is modelled."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Is there room to sit at the end window in a 3.5 m studio?"
+          "question": "Is there room to sit at the end window beside the bed?"
         }
       ]
     }

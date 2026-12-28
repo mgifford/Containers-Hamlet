@@ -402,10 +402,23 @@
      drained cavity and 20 mm of cladding. Recorded only where
      insulation.roof_mm is set; other concepts keep their steel-box drawings. */
   function skinOf(m) { return m.insulation && m.insulation.roof_mm ? num(m.insulation.thickness_mm, 0) / 1000 + 0.045 : 0; }
+  /* A container may stand against another one, or against an insulated hall. The
+     shared part of that face has no insulation, because there is a warm room on
+     both sides. shared_m gives that part of a long side, measured from the west end. */
+  function skinAt(m, face) { return m.shared_face === face ? 0 : skinOf(m); }
   function skinCorners(m) {
-    var s = skinOf(m), L = m.nominal.length_m / 2 + s, W = m.nominal.width_m / 2 + s;
-    return [[-L, -W], [L, -W], [L, W], [-L, W]].map(function (p) { return transformLocal(m, p); });
+    var L = m.nominal.length_m / 2, E = L + skinAt(m, 'east'), W = L + skinAt(m, 'west'), N = m.nominal.width_m / 2 + skinAt(m, 'north'), S = m.nominal.width_m / 2 + skinAt(m, 'south');
+    return [[-W, -N], [E, -N], [E, S], [-W, S]].map(function (p) { return transformLocal(m, p); });
   }
+  /* The insulated part of a shared face, where one container runs past the other. Local metres. */
+  function skinStrip(m) {
+    var s = skinOf(m), L = m.nominal.length_m / 2, W = m.nominal.width_m / 2;
+    if ((m.shared_face !== 'north' && m.shared_face !== 'south') || !m.shared_m || !s) return null; /* an end face is always covered whole */
+    var before = m.shared_m[0] > s + 0.05, x0 = before ? -L - s : -L + m.shared_m[1] + s, x1 = before ? -L + m.shared_m[0] - s : L + s;
+    if (x1 - x0 < 0.05) return null;
+    return { x0: x0, x1: x1, y0: m.shared_face === 'north' ? -W - s : W, y1: m.shared_face === 'north' ? -W : W + s };
+  }
+  function skinStripCorners(m) { var r = skinStrip(m); return r && [[r.x0, r.y0], [r.x1, r.y0], [r.x1, r.y1], [r.x0, r.y1]].map(function (p) { return transformLocal(m, p); }); }
   /* Insulation above the steel roof; a lower roof beside an upper storey has less room. */
   function roofLift(m) { return skinOf(m) ? num(m.insulation.lower_roof_mm, m.insulation.roof_mm) / 1000 : 0; }
   /* Insulation under the parts of an upper module that overhang the storey below, as boxes in plan. */
@@ -467,6 +480,16 @@
           piece(mx0, mx1, r.y0, o.y0, 'y1'); piece(mx0, mx1, o.y1, r.y1, 'y0');
         });
         pieces = next;
+      });
+      /* Where a container butts against another, its roof starts at the edge of the other roof. */
+      if (m.shared_face === 'west' || m.shared_face === 'east') (design.modules || []).forEach(function (u) {
+        if (u.id === m.id || num(u.storey, 0) !== num(m.storey, 0) || (u.shared_face !== 'north' && u.shared_face !== 'south')) return;
+        var c = skinCorners(u).map(function (p) { return turnAbout(p, [cx, cy], -frame.deg); }), ys = c.map(function (p) { return p[1]; }), xs = c.map(function (p) { return p[0]; });
+        var hi = Math.max.apply(null, ys) + (skinOf(u) + oh), lo = Math.min.apply(null, ys) - (skinOf(u) + oh), right = Math.max.apply(null, xs) + (skinOf(u) + oh), left = Math.min.apply(null, xs) - (skinOf(u) + oh);
+        pieces.forEach(function (r) {
+          if (frame.swap) { if (cy > (lo + hi) / 2) { r.y0 = hi; r.cut.y0 = true; } else { r.y1 = lo; r.cut.y1 = true; } }
+          else if (cx > (left + right) / 2) { r.x0 = right; r.cut.x0 = true; } else { r.x1 = left; r.cut.x1 = true; }
+        });
       });
       pieces.forEach(function (box) {
       var eave = covered ? Math.min(oh, 0.25) : oh;
@@ -1379,7 +1402,7 @@
     segmentCorners: segmentCorners,
     turnAbout: turnAbout,
     roofHeightAt: roofHeightAt,
-    moduleCorners: moduleCorners, skinOf: skinOf, skinCorners: skinCorners, roofLift: roofLift, soffits: soffits,
+    moduleCorners: moduleCorners, skinOf: skinOf, skinCorners: skinCorners, skinAt: skinAt, skinStrip: skinStrip, skinStripCorners: skinStripCorners, roofLift: roofLift, soffits: soffits,
     panelDimensions: panelDimensions,
     dailyGeometry: dailyGeometry,
     monthlyIrradiance: monthlyIrradiance,
