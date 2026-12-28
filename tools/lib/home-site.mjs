@@ -15,7 +15,7 @@ const LINING = 0.07; /* interior lining on each side, as in the Design Lab inter
 export function homeSiteModel(concept) {
   const d = Schema.canonicalize(concept);
   const parts = d.modules.slice().sort((a, b) => a.storey - b.storey)
-    .map((m) => ({ kind: 'building', storey: m.storey, name: m.id, poly: Energy.skinCorners(m) }));
+    .flatMap((m) => [Energy.skinCorners(m), Energy.skinStripCorners(m)].filter(Boolean).map((poly) => ({ kind: 'building', storey: m.storey, name: m.id, poly })));
   d.connections.forEach((c) => {
     parts.push({ kind: 'building', storey: 0, link: true, name: c.name || c.id, poly: Model.connectionCorners(c) });
     (c.landings || []).forEach((l) => parts.push({ kind: 'porch', name: 'Deck', poly: Model.landingCorners(c, l) }));

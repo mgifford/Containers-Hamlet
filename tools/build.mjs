@@ -151,7 +151,7 @@ export function generate() {
     b: { slug: 'Birch-2-wide', name: 'Birch', turn: -38, inside: -15, alt: 'A blue-grey container sits on a timber-clad one, slid to the right. Its glazed end hangs over a porch and front door, and an outside stair climbs to a railed roof terrace on the uncovered end at the left.' },
     c: { slug: 'Pine-1-simple', name: 'Pine', turn: -30, inside: -30, water: true, alt: 'Two long containers with planted flat roofs meet at a glass corner and form an L. A covered deck and wide doors face the open courtyard between them.' },
     d: { slug: 'Moss-2-wide', name: 'Moss', turn: -42, inside: -35, alt: 'A cedar-coloured container with a V-shaped roof crosses above a dark one at right angles. Its glazed end hangs over the porch, and its far end rests on a timber-clad stair hall and store.' },
-    e: { slug: 'Fern-2-wide', name: 'Fern', turn: -8, inside: 0, water: true, alt: 'Two short containers angle away from each other like an open book, joined by a glass garden room. Each has a covered terrace facing the same garden.' },
+    e: { slug: 'Fern-2-wide', name: 'Fern', turn: 32, inside: 14, water: true, alt: 'A compact home of two short containers side by side under one green pitched roof. One is slid past the other, which leaves a sheltered porch at the open corner. A covered terrace runs along the front.' },
     f: { slug: 'Juniper-1-compact', name: 'Juniper', turn: -30, inside: -20, water: true, alt: 'A small two-storey home: a rust-red container sits on a timber-clad one, slid to the right over the front door. An outside stair climbs to a railed roof terrace on the uncovered end at the left.' },
     lodge: { slug: 'Lodge-3-community', name: 'Common-Lodge' }
   };
@@ -232,6 +232,7 @@ export function generate() {
       }),
       link: concept.connections.some((c) => c.glazed),
       hall: concept.connections.some((c) => c.enclosed),
+      surface: DesignModel.outsideSurface(concept),
       wall_mm: concept.envelope.layers.find((l) => l.role === 'insulation').thickness_mm,
       need_kw: kw(cold.peak_heating_w), first_kw: kw(DesignThermal.demandAt(DesignThermal.firstVersion(concept), { outdoor_c: -30, monthIndex: 0, includeSolar: false }).peak_heating_w), pump_kw: kw(DesignThermal.heatPumpPerformance(concept, -30).capacity_kw * 1000),
       january_kwh: Math.round(DesignThermal.heatPumpMonthly(concept).months[0].heating_electric_kwh_day),

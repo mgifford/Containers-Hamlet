@@ -112,10 +112,12 @@
   function moduleBase(m) { return num(m.elevation_m, 0); }
   function moduleTop(m) { return moduleBase(m) + num(m.nominal && m.nominal.height_m, 2.896); }
   function envelopeThickness(m) { return Energy.skinOf(m) || num(m.insulation && m.insulation.thickness_mm, 150) / 1000 + 0.03; }
+  /* A face that will stand against another container travels without insulation. */
+  function transportWidth(m) { return m.nominal.width_m + (m.shared_face ? 1 : 2) * envelopeThickness(m); }
   function moduleBox3D(m) {
     var t = envelopeThickness(m);
     var L = m.nominal.length_m + 2 * t, W = m.nominal.width_m + 2 * t;
-    var corners = [[-L / 2, -W / 2], [L / 2, -W / 2], [L / 2, W / 2], [-L / 2, W / 2]].map(function (p) { return transform(m, p); });
+    var corners = m.shared_face ? Energy.skinCorners(m) : [[-L / 2, -W / 2], [L / 2, -W / 2], [L / 2, W / 2], [-L / 2, W / 2]].map(function (p) { return transform(m, p); });
     var xs = corners.map(function (p) { return p[0]; }), ys = corners.map(function (p) { return p[1]; });
     return {
       id: m.id, storey: num(m.storey, 0),
@@ -358,7 +360,7 @@
       { id: 'foundation-reactions', label: 'Foundation reactions', triggered: stacked || multi || !!(d.roof_form && d.roof_form.green_roof), note: 'Stacking, roof loads and green roofs change point loads, uplift and frost-depth requirements.' },
       { id: 'module-connections', label: 'Connections between modules', triggered: multi, note: 'Inter-module connections need designed shear, tension and bearing capacity, not just gravity bearing.' },
       { id: 'crane-access', label: 'Crane access and lifting', triggered: multi || d.modules.some(function (m) { return m.type === '40ft'; }), note: 'Lifting points, crane reach, ground bearing, matting and overhead clearance need a lift plan.' },
-      { id: 'transport', label: 'Transport limitations', triggered: d.modules.some(function (m) { return m.type === '40ft' || m.nominal.width_m + 2 * envelopeThickness(m) > 3.0; }), note: 'Oversize width, route surveys, permits and escort requirements need checking.' },
+      { id: 'transport', label: 'Transport limitations', triggered: d.modules.some(function (m) { return m.type === '40ft' || transportWidth(m) > 3.0; }), note: 'Oversize width, route surveys, permits and escort requirements need checking.' },
       { id: 'fire-separation', label: 'Fire separation and egress', triggered: stacked || multi, note: 'Inter-storey separation, protected egress, cladding, cavity barriers and fire service access need review.' },
       { id: 'corrosion', label: 'Corrosion protection', triggered: true, note: 'Coastal, de-icing, ground-contact and concealed steel surfaces need a corrosion strategy and inspection plan.' },
       { id: 'thermal-bridges', label: 'Thermal bridges', triggered: true, note: 'Steel posts, floor edges, connections and penetrations create thermal bridges and condensation risk.' },
@@ -594,7 +596,7 @@
     var m = metrics(d);
     var t = thermalProfile(d);
     var blocks = d.modules.map(function (mod) {
-      var width = mod.nominal.width_m + 2 * envelopeThickness(mod);
+      var width = transportWidth(mod);
       return { id: mod.id, type: mod.type, length_m: mod.nominal.length_m, width_m: round(width, 2), height_m: mod.nominal.height_m, oversize_width: width > 3.0, oversize_length: mod.nominal.length_m > 13.6 };
     });
     var strengths = [], tradeoffs = [];
@@ -801,9 +803,9 @@
       });
       if (m.roof && m.roof.green) warn('green-roof', m.id + ' has a green roof. Saturated weight, snow, drainage, waterproofing and fire need engineering review.', 'engineering');
       if (m.insulation.thickness_mm < 100) warn('thin-insulation', m.id + ' has less than 100 mm of external insulation; thermal bridging and condensation need review.', 'engineering');
-      var transportWidth = m.nominal.width_m + 2 * envelopeThickness(m);
+      var moveWidth = transportWidth(m);
       var transportHeight = m.nominal.height_m + (Energy.roofLift(m) || m.insulation.thickness_mm / 1000) + 0.25;
-      if (transportWidth > 3.0 || transportHeight > 3.2) warn('transport', m.id + ' is about ' + n(transportWidth) + ' m wide and ' + n(transportHeight) + ' m high after insulation and roof. Oversize transport permits and route surveys are likely' + (Energy.skinOf(m) ? ', or the insulation is fitted on site.' : '.'), 'engineering');
+      if (moveWidth > 3.0 || transportHeight > 3.2) warn('transport', m.id + ' is about ' + n(moveWidth) + ' m wide and ' + n(transportHeight) + ' m high after insulation and roof. Oversize transport permits and route surveys are likely' + (Energy.skinOf(m) ? ', or the insulation is fitted on site.' : '.'), 'engineering');
       if (m.openings.some(function (o) { return o.type === 'door' && o.width_m < 0.86; })) warn('door-width', m.id + ' has a door narrower than the 0.86 m project target.', 'accessibility');
       (m.zones || []).filter(function (z) { return z.type === 'bathroom'; }).forEach(function (z) {
         if (z.end_m - z.start_m < 2.4) warn('bathroom-clearance', (z.name === 'Bathroom' ? 'Bathroom' : 'Bathroom ' + z.name) + ' is ' + n(z.end_m - z.start_m) + ' m long. Verify a 1.5 m turning circle, transfer space, grab bars and door clearance against CSA B651 and the applicable code.', 'accessibility');
@@ -812,7 +814,7 @@
     d.porches.forEach(function (p) {
       var m = moduleById(d, p.module);
       if (!m) return;
-      if (p.start_m < 0 || p.start_m + p.length_m > faceLength(m, p.face) + 0.01) err('porch-bounds', 'Porch ' + p.id + ' extends beyond the container face.');
+      if (p.start_m < -Energy.skinOf(m) || p.start_m + p.length_m > faceLength(m, p.face) + Energy.skinOf(m) + 0.01) err('porch-bounds', 'Porch ' + p.id + ' extends beyond the container face.');
       if (p.depth_m > 5) err('porch-depth', 'Porch ' + p.id + ' is deeper than 5 m.');
     });
     d.decks.forEach(function (dk) {
@@ -1255,7 +1257,8 @@
         out.push('<path class="plan-module-hit" data-module-id="' + esc(m.id) + '" d="' + path(moduleCorners(m)) + '" fill="transparent" pointer-events="all" tabindex="0" role="button" aria-pressed="' + (opts.selectedModule === m.id ? 'true' : 'false') + '" aria-describedby="plan-keyboard-help" aria-label="Module ' + esc(m.id) + ', ' + esc(m.type) + ', level ' + (num(m.storey, 0) + 1) + ', shown as a muted outline because another level is being edited."/>');
         return;
       }
-      out.push('<path d="' + path(outer) + '" fill="#e9e2ce" stroke="#7d8b73" stroke-width="1"/>');
+      if (m.shared_face) outer = Energy.skinCorners(m);
+      [outer].concat(Energy.skinStrip(m) ? [Energy.skinStripCorners(m)] : []).forEach(function (shape) { out.push('<path d="' + path(shape) + '" fill="#e9e2ce" stroke="#7d8b73" stroke-width="1"/>'); });
       if (opts.selectedModule === m.id) out.push('<path class="plan-selected" d="' + path(outer) + '" fill="none" stroke="#b45e1c" stroke-width="4" stroke-dasharray="10 4"/>');
       out.push('<path d="' + path(moduleCorners(m)) + '" fill="#' + (CC[m.cladding.type] || '#9a7350').slice(1) + '" fill-opacity="0.18" stroke="#253a33" stroke-width="2.2" ' + (num(m.storey, 0) > 0 && storeyFilter === 'all' ? 'stroke-dasharray="12 5"' : '') + '/>');
       (m.zones || []).forEach(function (z) {
@@ -1862,6 +1865,8 @@
       return '<g fill="#78935f" fill-opacity="0.92"><circle cx="' + n(base[0]) + '" cy="' + n(base[1] - h * 0.7) + '" r="' + n(w * 1.1) + '"/><circle cx="' + n(base[0] - w * 0.6) + '" cy="' + n(base[1] - h * 0.55) + '" r="' + n(w * 0.8) + '"/><circle cx="' + n(base[0] + w * 0.55) + '" cy="' + n(base[1] - h * 0.58) + '" r="' + n(w * 0.75) + '"/></g>';
     };
     if (!focus) trees.filter(function (t) { return t.depth <= (b.minX + b.maxX + b.minY + b.maxY) / 2; }).forEach(function (t) { out.push(drawTree(t)); });
+    /* One gable over containers that stand side by side is painted after them. */
+    if (d.modules.some(function (m) { return m.shared_face; })) objects.forEach(function (o) { if (o.kind === 'roof') o.storey = 0.6; if (o.kind === 'solar-array') o.storey = 0.7; });
     /* Lower storeys are painted first, so an upper module set back or crossed
        over a lower one is never drawn behind it. */
     objects.sort(function (a, c) { return (a.storey || 0) - (c.storey || 0) || a.depth - c.depth; }).forEach(function (o) { out.push(o.draw()); });
@@ -1986,7 +1991,8 @@
     };
     stairs.filter(stairBehind).forEach(drawStair);
     // modules, lower storey first
-    boxes.slice().sort(function (a, b) { return a.minZ - b.minZ; }).forEach(function (b) {
+    var joined = d.modules.some(function (m) { return m.shared_face; }), nearest = function (b) { return Math.max.apply(null, b.corners.map(nearness)); };
+    boxes.slice().sort(function (a, b) { return a.minZ - b.minZ || (joined ? nearest(a) - nearest(b) : 0); }).forEach(function (b) {
       var m = moduleById(d, b.id);
       var u0 = Math.min(uOf([b.minX, b.minY]), uOf([b.maxX, b.maxY]), uOf([b.minX, b.maxY]), uOf([b.maxX, b.minY]));
       var u1 = Math.max(uOf([b.minX, b.minY]), uOf([b.maxX, b.maxY]), uOf([b.minX, b.maxY]), uOf([b.maxX, b.minY]));
@@ -1994,7 +2000,7 @@
       out.push('<rect x="' + n(X(u0)) + '" y="' + n(Y(b.maxZ)) + '" width="' + n((u1 - u0) * scale) + '" height="' + n((b.maxZ - b.minZ) * scale) + '" fill="' + fill + '" stroke="#253a33" stroke-width="2"/>');
       out.push('<text x="' + n(X((u0 + u1) / 2)) + '" y="' + n(Y(b.maxZ) - 5) + '" text-anchor="middle" font-size="9" font-weight="800" fill="#1d392c" stroke="#faf8f2" stroke-width="2.2" paint-order="stroke">' + esc(m.id) + ' · L' + (num(m.storey, 0) + 1) + '</text>');
       (m.openings || []).forEach(function (o) {
-        if (worldFace(m, o.face) !== side) return;
+        if (worldFace(m, o.face) !== side || (o.face === m.shared_face && o.type === 'opening')) return;
         var seg = openingSegment(m, o);
         var uu0 = Math.min(uOf(seg[0]), uOf(seg[1])), uu1 = Math.max(uOf(seg[0]), uOf(seg[1]));
         var z0 = moduleBase(m) + o.sill_m, z1 = z0 + o.height_m;
@@ -2100,7 +2106,8 @@
     var rg = roofGeometry(d);
     var hMin = axis === 'y' ? rg.minX : rg.minY;
     var hMax = axis === 'y' ? rg.maxX : rg.maxY;
-    var cut = opts.cut_m != null ? opts.cut_m : axis === 'y' ? (rg.minY + rg.maxY) / 2 : (rg.minX + rg.maxX) / 2;
+    var beside = d.modules.filter(function (m) { return m.shared_face; }).pop(); /* cut through a container, not the joint */
+    var cut = opts.cut_m != null ? opts.cut_m : beside && axis === 'y' ? beside.position_m[1] : axis === 'y' ? (rg.minY + rg.maxY) / 2 : (rg.minX + rg.maxX) / 2;
     var zMax = Math.max(rg.top_m, 4.2) + 1.0;
     var W = 1040, H = 720, pad = 96;
     var scale = Math.min((W - 2 * pad) / Math.max(1, hMax - hMin), (H - 2 * pad) / Math.max(1, zMax));
@@ -2371,7 +2378,10 @@
     var skin = Energy.skinOf(m), under = skin && !num(m.storey, 0) ? num(m.insulation.floor_mm, 0) / 1000 : 0;
     var zTop = baseZ + (cut ? 1.2 : m.nominal.height_m + Energy.roofLift(m));
     var L = m.nominal.length_m + 2 * ins, W = m.nominal.width_m + 2 * ins;
-    var faces = boxFaces(m.position_m[0], m.position_m[1], L, W, baseZ - under, zTop, m.rotation_deg || 0);
+    var mid = m.position_m, strip = Energy.skinStrip(m);
+    if (m.shared_face) { W -= ins; mid = transform(m, [0, m.shared_face === 'north' ? ins / 2 : -ins / 2]); }
+    var faces = boxFaces(mid[0], mid[1], L, W, baseZ - under, zTop, m.rotation_deg || 0);
+    if (strip) { var sc0 = transform(m, [(strip.x0 + strip.x1) / 2, (strip.y0 + strip.y1) / 2]); faces = faces.concat(boxFaces(sc0[0], sc0[1], strip.x1 - strip.x0, strip.y1 - strip.y0, baseZ - under, zTop, m.rotation_deg || 0)); }
     var s = '';
     // shadow
     var base = moduleCorners(m).map(function (p) { return [p[0] + 0.35, p[1] + 0.35, 0]; });
@@ -2413,7 +2423,7 @@
       // openings on visible faces
       (m.openings || []).forEach(function (o) {
         var nrm = faceNormalWorld(m, o.face);
-        if (nrm[0] + nrm[1] <= 0) return;
+        if (nrm[0] + nrm[1] <= 0 || (o.face === m.shared_face && o.type === 'opening')) return;
         var seg = openingSegment(m, o);
         var out = skin + 0.03, a = seg[0], b = seg[1];
         var z0 = baseZ + (o.sill_m || 0) + 0.06, z1 = z0 + o.height_m;
@@ -2449,6 +2459,51 @@
     }
     if (!cut && d.entry_shelter && d.entry_shelter.enabled && m.id === d.modules[0].id) s += shelterSVG(d, m, S, winter);
     return s;
+  }
+
+  /* Surface that meets the weather. Where containers touch, stack or meet a link, the
+     covered part is left out. A link counts as part of the heated home. */
+  function outsideSurface(input) {
+    var d = Schema.canonicalize(input), N = 120, base = d.foundation.clearance_m, rg = roofGeometry(d);
+    var links = d.connections.filter(function (c) { return c.glazed || c.enclosed; }), GLASS_HEIGHT = 2.7;
+    var local = function (c, p) { var r = rotatePoint([p[0] - c.position_m[0], p[1] - c.position_m[1]], -(c.rotation_deg || 0)); return r; };
+    var inLink = function (p, grow) { return links.some(function (c) { var q = local(c, p); return Math.abs(q[0]) < c.length_m / 2 + grow && Math.abs(q[1]) < c.width_m / 2 + grow; }); };
+    var inBox = function (p, m, grow) { var q = local(m, p); return Math.abs(q[0]) < m.nominal.length_m / 2 + grow && Math.abs(q[1]) < m.nominal.width_m / 2 + grow; };
+    /* part of an edge that is open to the weather, from points just outside it */
+    var open = function (a, b, off, covered) { var len = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = (b[1] - a[1]) / len, ny = -(b[0] - a[0]) / len, k = 0; for (var i = 0; i < N; i++) { var t = (i + 0.5) / N; if (!covered([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], [nx * off, ny * off])) k++; } return len * k / N; };
+    var edges = function (q) { return q.map(function (p, i) { return [p, q[(i + 1) % q.length]]; }); };
+    var wall = 0, gross = 0, coveredDoors = 0, side = 0;
+    d.modules.forEach(function (m) {
+      var skin = envelopeThickness(m), ground = !num(m.storey, 0), h = m.nominal.height_m;
+      var hidden = function (p, o) {
+        var l = Math.hypot(o[0], o[1]), at = function (r) { return [p[0] + o[0] / l * r, p[1] + o[1] / l * r]; };
+        return (ground && inLink(at(skin + 0.05), 0.02)) || d.modules.some(function (u) { return u.id !== m.id && u.storey === m.storey && inBox(at(0.1), u, 0); });
+      };
+      edges(moduleCorners(m)).forEach(function (e) { var len = Math.hypot(e[1][0] - e[0][0], e[1][1] - e[0][1]); gross += len * h; wall += open(e[0], e[1], 0.1, hidden) * h; });
+      (m.openings || []).forEach(function (o) {
+        if (o.type !== 'door' && o.type !== 'sliding-door') return;
+        var s = openingSegment(m, o), nrm = faceNormalWorld(m, o.face);
+        if (hidden([(s[0][0] + s[1][0]) / 2, (s[0][1] + s[1][1]) / 2], nrm)) coveredDoors += o.width_m * o.height_m;
+      });
+    });
+    d.modules.forEach(function (a, i) { d.modules.slice(i + 1).forEach(function (b) { if (a.storey === b.storey) edges(moduleCorners(a)).forEach(function (e) { var len = Math.hypot(e[1][0] - e[0][0], e[1][1] - e[0][1]); side += (len - open(e[0], e[1], 0.1, function (p, o) { return inBox([p[0] + o[0], p[1] + o[1]], b, 0); })) * a.nominal.height_m; }); }); });
+    var stacked = 0, overHall = 0;
+    d.modules.filter(function (u) { return num(u.storey, 0) > 0; }).forEach(function (u) {
+      d.modules.filter(function (m) { return m.storey === u.storey - 1; }).forEach(function (m) { stacked += planOverlapArea(u, m); });
+      links.filter(function (c) { return c.enclosed; }).forEach(function (c) { overHall += overlapArea(connectionCorners(c), moduleCorners(u)); });
+    });
+    var joins = links.map(function (c) {
+      var h = c.enclosed ? c.top_m - base : GLASS_HEIGHT, faces = { north: 0, east: 0, south: 0, west: 0 }, total = 0;
+      edges(connectionCorners(c)).forEach(function (e) {
+        var a = open(e[0], e[1], 0.08, function (p, o) { return d.modules.some(function (m) { return !num(m.storey, 0) && inBox([p[0] + o[0], p[1] + o[1]], m, envelopeThickness(m)); }); }) * h, dx = e[1][0] - e[0][0], dy = e[1][1] - e[0][1];
+        faces[Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'north' : 'south') : dy > 0 ? 'east' : 'west'] += a; total += a;
+      });
+      var os = c.enclosed ? c.openings || [] : [], sum = function (t) { return os.filter(function (o) { return (o.type === 'window') === t; }).reduce(function (x, o) { return x + o.width_m * o.height_m; }, 0); };
+      return { id: c.id, name: c.name || 'Link', glazed: !!c.glazed, floor_m2: c.length_m * c.width_m, sides_m2: total, glass_by_face: c.glazed ? faces : null, window_m2: sum(true), door_m2: sum(false), glass_roof_m2: c.glazed && rg.segments ? c.length_m * c.width_m : 0 };
+    });
+    var linkFloor = joins.reduce(function (t, j) { return t + j.floor_m2; }, 0), floor = d.modules.reduce(function (t, m) { return t + moduleArea(m); }, 0) + linkFloor;
+    var flat = floor - stacked - overHall, sides = joins.reduce(function (t, j) { return t + j.sides_m2; }, 0), total = wall + sides + 2 * flat;
+    return { floor_m2: floor, wall_m2: wall, wall_gross_m2: gross, covered_door_m2: coveredDoors, shared_wall_m2: side, stacked_m2: stacked, floor_exposed_m2: flat, roof_exposed_m2: flat, joins: joins, join_sides_m2: sides, total_m2: total, ratio: total / floor };
   }
 
   function exposureProfile(input) {
@@ -2586,7 +2641,7 @@
     supportAnalysis: supportAnalysis, metrics: metrics, roofGeometry: roofGeometry, structuralReview: structuralReview,
     accessibilityProfile: accessibilityProfile, architectureFeatures: architectureFeatures, architecturalSimilarity: architecturalSimilarity,
     findSimilarHomes: findSimilarHomes, sustainabilityProfile: sustainabilityProfile, singleStoreyAlternative: singleStoreyAlternative,
-    validateGeometry: validateGeometry, assess: assess, thermalProfile: thermalProfile, exposureProfile: exposureProfile, designProfile: designProfile,
+    validateGeometry: validateGeometry, assess: assess, thermalProfile: thermalProfile, exposureProfile: exposureProfile, outsideSurface: outsideSurface, designProfile: designProfile,
     envelopeFor: envelopeFor, wallSectionSVG: wallSectionSVG, solarSectionSVG: solarSectionSVG, foundationSectionSVG: foundationSectionSVG,
     elevationSVG: elevationSVG, sectionSVG: sectionSVG, explodedSVG: explodedSVG, solarStudySVG: solarStudySVG,
     ENVELOPE_LABEL: ENVELOPE_LABEL, VEG_LABEL: VEG_LABEL, PRIMARY_DIVERSITY_FEATURES: PRIMARY_DIVERSITY_FEATURES,

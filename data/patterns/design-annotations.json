@@ -109,7 +109,7 @@
         {
           "pattern": 127,
           "status": "evidence-needed",
-          "summary": "Living and sleeping are in separate wings. The garden room between them is shared, and the bathroom is at the far end of the private wing.",
+          "summary": "The living room and kitchen fill the south container. The bedroom and bathroom are in the north one, behind a shared wall.",
           "selectors": [
             "#room-e-living",
             "#room-e-kitchen",
@@ -117,77 +117,78 @@
             "#room-e-bath"
           ],
           "observations": [
-            "Living, kitchen and storage share one wing.",
-            "Bedroom and bathroom share the other wing.",
+            "The bathroom sits between the entrance hall and the bedroom, with a door to each.",
+            "The bedroom also opens to the living room.",
             "All rooms are on one level."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Is the distance from the living room to the bathroom too long for someone with limited mobility?",
+          "question": "Do visitors have a way to the bathroom that keeps the bedroom private?",
           "geometry": "authored"
         },
         {
           "pattern": 112,
           "status": "evidence-needed",
-          "summary": "The glazed garden room is the main entrance: people step from the path into light and planting before either wing.",
+          "summary": "A porch under the main roof leads to an entrance hall, then a second door leads into the kitchen.",
           "selectors": [
-            "#room-e-living"
+            "#room-e-hall"
           ],
           "observations": [
-            "The garden room is 3.2 by 3 m, with level landings on both sides.",
-            "No entrance hall is modelled in either wing, and thresholds and approach slopes are not detailed."
+            "The porch fills the corner left open where one container slides past the other.",
+            "The hall has a cupboard and a door on each side.",
+            "Thresholds and approach slopes are not detailed."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Can the garden room serve as a warm, uncluttered entrance and a planted room at once?",
+          "question": "Is a hall 1.4 m wide enough to turn a wheelchair and close the door?",
           "geometry": "authored"
         },
         {
           "pattern": 159,
           "status": "not-evaluated",
-          "summary": "Each wing has windows on three sides and the garden room is glazed. No daylight or glare study exists.",
+          "summary": "The living room has light from two sides. The kitchen has one window. No daylight or glare study exists.",
           "selectors": [
             "#room-e-living",
             "#room-e-bed"
           ],
           "observations": [
-            "The living room has north and south windows.",
-            "The bedroom has a north window and south garden doors."
+            "The living room has south terrace doors and a west window.",
+            "The bedroom has one west window and a door to its porch."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Does the angle of the wings reduce morning or evening glare?",
+          "question": "Is the kitchen end too dark in winter?",
           "geometry": "authored"
         },
         {
           "pattern": 163,
           "status": "conceptual",
-          "summary": "Two covered terraces face one sheltered garden, so there are two outdoor rooms with different sun.",
+          "summary": "A covered terrace and two smaller porches make three outdoor places with different sun.",
           "selectors": [
             "#room-e-living"
           ],
           "observations": [
-            "Each terrace is 4.6 by 2.8 m, covered and step-free.",
-            "The wings are turned 22 degrees either side of the garden."
+            "The terrace is 5.6 by 2.8 m, covered and step-free.",
+            "The bedroom porch is 1.2 m wide and joins the terrace."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Can both terraces be used at once without losing privacy between them?",
+          "question": "Is the bedroom porch wide enough to sit in, or only to pass through?",
           "geometry": "authored"
         },
         {
           "pattern": 180,
           "status": "not-evaluated",
-          "summary": "The living room looks into the garden through a wide window, but no window seat or alcove is modelled.",
+          "summary": "The living room looks west through a wide window, but no window seat or alcove is modelled.",
           "selectors": [
             "#room-e-living"
           ],
           "observations": [
-            "The living view window is 1.4 m wide.",
+            "The living room window is 1.2 m wide.",
             "No sill height was chosen with a seated person in mind."
           ],
           "limits": [

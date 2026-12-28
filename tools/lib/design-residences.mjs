@@ -142,7 +142,7 @@ ${designShellNav(2, 'residences')}
         <option value="all">All arrangements</option>
         <option value="breezeway-pair">Breezeway pair</option>
         <option value="l-shape">Courtyard L</option>
-        <option value="angled-wings">Angled wings</option>
+        <option value="slipped-pair">Slipped pair</option>
         <option value="offset-stack">Offset stack</option>
         <option value="perpendicular-stack">Perpendicular stack</option>
       </select>

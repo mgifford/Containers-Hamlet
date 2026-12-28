@@ -1,6 +1,6 @@
 # Solar Studio Stack — illustration reference
 
-Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 2fa83a87
+Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 991e0216
 
 This description is generated from the canonical design model. The reference SVG is the authoritative geometric reference. The illustration prompt is an interpretation.
 

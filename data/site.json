@@ -1840,7 +1840,7 @@
       "clearing_radius_m": 11,
       "clearing_note": "A ferny opening between rock and mixed wood, close enough to the lodge for a short walk but screened from it by a cedar clump.",
       "orientation": {
-        "reason": "The porch turns west into the fern and hemlock understory, with a lake glimpse beyond. The entrance is on the east, toward the lodge and the path.",
+        "reason": "The porch turns west into the fern and hemlock understory, with a lake glimpse beyond. The entrance porch is at the south-east corner and opens east, toward the lodge and the path.",
         "path_approach": "east"
       },
       "views": {
@@ -1860,16 +1860,16 @@
           "description": "The east rock shelf and the entrance clearing sit behind the home, seen from the path rather than the porch."
         },
         "nearby": "Cabin C is about 76 m west-south-west and may be glimpsed through fern and hemlock; Cabin A is about 110 m west across the slope. The lake light dominates the view.",
-        "path": "The east spur reaches the east entry. The porch, bedroom and living windows face west, away from the lodge and the path.",
+        "path": "The east spur reaches the east entry. The terrace, living room doors and kitchen window face west, away from the lodge and the path.",
         "winter": "Hemlock and cedar keep the lodge screened. Leaf-off opens the lake glimpse and makes the east rock shelf more visible from the path."
       },
-      "design_note": "As the community rental, this home needs robust finishes and a locked owner's store. Living and sleeping are in separate wings, so guests can keep different hours.",
+      "design_note": "As the community rental, this home needs robust finishes and a locked owner's cupboard. The bedroom is in one container and the living room in the other, so guests can keep different hours.",
       "character": "A small rental tucked into fern and hemlock, a short walk from the lodge.",
-      "configuration": "Two 20-ft containers · garden wings",
+      "configuration": "Two 20-ft containers · side by side",
       "design_lab_home": "hamlet-accessible-garden-home",
       "design_lab_note": "The map, view diagram, floor area, drawings and siting checks for this home all come from this Design Lab design.",
-      "arrangement_note": "Two wings open like a book around a glazed garden room, all on one level.",
-      "trade_off": "The angled joints are custom work, the wings share no walls, and the glazed garden room needs shading in summer and insulation at night in winter.",
+      "arrangement_note": "Two containers stand side by side and share a wall, with one slid past the other to make a sheltered porch at each open corner.",
+      "trade_off": "The rooms are narrow, and the home is smaller than one with a link between the containers. The shared wall needs a sealed joint and steel frames around its two doorways.",
       "access_note": "One level throughout, designed as a wheelchair-accessible target. Not professionally verified."
     },
     {

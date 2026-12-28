@@ -68,15 +68,16 @@ function inFront(a, b, view) {
   if (b.kind === 'ghost' && a.kind !== 'ghost') return -1;
   if (a.kind === 'floor' && stands(b)) return 1;
   if (b.kind === 'floor' && stands(a)) return -1;
-  let best = -0.45, order = 0;
+  let best = -0.45, order = 0; const clear = new Set();
   const test = (from, to, sign) => from.faces.forEach((f) => {
     const facing = dot(f.normal, view);
     if (Math.abs(facing) < 0.02) return;
     const gap = Math.min(...to.pts.map((p) => dot(f.normal, p))) - f.offset;
+    if (gap > -1e-4) clear.add(facing > 0 ? sign : -sign);
     if (gap > best + 1e-6) { best = gap; order = facing > 0 ? sign : -sign; }
   });
   test(a, b, 1); test(b, a, -1);
-  return order;
+  return clear.size > 1 ? 0 : order; /* either order is right when one plane says before and another says after */
 }
 function paintOrder(solids, view) {
   const waits = solids.map(() => new Set());
@@ -104,14 +105,21 @@ function onFace(m, face, at) {
   return face === 'north' ? local(m, -L + at, -W - e) : face === 'south' ? local(m, -L + at, W + e) : face === 'east' ? local(m, L + e, -W + at) : local(m, -L - e, -W + at);
 }
 
+/* A partition that only holds the door in an open container end or a shared wall. The opening there is drawn instead. */
+export function atOpening(m, p) {
+  const end = p.from[0] === p.to[0] && Math.abs(p.from[0]) >= m.nominal.length_m / 2 - 0.3;
+  return end || (!!m.shared_face && p.from[1] === p.to[1] && (m.shared_face === 'north' ? -1 : 1) * p.from[1] > m.nominal.width_m / 2 - 0.3);
+}
+
 function buildWhole(d, solids) {
   const rg = Model.roofGeometry(d);
   const roofs = rg.segments || [rg];
   const terraces = d.roof_form.terraces || [];
   const colour = d.roof_form.colour || '#2f5a49';
   d.modules.forEach((m) => {
-    const e = Energy.skinOf(m), L = m.nominal.length_m / 2 + e, W = m.nominal.width_m / 2 + e, box = Model.moduleBox3D(m), z0 = box.minZ, z1 = m.insulation.lower_roof_mm ? Model.moduleTop(m) : box.maxZ;
-    solids.push(solid(rect(m, -L, L, -W, W), z0, z1, { kind: 'module', module: m, fill: m.cladding.colour, piles: m.storey === 0, top: '#8b8d80' }));
+    const e = Energy.skinOf(m), L = m.nominal.length_m / 2 + e, W = m.nominal.width_m / 2, box = Model.moduleBox3D(m), z0 = box.minZ, z1 = m.insulation.lower_roof_mm ? Model.moduleTop(m) : box.maxZ;
+    solids.push(solid(rect(m, -L, L, -W - Energy.skinAt(m, 'north'), W + Energy.skinAt(m, 'south')), z0, z1, { kind: 'module', module: m, bare: m.shared_face, fill: m.cladding.colour, piles: m.storey === 0, top: '#8b8d80' }));
+    if (Energy.skinStrip(m)) { const r = Energy.skinStrip(m); solids.push(solid(rect(m, r.x0, r.x1, r.y0, r.y1), z0, z1, { kind: 'module', module: m, only: m.shared_face, fill: m.cladding.colour, top: '#8b8d80' })); }
   });
   Energy.soffits(d).forEach((s) => solids.push(solid([[s.x0, s.y0], [s.x1, s.y0], [s.x1, s.y1], [s.x0, s.y1]], s.z0, s.z1, { kind: 'band', fill: tone(s.module.cladding.colour, 0.62) })));
   /* The floor zone between a stacked pair, so the upper module visibly rests on something. */
@@ -169,6 +177,7 @@ function buildWhole(d, solids) {
     }
   });
   d.decks.forEach((dk) => { const p = Model.porchById(d, dk.porch), m = p && Model.moduleById(d, p.module); if (m) solids.push(solid(Model.deckCorners(m, p, dk), Model.moduleBase(m) - 0.18, Model.moduleBase(m) - 0.04, { kind: 'deck', fill: '#8a6a44', top: '#d3b384', posts: true })); });
+  (d.roof_form.posts || []).forEach(([x, y]) => solids.push(solid([[x - 0.08, y - 0.08], [x + 0.08, y - 0.08], [x + 0.08, y + 0.08], [x - 0.08, y + 0.08]], 0, rg.base_m, { kind: 'post', fill: '#7a5f41' })));
   outsideStairs(d, solids);
   const pv = Energy.panelGeometry(d);
   pv.arrays.forEach((a) => {
@@ -198,8 +207,11 @@ function buildCut(d, storey, solids, labels) {
   if (storey > 0) d.connections.filter((c) => !c.glazed).forEach((c) => solids.push(solid(Model.connectionCorners(c), c.enclosed ? d.foundation.clearance_m - 0.2 : 0, c.top_m || 2.65, { kind: 'ghost', fill: '#c9c6b8', top: '#dcd9cc' })));
   d.modules.filter((m) => m.storey === storey).forEach((m) => {
     const L = m.nominal.length_m / 2, W = m.nominal.width_m / 2, z = Model.moduleBase(m), t = 0.13, e = Energy.skinOf(m);
-    solids.push(solid(rect(m, -L - e, L + e, -W - e, W + e), z - 0.2, z, { kind: 'floor', fill: tone(m.cladding.colour, 0.7), top: '#ece6d6', piles: storey === 0, rooms: homeRooms(d).filter((r) => r.module === m.id && !r.connection) }));
-    const wall = (face, len) => {
+    solids.push(solid(rect(m, -L - e, L + e, -W - Energy.skinAt(m, 'north'), W + Energy.skinAt(m, 'south')), z - 0.2, z, { kind: 'floor', fill: tone(m.cladding.colour, 0.7), top: '#ece6d6', piles: storey === 0, rooms: homeRooms(d).filter((r) => r.module === m.id && !r.connection) }));
+    const bare = Energy.skinStrip(m);
+    if (bare) solids.push(solid(rect(m, bare.x0, bare.x1, bare.y0, bare.y1), z - 0.2, z, { kind: 'floor', fill: tone(m.cladding.colour, 0.7), top: '#ece6d6' }));
+    const wall = (face, len, only) => {
+      const e = only ? Energy.skinOf(m) : Energy.skinAt(m, face), e0 = Energy.skinOf(m);
       const cuts = m.openings.filter((o) => o.face === face).map((o) => ({ a: o.position_m - o.width_m / 2, b: o.position_m + o.width_m / 2, sill: o.sill_m, glass: o.type === 'window' })).sort((x, y) => x.a - y.a);
       const strip = (a, b, h, extra) => {
         if (b - a < 0.02) return;
@@ -207,13 +219,14 @@ function buildCut(d, storey, solids, labels) {
         solids.push(solid(o, z + (extra ? extra.from : 0), z + h, { kind: 'wall', fill: m.cladding.colour, top: '#4a4238', ...extra }));
       };
       const side = face === 'east' || face === 'west';
-      let at = side ? t : -e; const end = side ? len - t : len + e;
-      cuts.forEach((c) => { strip(at, c.a, CUT); if (c.glass) strip(c.a, c.b, Math.min(CUT, c.sill)); if (c.glass && c.sill < CUT - 0.15) strip(c.a, c.b, CUT, { from: c.sill, kind: 'pane' }); at = c.b; });
+      let at = only ? only[0] : side ? t : -e0; const end = only ? only[1] : side ? len - t : len + e0;
+      cuts.filter((c) => c.b > at && c.a < end).forEach((c) => { strip(at, c.a, CUT); if (c.glass) strip(c.a, c.b, Math.min(CUT, c.sill)); if (c.glass && c.sill < CUT - 0.15) strip(c.a, c.b, CUT, { from: c.sill, kind: 'pane' }); at = c.b; });
       strip(at, end, CUT);
     };
     wall('north', m.nominal.length_m); wall('south', m.nominal.length_m); wall('east', m.nominal.width_m); wall('west', m.nominal.width_m);
+    if (bare) wall(m.shared_face, m.nominal.length_m, [bare.x0 + L, bare.x1 + L]);
     if (d.interior && d.interior.status === 'authored') {
-      d.interior.partitions.filter((p) => p.module === m.id && (p.from[0] !== p.to[0] || Math.abs(p.from[0]) < L - 0.3)).forEach((p) => {
+      d.interior.partitions.filter((p) => p.module === m.id && !atOpening(m, p)).forEach((p) => {
         const along = p.from[0] !== p.to[0] ? 0 : 1, fixed = p.from[1 - along];
         const door = d.interior.doors.find((x) => x.partition === p.id), y0 = p.from[along], y1 = p.to[along], at = door ? y0 + (y1 - y0) * door.position_m : null;
         const run = (a, b) => { if (b - a > 0.05) solids.push(solid(along ? rect(m, fixed - 0.05, fixed + 0.05, a, b) : rect(m, a, b, fixed - 0.05, fixed + 0.05), z, z + CUT, { kind: 'wall', fill: '#cfc6b2', top: '#4a4238' })); };
@@ -374,7 +387,7 @@ function paint(s, S, view, light) {
       const w = Math.hypot(...sub(f.pts[1], f.pts[0])), k = Math.round(w / (s.kind === 'pier' ? 0.24 : 0.42)); let q = '';
       for (let i = 1; i < k; i++) q += line(mix(f.pts[0], f.pts[1], i / k), mix(f.pts[3], f.pts[2], i / k));
       out += `<path d="${q}" stroke="${tone(base, lit(f) * 0.8)}" stroke-width="1"/>`;
-      if (s.module) out += decals(s.module, FACE[f.side], S);
+      if (s.module && FACE[f.side] !== s.bare && (!s.only || FACE[f.side] === s.only)) out += decals(s.module, FACE[f.side], S);
       if (s.hall) out += hallDecals(s, FACE[f.side], S);
     }
     if (s.steps && top) { let q = ''; for (let i = 1; i < s.steps; i++) q += line(mix(f.pts[0], f.pts[1], i / s.steps), mix(f.pts[3], f.pts[2], i / s.steps)); out += `<path d="${q}" stroke="#6b5233" stroke-width="1.4"/>`; }

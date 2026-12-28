@@ -10,8 +10,31 @@ Each of the six cabins uses the same kit, two containers, in a different arrange
 | B Birch | two 40-ft | stacked, the upper one slid 3.6 m | sheltered entry below, roof terrace above | steel under the overhang, stairs |
 | C Pine | two 40-ft | L-shape around a courtyard | private outdoor room, all on one level | most outside wall, snow in the corner |
 | D Moss | two 40-ft | upper one crosses at 90 degrees | meadow view, covered porch and entry | the most structural steel, stairs |
-| E Fern | two 20-ft | wings turned 22 degrees either side of a garden room | two terraces facing one garden, step-free by design | an awkward joint to seal and roof |
+| E Fern | two 20-ft | side by side, one slid 1.6 m past the other, under one roof | a sheltered entrance and a bedroom porch in the open corners, step-free by design | narrow rooms, and a long joint to seal |
 | F Juniper | two 20-ft | small tower, the upper one slid 1.9 m | smallest footprint, studio above the cove | stair takes a strip of both floors, no bedroom on the ground floor |
+
+## Joins between containers
+
+A join should add as little outside surface as possible. Every extra square metre of wall, roof, floor or glass loses heat and costs money to build. In order of preference:
+
+1. **Share a wall or a floor.** Stand containers side by side, or stack them. The shared part needs no insulation or cladding.
+2. **Use a short, insulated link** when the containers have to stand apart.
+3. **Use glass only where it earns its place.** In the heating figures, a square metre of glass loses about six times more heat than a square metre of insulated wall.
+
+Fern used to be two angled containers with a glazed garden room between them. It is now a slipped pair that shares 4.5 m of wall. A container that shares a wall records it in `shared_face` and `shared_m`, the part of that face that touches, measured from its west end. No insulation or cladding is drawn there.
+
+`outsideSurface()` in `site/js/design-model.js` measures each home from its drawing. The heating figures use the same areas.
+
+| Cabin | Floor inside | Outside surface | Outside surface for each m² of floor | Join |
+|---|---|---|---|---|
+| A Cedar | 37 m² | 175 m² | 4.7 m² | glass breezeway |
+| B Birch | 59 m² | 246 m² | 4.1 m² | stacked |
+| C Pine | 65 m² | 312 m² | 4.8 m² | glass corner |
+| D Moss | 74 m² | 308 m² | 4.2 m² | stacked, with an insulated stair hall |
+| E Fern | 30 m² | 132 m² | 4.5 m² | shared wall |
+| F Juniper | 30 m² | 137 m² | 4.6 m² | stacked |
+
+"Outside surface" is walls, windows, doors, roof and lowest floor. "Floor inside" includes links. Smaller homes always have more surface for their floor area, so compare homes of a similar size. The sealed joints are not designed.
 
 None of this is engineered. The stacks need a structural engineer for the load path, the overhangs, the foundations and wind and earthquake loads. More complex shapes have more outside wall for the same floor area, so they lose more heat and use more material. The main page says this too.
 
@@ -47,7 +70,7 @@ In all three homes, the opening in the upper floor gives about 2.1 m of headroom
 - Juniper lost the wall between its upper bedroom and studio, and an armchair. The kitchen counter moved under the stair, where cooking needs a fire and ventilation review.
 - Moss has an enclosed, insulated stair hall under the upper container, between the house and the support pier. Its containers cross at right angles, so a normal stair at the crossing would block the upstairs passage. The front door is now in the hall. The old stair corner became a sitting room. The pier and the outside stair moved about 0.6 m north, and the upstairs bathroom moved south.
 
-The stair hall is new building work. Its foundations, joints with the containers and heat loss are not designed. It has no heater, and its heat loss is not in the energy figures.
+The stair hall is new building work. Its foundations, joints with the containers and details are not designed. It has no heater. The energy figures count it as a heated room, which overstates its heat loss a little.
 
 Each concept records outside stairs in `external_stairs` as landings and flights in world metres. The home pictures, plans, elevations, axonometric drawings and site map all read them. Snow, ice, handrails, foundations and use as an escape route are not designed.
 

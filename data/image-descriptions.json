@@ -1745,8 +1745,8 @@
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "e162ed40",
-            "sceneHash": "ce5a2ffe",
+            "designHash": "111f0b56",
+            "sceneHash": "433b8be3",
             "reference": "site-facing.svg"
           },
           "generation": {
@@ -1855,8 +1855,8 @@
             "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "e162ed40",
-            "sceneHash": "ce5a2ffe",
+            "designHash": "111f0b56",
+            "sceneHash": "433b8be3",
             "reference": "interior-plan.svg"
           },
           "generation": {
@@ -2148,8 +2148,8 @@
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "059dd8c0",
-            "sceneHash": "12e03215",
+            "designHash": "01471532",
+            "sceneHash": "0a2e9151",
             "reference": "site-facing.svg"
           },
           "generation": {
@@ -2260,8 +2260,8 @@
             "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "059dd8c0",
-            "sceneHash": "12e03215",
+            "designHash": "01471532",
+            "sceneHash": "0a2e9151",
             "reference": "interior-plan-upper.svg"
           },
           "generation": {
@@ -2470,37 +2470,37 @@
       "images": [
         {
           "id": "accessible-garden-home-exterior-hero",
-          "title": "Accessible Garden Home — two wings around a garden room",
+          "title": "Accessible Garden Home — two containers sharing a wall",
           "view": "exterior-three-quarter",
           "status": "ready",
-          "purpose": "Show the arrangement: Two wings open like a book around a glazed garden room, all on one level.",
+          "purpose": "Show the arrangement: Two containers stand side by side under one gable roof, one slid 1.6 m past the other.",
           "camera": {
-            "position": "in the garden south of the building, eye level",
+            "position": "in the garden south-west of the building, eye level",
             "height_m": 1.6,
             "lens_mm": 35,
-            "framing": "both wings, the glazed garden room between them and the two covered terraces"
+            "framing": "the covered terrace, the open south-west corner and the single gable roof over both containers"
           },
           "geometry": {
             "storeys": 1,
             "modules": 2,
-            "roofType": "canopy",
-            "roofPitch_deg": 0
+            "roofType": "gable",
+            "roofPitch_deg": 22
           },
           "mustShow": [
             {
-              "item": "two 20 ft modules angled 22 degrees either side of the garden",
+              "item": "two 20 ft modules side by side, touching along the long wall, one slid 1.6 m past the other",
               "status": "modeled",
-              "evidence": "modules.rotation_deg"
+              "evidence": "modules.position_m; modules.shared_m"
             },
             {
-              "item": "glazed garden room between the wings",
+              "item": "one gable roof over both modules and both open corners",
               "status": "modeled",
-              "evidence": "connections[c1]"
+              "evidence": "roof_form"
             },
             {
-              "item": "a covered, level terrace on each wing",
+              "item": "a covered, level terrace on the south side and a porch in the open corner",
               "status": "modeled",
-              "evidence": "porches[p1,p2]"
+              "evidence": "porches[p1,p3]"
             },
             {
               "item": "finished external envelope: 320 mm wood-fibre board + 10 mm thermal break + 25 mm drained cavity + 20 mm cladding (about 375 mm added per side), with deep window reveals and a clad wall, not a bare container",
@@ -2508,15 +2508,15 @@
               "evidence": "envelope.layers; thermal.wall_insulation_strategy"
             },
             {
-              "item": "a gutter and one downspout at the canopy edge",
+              "item": "a gutter and one downspout at the roof edge",
               "status": "conceptual",
               "evidence": "a-gutter; a-downspout"
             }
           ],
           "mustNotShow": [
             {
-              "item": "two modules side by side as one wide block",
-              "reason": "The angled wings are the main idea of the home.",
+              "item": "a gap, glass link or courtyard between the modules",
+              "reason": "The modules share a wall to cut heat loss and cost.",
               "check": "custom"
             },
             {
@@ -2547,21 +2547,21 @@
             "a-defensible-space",
             "a-threshold"
           ],
-          "caption": "Conceptual exterior of Accessible Garden Home. Two wings open like a book around a glazed garden room, all on one level. Structure, guards and foundations are not engineered. Not a construction drawing.",
-          "alt": "Conceptual illustration. Two short containers angle away from each other like an open book, joined by a glass garden room. Each has a covered terrace facing the same garden.",
+          "caption": "Conceptual exterior of Accessible Garden Home. Two containers stand side by side under one gable roof, one slid 1.6 m past the other. Structure, guards and foundations are not engineered. Not a construction drawing.",
+          "alt": "Conceptual illustration. Two short containers stand side by side under one pitched roof. One is slid past the other, leaving a sheltered porch at the open corner, and a covered terrace runs along the front.",
           "limitations": [
             "No part of the arrangement has been engineered.",
             "Gutter and downspout positions are conceptual.",
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "17739a17",
-            "sceneHash": "64514c55",
+            "designHash": "19141536",
+            "sceneHash": "9c15d8b6",
             "reference": "site-facing.svg"
           },
           "generation": {
-            "prompt": "Photorealistic architectural visualization of the Accessible Garden Home, a single-storey home of two 20 ft modules turned 22 degrees either side of a shared garden, like an open book. Camera at 1.6 m in the garden south of the building, 35 mm lens. A glazed garden room with visible plants joins the two wings. Each wing has a covered 4.6 x 2.8 m terrace, level with the floor, facing the same garden. One wing is warm timber, the other pale grey-green. A thin canopy roof on each wing with a 1 m overhang and low PV panels, no dormer. Level decks and flush thresholds. Exposed helical piles, no stone base; visible steel corner castings. Conceptual gutter, downspout, fine-mesh ember vent and low-fuel planting near the walls. Fern, hemlock and distant lake light, no waterfront. Soft daylight. Each 20 ft module is finished about 6.47 x 2.85 m with 375 mm external insulation, drained cavity and rainscreen; deep reveals; not a bare container. No people, no text, no watermark.",
-            "negativePrompt": "third module, second storey, ramp, lift, stair, level change, fully accessible claim, code compliance label, grab bar, handrail, chimney, wood stove, hydrant, fire cistern, installed PV array, solar panels, noncombustible deck claim, potable water label, battery, inverter, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
+            "prompt": "Photorealistic architectural visualization of the Accessible Garden Home, a compact single-storey home of two 20 ft modules standing side by side and touching along their long walls. The rear module is slid 1.6 m to the left of the front one, which leaves an open corner used as a porch, with a timber post holding the roof. Camera at 1.6 m in the garden south-west of the building, 35 mm lens. One simple 22 degree gable roof covers both modules and both open corners, with low PV panels and no dormer. A covered 5.6 x 2.8 m terrace, level with the floor, runs along the front. The front module is pale grey-green, the rear one warm timber. Level decks and flush thresholds. Exposed helical piles, no stone base; visible steel corner castings. Conceptual gutter, downspout, fine-mesh ember vent and low-fuel planting near the walls. Fern, hemlock and distant lake light, no waterfront. Soft daylight. The outside walls carry 375 mm of insulation, drained cavity and rainscreen; deep reveals; not a bare container. No people, no text, no watermark.",
+            "negativePrompt": "glass link, courtyard, gap between modules, third module, second storey, ramp, lift, stair, level change, fully accessible claim, code compliance label, grab bar, handrail, chimney, wood stove, hydrant, fire cistern, noncombustible deck claim, potable water label, battery, inverter, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "medium",
             "reference": "site-facing.svg",
             "referenceRequired": true,
@@ -2578,49 +2578,49 @@
         },
         {
           "id": "accessible-garden-home-interior-hero",
-          "title": "Accessible Garden Home — living room toward the garden room",
+          "title": "Accessible Garden Home — kitchen toward the living room",
           "view": "interior",
           "status": "ready",
-          "purpose": "Show the living room toward the garden room as planned in the current interior.",
+          "purpose": "Show the kitchen toward the living room as planned in the current interior.",
           "camera": {
-            "position": "in the kitchen, looking east through the living room to the glazed garden room",
+            "position": "at the east end of the kitchen, looking west through the living room",
             "height_m": 1.5,
             "lens_mm": 24,
-            "framing": "table in the living room, terrace door and garden window on the right, garden room glass at the end"
+            "framing": "table on the left, counter on the right, terrace doors and west window beyond"
           },
           "geometry": {
             "storeys": 1,
             "modules": 2,
-            "roofType": "canopy",
-            "roofPitch_deg": 0
+            "roofType": "gable",
+            "roofPitch_deg": 22
           },
           "interior": {
             "provenance": "authored",
             "rooms": [
-              "e-living",
-              "e-kitchen"
+              "e-kitchen",
+              "e-living"
             ],
             "openings": [
-              "m1-e1",
-              "m1-s1",
-              "m1-s2",
-              "m1-n1",
-              "m1-n2"
+              "m2-s1",
+              "m2-s2",
+              "m2-w1",
+              "m2-n1",
+              "m2-n2"
             ]
           },
           "mustShow": [
             {
-              "item": "the living room with one table between a south garden window and a north window",
+              "item": "one open room with a table by the south kitchen window and a counter on the north wall",
               "status": "modeled",
               "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
             {
-              "item": "the glazed garden room visible through the opening at the east end",
+              "item": "the living end with a sofa on the north wall, south terrace doors and a west window",
               "status": "modeled",
               "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
             {
-              "item": "one continuous level floor from kitchen to garden room",
+              "item": "one continuous level floor from the kitchen to the terrace doors",
               "status": "modeled",
               "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
@@ -2658,16 +2658,16 @@
             }
           ],
           "servicesVisible": [],
-          "caption": "Conceptual interior: living room toward the garden room. The layout follows the concept interior plan; clearances, services and finishes are not designed or verified. Not a construction drawing.",
-          "alt": "Conceptual interior, not yet made. It will show the living room with one table between a south garden window and a north window; the glazed garden room visible through the opening at the east end; one continuous level floor from kitchen to garden room.",
+          "caption": "Conceptual interior: kitchen toward the living room. The layout follows the concept interior plan; clearances, services and finishes are not designed or verified. Not a construction drawing.",
+          "alt": "Conceptual interior, not yet made. It will show one open room with a table by the south kitchen window and a counter on the north wall; the living end with a sofa on the north wall, south terrace doors and a west window; one continuous level floor from the kitchen to the terrace doors.",
           "limitations": [
             "No interior camera or perspective renderer exists; the view is an interpretation of the plan.",
             "Finishes are illustrative.",
             "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "17739a17",
-            "sceneHash": "64514c55",
+            "designHash": "19141536",
+            "sceneHash": "9c15d8b6",
             "reference": "interior-plan.svg"
           },
           "patterns": [
@@ -2682,7 +2682,7 @@
             "risk": "medium",
             "referenceRequired": true,
             "seed": 87738,
-            "prompt": "Photorealistic interior visualization, following the interior plan, of the living wing of the Accessible Garden Home, one narrow 20 ft container. Camera at 1.5 m with a 24 mm lens in the kitchen, looking east. The room is 2.3 m wide with a flat ceiling. A 1.8 m counter runs along the right-hand south wall. Beyond a partition with a 0.9 m door opening is the living room with one small square table, a 1.4 m garden window and a terrace door on the right, and a north window on the left. At the far end a 1.4 m opening leads into a glazed garden room with plants. Continuous level floor with flush thresholds, neutral pale lining. Soft daylight from both sides. A low heat-pump console stands under the north window. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 375 mm external envelope. No people, no text, no watermark.",
+            "prompt": "Photorealistic interior visualization, following the interior plan, of the south container of the Accessible Garden Home, one narrow 20 ft container open from end to end. Camera at 1.5 m with a 24 mm lens at the east end, looking west. The room is 2.3 m wide with a flat ceiling. In the foreground a 1.7 m counter runs along the right-hand north wall, and a small table stands on the left under a 1.4 m south window. Beyond the counter a doorway on the right leads to the entrance hall. Further on, a sofa stands against the right-hand wall, opposite wide south terrace doors on the left. A second doorway on the right, past the sofa, leads to the bedroom. The west end wall has a 1.2 m window with a low heat-pump console under it. Continuous level floor with flush thresholds, neutral pale lining. Soft daylight. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 375 mm external envelope. No people, no text, no watermark.",
             "reference": "interior-plan.svg",
             "negativePrompt": "extra rooms, extra windows, extra doors, second table, rug, lamp, loose furniture, range hood, stove, chimney, service core, balcony, vaulted ceiling, sloping ceiling, room wider than the plan, bare corrugated steel lining, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements"
           }
@@ -2739,15 +2739,15 @@
           {
             "id": "pv-a",
             "panels": 8,
-            "tilt_deg": 20,
-            "azimuth_deg": 158,
-            "mounting": "roof-ballasted"
+            "tilt_deg": 22,
+            "azimuth_deg": 180,
+            "mounting": "roof-flush"
           },
           {
             "id": "pv-b",
             "panels": 4,
             "tilt_deg": 15,
-            "azimuth_deg": 202,
+            "azimuth_deg": 180,
             "mounting": "porch-canopy"
           }
         ]
@@ -2964,8 +2964,8 @@
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "2fa83a87",
-            "sceneHash": "6840737d",
+            "designHash": "991e0216",
+            "sceneHash": "77bbe614",
             "reference": "site-facing.svg"
           },
           "generation": {
@@ -3073,8 +3073,8 @@
             "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "2fa83a87",
-            "sceneHash": "6840737d",
+            "designHash": "991e0216",
+            "sceneHash": "77bbe614",
             "reference": "interior-plan-upper.svg"
           },
           "generation": {

@@ -213,7 +213,7 @@ real turning circle and circulation route. Both accessible homes remain
 `potentially-adaptable` because shared-path grades, transfers and professional
 review are unresolved—not because the washroom is missing.
 
-### The other four homes
+### The other homes
 
 Offset Stack, Courtyard Residence, Cross-Stacked Retreat and Solar Studio Stack
 have authored concept interiors with partitions, doors, fixtures and, where
@@ -229,6 +229,10 @@ bathrooms are 1.4 m deep and are not held to accessible-washroom clearances.
   `connection` id, and its polygon uses the coordinates of the lower module.
 - **Solar Studio Stack:** the kitchen counter is under the stair, and the bed
   and desk share one open upper room.
+
+- **Accessible Garden Home:** its two containers share a long wall. Each doorway
+  through it is an `opening` in both containers, and the door belongs to a
+  partition along the shared wall.
 
 New imports without an interior still get provisional rooms from their bands.
 
