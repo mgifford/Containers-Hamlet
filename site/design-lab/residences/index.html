@@ -66,7 +66,7 @@
     <label>Arrangement
       <select id="filter-arrangement">
         <option value="all">All arrangements</option>
-        <option value="breezeway-pair">Breezeway pair</option>
+        <option value="hall-pair">Hall pair</option>
         <option value="l-shape">Courtyard L</option>
         <option value="slipped-pair">Slipped pair</option>
         <option value="offset-stack">Offset stack</option>
@@ -81,17 +81,17 @@
 
   <section aria-labelledby="table-title">
     <h2 id="table-title">All six residences</h2>
-    <p id="residence-table-desc" class="small">Gross floor area counts nominal module areas plus glazed links. Ground coverage is the projected union of the modules and glazed links. Height is measured to the roof. No cost or carbon figure is included; the separate energy table below records the modelled electrical assumptions.</p>
+    <p id="residence-table-desc" class="small">Gross floor area counts nominal module areas plus links and halls. Ground coverage is the projected union of the modules and glazed links. Height is measured to the roof. No cost or carbon figure is included; the separate energy table below records the modelled electrical assumptions.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Six residences comparison table"><table id="residence-table" aria-describedby="residence-table-desc">
       <caption>Six hamlet-selected residences</caption>
       <thead><tr><th scope="col">Home</th><th scope="col">Massing</th><th scope="col">Storeys</th><th scope="col">Modules</th><th scope="col">Gross m²</th><th scope="col">Ground m²</th><th scope="col">Roof / height</th><th scope="col">Ground-floor living</th><th scope="col">Accessibility</th><th scope="col">Structural review</th><th scope="col">Sustainability assumption</th><th scope="col">Maturity</th></tr></thead>
-      <tbody><tr data-home="hamlet-woodland-cottage" data-storeys="1" data-arrangement="breezeway-pair" data-name="Woodland Cottage" data-floor="36.98" data-cover="36.98" data-height="5.05" data-review="14">
+      <tbody><tr data-home="hamlet-woodland-cottage" data-storeys="1" data-arrangement="hall-pair" data-name="Woodland Cottage" data-floor="33.68" data-cover="33.68" data-height="5.05" data-review="14">
     <th scope="row"><a href="../architecture/hamlet-woodland-cottage/">Woodland Cottage</a><br><span class="small">Woodland Cottage</span></th>
-    <td>breezeway pair<br><span class="small">linear</span></td>
+    <td>hall pair<br><span class="small">linear</span></td>
     <td>1</td>
     <td>2 × 20ft + 20ft</td>
-    <td>37</td>
-    <td>37</td>
+    <td>33.7</td>
+    <td>33.7</td>
     <td>gable<br><span class="small">5.1 m to roof</span></td>
     <td>Yes</td>
     <td>potentially adaptable<br><span class="small">No stair</span></td>
@@ -111,13 +111,13 @@
     <td>16 of 17<br><span class="small">requires review</span></td>
     <td>Stacking adds inter-storey structure, lateral bracing, fire separation, crane time and a stair. It is not automatically cheaper or lower-impact.</td>
     <td>Concept only<br><span class="small">not professionally reviewed</span></td>
-  </tr><tr data-home="hamlet-courtyard-residence" data-storeys="1" data-arrangement="l-shape" data-name="Courtyard Residence" data-floor="65.21" data-cover="65.21" data-height="4.29" data-review="14">
+  </tr><tr data-home="hamlet-courtyard-residence" data-storeys="1" data-arrangement="l-shape" data-name="Courtyard Residence" data-floor="59.45" data-cover="59.45" data-height="4.29" data-review="14">
     <th scope="row"><a href="../architecture/hamlet-courtyard-residence/">Courtyard Residence</a><br><span class="small">Courtyard Residence</span></th>
     <td>l shape<br><span class="small">l shaped</span></td>
     <td>1</td>
     <td>2 × 40ft + 40ft</td>
-    <td>65.2</td>
-    <td>65.2</td>
+    <td>59.5</td>
+    <td>59.5</td>
     <td>flat<br><span class="small">4.3 m to roof</span></td>
     <td>Yes</td>
     <td>accessibility not required<br><span class="small">No stair</span></td>
@@ -291,69 +291,69 @@
         <thead><tr><th scope="col">Home</th><th scope="col">Design heat load (−30 °C)</th><th scope="col">Annual heating</th><th scope="col">ASHP electricity (heating)</th><th scope="col">Additional winter panels</th><th scope="col">Total required panels</th><th scope="col">Additional battery (3 days)</th><th scope="col">Total battery</th><th scope="col">Combined peak</th><th scope="col">Assessment</th></tr></thead>
         <tbody><tr data-hp-home="hamlet-woodland-cottage">
             <th scope="row"><a href="../architecture/hamlet-woodland-cottage/">Woodland Cottage</a></th>
-            <td>1.9 kW</td>
-            <td>1103 kWh</td>
-            <td>888 kWh<br><span class="small">+ 591 cooling</span></td>
-            <td>26</td>
-            <td>34</td>
-            <td>45 kWh</td>
-            <td>55 kWh</td>
-            <td>3.9 kW</td>
+            <td>1.3 kW</td>
+            <td>688 kWh</td>
+            <td>704 kWh<br><span class="small">+ 466 cooling</span></td>
+            <td>20</td>
+            <td>28</td>
+            <td>34 kWh</td>
+            <td>44 kWh</td>
+            <td>3.3 kW</td>
             <td>Not recommended as full-time off-grid electric heating. Use a hybrid wood/heat-pump or surplus-solar strategy, and improve the envelope first.</td>
           </tr><tr data-hp-home="hamlet-offset-stack">
             <th scope="row"><a href="../architecture/hamlet-offset-stack/">Offset Stack</a></th>
-            <td>2.3 kW</td>
-            <td>1804 kWh</td>
-            <td>1292 kWh<br><span class="small">+ 582 cooling</span></td>
-            <td>33</td>
-            <td>43</td>
-            <td>57 kWh</td>
-            <td>72 kWh</td>
-            <td>5 kW</td>
+            <td>2.1 kW</td>
+            <td>1500 kWh</td>
+            <td>1162 kWh<br><span class="small">+ 581 cooling</span></td>
+            <td>30</td>
+            <td>40</td>
+            <td>52 kWh</td>
+            <td>67 kWh</td>
+            <td>4.9 kW</td>
             <td>Not recommended as full-time off-grid electric heating. Use a hybrid wood/heat-pump or surplus-solar strategy, and improve the envelope first.</td>
           </tr><tr data-hp-home="hamlet-courtyard-residence">
             <th scope="row"><a href="../architecture/hamlet-courtyard-residence/">Courtyard Residence</a></th>
-            <td>3.7 kW</td>
-            <td>2961 kWh</td>
-            <td>1753 kWh<br><span class="small">+ 827 cooling</span></td>
+            <td>2.3 kW</td>
+            <td>1595 kWh</td>
+            <td>1206 kWh<br><span class="small">+ 632 cooling</span></td>
+            <td>32</td>
             <td>44</td>
-            <td>56</td>
-            <td>77 kWh</td>
-            <td>95 kWh</td>
-            <td>7.1 kW</td>
+            <td>55 kWh</td>
+            <td>73 kWh</td>
+            <td>5.7 kW</td>
             <td>Not recommended as full-time off-grid electric heating. Use a hybrid wood/heat-pump or surplus-solar strategy, and improve the envelope first.</td>
           </tr><tr data-hp-home="hamlet-cross-stacked-retreat">
             <th scope="row"><a href="../architecture/hamlet-cross-stacked-retreat/">Cross-Stacked Retreat</a></th>
-            <td>2.8 kW</td>
-            <td>2183 kWh</td>
-            <td>1463 kWh<br><span class="small">+ 693 cooling</span></td>
-            <td>46</td>
-            <td>62</td>
-            <td>67 kWh</td>
-            <td>91 kWh</td>
-            <td>6.9 kW</td>
+            <td>2.6 kW</td>
+            <td>1687 kWh</td>
+            <td>1252 kWh<br><span class="small">+ 722 cooling</span></td>
+            <td>42</td>
+            <td>58</td>
+            <td>59 kWh</td>
+            <td>83 kWh</td>
+            <td>6.7 kW</td>
             <td>Not recommended as full-time off-grid electric heating. Use a hybrid wood/heat-pump or surplus-solar strategy, and improve the envelope first.</td>
           </tr><tr data-hp-home="hamlet-accessible-garden-home">
             <th scope="row"><a href="../architecture/hamlet-accessible-garden-home/">Accessible Garden Home</a></th>
-            <td>1 kW</td>
-            <td>508 kWh</td>
-            <td>528 kWh<br><span class="small">+ 421 cooling</span></td>
-            <td>20</td>
-            <td>32</td>
-            <td>30 kWh</td>
-            <td>48 kWh</td>
-            <td>4.5 kW</td>
+            <td>0.9 kW</td>
+            <td>323 kWh</td>
+            <td>442 kWh<br><span class="small">+ 420 cooling</span></td>
+            <td>18</td>
+            <td>30</td>
+            <td>25 kWh</td>
+            <td>43 kWh</td>
+            <td>4.4 kW</td>
             <td>Needs a specific solution: wood handling cannot be assumed. A shared or community heating service and a larger electrical supply should be evaluated.</td>
           </tr><tr data-hp-home="hamlet-solar-studio-stack">
             <th scope="row"><a href="../architecture/hamlet-solar-studio-stack/">Solar Studio Stack</a></th>
-            <td>1.4 kW</td>
-            <td>826 kWh</td>
-            <td>764 kWh<br><span class="small">+ 466 cooling</span></td>
-            <td>19</td>
-            <td>29</td>
-            <td>37 kWh</td>
-            <td>49 kWh</td>
-            <td>3.8 kW</td>
+            <td>1.2 kW</td>
+            <td>600 kWh</td>
+            <td>665 kWh<br><span class="small">+ 465 cooling</span></td>
+            <td>17</td>
+            <td>27</td>
+            <td>32 kWh</td>
+            <td>44 kWh</td>
+            <td>3.6 kW</td>
             <td>Not recommended as full-time off-grid electric heating. Use a hybrid wood/heat-pump or surplus-solar strategy, and improve the envelope first.</td>
           </tr></tbody>
       </table>
@@ -374,7 +374,7 @@
     <h2 id="site-reconciliation-title">Site and residence reconciliation</h2>
     <p>The site plan keeps its fictional parcel, clearing and path geometry. The selected Design Lab models have been compared with the older simplified site buildings so differences are visible rather than silently overwritten. Two homes are designed as accessible demonstrations; the others are ordinary concept homes and their bathrooms are not held to accessible-washroom targets. A negative clearance margin or an entrance/path mismatch is an unresolved site-placement conflict.</p>
     <div class="table-wrap" tabindex="0" role="region" aria-label="Design Lab and site geometry reconciliation table"><table id="site-reconciliation-table"><caption>Selected residence geometry compared with the recorded site building. Footprint and height are derived from the Design Lab model; the site footprint is the older site model.</caption><thead><tr><th scope="col">Site</th><th scope="col">Selected design</th><th scope="col">Design footprint</th><th scope="col">Site footprint</th><th scope="col">Difference</th><th scope="col">Height</th><th scope="col">Entrance / path</th><th scope="col">Clearing margin</th><th scope="col">Conflict</th></tr></thead><tbody>
-      <tr><th scope="row">Cabin A</th><td>Woodland Cottage</td><td>50.9 m²</td><td>50.9 m²</td><td>0%</td><td>5.1 m</td><td>south / east</td><td>0.7 m</td><td>design entrance south does not match the recorded path approach east</td></tr><tr><th scope="row">Cabin B</th><td>Offset Stack</td><td>52.7 m²</td><td>52.7 m²</td><td>0%</td><td>7.9 m</td><td>east / south-west</td><td>-2.6 m</td><td>footprint reaches 2.6 m beyond the recorded clearing radius; design entrance east does not match the recorded path approach south-west</td></tr><tr><th scope="row">Cabin C</th><td>Courtyard Residence</td><td>88.3 m²</td><td>88.3 m²</td><td>0%</td><td>4.3 m</td><td>north / east</td><td>-7.6 m</td><td>footprint reaches 7.6 m beyond the recorded clearing radius; design entrance north does not match the recorded path approach east</td></tr><tr><th scope="row">Cabin D</th><td>Cross-Stacked Retreat</td><td>72.4 m²</td><td>72.4 m²</td><td>0%</td><td>8.9 m</td><td>north / north</td><td>-1.7 m</td><td>footprint reaches 1.7 m beyond the recorded clearing radius</td></tr><tr><th scope="row">Cabin E</th><td>Accessible Garden Home</td><td>38.3 m²</td><td>38.3 m²</td><td>0%</td><td>5.5 m</td><td>east / east</td><td>0.9 m</td><td>No recorded conflict</td></tr><tr><th scope="row">Cabin F</th><td>Solar Studio Stack</td><td>27.8 m²</td><td>27.8 m²</td><td>0%</td><td>8.3 m</td><td>east / north-east</td><td>2.1 m</td><td>design entrance east does not match the recorded path approach north-east</td></tr><tr><th scope="row">Common lodge</th><td>Common Lodge</td><td>234.8 m²</td><td>141.8 m²</td><td>+65.6%</td><td>5.1 m</td><td>north / east</td><td>1.3 m</td><td>design entrance north does not match the recorded path approach east</td></tr>
+      <tr><th scope="row">Cabin A</th><td>Woodland Cottage</td><td>45.2 m²</td><td>45.2 m²</td><td>0%</td><td>5.1 m</td><td>south / east</td><td>1.7 m</td><td>design entrance south does not match the recorded path approach east</td></tr><tr><th scope="row">Cabin B</th><td>Offset Stack</td><td>52.7 m²</td><td>52.7 m²</td><td>0%</td><td>7.9 m</td><td>east / south-west</td><td>-2.6 m</td><td>footprint reaches 2.6 m beyond the recorded clearing radius; design entrance east does not match the recorded path approach south-west</td></tr><tr><th scope="row">Cabin C</th><td>Courtyard Residence</td><td>76.5 m²</td><td>76.5 m²</td><td>0%</td><td>4.3 m</td><td>north / east</td><td>-5.7 m</td><td>footprint reaches 5.7 m beyond the recorded clearing radius; design entrance north does not match the recorded path approach east</td></tr><tr><th scope="row">Cabin D</th><td>Cross-Stacked Retreat</td><td>72.4 m²</td><td>72.4 m²</td><td>0%</td><td>8.9 m</td><td>north / north</td><td>-1.7 m</td><td>footprint reaches 1.7 m beyond the recorded clearing radius</td></tr><tr><th scope="row">Cabin E</th><td>Accessible Garden Home</td><td>38.3 m²</td><td>38.3 m²</td><td>0%</td><td>5.5 m</td><td>east / east</td><td>0.9 m</td><td>No recorded conflict</td></tr><tr><th scope="row">Cabin F</th><td>Solar Studio Stack</td><td>27.8 m²</td><td>27.8 m²</td><td>0%</td><td>8.3 m</td><td>east / north-east</td><td>2.1 m</td><td>design entrance east does not match the recorded path approach north-east</td></tr><tr><th scope="row">Common lodge</th><td>Common Lodge</td><td>234.8 m²</td><td>141.8 m²</td><td>+65.6%</td><td>5.1 m</td><td>north / east</td><td>1.3 m</td><td>design entrance north does not match the recorded path approach east</td></tr>
     </tbody></table></div>
     <p class="small">The reconciliation is a design check, not a survey, setback assessment, geotechnical review or permission. See <a href="https://github.com/mgifford/Containers-Hamlet/blob/main/docs/phase-3-site-reconciliation.md">the site reconciliation note</a> for the method and unresolved conflicts.</p>
   </section>
@@ -394,11 +394,11 @@
     <div class="concept-card-body">
       <span class="concept-badge hamlet">Hamlet selected · Single storey</span>
       <h3><a href="../architecture/hamlet-woodland-cottage/">Woodland Cottage</a></h3>
-      <p class="tagline">Two 20-foot modules under one long roof, with a glazed breezeway between them that frames the lake.</p>
+      <p class="tagline">Two 20-foot modules under one long roof, with a slim entrance hall between them that frames the lake.</p>
       <dl class="concept-facts">
         <div><dt>Family</dt><dd>Woodland Cottage</dd></div>
-        <div><dt>Massing</dt><dd>breezeway pair · linear · gable roof</dd></div>
-        <div><dt>Floor area</dt><dd>37 m² gross · 37 m² ground coverage · 5.1 m high</dd></div>
+        <div><dt>Massing</dt><dd>hall pair · linear · gable roof</dd></div>
+        <div><dt>Floor area</dt><dd>33.7 m² gross · 33.7 m² ground coverage · 5.1 m high</dd></div>
         <div><dt>Accessibility</dt><dd>Potentially adaptable, but some essential functions, clearances or vertical access are unresolved.</dd></div>
         <div><dt>Structural review</dt><dd>14 concerns need review. 14 of 17 concerns need review.</dd></div>
         <div><dt>Sustainability evidence</dt><dd>Reused containers are the stated module source; inspection, coatings, prior cargo and floor treatment still need evidence. Ground coverage is close to gross floor area; the design does not gain much floor area from stacking.</dd></div>
@@ -436,11 +436,11 @@
     <div class="concept-card-body">
       <span class="concept-badge hamlet">Hamlet selected · Single storey</span>
       <h3><a href="../architecture/hamlet-courtyard-residence/">Courtyard Residence</a></h3>
-      <p class="tagline">Two 40-foot modules turn a glazed corner to shelter a private courtyard that is open to the sky.</p>
+      <p class="tagline">Two 40-foot modules meet at a corner and shelter a private courtyard that is open to the sky.</p>
       <dl class="concept-facts">
         <div><dt>Family</dt><dd>Courtyard Residence</dd></div>
         <div><dt>Massing</dt><dd>l shape · l shaped · flat roof</dd></div>
-        <div><dt>Floor area</dt><dd>65.2 m² gross · 65.2 m² ground coverage · 4.3 m high</dd></div>
+        <div><dt>Floor area</dt><dd>59.5 m² gross · 59.5 m² ground coverage · 4.3 m high</dd></div>
         <div><dt>Accessibility</dt><dd>Physical accessibility is not a design target for this home. Step-free or adaptable features may still be present.</dd></div>
         <div><dt>Structural review</dt><dd>14 concerns need review. 14 of 17 concerns need review.</dd></div>
         <div><dt>Sustainability evidence</dt><dd>Reused containers are the stated module source; inspection, coatings, prior cargo and floor treatment still need evidence. Ground coverage is close to gross floor area; the design does not gain much floor area from stacking.</dd></div>

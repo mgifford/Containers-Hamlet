@@ -77,7 +77,14 @@ try {
   const demand30 = parseFloat(await page.page.locator('#hp-out-demand').textContent());
   ok(demand30 > demand10, 'lower outdoor temperature increases heating demand');
   const electric30 = parseFloat(await page.page.locator('#hp-out-electric').textContent());
-  ok(electric30 > 0 && Number(await page.page.locator('#hp-out-backup').textContent()) > 0, 'the extreme cold case reports resistance backup');
+  /* With the drawn insulation the pump covers an average −30 °C day, so backup heat is checked with the first, thinner insulation. */
+  const backupDrawn = Number(await page.page.locator('#hp-out-backup').textContent());
+  await page.page.selectOption('#hp-envelope', 'first');
+  await page.page.waitForTimeout(250);
+  const backupFirst = Number(await page.page.locator('#hp-out-backup').textContent());
+  await page.page.selectOption('#hp-envelope', 'drawn');
+  await page.page.waitForTimeout(250);
+  ok(electric30 > 0 && Number.isFinite(backupDrawn) && backupFirst > 0 && backupFirst > backupDrawn, 'the extreme cold case reports resistance backup, and less of it with thicker insulation');
   await page.page.selectOption('#hp-type', 'ground-source');
   await page.page.waitForTimeout(250);
   ok(parseFloat(await page.page.locator('#hp-out-electric').textContent()) < electric30, 'ground-source electricity is lower than air-source at −30 °C');

@@ -91,19 +91,19 @@ export function homeElements(design) {
 
   d.modules.forEach((m, mi) => {
     const L = m.nominal.length_m / 2, W = m.nominal.width_m / 2, e = Energy.skinOf(m), F = frameOf(m), base = Model.moduleBase(m), H = Model.moduleTop(m) - base;
-    const st = m.storey, label = `Container ${mi + 1}`, li = LINING, full = box(-L - e, L + e, -W - Energy.skinAt(m, 'south'), W + Energy.skinAt(m, 'north')), bare = Energy.skinStrip(m);
+    const st = m.storey, label = `Container ${mi + 1}`, li = LINING, ew = Energy.skinAt(m, 'west'), ee = Energy.skinAt(m, 'east'), full = box(-L - ew, L + ee, -W - Energy.skinAt(m, 'south'), W + Energy.skinAt(m, 'north')), bare = Energy.skinStrip(m);
     const place = (x, y, a) => ({ o: toWorld(F, [x, y, 0]), a: F.a + a });
     /* Wall frame: x along the wall, y from the room face outwards. */
     const WALLS = {
-      north: { f: place(-L - e, W - li, 0), len: 2 * (L + e), at: (p) => p + e },
-      south: { f: place(L + e, -W + li, Math.PI), len: 2 * (L + e), at: (p) => 2 * L - p + e }
+      north: { f: place(-L - ew, W - li, 0), len: 2 * L + ew + ee, at: (p) => p + ew },
+      south: { f: place(L + ee, -W + li, Math.PI), len: 2 * L + ew + ee, at: (p) => 2 * L - p + ee }
     };
     const side = 2 * (W - li);
     WALLS.east = { f: place(L - li, W - li, -Math.PI / 2), len: side, at: (p) => p - li };
     WALLS.west = { f: place(-L + li, -W + li, Math.PI / 2), len: side, at: (p) => 2 * W - p - li };
     for (const face of ['north', 'east', 'south', 'west']) {
       const joint = face === m.shared_face, w = WALLS[face], t = li + (joint ? 0 : e);
-      const wall = add({ cls: 'IfcWall', id: `${m.id}-wall-${face}`, name: `${label}, ${face} wall${joint ? ', shared with the other container' : ''}`, storey: st, frame: w.f, length: w.len, thickness: t, height: H, layers: joint ? [{ material: 'steel container wall and lining (not detailed)', thickness_mm: li * 1000, role: 'wall' }] : layers, items: [up(box(0, w.len, 0, t), 0, H, m.cladding.colour)], uValue: joint ? undefined : u.wall, external: !joint, attrs: { predefined: 'SOLIDWALL' }, plan: [{ wall: true }] });
+      const wall = add({ cls: 'IfcWall', id: `${m.id}-wall-${face}`, name: `${label}, ${face} wall${joint ? (m.shared_m ? ', shared with the other container' : ', shared with the hall') : ''}`, storey: st, frame: w.f, length: w.len, thickness: t, height: H, layers: joint ? [{ material: 'steel container wall and lining (not detailed)', thickness_mm: li * 1000, role: 'wall' }] : layers, items: [up(box(0, w.len, 0, t), 0, H, m.cladding.colour)], uValue: joint ? undefined : u.wall, external: !joint, attrs: { predefined: 'SOLIDWALL' }, plan: [{ wall: true }] });
       m.openings.filter((o) => o.face === face).forEach((o) => {
         /* a room door drawn at an open container end belongs in that opening */
         const end = face === 'east' ? 1 : face === 'west' ? -1 : 0;
@@ -264,7 +264,7 @@ export function homeElements(design) {
   d.connections.forEach((c) => {
     const corners = Model.connectionCorners(c), q = corners.map(flip), name = c.name || 'Link';
     if (c.enclosed) {
-      const x0 = c.position_m[0] - c.length_m / 2, y0 = c.position_m[1] - c.width_m / 2, x1 = x0 + c.length_m, y1 = y0 + c.width_m, t = c.wall_m, H = c.top_m - floorZ;
+      const x0 = c.position_m[0] - c.length_m / 2, y0 = c.position_m[1] - c.width_m / 2, x1 = x0 + c.length_m, y1 = y0 + c.width_m, t = c.wall_m, H = (rg.segments ? c.top_m : rg.base_m) - floorZ;
       add({ cls: 'IfcSlab', id: `link-${c.id}-floor`, name: `${name}, insulated floor`, items: [up(q, floorZ - 0.22, floorZ, COLOUR.floor)], material: 'insulated floor (not detailed)', external: true, attrs: { predefined: 'FLOOR' } });
       add({ cls: 'IfcPile', id: `link-${c.id}-piles`, name: `${name}, piles (above ground only)`, items: [[x0 + 0.1, y0 + 0.1], [x1 - 0.1, y0 + 0.1], [x0 + 0.1, y1 - 0.5], [x1 - 0.1, y1 - 0.5]].map(([x, y]) => up(box(x - 0.06, x + 0.06, -y - 0.06, -y + 0.06), 0, floorZ - 0.22, COLOUR.steel)), attrs: { predefined: 'NOTDEFINED' }, material: 'steel pile (not designed)' });
       Model.hallWalls(c).forEach((w) => {

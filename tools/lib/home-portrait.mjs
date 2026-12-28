@@ -117,8 +117,8 @@ function buildWhole(d, solids) {
   const terraces = d.roof_form.terraces || [];
   const colour = d.roof_form.colour || '#2f5a49';
   d.modules.forEach((m) => {
-    const e = Energy.skinOf(m), L = m.nominal.length_m / 2 + e, W = m.nominal.width_m / 2, box = Model.moduleBox3D(m), z0 = box.minZ, z1 = m.insulation.lower_roof_mm ? Model.moduleTop(m) : box.maxZ;
-    solids.push(solid(rect(m, -L, L, -W - Energy.skinAt(m, 'north'), W + Energy.skinAt(m, 'south')), z0, z1, { kind: 'module', module: m, bare: m.shared_face, fill: m.cladding.colour, piles: m.storey === 0, top: '#8b8d80' }));
+    const e = Energy.skinOf(m), L = m.nominal.length_m / 2, W = m.nominal.width_m / 2, box = Model.moduleBox3D(m), z0 = box.minZ, z1 = m.insulation.lower_roof_mm ? Model.moduleTop(m) : box.maxZ;
+    solids.push(solid(rect(m, -L - Energy.skinAt(m, 'west'), L + Energy.skinAt(m, 'east'), -W - Energy.skinAt(m, 'north'), W + Energy.skinAt(m, 'south')), z0, z1, { kind: 'module', module: m, bare: m.shared_face, fill: m.cladding.colour, piles: m.storey === 0, top: '#8b8d80' }));
     if (Energy.skinStrip(m)) { const r = Energy.skinStrip(m); solids.push(solid(rect(m, r.x0, r.x1, r.y0, r.y1), z0, z1, { kind: 'module', module: m, only: m.shared_face, fill: m.cladding.colour, top: '#8b8d80' })); }
   });
   Energy.soffits(d).forEach((s) => solids.push(solid([[s.x0, s.y0], [s.x1, s.y0], [s.x1, s.y1], [s.x0, s.y1]], s.z0, s.z1, { kind: 'band', fill: tone(s.module.cladding.colour, 0.62) })));
@@ -162,7 +162,7 @@ function buildWhole(d, solids) {
       solids.push(solid(o, base, head || (under ? rg.base_m : 3.3), { kind: 'glass', roofed: under }));
       if (head) solids.push(solid(o, head, rg.base_m, { kind: 'infill', fill: tone(d.modules[0].cladding.colour, 0.9) })); /* insulated header over the link */
     } else if (c.enclosed) {
-      solids.push(solid(o, base - 0.2, c.top_m, { kind: 'pier', fill: HALL, top: '#6d5a45', hall: c, zFloor: base }));
+      solids.push(solid(o, base - 0.2, rg.segments ? c.top_m : rg.base_m, { kind: 'pier', fill: HALL, top: '#6d5a45', hall: c, zFloor: base }));
     } else solids.push(solid(o, 0, c.top_m || 2.65, { kind: 'pier', fill: '#7c6248', top: '#6d5a45' }));
     (c.landings || []).forEach((l) => solids.push(solid(Model.landingCorners(c, l), base - 0.16, base - 0.02, { kind: 'deck', fill: '#8a6a44', top: DECK, posts: true })));
   });
@@ -207,11 +207,11 @@ function buildCut(d, storey, solids, labels) {
   if (storey > 0) d.connections.filter((c) => !c.glazed).forEach((c) => solids.push(solid(Model.connectionCorners(c), c.enclosed ? d.foundation.clearance_m - 0.2 : 0, c.top_m || 2.65, { kind: 'ghost', fill: '#c9c6b8', top: '#dcd9cc' })));
   d.modules.filter((m) => m.storey === storey).forEach((m) => {
     const L = m.nominal.length_m / 2, W = m.nominal.width_m / 2, z = Model.moduleBase(m), t = 0.13, e = Energy.skinOf(m);
-    solids.push(solid(rect(m, -L - e, L + e, -W - Energy.skinAt(m, 'north'), W + Energy.skinAt(m, 'south')), z - 0.2, z, { kind: 'floor', fill: tone(m.cladding.colour, 0.7), top: '#ece6d6', piles: storey === 0, rooms: homeRooms(d).filter((r) => r.module === m.id && !r.connection) }));
+    solids.push(solid(rect(m, -L - Energy.skinAt(m, 'west'), L + Energy.skinAt(m, 'east'), -W - Energy.skinAt(m, 'north'), W + Energy.skinAt(m, 'south')), z - 0.2, z, { kind: 'floor', fill: tone(m.cladding.colour, 0.7), top: '#ece6d6', piles: storey === 0, rooms: homeRooms(d).filter((r) => r.module === m.id && !r.connection) }));
     const bare = Energy.skinStrip(m);
     if (bare) solids.push(solid(rect(m, bare.x0, bare.x1, bare.y0, bare.y1), z - 0.2, z, { kind: 'floor', fill: tone(m.cladding.colour, 0.7), top: '#ece6d6' }));
     const wall = (face, len, only) => {
-      const e = only ? Energy.skinOf(m) : Energy.skinAt(m, face), e0 = Energy.skinOf(m);
+      const e = only ? Energy.skinOf(m) : Energy.skinAt(m, face), e0 = Energy.skinAt(m, 'west'), e1 = Energy.skinAt(m, 'east');
       const cuts = m.openings.filter((o) => o.face === face).map((o) => ({ a: o.position_m - o.width_m / 2, b: o.position_m + o.width_m / 2, sill: o.sill_m, glass: o.type === 'window' })).sort((x, y) => x.a - y.a);
       const strip = (a, b, h, extra) => {
         if (b - a < 0.02) return;
@@ -219,7 +219,7 @@ function buildCut(d, storey, solids, labels) {
         solids.push(solid(o, z + (extra ? extra.from : 0), z + h, { kind: 'wall', fill: m.cladding.colour, top: '#4a4238', ...extra }));
       };
       const side = face === 'east' || face === 'west';
-      let at = only ? only[0] : side ? t : -e0; const end = only ? only[1] : side ? len - t : len + e0;
+      let at = only ? only[0] : side ? t : -e0; const end = only ? only[1] : side ? len - t : len + e1;
       cuts.filter((c) => c.b > at && c.a < end).forEach((c) => { strip(at, c.a, CUT); if (c.glass) strip(c.a, c.b, Math.min(CUT, c.sill)); if (c.glass && c.sill < CUT - 0.15) strip(c.a, c.b, CUT, { from: c.sill, kind: 'pane' }); at = c.b; });
       strip(at, end, CUT);
     };
@@ -276,7 +276,7 @@ function hallCut(d, c, z, solids) {
   solids.push(solid(Model.connectionCorners(c), z - 0.2, z, { kind: 'floor', fill: tone(HALL, 0.7), top: '#ece6d6', rooms: homeRooms(d).filter((r) => r.connection === c.id), module: m, piles: true }));
   Model.hallWalls(c).forEach((w) => {
     let at = w.from; const put = (a, b, h, extra = {}) => { if (b - a > 0.02) solids.push(solid(w.strip(a, b), z + (extra.from || 0), z + h, { kind: 'wall', fill: HALL, top: '#4a4238', ...extra })); };
-    w.openings.forEach((o) => { const a = o.position_m - o.width_m / 2, b = o.position_m + o.width_m / 2; put(at, a, CUT); if (o.type === 'window') { put(a, b, Math.min(CUT, o.sill_m)); if (o.sill_m < CUT - 0.15) put(a, b, CUT, { from: o.sill_m, kind: 'pane' }); } at = b; });
+    w.openings.forEach((o) => { const a = o.position_m - o.width_m / 2, b = o.position_m + o.width_m / 2; put(at, a, CUT); if (o.type === 'sliding-door') put(a, b, CUT, { from: 0.05, kind: 'pane' }); if (o.type === 'window') { put(a, b, Math.min(CUT, o.sill_m)); if (o.sill_m < CUT - 0.15) put(a, b, CUT, { from: o.sill_m, kind: 'pane' }); } at = b; });
     put(at, w.to, CUT);
   });
 }
@@ -343,7 +343,7 @@ function hallDecals(s, face, S) {
   return w.openings.map((o) => {
     const q = w.strip(o.position_m - o.width_m / 2, o.position_m + o.width_m / 2), [a, b] = { north: [q[0], q[1]], east: [q[1], q[2]], south: [q[3], q[2]], west: [q[0], q[3]] }[face];
     const at = (p, h) => S([p[0], p[1], h]).join(' '), z0 = z + o.sill_m + 0.05;
-    return `<path d="M${[at(a, z0), at(b, z0), at(b, z0 + o.height_m), at(a, z0 + o.height_m)].join('L')}Z" fill="${o.type === 'door' ? '#c8923f' : GLASS}" stroke="#2b3632" stroke-width="2"/>`;
+    return `<path d="M${[at(a, z0), at(b, z0), at(b, z0 + o.height_m), at(a, z0 + o.height_m)].join('L')}Z" fill="${o.type === 'door' ? '#c8923f' : GLASS}" stroke="#2b3632" stroke-width="2"/>${o.type === 'sliding-door' ? `<path d="M${at(mix(a, b, 0.5), z0)}L${at(mix(a, b, 0.5), z0 + o.height_m)}" stroke="#2b3632" stroke-width="1.4"/>` : ''}`;
   }).join('');
 }
 

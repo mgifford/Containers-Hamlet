@@ -6,9 +6,9 @@ Each of the six cabins uses the same kit, two containers, in a different arrange
 
 | Cabin | Containers | Arrangement | What it gives | What it costs |
 |---|---|---|---|---|
-| A Cedar | two 20-ft | end to end with a glazed breezeway, one long gable roof | a view through the house, quiet bedroom side | more outside wall than one 40-ft container |
+| A Cedar | two 20-ft | end to end with a slim insulated entrance hall between them, one long gable roof | a view through the hall to the lake, quiet bedroom side | more outside wall than one 40-ft container |
 | B Birch | two 40-ft | stacked, the upper one slid 3.6 m | sheltered entry below, roof terrace above | steel under the overhang, stairs |
-| C Pine | two 40-ft | L-shape around a courtyard | private outdoor room, all on one level | most outside wall, snow in the corner |
+| C Pine | two 40-ft | L-shape around a courtyard, the end of one against the side of the other | private outdoor room, all on one level | most outside wall, snow in the corner |
 | D Moss | two 40-ft | upper one crosses at 90 degrees | meadow view, covered porch and entry | the most structural steel, stairs |
 | E Fern | two 20-ft | side by side, one slid 1.6 m past the other, under one roof | a sheltered entrance and a bedroom porch in the open corners, step-free by design | narrow rooms, and a long joint to seal |
 | F Juniper | two 20-ft | small tower, the upper one slid 1.9 m | smallest footprint, studio above the cove | stair takes a strip of both floors, no bedroom on the ground floor |
@@ -23,13 +23,15 @@ A join should add as little outside surface as possible. Every extra square metr
 
 Fern used to be two angled containers with a glazed garden room between them. It is now a slipped pair that shares 4.5 m of wall. A container that shares a wall records it in `shared_face` and `shared_m`, the part of that face that touches, measured from its west end. No insulation or cladding is drawn there.
 
+Pine used to turn a 2.4 m glass corner. The end of one container now stands directly against the long side of the other, so it needs no link. Cedar had a 3.1 m glass breezeway. It now has a 1.7 m insulated hall with a solid entry door and a narrow window on the path side, and one glass door on the lake side. Cedar's hall is smaller than the breezeway, so it has a little more outside surface for each square metre of floor than before (4.8 m², not 4.7 m²). It still loses less heat, because insulated wall replaced most of the glass.
+
 `outsideSurface()` in `site/js/design-model.js` measures each home from its drawing. The heating figures use the same areas.
 
 | Cabin | Floor inside | Outside surface | Outside surface for each m² of floor | Join |
 |---|---|---|---|---|
-| A Cedar | 37 m² | 175 m² | 4.7 m² | glass breezeway |
+| A Cedar | 34 m² | 162 m² | 4.8 m² | slim insulated hall |
 | B Birch | 59 m² | 246 m² | 4.1 m² | stacked |
-| C Pine | 65 m² | 312 m² | 4.8 m² | glass corner |
+| C Pine | 59 m² | 274 m² | 4.6 m² | shared wall at the corner |
 | D Moss | 74 m² | 308 m² | 4.2 m² | stacked, with an insulated stair hall |
 | E Fern | 30 m² | 132 m² | 4.5 m² | shared wall |
 | F Juniper | 30 m² | 137 m² | 4.6 m² | stacked |

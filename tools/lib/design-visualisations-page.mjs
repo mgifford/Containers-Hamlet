@@ -27,7 +27,7 @@ const images = [
 const homes = [
   ['Woodland Cottage', 'Single 40 ft, gable 24°, south porch, accessible', 'Level entrance/ramp, gable end, 2.8 m accessible bathroom in the interior view; no invented second storey.'],
   ['Offset Stack', 'Two 40 ft, upper offset 2.6 m, shed 8°, stair', 'Upper volume and offset, covered outdoor room, stair, transfer/cantilever review; do not show an unsupported balcony door as usable.'],
-  ['Courtyard Residence', 'Two 40 ft L, flat/green roof, courtyard link', 'Courtyard relationship, glazed link and flat green roof; do not make it a generic long cabin.'],
+  ['Courtyard Residence', 'Two 40 ft L, flat/green roof, open courtyard', 'Courtyard relationship, touching corner and flat green roof; do not make it a generic long cabin.'],
   ['Cross-Stacked Retreat', 'Two 40 ft perpendicular, butterfly 12°, stair', 'Cross silhouette, butterfly roof, stair and small bearing area; no invented balcony where only a door is modeled.'],
   ['Accessible Garden Home', 'Two 20 ft double-width, canopy, 3.0 m accessible bathroom', 'Double-width plan, 1.2 m route, level entrance and accessible bathroom; this is one of the two accessible demonstrations.'],
   ['Solar Studio Stack', 'Two 20 ft aligned/offset, solar-ready shed 12°, compact stair', 'Compact two-storey volume, PV array, stair and roof penetrations; do not enlarge it into a wide cabin.']

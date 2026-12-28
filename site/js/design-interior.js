@@ -16,7 +16,7 @@
   var SCHEMA = 'containers-hamlet-interior/v1';
   var ROOM_TYPES = ['sleeping', 'bathroom', 'kitchen', 'living', 'dining', 'work', 'storage', 'circulation', 'entry', 'utility'];
   var FIXTURE_TYPES = ['wc', 'sink', 'shower', 'bath', 'vanity', 'counter', 'fridge', 'stove', 'bed', 'wardrobe', 'table', 'sofa', 'washer', 'water-heater', 'electrical-panel', 'wood-stove', 'desk', 'stair', 'stair-void', 'heater'];
-  /* ways between rooms that have no door: open plan, a glazed connection between modules, or a stair */
+  /* ways between rooms that have no door: open plan, a wide opening or link between modules, or a stair */
   var LINK_TYPES = ['open', 'connection', 'stair'];
   var CLEARANCE_TYPES = ['turning-circle', 'work-zone', 'door-clearance', 'circulation'];
   var LINING_M = 0.07;
@@ -38,8 +38,8 @@
   function roomEnvelope(d, r, m) {
     var hall = r.connection && (d.connections || []).filter(function (c) { return c.id === r.connection && c.enclosed; })[0];
     if (!hall) return clearEnvelope(m);
-    var x = hall.position_m[0] - m.position_m[0], y = hall.position_m[1] - m.position_m[1], t = hall.wall_m;
-    return { minX: x - hall.length_m / 2 + t, maxX: x + hall.length_m / 2 - t, minY: y - hall.width_m / 2 + (hall.open_face === 'north' ? 0 : t), maxY: y + hall.width_m / 2 - (hall.open_face === 'south' ? 0 : t) };
+    var x = hall.position_m[0] - m.position_m[0], y = hall.position_m[1] - m.position_m[1], t = function (f) { return [].concat(hall.open_face).indexOf(f) >= 0 ? 0 : hall.wall_m; };
+    return { minX: x - hall.length_m / 2 + t('west'), maxX: x + hall.length_m / 2 - t('east'), minY: y - hall.width_m / 2 + t('north'), maxY: y + hall.width_m / 2 - t('south') };
   }
   function pointInPoly(p, poly) {
     var inside = false;

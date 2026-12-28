@@ -16,7 +16,7 @@ The licence is CC BY-SA 4.0.
 - Walls with their recorded layers, and floors and roofs with their insulation.
 - Doors and windows set in real openings, with their U-values.
 - Rooms with names and floor areas, measured to the middle of partitions.
-- Glazed links, porches, decks, stairs, guards, heaters, fittings, furniture and solar panels.
+- Halls, porches, decks, stairs, guards, heaters, fittings, furniture and solar panels.
 - A note on the building that says what has not been designed.
 
 Up is project north. Each home is turned when it is placed on the hamlet map, so this is not true north.

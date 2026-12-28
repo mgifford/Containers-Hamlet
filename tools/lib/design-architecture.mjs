@@ -200,7 +200,7 @@ export function architecturePage(c, sizes, profile, annotationData, patterns) {
   const facts = [
     ['Storeys', `${c.levels.length} occupied storey${c.levels.length === 1 ? '' : 's'}${multi ? ' (' + c.levels.map((l) => l.name + ' at +' + n(l.elevation_m) + ' m').join('; ') + ')' : ''}`],
     ['Containers', `${c.modules.length} × ${c.modules.map((m) => m.type).join(' + ')}`],
-    ['Gross floor area', `${n(met.grossFloorArea_m2)} m² nominal modules plus glazed links`],
+    ['Gross floor area', `${n(met.grossFloorArea_m2)} m² nominal modules plus links and halls`],
     ['Ground coverage', `${n(met.groundCoverage_m2)} m² of containers and links; ${n(met.outerFootprint_m2)} m² with insulation and cladding`],
     ['Building height', `${n(met.buildingHeight_m)} m to the roof`],
     ['Roof', `${c.roof_form.type.replace(/-/g, ' ')} · ${c.roof_form.pitch_deg}° pitch · ${n(c.roof_form.overhang_m)} m overhang${c.roof_form.green_roof ? ' · green roof concept' : ''}`],

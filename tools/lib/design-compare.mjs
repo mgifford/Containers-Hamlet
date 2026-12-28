@@ -15,7 +15,7 @@ export function panel(p, c) {
       <p>${esc(c.tagline)}</p>
       <dl class="compare-facts">
         <div><dt>Storeys and massing</dt><dd>${p.storeys} storey${p.storeys === 1 ? '' : 's'} · ${esc(p.architecture.arrangement.replace(/-/g, ' '))} · ${esc(p.architecture.roof_type)} roof</dd></div>
-        <div><dt>Gross floor area</dt><dd>${n(p.metrics.grossFloorArea_m2)} m² nominal modules plus glazed links</dd></div>
+        <div><dt>Gross floor area</dt><dd>${n(p.metrics.grossFloorArea_m2)} m² nominal modules plus links and halls</dd></div>
         <div><dt>Ground coverage</dt><dd>${n(p.metrics.groundCoverage_m2)} m² projected footprint · ${n(p.metrics.buildingHeight_m)} m to roof</dd></div>
         <div><dt>Container count</dt><dd>${p.container_count} × ${esc(p.types.join(' + '))}</dd></div>
         <div><dt>Nominal conditioned footprint</dt><dd>${n(p.conditioned_area_m2)} m² modules plus glazed hall</dd></div>

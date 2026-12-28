@@ -15,6 +15,7 @@ const Energy = require('../site/js/design-energy.js');
 const Illustration = require('../site/js/design-illustration.js');
 const Interior = require('../site/js/design-interior.js');
 const Thermal = require('../site/js/design-thermal.js');
+const { atOpening } = await import('./lib/home-portrait.mjs');
 const { validatePatterns, validateSiteElements, validateExtensions, VERIFIED_TITLES } = require('./lib/patterns.mjs');
 const { validateScenarios } = require('./lib/scenarios.mjs');
 const { validateDesignAnnotations } = require('./lib/design-annotations.mjs');
@@ -457,7 +458,7 @@ for (const c of hamlet) {
   ok(!/\b(kWh|kgCO2|\$\d|cost of)\b/i.test(JSON.stringify(sus)), `${c.id}: sustainability profile contains no invented energy, carbon or cost result`);
 }
 const diversityA = Model.architectureFeatures(cottage);
-ok(diversityA.storeys === 1 && diversityA.roof_type === 'gable' && diversityA.arrangement === 'breezeway-pair', 'diversity features describe the cottage massing');
+ok(diversityA.storeys === 1 && diversityA.roof_type === 'gable' && diversityA.arrangement === 'hall-pair', 'diversity features describe the cottage massing');
 const offsetConcept = hamlet.find((c) => c.id === 'hamlet-offset-stack');
 ok(Model.architectureFeatures(offsetConcept).arrangement === 'offset-stack', 'diversity features describe the two-storey offset stack');
 const sim = Model.architecturalSimilarity(cottage, offsetConcept);
@@ -542,12 +543,46 @@ for (const c of selectedHomes) {
   ok(a.openings.filter((x) => x.face === a.shared_face && x.type !== 'opening').every((x) => x.position_m + x.width_m / 2 < a.shared_m[0] - Energy.skinOf(a) + 0.001), 'the porch door is outside the shared part of the wall');
   const strips = [a, b].map(Energy.skinStripCorners);
   ok(strips.every(Boolean) && Model.overlapArea(strips[0], Energy.skinCorners(b)) < 0.001 && Model.overlapArea(strips[1], Energy.skinCorners(a)) < 0.001, 'insulation past the shared wall does not run into the other container');
-  const rooms = Object.fromEntries(c.interior.rooms.map((r) => [r.id, r])), list = c.interior.fixtures, R = 0.42, fits = (m, p) => { const e = Interior.clearEnvelope(m); return p[0] > e.minX + R && p[0] < e.maxX - R && p[1] > e.minY + R && p[1] < e.maxY - R; };
-  const boxes = (m) => [...list.filter((f) => rooms[f.room].module === m.id).map((f) => [f.position_m[0] - f.size_m[0] / 2, f.position_m[0] + f.size_m[0] / 2, f.position_m[1] - f.size_m[1] / 2, f.position_m[1] + f.size_m[1] / 2]), ...c.interior.partitions.filter((p) => p.module === m.id && p.from[0] === p.to[0]).flatMap((p) => { const x = c.interior.doors.find((k) => k.partition === p.id), at = x && p.from[1] + (p.to[1] - p.from[1]) * x.position_m, w = x ? x.width_m / 2 : 0; return x ? [[p.from[0] - 0.05, p.from[0] + 0.05, p.from[1], at - w], [p.from[0] - 0.05, p.from[0] + 0.05, at + w, p.to[1]]] : [[p.from[0] - 0.05, p.from[0] + 0.05, p.from[1], p.to[1]]]; })];
-  const reach = (m, from, goals) => { const solid = boxes(m), free = (p) => fits(m, p) && solid.every((q) => Math.hypot(Math.max(q[0] - p[0], 0, p[0] - q[1]), Math.max(q[2] - p[1], 0, p[1] - q[3])) >= R), key = (p) => p.map((v) => Math.round(v * 50)).join(), seen = new Set(), queue = [from]; if (!free(from)) return ['start']; seen.add(key(from)); const left = new Set(goals); while (queue.length && left.size) { const p = queue.shift(); left.forEach((g) => { if (Math.hypot(p[0] - g.at[0], p[1] - g.at[1]) < 0.65) left.delete(g); }); [[0.02, 0], [-0.02, 0], [0, 0.02], [0, -0.02]].forEach(([dx, dy]) => { const q = [p[0] + dx, p[1] + dy]; if (!seen.has(key(q)) && free(q)) { seen.add(key(q)); queue.push(q); } }); } return [...left].map((g) => g.id); };
-  const goal = (m, id) => { const x = m.openings.find((q) => q.id === id), y = m.nominal.width_m / 2; return { id, at: x.face === 'east' ? [L / 2 - 0.07, x.position_m - y] : [x.position_m - L / 2, x.face === 'north' ? -y + 0.07 : y - 0.07] }; };
-  const stuck = [...reach(a, [2.4, 0.2], [goal(a, 'm1-e1'), goal(a, 'm1-s1'), goal(a, 'm1-s2'), goal(a, 'm1-s3'), { id: 'bathroom', at: [0.6, 0.37] }]), ...reach(b, [0.6, -0.5], [goal(b, 'm2-n1'), goal(b, 'm2-s1'), goal(b, 'm2-n2')])];
-  ok(!stuck.length, `Fern: a 0.84 m wide route reaches every door and room${stuck.length ? ' (blocked: ' + stuck.join(', ') + ')' : ''}`);
+}
+/* A 0.84 m wide disc walked through each container of the one-storey homes. */
+{
+  const R = 0.42, G = 0.02;
+  const clear = (c, m, from, goals) => {
+    const rooms = Object.fromEntries(c.interior.rooms.map((r) => [r.id, r])), e = Interior.clearEnvelope(m), solid = c.interior.fixtures.filter((f) => rooms[f.room].module === m.id).map((f) => [f.position_m[0] - f.size_m[0] / 2, f.position_m[0] + f.size_m[0] / 2, f.position_m[1] - f.size_m[1] / 2, f.position_m[1] + f.size_m[1] / 2]);
+    c.interior.partitions.filter((p) => p.module === m.id && !atOpening(m, p)).forEach((p) => {
+      const k = p.from[0] === p.to[0] ? 1 : 0, len = p.to[k] - p.from[k], x = c.interior.doors.find((q) => q.partition === p.id), mid = x && p.from[k] + len * x.position_m, runs = x ? [[p.from[k], mid - x.width_m / 2], [mid + x.width_m / 2, p.to[k]]] : [[p.from[k], p.to[k]]], s = p.from[1 - k];
+      runs.forEach(([a, b]) => solid.push(k ? [s - 0.05, s + 0.05, a, b] : [a, b, s - 0.05, s + 0.05]));
+    });
+    const free = (p) => p[0] > e.minX + R && p[0] < e.maxX - R && p[1] > e.minY + R && p[1] < e.maxY - R && solid.every((q) => Math.hypot(Math.max(q[0] - p[0], 0, p[0] - q[1]), Math.max(q[2] - p[1], 0, p[1] - q[3])) >= R - 0.005);
+    const key = (p) => p.map((v) => Math.round(v / G)).join(), seen = new Set([key(from)]), queue = free(from) ? [from] : [], left = new Set(goals);
+    for (let n = 0; n < queue.length && left.size; n++) { const p = queue[n]; left.forEach((g) => { if (Math.hypot(p[0] - g.at[0], p[1] - g.at[1]) < 0.65) left.delete(g); }); [[G, 0], [-G, 0], [0, G], [0, -G]].forEach(([dx, dy]) => { const q = [p[0] + dx, p[1] + dy]; if (!seen.has(key(q)) && free(q)) { seen.add(key(q)); queue.push(q); } }); }
+    return [...left].map((g) => `${m.id} ${g.id}`);
+  };
+  const at = (m, id) => { const x = m.openings.find((q) => q.id === id), y = m.nominal.width_m / 2, L = m.nominal.length_m / 2; return { id, at: x.face === 'east' ? [L - 0.07, x.position_m - y] : x.face === 'west' ? [0.07 - L, x.position_m - y] : [x.position_m - L, x.face === 'north' ? 0.07 - y : y - 0.07] }; };
+  const ROUTES = {
+    'hamlet-accessible-garden-home': [[[2.4, 0.2], ['m1-e1', 'm1-s1', 'm1-s2', 'm1-s3'], { id: 'bathroom', at: [0.6, 0.37] }], [[0.6, -0.5], ['m2-n1', 'm2-s1', 'm2-n2']]],
+    'hamlet-woodland-cottage': [[[2.4, -0.7], ['m1-e1'], { id: 'bathroom', at: [-1.5, 0] }], [[-2.4, 0], ['m2-w1', 'm2-s2'], { id: 'living room', at: [2.4, 0.4] }]],
+    'hamlet-courtyard-residence': [[[-1.1, -0.6], ['m1-n1', 'm1-s1', 'm1-s3'], { id: 'bathroom door', at: [1.5, 0.249] }, { id: 'bedroom', at: [2.6, 0.7] }], [[-5.4, -0.2], ['m2-w1', 'm2-n2'], { id: 'storage door', at: [1.8, -0.249] }, { id: 'view room', at: [3.2, -0.6] }]]
+  };
+  for (const [id, plan] of Object.entries(ROUTES)) {
+    const c = selectedHomes.find((h) => h.id === id), stuck = plan.flatMap(([from, doors, ...more], k) => clear(c, c.modules[k], from, [...doors.map((x) => at(c.modules[k], x)), ...more]));
+    ok(!stuck.length, `${id}: a 0.84 m wide route reaches every door and room${stuck.length ? ' (blocked: ' + stuck.join(', ') + ')' : ''}`);
+  }
+}
+{
+  const c = selectedHomes.find((h) => h.id === 'hamlet-courtyard-residence'), [a, b] = c.modules, o = Model.outsideSurface(c), mid = (m, id) => { const s = Model.openingSegment(m, m.openings.find((x) => x.id === id)); return [0, 1].map((k) => (s[0][k] + s[1][k]) / 2); };
+  ok(!c.connections.length && near(o.shared_wall_m2, b.nominal.width_m * b.nominal.height_m, 0.2) && Energy.skinAt(b, 'west') === 0, 'Pine has no link: the end of one container stands against the other');
+  ok(Math.hypot(...mid(a, 'm1-s3').map((v, k) => v - mid(b, 'm2-w1')[k])) < 0.06, 'Pine: the doorway lines up in both containers');
+  ok(Model.overlapArea(Energy.skinStripCorners(a), Energy.skinCorners(b)) < 0.001 && a.openings.filter((x) => x.face === 'south' && x.type !== 'opening').every((x) => x.position_m - x.width_m / 2 > a.shared_m[1] + Energy.skinOf(b)), 'Pine: insulation and courtyard doors stop clear of the other container');
+  const [r, s] = Model.roofGeometry(c).segments;
+  ok(near(r.maxY, s.minY, 0.001), 'Pine: the two roofs meet and do not overlap');
+}
+{
+  const c = selectedHomes.find((h) => h.id === 'hamlet-woodland-cottage'), hall = c.connections[0], walls = Model.hallWalls(hall), [a, b] = c.modules, e = (m, s) => m.position_m[0] + (s * m.nominal.length_m) / 2;
+  ok(!hall.glazed && hall.enclosed && walls.map((w) => w.face).join() === 'north,south' && near(hall.position_m[0] - hall.length_m / 2, e(a, 1), 0.001) && near(hall.position_m[0] + hall.length_m / 2, e(b, -1), 0.001), 'Cedar: an insulated hall closes the gap between the containers');
+  ok(Energy.skinAt(a, 'east') === 0 && Energy.skinAt(b, 'west') === 0 && near(Model.outsideSurface(c).joins[0].sides_m2, 2 * hall.length_m * 2.906, 0.15), 'Cedar: only the two short hall walls face the weather');
+  ok(walls.every((w) => w.openings.some((x) => /door/.test(x.type)) && w.openings.every((x) => x.position_m - x.width_m / 2 > 0.05 && x.position_m + x.width_m / 2 < hall.length_m - 0.05)), 'Cedar: the hall has a door on each side, inside its walls');
+  ok(selectedHomes.every((h) => !h.connections.some((k) => k.glazed)), 'no home has a glass link');
 }
 
 section('Inside stairs');
@@ -614,7 +649,6 @@ for (const page of ['compare', 'heat-pumps', 'editor']) {
 section('CAD files for the six homes');
 const { homeCadFiles } = await import('./lib/home-cad-files.mjs');
 const { homeElements } = await import('./lib/home-cad.mjs');
-const { atOpening } = await import('./lib/home-portrait.mjs');
 const { inflateRawSync } = await import('node:zlib');
 const CAD_NAMES = { 'hamlet-woodland-cottage': 'cedar', 'hamlet-offset-stack': 'birch', 'hamlet-courtyard-residence': 'pine', 'hamlet-cross-stacked-retreat': 'moss', 'hamlet-accessible-garden-home': 'fern', 'hamlet-solar-studio-stack': 'juniper' };
 for (const c of selectedHomes) {
@@ -627,6 +661,8 @@ for (const c of selectedHomes) {
   ok(rows.every((r) => [...r[3].replace(/'(?:[^']|'')*'/g, '').matchAll(/#(\d+)/g)].every((x) => ids.has(x[1]) && Number(x[1]) < Number(r[1]))), `${slug}: every reference in the IFC file points to an earlier line`);
   const guids = rows.map((r) => (r[3].match(/^'([0-9A-Za-z_$]{22})',\$/) || [])[1]).filter(Boolean);
   ok(guids.length > 100 && new Set(guids).size === guids.length && guids.every((x) => /^[0-3]/.test(x)), `${slug}: ${guids.length} IFC ids are valid and unique`);
+  const layerRefs = rows.filter((r) => r[2] === 'IFCMATERIALLAYERSET').flatMap((r) => [...r[3].matchAll(/#(\d+)/g)].map((x) => x[1]));
+  ok(layerRefs.length > 0 && new Set(layerRefs).size === layerRefs.length, `${slug}: each material layer belongs to one layer set`);
   const count = (t) => rows.filter((r) => r[2] === t).length, openings = [...c.modules, ...c.connections].flatMap((m) => m.openings || []), hallWalls = c.connections.flatMap((k) => Model.hallWalls(k));
   const ends = c.interior.partitions.filter((p) => atOpening(c.modules.find((m) => m.id === p.module), p)).map((p) => p.id);
   const roomDoors = c.interior.doors.filter((x) => !ends.includes(x.partition)).length;
@@ -654,7 +690,7 @@ for (const c of selectedHomes) {
 const plainModule = data.concepts.find((c) => c.role !== 'hamlet-selected').modules[0];
 ok(Energy.skinOf(plainModule) === 0 && Energy.roofLift(plainModule) === 0, 'other concepts keep their earlier drawings');
 const offsetInterior = selectedHomes.find((c) => c.id === 'hamlet-woodland-cottage').interior;
-ok(offsetInterior.rooms.length === 5 && offsetInterior.doors.length === 5 && offsetInterior.fixtures.length >= 5, 'Woodland Cottage has rooms, doors and fixtures');
+ok(offsetInterior.rooms.length === 5 && offsetInterior.doors.length === 3 && offsetInterior.fixtures.length >= 5, 'Woodland Cottage has rooms, doors and fixtures');
 const eHome = selectedHomes.find((c) => c.id === 'hamlet-accessible-garden-home');
 const eV = Interior.validate(eHome);
 ok(eV.invalid.length === 0 && !eV.unresolved.some((i) => i.code === 'bathroom-turning-circle') && eHome.access.target === 'accessible', 'Accessible Garden Home has a modeled accessible bathroom because it is the accessible design target');

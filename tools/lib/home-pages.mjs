@@ -61,7 +61,7 @@ ${nav('../', 'homes')}
 <main id="main" tabindex="-1">
   <p class="eyebrow">The homes</p>
   <h1>Six ways to arrange containers, and one lodge</h1>
-  <p class="lede">Each home uses two containers and leaves space between, beside, under or on top of them: a breezeway, a sheltered porch, a courtyard, a lookout, a roof terrace.</p>
+  <p class="lede">Each home uses two containers and leaves space between, beside, under or on top of them: an entrance hall, a sheltered porch, a courtyard, a lookout, a roof terrace.</p>
   <p class="notice"><strong>Fictional concepts.</strong> Placements, views and checks are illustrative. No land rights, building permission or privacy guarantee is implied.</p>
   <div class="home-index-grid">${cards}</div>
   <h2>What these shapes cost</h2>
@@ -244,8 +244,8 @@ function heatingSection(h, m) {
     </table></div>
     <ul>
       <li><strong>Temperature.</strong> The model assumes ${q.setpoints.occupied_c} °C when someone is home and ${q.setpoints.unoccupied_c} °C when nobody is. Cooling starts at ${q.setpoints.cooling_c} °C.</li>
-      ${tall ? `<li><strong>Upstairs and downstairs.</strong> ${q.hall ? 'Warm air rises up the stair, but the door to the stair hall can hold it back.' : 'Warm air rises up the open stair.'} The ground-floor heater should do most of the work, with the upper thermostat set lower.${q.hall ? '' : ' A door at the stair would hold the heat better; none is drawn.'}</li>` : ''}${q.hall ? '<li><strong>The stair hall.</strong> It is insulated but has no heater. The figures on this page count it as a heated room, so they are on the safe side.</li>' : ''}${q.link ? '<li><strong>The glass link.</strong> It loses heat faster than the insulated rooms, and the figures on this page count that loss. It needs insulated doors that close it off on cold nights; none are drawn.</li>' : ''}
-      <li><strong>Shape.</strong> Less outside surface means less heat loss and less to build. This home has about ${q.surface.ratio.toFixed(1)} m² of walls, roof and floor facing the weather for each square metre of floor.${q.surface.shared_wall_m2 > 1 ? ` The two containers share about ${Math.round(q.surface.shared_wall_m2)} m² of wall, which needs no insulation or cladding.` : ''}${q.link ? ` The glass link adds about ${Math.round(q.surface.join_sides_m2)} m² of glass wall.` : ''}</li>
+      ${tall ? `<li><strong>Upstairs and downstairs.</strong> ${q.hall ? 'Warm air rises up the stair, but the door to the stair hall can hold it back.' : 'Warm air rises up the open stair.'} The ground-floor heater should do most of the work, with the upper thermostat set lower.${q.hall ? '' : ' A door at the stair would hold the heat better; none is drawn.'}</li>` : ''}${q.hall ? `<li><strong>The ${tall ? 'stair' : 'entrance'} hall.</strong> It is insulated but has no heater. The figures on this page count it as a heated room, so they are on the safe side.</li>` : ''}
+      <li><strong>Shape.</strong> Less outside surface means less heat loss and less to build. This home has about ${q.surface.ratio.toFixed(1)} m² of walls, roof and floor facing the weather for each square metre of floor.${q.surface.shared_wall_m2 > 1 ? ` The two containers share about ${Math.round(q.surface.shared_wall_m2)} m² of wall, which needs no insulation or cladding.` : ''}</li>
       <li><strong>Closed rooms.</strong> Bathrooms and bedrooms with the door shut need a small electric heater of their own. These are not drawn.</li>
       <li><strong>Steel walls.</strong> Steel carries heat out quickly. About ${q.wall_mm} mm of insulation goes outside the steel, which keeps the steel warm and lowers the risk of damp inside the walls.</li>
       <li><strong>Fresh air.</strong> A ventilator passes heat from the stale air going out to the fresh air coming in.</li>

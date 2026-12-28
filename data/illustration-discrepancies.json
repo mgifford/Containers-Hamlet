@@ -13,10 +13,10 @@
         "A6"
       ],
       "promptSays": "Front-on perspective from the main south approach.",
-      "modelSays": "The site path approach is east; the breezeway has a landing on its north and south sides; the principal view is 245 degrees (south-west).",
+      "modelSays": "The site path approach is east; the entrance hall has a landing on its north and south sides; the principal view is 245 degrees (south-west).",
       "decision": "unresolved-design-decision",
       "resolution": "Generated prompts use the south garden/entrance side and state that the site path approach is east. They do not call it the main approach. The site approach remains a design decision for the hamlet layout.",
-      "phase3Status": "Partly resolved by the redesign: the breezeway can be entered from the path side or the lake side."
+      "phase3Status": "Partly resolved by the redesign: the entrance hall can be entered from the path side or the lake side."
     },
     {
       "id": "offset-upper-balcony-face",
@@ -44,10 +44,10 @@
         "C6"
       ],
       "promptSays": "One long module and one shorter perpendicular module.",
-      "modelSays": "Both modules are 40-foot (12.192 m) containers; the glazed link c1 connects them.",
+      "modelSays": "Both modules are 40-foot (12.192 m) containers; the end of one stands against the side of the other.",
       "decision": "correct-prompt",
-      "resolution": "Generated prompts say two 40-foot modules, one rotated 90 degrees, with a glazed link.",
-      "phase3Status": "Resolved: both modules are 40 ft and meet at a glazed corner."
+      "resolution": "Generated prompts say two 40-foot modules, one rotated 90 degrees, touching at the corner.",
+      "phase3Status": "Resolved: both modules are 40 ft and meet at the corner."
     },
     {
       "id": "cross-upper-balcony",

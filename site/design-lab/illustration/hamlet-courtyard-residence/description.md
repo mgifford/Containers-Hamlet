@@ -1,6 +1,6 @@
 # Courtyard Residence — illustration reference
 
-Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 111f0b56
+Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 8a72b5cc
 
 This description is generated from the canonical design model. The reference SVG is the authoritative geometric reference. The illustration prompt is an interpretation.
 
@@ -8,8 +8,8 @@ This description is generated from the canonical design model. The reference SVG
 - 1 occupied storey
 - 2 container modules (40ft, 40ft)
 - flat roof at 0 degrees
-- 65.2 m2 gross floor area
-- 65.2 m2 ground coverage
+- 59.5 m2 gross floor area
+- 59.5 m2 ground coverage
 - 4.29 m to the roof
 
 ## Modules
@@ -23,14 +23,15 @@ This description is generated from the canonical design model. The reference SVG
 - Canopy canopy-east: 6 × 2.8 m, 2.5 m high.
 
 ## Openings
-- m1 / Courtyard doors — south sliding-door, 2.8 × 2.1 m, sill 0 m.
+- m1 / Courtyard doors — south sliding-door, 2.4 × 2.1 m, sill 0 m.
 - m1 / Bedroom courtyard window — south window, 1.6 × 1.4 m, sill 0.8 m.
 - m1 / Entry door — north door, 0.95 × 2.1 m, sill 0 m.
 - m1 / Living window — north window, 1.4 × 1 m, sill 1.2 m.
 - m1 / Bathroom window — north window, 0.8 × 1 m, sill 1.4 m.
 - m1 / Bedroom end window — east window, 1.2 × 1.4 m, sill 0.8 m.
-- m1 / Opening to glazed corner — west opening, 1.4 × 2.1 m, sill 0 m.
-- m2 / Opening to glazed corner — west opening, 1.4 × 2.1 m, sill 0 m.
+- m1 / Living end window — west window, 1.2 × 1.3 m, sill 0.8 m.
+- m1 / Kitchen doorway — south opening, 1.2 × 2.1 m, sill 0 m.
+- m2 / Kitchen doorway — west opening, 1.2 × 2.1 m, sill 0 m.
 - m2 / Kitchen courtyard window — north window, 1.6 × 1.2 m, sill 1 m.
 - m2 / Workspace doors — north sliding-door, 2.4 × 2.1 m, sill 0 m.
 - m2 / Studio courtyard window — north window, 1.8 × 1.4 m, sill 0.7 m.
@@ -49,9 +50,8 @@ This description is generated from the canonical design model. The reference SVG
 - m2 / View room — living, 8.6–12 m. Ground floor, no steps. Clear widths are concept values.
 
 ## Outdoor spaces
-- p1: 6 × 2.4 m covered porch on the south face of m1.
+- p1: 5.4 × 2.4 m covered porch on the south face of m1.
 - d1: deck beyond p1, 1.4 m.
-- c1: glazed  connection between m1 and m2.
 
 ## Site and camera
 - Assigned site: Cabin C (site rotation 82°).

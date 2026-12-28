@@ -49,20 +49,59 @@
           "id": "c1",
           "from": "m1",
           "to": "m2",
-          "type": "glazed-breezeway",
-          "name": "Breezeway",
+          "type": "entrance-hall",
+          "name": "Entrance hall",
           "position_m": [
             0,
             0
           ],
-          "length_m": 3.1,
-          "width_m": 2.4,
+          "length_m": 1.7,
+          "width_m": 2.438,
           "rotation_deg": 0,
+          "top_m": 3.506,
           "roof": true,
-          "screened": true,
-          "glazed": true,
-          "door_type": "insulated-sliding",
-          "glazing_area_m2": 11,
+          "screened": false,
+          "glazed": false,
+          "enclosed": true,
+          "wall_m": 0.3,
+          "open_face": [
+            "east",
+            "west"
+          ],
+          "door_type": "none",
+          "glazing_area_m2": 3.74,
+          "openings": [
+            {
+              "id": "c1-n1",
+              "name": "Entry door",
+              "face": "north",
+              "type": "door",
+              "position_m": 0.6,
+              "width_m": 0.95,
+              "height_m": 2.1,
+              "sill_m": 0
+            },
+            {
+              "id": "c1-n2",
+              "name": "Entry side window",
+              "face": "north",
+              "type": "window",
+              "position_m": 1.38,
+              "width_m": 0.4,
+              "height_m": 2.0,
+              "sill_m": 0.1
+            },
+            {
+              "id": "c1-s1",
+              "name": "Garden door",
+              "face": "south",
+              "type": "sliding-door",
+              "position_m": 0.85,
+              "width_m": 1.4,
+              "height_m": 2.1,
+              "sill_m": 0
+            }
+          ],
           "landings": [
             {
               "face": "north",
@@ -73,7 +112,7 @@
               "depth_m": 2.8
             }
           ],
-          "note": "Glazed breezeway: insulated sliding doors on both long sides, level with both floors. Conceptual; the junction with the container frames needs a movement joint, drainage and thermal breaks."
+          "note": "Insulated timber-framed entrance hall between the two containers, level with both floors. The joints with the containers, the floor and the foundations are not designed."
         }
       ],
       "trellises": [],
@@ -130,14 +169,14 @@
       "id": "hamlet-woodland-cottage",
       "name": "Woodland Cottage",
       "group": "Single storey",
-      "tagline": "Two 20-foot modules under one long roof, with a glazed breezeway between them that frames the lake.",
-      "description": "A single-storey cottage made by pulling two 20-foot containers apart and roofing over the gap. The sleeping wing and the living wing face each other across a glazed breezeway: screened and open in summer, closed in winter, and level with both floors. You arrive on the uphill side, see straight through to the view, and turn one way to rest or the other way to cook and sit. The 2.8 m bathroom contains a modeled 1.5 m turning circle; the shared-path grades and professional accessibility review remain outstanding.",
+      "tagline": "Two 20-foot modules under one long roof, with a slim entrance hall between them that frames the lake.",
+      "description": "A single-storey cottage made by pulling two 20-foot containers 1.7 m apart and closing the gap with an insulated entrance hall. You arrive on the uphill side, see through the glass garden door to the view, and turn one way to rest or the other way to cook and sit. The hall has a solid door and a narrow window on the path side, and glass on the lake side. The two containers have no insulation where they face the hall, because it is warm on both sides. The hall and the 2.8 m bathroom each contain a modeled 1.5 m turning circle; the shared-path grades and professional accessibility review remain outstanding.",
       "primary_view_deg": 180,
       "visual_seed": 41,
       "architecture": {
         "family": "Woodland Cottage",
-        "intent": "Single-storey home split by a glazed breezeway under one continuous pitched roof.",
-        "arrangement": "breezeway-pair",
+        "intent": "Single-storey home split by a slim insulated entrance hall under one continuous pitched roof.",
+        "arrangement": "hall-pair",
         "footprint_type": "linear"
       },
       "roof_form": {
@@ -150,7 +189,7 @@
         "snow": "Snow slides from a 24° roof; snow guards and entry protection need review.",
         "wind": "Gable ends and overhangs need wind-uplift review.",
         "maintenance": "Roof and gutter access needs a safe plan.",
-        "note": "One continuous roof spans both modules and the breezeway. It is conceptual and does not create an occupied storey.",
+        "note": "One continuous roof spans both modules and the hall. It is conceptual and does not create an occupied storey.",
         "coverage": "whole"
       },
       "modules": [
@@ -160,7 +199,7 @@
           "storey": 0,
           "elevation_m": 0.6,
           "position_m": [
-            -4.975,
+            -3.879,
             0
           ],
           "rotation_deg": 0,
@@ -177,15 +216,15 @@
             "openings_reinforced": true,
             "wall_removal": "partial",
             "cantilever_m": 0,
-            "notes": "The end wall facing the breezeway is opened; the frame around the opening needs engineering review."
+            "notes": "The end wall facing the hall is opened; the frame around the opening needs engineering review."
           },
           "openings": [
             {
               "id": "m1-e1",
-              "name": "Opening to breezeway",
+              "name": "Doorway to the hall",
               "face": "east",
               "type": "opening",
-              "position_m": 0.72,
+              "position_m": 0.82,
               "width_m": 1.0,
               "height_m": 2.1,
               "sill_m": 0
@@ -274,7 +313,8 @@
             "references": [],
             "verified": false,
             "note": "Single-storey ground-bearing design intent."
-          }
+          },
+          "shared_face": "east"
         },
         {
           "id": "m2",
@@ -282,7 +322,7 @@
           "storey": 0,
           "elevation_m": 0.6,
           "position_m": [
-            4.975,
+            3.879,
             0
           ],
           "rotation_deg": 0,
@@ -299,16 +339,16 @@
             "openings_reinforced": true,
             "wall_removal": "partial",
             "cantilever_m": 0,
-            "notes": "The end wall facing the breezeway is opened; the frame around the opening needs engineering review."
+            "notes": "The end wall facing the hall is opened; the frame around the opening needs engineering review."
           },
           "openings": [
             {
               "id": "m2-w1",
-              "name": "Opening to breezeway",
+              "name": "Doorway to the hall",
               "face": "west",
               "type": "opening",
               "position_m": 1.219,
-              "width_m": 1.2,
+              "width_m": 1.0,
               "height_m": 2.1,
               "sill_m": 0
             },
@@ -317,7 +357,7 @@
               "name": "Kitchen window",
               "face": "north",
               "type": "window",
-              "position_m": 2.48,
+              "position_m": 1.5,
               "width_m": 1.2,
               "height_m": 1.2,
               "sill_m": 1.1
@@ -327,7 +367,7 @@
               "name": "Kitchen view window",
               "face": "south",
               "type": "window",
-              "position_m": 2.3,
+              "position_m": 1.4,
               "width_m": 1.2,
               "height_m": 1.2,
               "sill_m": 1.0
@@ -339,16 +379,6 @@
               "type": "sliding-door",
               "position_m": 4.6,
               "width_m": 2.0,
-              "height_m": 2.1,
-              "sill_m": 0
-            },
-            {
-              "id": "m2-s3",
-              "name": "Porch door",
-              "face": "south",
-              "type": "door",
-              "position_m": 0.85,
-              "width_m": 0.95,
               "height_m": 2.1,
               "sill_m": 0
             },
@@ -365,26 +395,18 @@
           ],
           "zones": [
             {
-              "id": "m2-z1",
-              "name": "Entrance hall",
-              "type": "circulation",
-              "start_m": 0,
-              "end_m": 1.48,
-              "accessibility": "Level with the breezeway floor."
-            },
-            {
               "id": "m2-z2",
               "name": "Kitchen",
               "type": "kitchen",
-              "start_m": 1.48,
-              "end_m": 3.48,
+              "start_m": 0,
+              "end_m": 2.579,
               "accessibility": "Provide a lowered work section and clear approach."
             },
             {
               "id": "m2-z3",
               "name": "Living",
               "type": "living",
-              "start_m": 3.48,
+              "start_m": 2.579,
               "end_m": 6,
               "accessibility": "Direct step-free garden doors."
             }
@@ -414,7 +436,8 @@
             "references": [],
             "verified": false,
             "note": "Single-storey ground-bearing design intent."
-          }
+          },
+          "shared_face": "west"
         }
       ],
       "porches": [
@@ -427,7 +450,7 @@
           "depth_m": 2.8,
           "screened": false,
           "roof": true,
-          "note": "Covered, step-free garden porch, continuous with the breezeway deck."
+          "note": "Covered, step-free garden porch, continuous with the deck outside the hall."
         }
       ],
       "access": {
@@ -440,7 +463,7 @@
         "adaptable_bathroom": true,
         "adaptable_kitchen": true,
         "circulation_width_m": 1.2,
-        "path_connection": "The breezeway deck meets the path side at grade as a design intent; the connection and grades are not surveyed.",
+        "path_connection": "The entrance deck meets the path side at grade as a design intent; the connection and grades are not surveyed.",
         "vertical_access_strategy": "Single occupied storey; no internal stair.",
         "stair": {
           "present": false,
@@ -466,12 +489,12 @@
         "interior_uses": [
           "Sleeping",
           "Bathroom",
-          "Breezeway",
+          "Entrance hall",
           "Kitchen",
           "Living"
         ],
-        "outdoor": "Glazed breezeway with a level deck on both sides, and a 5.4 × 2.8 m covered porch",
-        "accessibility": "One level throughout, with a step-free entrance through the breezeway and an adaptable bathroom target. Not a compliance assessment."
+        "outdoor": "A level deck on both sides of the hall, and a 5.4 × 2.8 m covered porch",
+        "accessibility": "One level throughout, with a step-free entrance into the hall and an adaptable bathroom target. Not a compliance assessment."
       },
       "material_intent": {
         "reclaimed_containers": true,
@@ -598,8 +621,8 @@
             "room": "w-kitchen",
             "type": "work-zone",
             "center_m": [
-              -0.55,
-              0
+              -1.75,
+              0.27
             ],
             "size_m": [
               1.6,
@@ -613,6 +636,17 @@
             "type": "turning-circle",
             "center_m": [
               -1.55,
+              0
+            ],
+            "diameter_m": 1.5,
+            "status": "not-verified"
+          },
+          {
+            "id": "w-turn2",
+            "room": "w-hall",
+            "type": "turning-circle",
+            "center_m": [
+              3.879,
               0
             ],
             "diameter_m": 1.5,
@@ -692,36 +726,34 @@
           {
             "id": "w-hall",
             "name": "Entrance hall",
-            "type": "entry",
-            "module": "m2",
+            "type": "circulation",
+            "module": "m1",
             "level": 0,
             "polygon": [
               [
-                -2.95,
-                -1.149
+                3.029,
+                -0.919
               ],
               [
-                -1.55,
-                -1.149
+                4.729,
+                -0.919
               ],
               [
-                -1.55,
-                1.149
+                4.729,
+                0.919
               ],
               [
-                -2.95,
-                1.149
+                3.029,
+                0.919
               ]
             ],
             "provenance": "authored",
-            "openingIds": [
-              "m2-w1",
-              "m2-s3"
-            ],
+            "openingIds": [],
             "accessibility": {
               "assessment": "not-verified",
               "notes": ""
-            }
+            },
+            "connection": "c1"
           },
           {
             "id": "w-kitchen",
@@ -731,26 +763,27 @@
             "level": 0,
             "polygon": [
               [
-                -1.55,
+                -2.95,
                 -1.149
               ],
               [
-                0.45,
+                -0.45,
                 -1.149
               ],
               [
-                0.45,
+                -0.45,
                 1.149
               ],
               [
-                -1.55,
+                -2.95,
                 1.149
               ]
             ],
             "provenance": "authored",
             "openingIds": [
               "m2-n1",
-              "m2-s1"
+              "m2-s1",
+              "m2-w1"
             ],
             "accessibility": {
               "assessment": "not-verified",
@@ -765,7 +798,7 @@
             "level": 0,
             "polygon": [
               [
-                0.45,
+                -0.45,
                 -1.149
               ],
               [
@@ -777,7 +810,7 @@
                 1.149
               ],
               [
-                0.45,
+                -0.45,
                 1.149
               ]
             ],
@@ -834,34 +867,6 @@
             ],
             "thickness_m": 0.1,
             "type": "partition"
-          },
-          {
-            "id": "w-p3",
-            "module": "m2",
-            "from": [
-              -1.55,
-              -1.149
-            ],
-            "to": [
-              -1.55,
-              1.149
-            ],
-            "thickness_m": 0.1,
-            "type": "partition"
-          },
-          {
-            "id": "w-p4",
-            "module": "m2",
-            "from": [
-              0.45,
-              -1.149
-            ],
-            "to": [
-              0.45,
-              1.149
-            ],
-            "thickness_m": 0.1,
-            "type": "partition"
           }
         ],
         "doors": [
@@ -883,7 +888,7 @@
             "partition": "w-link",
             "type": "swing",
             "width_m": 1.0,
-            "position_m": 0.25,
+            "position_m": 0.3264,
             "connects": [
               "w-bed",
               "w-hall"
@@ -899,33 +904,7 @@
             "position_m": 0.5,
             "connects": [
               "w-hall",
-              "w-bed"
-            ],
-            "swing": "in",
-            "provenance": "authored"
-          },
-          {
-            "id": "w-d3",
-            "partition": "w-p3",
-            "type": "swing",
-            "width_m": 1.0,
-            "position_m": 0.35,
-            "connects": [
-              "w-hall",
               "w-kitchen"
-            ],
-            "swing": "in",
-            "provenance": "authored"
-          },
-          {
-            "id": "w-d4",
-            "partition": "w-p4",
-            "type": "swing",
-            "width_m": 1.0,
-            "position_m": 0.35,
-            "connects": [
-              "w-kitchen",
-              "w-living"
             ],
             "swing": "in",
             "provenance": "authored"
@@ -982,12 +961,12 @@
             "room": "w-kitchen",
             "type": "counter",
             "position_m": [
-              -0.55,
-              0.85
+              -1.75,
+              0.87
             ],
             "rotation_deg": 0,
             "size_m": [
-              1.6,
+              1.9,
               0.55
             ],
             "provenance": "authored"
@@ -1027,13 +1006,13 @@
             "room": "w-bed",
             "type": "heater",
             "position_m": [
-              0.3,
-              -1.03
+              0.02,
+              0.72
             ],
             "rotation_deg": 0,
             "size_m": [
-              0.7,
-              0.22
+              0.22,
+              0.7
             ]
           },
           {
@@ -1041,7 +1020,7 @@
             "room": "w-kitchen",
             "type": "heater",
             "position_m": [
-              -0.55,
+              -1.53,
               -1.03
             ],
             "rotation_deg": 0,
@@ -1049,25 +1028,39 @@
               0.75,
               0.22
             ]
+          },
+          {
+            "id": "w-table",
+            "room": "w-living",
+            "type": "table",
+            "position_m": [
+              0.25,
+              -0.72
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              1.1,
+              0.75
+            ],
+            "provenance": "authored"
           }
         ],
         "circulation": [
           {
             "id": "w-circ",
             "rooms": [
-              "w-hall",
               "w-kitchen",
               "w-living"
             ],
             "width_m": 1.2,
             "path": [
               [
-                -2.25,
+                -2.4,
                 0
               ],
               [
                 2.45,
-                0
+                0.35
               ]
             ],
             "status": "not-verified",
@@ -1083,10 +1076,21 @@
           }
         ],
         "provenance": {
-          "method": "Authored accessible concept interior, re-planned for two modules and a breezeway.",
+          "method": "Authored accessible concept interior, re-planned for two modules and an entrance hall.",
           "source": "design-lab",
           "verification": "None. Conceptual; not a professional accessibility assessment."
-        }
+        },
+        "links": [
+          {
+            "id": "w-link-1",
+            "type": "open",
+            "connects": [
+              "w-kitchen",
+              "w-living"
+            ],
+            "note": "Open plan."
+          }
+        ]
       },
       "water": {
         "schema": "containers-hamlet-water/v1",
@@ -4858,29 +4862,7 @@
           "disclosure": "Roof structure, drainage, snow, wind uplift and PV fixing need engineering review."
         }
       ],
-      "connections": [
-        {
-          "id": "c1",
-          "from": "m1",
-          "to": "m2",
-          "type": "glazed-corner",
-          "position_m": [
-            -7.725,
-            0
-          ],
-          "length_m": 2.4,
-          "width_m": 2.4,
-          "rotation_deg": 0,
-          "roof": true,
-          "screened": false,
-          "glazed": true,
-          "door_type": "insulated-sliding",
-          "glazing_area_m2": 8,
-          "note": "Square glazed corner room joining both modules on one level. Conceptual; the junction with the container frames needs a movement joint, drainage and thermal breaks.",
-          "name": "Glazed corner",
-          "landings": []
-        }
-      ],
+      "connections": [],
       "trellises": [],
       "vegetation": [],
       "decks": [
@@ -4935,13 +4917,13 @@
       "id": "hamlet-courtyard-residence",
       "name": "Courtyard Residence",
       "group": "Single storey",
-      "tagline": "Two 40-foot modules turn a glazed corner to shelter a private courtyard that is open to the sky.",
-      "description": "One container runs along the back of the site and the other turns toward the view, joined by a square glass room at the corner. Together they shelter a private courtyard from the path and the north wind, while the open sides keep the sun and the long view. Living, dining, kitchen, workspace and bedroom all look into it. The footprint is larger than the cottage, but the home remains single-storey and step-free. A flat green roof is shown as a concept only, with unresolved drainage and load questions.",
+      "tagline": "Two 40-foot modules meet at a corner and shelter a private courtyard that is open to the sky.",
+      "description": "One container runs along the back of the site. The end of the other stands against its long side, so the two share a piece of wall and need no separate link. Together they shelter a private courtyard from the path and the north wind, while the open sides keep the sun and the long view. Living, dining, kitchen, workspace and bedroom all look into it. The footprint is larger than the cottage, but the home remains single-storey and step-free. A flat green roof is shown as a concept only, with unresolved drainage and load questions.",
       "primary_view_deg": 135,
       "visual_seed": 43,
       "architecture": {
         "family": "Courtyard Residence",
-        "intent": "Single-storey L around a courtyard open to the sky, with a glazed corner.",
+        "intent": "Single-storey L around a courtyard open to the sky, with the two containers touching at the corner.",
         "arrangement": "l-shape",
         "footprint_type": "l-shaped"
       },
@@ -4955,7 +4937,7 @@
         "snow": "Snow accumulation and drift around parapets need review.",
         "wind": "Corner uplift and parapet loading need review.",
         "maintenance": "Plant, drain and roof access need a maintenance plan.",
-        "note": "Each module has its own roof, so the courtyard is open to the sky. Roof geometry is conceptual and does not create an occupied storey.",
+        "note": "Each module has its own roof and the two meet at the corner, so the courtyard is open to the sky. The joint between the roofs is not designed. Roof geometry is conceptual and does not create an occupied storey.",
         "coverage": "per-module"
       },
       "modules": [
@@ -4982,7 +4964,7 @@
             "openings_reinforced": true,
             "wall_removal": "partial",
             "cantilever_m": 0,
-            "notes": "A partial wall removal opens the living room to the courtyard; engineered framing is required."
+            "notes": "Wide courtyard doors and a doorway to the other container are cut in the long side; engineered framing is required."
           },
           "support": {
             "type": "ground",
@@ -4996,8 +4978,8 @@
               "name": "Courtyard doors",
               "face": "south",
               "type": "sliding-door",
-              "position_m": 3.4,
-              "width_m": 2.8,
+              "position_m": 4.35,
+              "width_m": 2.4,
               "height_m": 2.1,
               "sill_m": 0
             },
@@ -5053,11 +5035,21 @@
             },
             {
               "id": "m1-w1",
-              "name": "Opening to glazed corner",
+              "name": "Living end window",
               "face": "west",
+              "type": "window",
+              "position_m": 1.219,
+              "width_m": 1.2,
+              "height_m": 1.3,
+              "sill_m": 0.8
+            },
+            {
+              "id": "m1-s3",
+              "name": "Kitchen doorway",
+              "face": "south",
               "type": "opening",
               "position_m": 1.219,
-              "width_m": 1.4,
+              "width_m": 1.2,
               "height_m": 2.1,
               "sill_m": 0
             }
@@ -5115,7 +5107,12 @@
             "mounting": "fixed tilt, due south; snow-shedding; roof structure and wind uplift need review",
             "source": "SolarCalculator.CA Ottawa: 39° optimal fixed tilt; brief range 36–39° year-round, winter ~60°, summer ~30°, due south.",
             "note": "True south; confirm magnetic declination, shading, snow shedding and structural fixing."
-          }
+          },
+          "shared_face": "south",
+          "shared_m": [
+            0,
+            2.438
+          ]
         },
         {
           "id": "m2",
@@ -5123,8 +5120,8 @@
           "storey": 0,
           "elevation_m": 0.6,
           "position_m": [
-            -8.07,
-            7.775
+            -4.877,
+            7.365
           ],
           "rotation_deg": 90,
           "cladding": {
@@ -5140,7 +5137,7 @@
             "openings_reinforced": true,
             "wall_removal": "none",
             "cantilever_m": 0,
-            "notes": "Perpendicular module; shared corner needs a designed connection."
+            "notes": "The end wall stands against the other container and is opened for a doorway. The frame and the sealed joint need engineering review."
           },
           "support": {
             "type": "ground",
@@ -5151,11 +5148,11 @@
           "openings": [
             {
               "id": "m2-w1",
-              "name": "Opening to glazed corner",
+              "name": "Kitchen doorway",
               "face": "west",
               "type": "opening",
               "position_m": 1.219,
-              "width_m": 1.4,
+              "width_m": 1.2,
               "height_m": 2.1,
               "sill_m": 0
             },
@@ -5273,7 +5270,12 @@
             "mounting": "fixed tilt, due south; snow-shedding; roof structure and wind uplift need review",
             "source": "SolarCalculator.CA Ottawa: 39° optimal fixed tilt; brief range 36–39° year-round, winter ~60°, summer ~30°, due south.",
             "note": "True south; confirm magnetic declination, shading, snow shedding and structural fixing."
-          }
+          },
+          "shared_face": "west",
+          "shared_m": [
+            0,
+            2.438
+          ]
         }
       ],
       "porches": [
@@ -5281,8 +5283,8 @@
           "id": "p1",
           "module": "m1",
           "face": "south",
-          "start_m": 1.2,
-          "length_m": 6.0,
+          "start_m": 2.82,
+          "length_m": 5.4,
           "depth_m": 2.4,
           "screened": false,
           "roof": true,
@@ -5497,7 +5499,7 @@
             "openingIds": [
               "m1-n2",
               "m1-w1",
-              "m1-s1"
+              "m1-s3"
             ],
             "accessibility": {
               "assessment": "not-verified",
@@ -5959,8 +5961,8 @@
             "id": "c-m2-d4",
             "partition": "c-m2-p4",
             "type": "swing",
-            "width_m": 0.86,
-            "position_m": 0.208,
+            "width_m": 0.9,
+            "position_m": 0.1958,
             "connects": [
               "c-passage2",
               "c-view"
@@ -5990,13 +5992,13 @@
             "room": "c-dining",
             "type": "table",
             "position_m": [
-              -1.096,
-              0.45
+              -1.94,
+              -0.79
             ],
             "rotation_deg": 0,
             "size_m": [
-              0.9,
-              0.75
+              0.7,
+              0.7
             ],
             "provenance": "authored"
           },
@@ -6212,7 +6214,7 @@
               "c-living",
               "c-kitchen"
             ],
-            "note": "Through the glazed corner."
+            "note": "A wide doorway through the shared wall."
           },
           {
             "id": "c-link-4",

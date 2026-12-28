@@ -8,7 +8,7 @@
         {
           "pattern": 127,
           "status": "conceptual",
-          "summary": "The breezeway divides the home: arrival, kitchen and living on one side, bedroom and bathroom on the other. Private rooms are never walked through.",
+          "summary": "The entrance hall divides the home: kitchen and living on one side, bedroom and bathroom on the other.",
           "selectors": [
             "#room-w-hall",
             "#room-w-kitchen",
@@ -22,37 +22,37 @@
             "#room-w-bed"
           ],
           "observations": [
-            "The bedroom opens to the breezeway and the bathroom lies beyond it.",
-            "The hall, kitchen and living room share the east container.",
+            "The bedroom opens to the hall and the bathroom lies beyond it, so visitors cross the bedroom to reach the bathroom.",
+            "The kitchen and living room share the east container.",
             "Door swings, sightlines and sound between the halves are not modelled."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Is crossing the glazed breezeway at night comfortable in January, or does it make the bedroom feel cut off?",
+          "question": "Should the bathroom open to the hall, so visitors do not cross the bedroom?",
           "geometry": "authored"
         },
         {
           "pattern": 112,
           "status": "evidence-needed",
-          "summary": "People arrive on a deck, enter a glazed breezeway and see the lake before turning toward either half of the home.",
+          "summary": "People arrive on a deck, enter a small hall and see the lake through a glass door before turning toward either half of the home.",
           "selectors": [
             "#room-w-hall"
           ],
           "observations": [
-            "The breezeway is 3.1 by 2.4 m, with a level landing on the north and south sides.",
-            "The porch also has its own door."
+            "The hall is about 1.7 by 1.8 m inside, with a level landing on the north and south sides.",
+            "A modelled 1.5 m turning circle fits in the hall, not counting door swings."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Does the view through the breezeway make arrival feel like a transition?",
+          "question": "Does the view through the hall make arrival feel like a transition?",
           "geometry": "authored"
         },
         {
           "pattern": 159,
           "status": "not-evaluated",
-          "summary": "Both containers have windows on three sides, and the breezeway brings light into the middle. No daylight study exists.",
+          "summary": "Both containers have windows on three sides, and the hall has glass on both sides. No daylight study exists.",
           "selectors": [
             "#room-w-living",
             "#room-w-bed"
@@ -70,12 +70,12 @@
         {
           "pattern": 163,
           "status": "conceptual",
-          "summary": "A covered 5.4 by 2.8 m porch runs along the living side and joins the breezeway deck at one level.",
+          "summary": "A covered 5.4 by 2.8 m porch runs along the living side and joins the deck outside the hall at one level.",
           "selectors": [
             "#room-w-living"
           ],
           "observations": [
-            "The porch is step-free and continuous with the breezeway landing.",
+            "The porch is step-free and continuous with the hall's south landing.",
             "The porch is covered but not screened in this model."
           ],
           "limits": [
@@ -364,7 +364,7 @@
           "pattern": 127,
           "status": "evidence-needed",
           "geometry": "authored",
-          "summary": "The entry falls between the living room and the private end. The kitchen, workspace and view room are in the other arm, past the glazed corner.",
+          "summary": "The entry falls between the living room and the private end. The kitchen, workspace and view room are in the other arm, through a doorway in the shared wall.",
           "selectors": [
             "#room-c-living",
             "#room-c-dining",
@@ -375,7 +375,7 @@
           "observations": [
             "The bedroom is reached by a passage beside the bathroom.",
             "The view room is reached through the workspace and a courtyard passage.",
-            "The kitchen is on the far side of the living room from the dining table."
+            "The kitchen opens off the far end of the living room, away from the dining table."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
@@ -411,7 +411,7 @@
             "#room-c-work"
           ],
           "observations": [
-            "The living room has courtyard doors to the south and a north window.",
+            "Courtyard doors stand between the living and dining areas. The living room also has a north window and an end window.",
             "The kitchen and workspace have windows on both long sides."
           ],
           "limits": [
@@ -429,7 +429,7 @@
             "#room-c-work"
           ],
           "observations": [
-            "The covered porch is 6 by 2.4 m.",
+            "The covered porch is 5.4 by 2.4 m.",
             "The workspace also has doors to the courtyard.",
             "Snow drifting into the corner is not studied."
           ],

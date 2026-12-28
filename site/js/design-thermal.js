@@ -119,7 +119,7 @@
     (d.modules || []).forEach(function (m) {
       (m.openings || []).forEach(function (o) {
         var a = num(o.width_m, 0) * num(o.height_m, 0);
-        if (o.type === 'door' || o.type === 'sliding-door') doorArea += a;
+        if (o.type === 'door') doorArea += a; /* glass doors are in the window area */
       });
     });
     var windowArea = num(exp.glazing_total_m2, 0) + pick(halls, 'window_m2');
@@ -168,7 +168,7 @@
     var d = normalized(input);
     var t = d.__thermal;
     var exp = Model.exposureProfile(d);
-    var links = Model.outsideSurface(d).joins.filter(function (j) { return j.glazed; });
+    var links = Model.outsideSurface(d).joins;
     var shading = opts && opts.shading_factor != null ? opts.shading_factor : num(t.solar.shading_factor, 0.55);
     var total = 0;
     ['north', 'east', 'south', 'west'].forEach(function (face) {
