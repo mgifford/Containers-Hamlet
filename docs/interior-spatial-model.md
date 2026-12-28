@@ -223,11 +223,12 @@ bathrooms are 1.4 m deep and are not held to accessible-washroom clearances.
 - **Offset Stack, Courtyard Residence and Cross-Stacked Retreat** put the
   bathroom on one long side with a 0.9 m passage beside it, so nobody walks
   through a bathroom to reach a bedroom.
-- **Cross-Stacked Retreat:** the stair has to fit in the square where the two
-  containers cross. It closes off the end of the lower container, which is why
-  the gear store is entered from outside.
-- **Solar Studio Stack:** the kitchen is one counter in the living room, and the
-  bedroom is reached through the studio.
+- **Cross-Stacked Retreat:** the stair stands in an enclosed hall between the
+  lower container and the support pier. The hall is a connection with
+  `enclosed: true`, a wall thickness and its own `openings`. Its room keeps a
+  `connection` id, and its polygon uses the coordinates of the lower module.
+- **Solar Studio Stack:** the kitchen counter is under the stair, and the bed
+  and desk share one open upper room.
 
 New imports without an interior still get provisional rooms from their bands.
 

@@ -29,6 +29,7 @@ const tone = (hex, f) => '#' + [1, 3, 5].map((i) => ('0' + Math.max(0, Math.min(
 
 const ROOM = { sleeping: '#d9d2ea', bathroom: '#c9e2ec', kitchen: '#f3dcae', living: '#d7e5c4', dining: '#efd9bf', work: '#e6e0b4', storage: '#dcd8cd', circulation: '#ece6d6', entry: '#ece6d6' };
 const GLASS = '#a9d3dc';
+const HALL = '#9a7448'; /* timber cladding of an enclosed hall */
 const DECK = '#c79f6b';
 
 /* A prism with a flat outline and a top and bottom that may slope. */
@@ -152,6 +153,8 @@ function buildWhole(d, solids) {
       const head = under && Energy.skinOf(d.modules[0]) ? 3.3 : null;
       solids.push(solid(o, base, head || (under ? rg.base_m : 3.3), { kind: 'glass', roofed: under }));
       if (head) solids.push(solid(o, head, rg.base_m, { kind: 'infill', fill: tone(d.modules[0].cladding.colour, 0.9) })); /* insulated header over the link */
+    } else if (c.enclosed) {
+      solids.push(solid(o, base - 0.2, c.top_m, { kind: 'pier', fill: HALL, top: '#6d5a45', hall: c, zFloor: base }));
     } else solids.push(solid(o, 0, c.top_m || 2.65, { kind: 'pier', fill: '#7c6248', top: '#6d5a45' }));
     (c.landings || []).forEach((l) => solids.push(solid(Model.landingCorners(c, l), base - 0.16, base - 0.02, { kind: 'deck', fill: '#8a6a44', top: DECK, posts: true })));
   });
@@ -192,10 +195,10 @@ function buildCut(d, storey, solids, labels) {
     const e = Energy.skinOf(m), L = m.nominal.length_m / 2 + e, W = m.nominal.width_m / 2 + e;
     solids.push(solid(rect(m, -L, L, -W, W), Model.moduleBox3D(m).minZ, Model.moduleTop(m), { kind: 'ghost', fill: '#c9c6b8', top: '#dcd9cc', piles: true }));
   });
-  if (storey > 0) d.connections.filter((c) => !c.glazed).forEach((c) => solids.push(solid(Model.connectionCorners(c), 0, c.top_m || 2.65, { kind: 'ghost', fill: '#c9c6b8', top: '#dcd9cc' })));
+  if (storey > 0) d.connections.filter((c) => !c.glazed).forEach((c) => solids.push(solid(Model.connectionCorners(c), c.enclosed ? d.foundation.clearance_m - 0.2 : 0, c.top_m || 2.65, { kind: 'ghost', fill: '#c9c6b8', top: '#dcd9cc' })));
   d.modules.filter((m) => m.storey === storey).forEach((m) => {
     const L = m.nominal.length_m / 2, W = m.nominal.width_m / 2, z = Model.moduleBase(m), t = 0.13, e = Energy.skinOf(m);
-    solids.push(solid(rect(m, -L - e, L + e, -W - e, W + e), z - 0.2, z, { kind: 'floor', fill: tone(m.cladding.colour, 0.7), top: '#ece6d6', piles: storey === 0, rooms: homeRooms(d).filter((r) => r.module === m.id) }));
+    solids.push(solid(rect(m, -L - e, L + e, -W - e, W + e), z - 0.2, z, { kind: 'floor', fill: tone(m.cladding.colour, 0.7), top: '#ece6d6', piles: storey === 0, rooms: homeRooms(d).filter((r) => r.module === m.id && !r.connection) }));
     const wall = (face, len) => {
       const cuts = m.openings.filter((o) => o.face === face).map((o) => ({ a: o.position_m - o.width_m / 2, b: o.position_m + o.width_m / 2, sill: o.sill_m, glass: o.type === 'window' })).sort((x, y) => x.a - y.a);
       const strip = (a, b, h, extra) => {
@@ -238,6 +241,7 @@ function buildCut(d, storey, solids, labels) {
     const base = d.foundation.clearance_m;
     d.connections.forEach((c) => {
       const o = Model.connectionCorners(c);
+      if (c.enclosed) { hallCut(d, c, base, solids); (c.landings || []).forEach((l) => solids.push(solid(Model.landingCorners(c, l), base - 0.16, base - 0.02, { kind: 'deck', fill: '#8a6a44', top: DECK, posts: true }))); return; }
       if (c.glazed) { solids.push(solid(o, base - 0.2, base, { kind: 'deck', fill: '#8a6a44', top: '#dcecee' })); solids.push(solid(o, base, base + CUT, { kind: 'glass', open: true })); } else solids.push(solid(o, 0, base + CUT, { kind: 'pier', fill: '#7c6248', top: '#4a4238' }));
       labels.push({ at: [...c.position_m, base + (c.glazed ? 0.05 : CUT)], text: c.name || 'Link' });
       (c.landings || []).forEach((l) => solids.push(solid(Model.landingCorners(c, l), base - 0.16, base - 0.02, { kind: 'deck', fill: '#8a6a44', top: DECK, posts: true })));
@@ -251,6 +255,17 @@ function buildCut(d, storey, solids, labels) {
       labels.push({ at: [(g.minX + g.maxX) / 2, (g.minY + g.maxY) / 2, g.top_m], text: 'Roof terrace' });
     });
   }
+}
+
+/* An enclosed hall with the roof off: floor, walls to the cutting height, doorways and window panes. */
+function hallCut(d, c, z, solids) {
+  const m = d.modules.find((x) => x.storey === 0);
+  solids.push(solid(Model.connectionCorners(c), z - 0.2, z, { kind: 'floor', fill: tone(HALL, 0.7), top: '#ece6d6', rooms: homeRooms(d).filter((r) => r.connection === c.id), module: m, piles: true }));
+  Model.hallWalls(c).forEach((w) => {
+    let at = w.from; const put = (a, b, h, extra = {}) => { if (b - a > 0.02) solids.push(solid(w.strip(a, b), z + (extra.from || 0), z + h, { kind: 'wall', fill: HALL, top: '#4a4238', ...extra })); };
+    w.openings.forEach((o) => { const a = o.position_m - o.width_m / 2, b = o.position_m + o.width_m / 2; put(at, a, CUT); if (o.type === 'window') { put(a, b, Math.min(CUT, o.sill_m)); if (o.sill_m < CUT - 0.15) put(a, b, CUT, { from: o.sill_m, kind: 'pane' }); } at = b; });
+    put(at, w.to, CUT);
+  });
 }
 
 /* The opening above a stair: treads going down into shade, with a guard on the open sides. */
@@ -281,7 +296,7 @@ export function homeRooms(design) {
   const d = Schema.canonicalize(design);
   const authored = d.interior && d.interior.status === 'authored';
   const rooms = authored
-    ? d.interior.rooms.map((r) => { const xs = r.polygon.map((p) => p[0]), ys = r.polygon.map((p) => p[1]); return { id: r.id, name: r.name, type: r.type, module: r.module, x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) }; })
+    ? d.interior.rooms.map((r) => { const xs = r.polygon.map((p) => p[0]), ys = r.polygon.map((p) => p[1]); return { id: r.id, name: r.name, type: r.type, module: r.module, connection: r.connection, x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) }; })
     : d.modules.flatMap((m) => m.zones.map((z) => ({ id: z.id, name: z.name, type: z.type, module: m.id, x0: -m.nominal.length_m / 2 + z.start_m, x1: Math.min(m.nominal.length_m / 2, -m.nominal.length_m / 2 + z.end_m) })));
   return rooms.map((r) => {
     const m = Model.moduleById(d, r.module);
@@ -305,6 +320,18 @@ function decals(m, face, S) {
   if (bars) frame += `<path d="${bars}" stroke="#2b3632" stroke-width="1.4"/>`;
   if (door) frame += `<path d="${door}" fill="#c8923f" stroke="#2b3632" stroke-width="2"/>`;
   return frame;
+}
+
+/* Doors and windows on the outside of an enclosed hall. */
+function hallDecals(s, face, S) {
+  const w = Model.hallWalls(s.hall).find((x) => x.face === face);
+  if (!w) return '';
+  const z = s.zFloor;
+  return w.openings.map((o) => {
+    const q = w.strip(o.position_m - o.width_m / 2, o.position_m + o.width_m / 2), [a, b] = { north: [q[0], q[1]], east: [q[1], q[2]], south: [q[3], q[2]], west: [q[0], q[3]] }[face];
+    const at = (p, h) => S([p[0], p[1], h]).join(' '), z0 = z + o.sill_m + 0.05;
+    return `<path d="M${[at(a, z0), at(b, z0), at(b, z0 + o.height_m), at(a, z0 + o.height_m)].join('L')}Z" fill="${o.type === 'door' ? '#c8923f' : GLASS}" stroke="#2b3632" stroke-width="2"/>`;
+  }).join('');
 }
 
 function paint(s, S, view, light) {
@@ -348,6 +375,7 @@ function paint(s, S, view, light) {
       for (let i = 1; i < k; i++) q += line(mix(f.pts[0], f.pts[1], i / k), mix(f.pts[3], f.pts[2], i / k));
       out += `<path d="${q}" stroke="${tone(base, lit(f) * 0.8)}" stroke-width="1"/>`;
       if (s.module) out += decals(s.module, FACE[f.side], S);
+      if (s.hall) out += hallDecals(s, FACE[f.side], S);
     }
     if (s.steps && top) { let q = ''; for (let i = 1; i < s.steps; i++) q += line(mix(f.pts[0], f.pts[1], i / s.steps), mix(f.pts[3], f.pts[2], i / s.steps)); out += `<path d="${q}" stroke="#6b5233" stroke-width="1.4"/>`; }
     if (s.cells && top) { let q = ''; for (let i = 1; i < s.cells; i++) q += line(mix(f.pts[0], f.pts[1], i / s.cells), mix(f.pts[3], f.pts[2], i / s.cells)); out += `<path d="${q}" stroke="#7fa6b5" stroke-width="1"/>`; }
@@ -355,7 +383,7 @@ function paint(s, S, view, light) {
   });
   if (s.rooms) s.rooms.forEach((r) => {
     const m = r.module && s.host(r.module), W = m.nominal.width_m / 2 - 0.1, z = Model.moduleBase(m);
-    out += `<path id="${esc(r.id)}" data-room="${esc(r.id)}" d="${poly(rect(m, r.x0, r.x1, Math.max(-W, r.y0), Math.min(W, r.y1)).map((p) => [...p, z]))}" fill="${ROOM[r.type] || '#e8e2d2'}" stroke="#7d7461" stroke-width=".9"/>`;
+    out += `<path id="${esc(r.id)}" data-room="${esc(r.id)}" d="${poly(rect(m, r.x0, r.x1, r.connection ? r.y0 : Math.max(-W, r.y0), r.connection ? r.y1 : Math.min(W, r.y1)).map((p) => [...p, z]))}" fill="${ROOM[r.type] || '#e8e2d2'}" stroke="#7d7461" stroke-width=".9"/>`;
   });
   if (s.kind === 'stair') {
     const up = (v, h) => [v[0], v[1], v[2] + h];

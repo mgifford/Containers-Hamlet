@@ -2071,7 +2071,7 @@
             "position": "on the beaver-meadow side at the south-east corner, eye level",
             "height_m": 1.6,
             "lens_mm": 35,
-            "framing": "whole cross, butterfly roof, overhanging meadow room, porch and the rear store"
+            "framing": "whole cross, butterfly roof, overhanging meadow room, porch and the rear stair hall and store"
           },
           "geometry": {
             "storeys": 2,
@@ -2086,9 +2086,9 @@
               "evidence": "modules[m2].rotation_deg"
             },
             {
-              "item": "the far end of the upper module resting on a store and support pier",
+              "item": "the far end of the upper module resting on a store and support pier, with a timber-clad stair hall between it and the lower module",
               "status": "modeled",
-              "evidence": "connections[c1]"
+              "evidence": "connections[c1]; connections[c2]"
             },
             {
               "item": "butterfly roof on the upper module, high at both ends",
@@ -2141,19 +2141,19 @@
             "x-defensible-space"
           ],
           "caption": "Conceptual exterior of Cross Stacked Retreat. The upper container crosses the lower one, reaches out over the porch and lands on a store at the back. Structure, guards and foundations are not engineered. Not a construction drawing.",
-          "alt": "Conceptual illustration. A cedar-coloured container with a V-shaped roof crosses above a dark one at right angles. Its glazed end hangs over the porch, and its far end rests on a timber-clad store.",
+          "alt": "Conceptual illustration. A cedar-coloured container with a V-shaped roof crosses above a dark one at right angles. Its glazed end hangs over the porch, and its far end rests on a timber-clad stair hall and store.",
           "limitations": [
             "No part of the arrangement has been engineered.",
             "Gutter and downspout positions are conceptual.",
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "3df2ba8d",
-            "sceneHash": "01f0afb4",
+            "designHash": "059dd8c0",
+            "sceneHash": "12e03215",
             "reference": "site-facing.svg"
           },
           "generation": {
-            "prompt": "Photorealistic architectural visualization of the Cross-Stacked Retreat, a two-storey cross of two 40 ft modules. Camera at 1.6 m on the beaver-meadow side at the south-east corner, 35 mm lens, framing the whole cross. Dark metal lower module at 0.6 m; cedar-coloured timber upper module at 3.896 m turned 90 degrees, its glazed end reaching about 2.9 m past the lower wall above an open porch, its far end resting on a timber-clad store that acts as a support pier. Butterfly roof at 12 degrees, high at both ends with a central valley, sixteen PV panels, no dormer or second gable. From this side the upper module shows windows only; an outside stair on its far west side is hidden. Exposed helical piles, no stone base; visible steel corner castings. Conceptual gutter, downspout, fine-mesh ember vent and low-fuel planting near the walls. Beaver meadow, sedge, alder and standing water, no lake. Clear late-afternoon light. Each 40 ft module is finished about 12.60 x 2.85 m with 375 mm external insulation, drained cavity and rainscreen; deep reveals; not a bare container. No people, no text, no watermark.",
+            "prompt": "Photorealistic architectural visualization of the Cross-Stacked Retreat, a two-storey cross of two 40 ft modules. Camera at 1.6 m on the beaver-meadow side at the south-east corner, 35 mm lens, framing the whole cross. Dark metal lower module at 0.6 m; cedar-coloured timber upper module at 3.896 m turned 90 degrees, its glazed end reaching about 2.9 m past the lower wall above an open porch, its far end resting on a timber-clad store that acts as a support pier, with a closed timber-clad stair hall between the store and the lower module. Butterfly roof at 12 degrees, high at both ends with a central valley, sixteen PV panels, no dormer or second gable. From this side the upper module shows windows only; an outside stair on its far west side is hidden. Exposed helical piles, no stone base; visible steel corner castings. Conceptual gutter, downspout, fine-mesh ember vent and low-fuel planting near the walls. Beaver meadow, sedge, alder and standing water, no lake. Clear late-afternoon light. Each 40 ft module is finished about 12.60 x 2.85 m with 375 mm external insulation, drained cavity and rainscreen; deep reveals; not a bare container. No people, no text, no watermark.",
             "negativePrompt": "balcony, upper balcony railing, interior butterfly ridge, interior valley, sloping interior ceiling, third module, third storey, chimney, wood stove, hydrant, fire cistern, noncombustible deck claim, firewood, lake, boreal waterfront, snow guards, potable water label, battery, inverter, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "medium",
             "reference": "site-facing.svg",
@@ -2179,7 +2179,7 @@
             "position": "on the upper landing, looking toward the meadow window",
             "height_m": 1.5,
             "lens_mm": 24,
-            "framing": "stair opening in the foreground, sofa and side windows beyond, meadow window at the end"
+            "framing": "stair opening in the foreground, bathroom and passage beyond, meadow room and its window at the end"
           },
           "geometry": {
             "storeys": 2,
@@ -2191,18 +2191,20 @@
             "provenance": "authored",
             "rooms": [
               "d-landing",
+              "d-passage2",
               "d-meadow"
             ],
             "openings": [
               "m2-e1",
               "m2-n1",
               "m2-s1",
+              "m2-s2",
               "m2-s2"
             ]
           },
           "mustShow": [
             {
-              "item": "the guarded stair opening with a narrow passage beside it",
+              "item": "the guarded stair opening with the landing and desk beside it",
               "status": "modeled",
               "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
@@ -2251,19 +2253,19 @@
           ],
           "servicesVisible": [],
           "caption": "Conceptual interior: meadow room. The layout follows the concept interior plan; clearances, services and finishes are not designed or verified. Not a construction drawing.",
-          "alt": "Conceptual interior, not yet made. It will show the guarded stair opening with a narrow passage beside it; the meadow room with windows on both long sides and at the end; one small sofa against the side wall.",
+          "alt": "Conceptual interior, not yet made. It will show the guarded stair opening with the landing and desk beside it; the meadow room with windows on both long sides and at the end; one small sofa against the side wall.",
           "limitations": [
             "No interior camera or perspective renderer exists; the view is an interpretation of the plan.",
             "Finishes are illustrative.",
             "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "3df2ba8d",
-            "sceneHash": "01f0afb4",
+            "designHash": "059dd8c0",
+            "sceneHash": "12e03215",
             "reference": "interior-plan-upper.svg"
           },
           "generation": {
-            "prompt": "Photorealistic interior visualization, following the interior plan, of the upper landing and meadow room of the Cross-Stacked Retreat. Camera at 1.5 m with a 24 mm lens on the landing, looking along the upper container to its south end. The room is 2.3 m wide. On the left, in the foreground, a guarded opening in the floor shows the stair below, with a 0.85 m passage beside it on the right. Beyond it is the meadow room: one small sofa against the left-hand wall, a 2 m window on each long side and a 1.9 m window at the end that looks over a beaver meadow with sedge, alder and standing water. The end wall window is fixed glass, with no door and no balcony. Neutral pale lining. Clear late-afternoon light. A low heat-pump console stands under the west side window. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 375 mm external envelope. No people, no text, no watermark.",
+            "prompt": "Photorealistic interior visualization, following the interior plan, of the upper landing and meadow room of the Cross-Stacked Retreat. Camera at 1.5 m with a 24 mm lens on the landing, looking along the upper container to its south end. The room is 2.3 m wide. On the left, in the foreground, a long guarded opening in the floor shows the stair below, with a 1.4 m wide landing beside it and a small desk against the right-hand wall. Beyond it, a closed bathroom stands on the left with a 0.9 m passage on its right, which opens into the meadow room: one small sofa against the left-hand wall, a 2 m window on each long side and a 1.9 m window at the end that looks over a beaver meadow with sedge, alder and standing water. The end wall window is fixed glass, with no door and no balcony. Neutral pale lining. Clear late-afternoon light. A low heat-pump console stands under the west side window. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 375 mm external envelope. No people, no text, no watermark.",
             "negativePrompt": "extra rooms, extra windows, extra doors, second table, rug, lamp, loose furniture, range hood, stove, chimney, service core, balcony, vaulted ceiling, sloping ceiling, room wider than the plan, bare corrugated steel lining, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "high",
             "reference": "interior-plan-upper.svg",

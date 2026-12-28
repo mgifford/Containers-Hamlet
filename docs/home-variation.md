@@ -36,17 +36,18 @@ The three two-storey homes each have two stairs. Both are concepts.
 | Home | Inside | Outside |
 |---|---|---|
 | Birch | quarter-turn, 0.86 m wide, 194 mm risers, 255 mm treads | ground to the west edge of the roof terrace |
-| Moss | quarter-turn, 0.85 m wide, **too steep, needs a redesign** | two flights and a landing, up to a door in the upper passage |
+| Moss | in an enclosed hall: quarter-turn, 0.86 m wide, 194 mm risers, 255 mm treads | two flights and a landing, up to a door on the upper landing |
 | Juniper | quarter-turn, 0.86 m wide, 194 mm risers, 255 mm treads | ground to the west edge of the roof terrace |
 
-In Birch and Juniper, the opening in the upper floor gives about 2.1 m of headroom over the steps, before ceiling linings. Glass beside a stair needs safety glazing. To make room:
+In all three homes, the opening in the upper floor gives about 2.1 m of headroom over the steps, before ceiling linings. Glass beside a stair needs safety glazing. To make room:
 
 - Birch lost 0.1 m of its upper bathroom, and its upper sofa moved east.
 - Birch's dining table, heater and upstairs desk moved, so the ways between the front door, the stair and every room stay at least 0.84 m wide.
 - Juniper's upper container slides 1.9 m, not 1.6 m, so there is room to pass the bed at the top of the stair.
 - Juniper lost the wall between its upper bedroom and studio, and an armchair. The kitchen counter moved under the stair, where cooking needs a fire and ventilation review.
+- Moss has an enclosed, insulated stair hall under the upper container, between the house and the support pier. Its containers cross at right angles, so a normal stair at the crossing would block the upstairs passage. The front door is now in the hall. The old stair corner became a sitting room. The pier and the outside stair moved about 0.6 m north, and the upstairs bathroom moved south.
 
-Moss cannot use the same stair. Its two containers cross at right angles, so the stair and the upstairs passage share a square only 2.3 m wide. A stair with ordinary steps would block the way to the meadow room.
+The stair hall is new building work. Its foundations, joints with the containers and heat loss are not designed. It has no heater, and its heat loss is not in the energy figures.
 
 Each concept records outside stairs in `external_stairs` as landings and flights in world metres. The home pictures, plans, elevations, axonometric drawings and site map all read them. Snow, ice, handrails, foundations and use as an escape route are not designed.
 

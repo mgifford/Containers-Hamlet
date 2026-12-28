@@ -1812,7 +1812,7 @@
           "description": "The south knoll and a rock shoulder catch the afternoon sun above the meadow."
         },
         "nearby": "Cabin E is about 45 m north-east and screened by cedar; the lodge is about 45 m north and partly visible through trees in winter.",
-        "path": "The south path approaches from the north and ends at the north entry. It stays outside the 30 m wetland buffer, so nobody walks between the porch and the meadow.",
+        "path": "The south path approaches from the north and ends at the stair hall, whose door faces west. It stays outside the 30 m wetland buffer, so nobody walks between the porch and the meadow.",
         "winter": "The meadow opens completely when the alder drops its leaves, and the low sun reaches the porch. Cedar on the east side screens the lodge."
       },
       "design_note": "The wetland view is the reason for this site. Lifting one room above the alder gives a long look over the meadow without building closer to it.",
@@ -1820,9 +1820,9 @@
       "configuration": "Two 40-ft containers · cross-stack",
       "design_lab_home": "hamlet-cross-stacked-retreat",
       "design_lab_note": "The map, view diagram, floor area, drawings and siting checks for this home all come from this Design Lab design.",
-      "arrangement_note": "The upper container crosses the lower one, reaches out over the porch and lands on a store at the back.",
-      "trade_off": "This is the most demanding structure of the six. Containers are strongest at their corners, so a crossing near the middle needs added steel, a support pier and its own foundation.",
-      "access_note": "Bedroom, bathroom, kitchen and dining table are on the ground floor. One stair is inside. A second runs outside, to a door in the upper passage. Nothing upstairs is step-free."
+      "arrangement_note": "The upper container crosses the lower one, reaches out over the porch and lands on a stair hall and store at the back.",
+      "trade_off": "This is the most demanding structure of the six. Containers are strongest at their corners, so a crossing near the middle needs added steel, a support pier and its own foundation. The stair hall adds outside wall to insulate.",
+      "access_note": "Bedroom, bathroom, kitchen, dining table and a sitting room are on the ground floor. One stair is inside, in an enclosed hall. A second runs outside, to a door on the upper landing. Nothing upstairs is step-free."
     },
     {
       "id": "e",

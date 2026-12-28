@@ -34,6 +34,13 @@
     var W = module.nominal.width_m - 2 * LINING_M;
     return { minX: -L / 2, maxX: L / 2, minY: -W / 2, maxY: W / 2, width: W, length: L, area_m2: L * W };
   }
+  /* A room may stand in an enclosed hall between modules. Its polygon stays in the coordinates of its module. */
+  function roomEnvelope(d, r, m) {
+    var hall = r.connection && (d.connections || []).filter(function (c) { return c.id === r.connection && c.enclosed; })[0];
+    if (!hall) return clearEnvelope(m);
+    var x = hall.position_m[0] - m.position_m[0], y = hall.position_m[1] - m.position_m[1], t = hall.wall_m;
+    return { minX: x - hall.length_m / 2 + t, maxX: x + hall.length_m / 2 - t, minY: y - hall.width_m / 2 + (hall.open_face === 'north' ? 0 : t), maxY: y + hall.width_m / 2 - (hall.open_face === 'south' ? 0 : t) };
+  }
   function pointInPoly(p, poly) {
     var inside = false;
     for (var i = 0, j = poly.length - 1; i < poly.length; j = i++) {
@@ -162,7 +169,8 @@
       if (!Array.isArray(r.polygon) || r.polygon.length < 3) { err('room-polygon', 'Room ' + r.id + ' needs a polygon with at least three points.'); return; }
       if (!oneOf(ROOM_TYPES, r.type)) err('room-type', 'Room ' + r.id + ' has unknown type ' + r.type + '.');
       if (r.level !== m.storey) err('room-level', 'Room ' + r.id + ' level does not match module ' + m.id + '.');
-      var env = clearEnvelope(m);
+      if (r.connection && !(d.connections || []).some(function (c) { return c.id === r.connection && c.enclosed; })) err('room-connection', 'Room ' + r.id + ' references unknown hall ' + r.connection + '.');
+      var env = roomEnvelope(d, r, m);
       r.polygon.forEach(function (p) {
         if (!Array.isArray(p) || p.length !== 2 || !Number.isFinite(p[0]) || !Number.isFinite(p[1])) err('room-point', 'Room ' + r.id + ' has an invalid polygon point.');
         else if (p[0] < env.minX - E || p[0] > env.maxX + E || p[1] < env.minY - E || p[1] > env.maxY + E) err('room-bounds', 'Room ' + r.id + ' extends beyond the usable interior of ' + m.id + '.');
@@ -354,6 +362,8 @@
     var fixtures = (d.interior.fixtures || []).filter(function (f) { return roomShown(f.room); });
     var polys = modules.map(Model.moduleCorners);
     var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    var halls = (d.connections || []).filter(function (c) { return c.enclosed && rooms.some(function (r) { return r.connection === c.id; }); });
+    halls.forEach(function (c) { polys.push(Model.connectionCorners(c)); });
     polys.forEach(function (poly) { poly.forEach(function (p) { minX = Math.min(minX, p[0]); maxX = Math.max(maxX, p[0]); minY = Math.min(minY, p[1]); maxY = Math.max(maxY, p[1]); }); });
     var scale = Math.min((W - 2 * pad) / Math.max(1, maxX - minX), (H - 2 * pad - 10) / Math.max(1, maxY - minY));
     var ox = (W - (maxX - minX) * scale) / 2 - minX * scale;
@@ -383,6 +393,18 @@
       out.push('<path id="room-' + esc(r.id) + '" data-room-id="' + esc(r.id) + '" d="M' + sp.map(function (p) { return n(p[0]) + ' ' + n(p[1]); }).join('L') + 'Z" fill="' + (r.provenance === 'inferred-from-zone' ? 'url(#' + pre + '-inferred)' : (typeFill[r.type] || '#eee8d9')) + '" stroke="#6f7b63" stroke-width="1.6"/>');
       var c = P([world.reduce(function (t, p) { return t + p[0]; }, 0) / world.length, world.reduce(function (t, p) { return t + p[1]; }, 0) / world.length]);
       names.push([r, c, Math.max.apply(null, sp.map(function (p) { return p[0]; })) - Math.min.apply(null, sp.map(function (p) { return p[0]; }))]);
+    });
+    halls.forEach(function (c) {
+      var outline = function (q) { return 'M' + q.map(P).map(function (p) { return n(p[0]) + ' ' + n(p[1]); }).join('L') + 'Z'; };
+      Model.hallWalls(c).forEach(function (w) {
+        out.push('<path d="' + outline(w.strip(w.from, w.to)) + '" fill="#253a33"/>');
+        w.openings.forEach(function (o) { out.push('<path d="' + outline(w.strip(o.position_m - o.width_m / 2, o.position_m + o.width_m / 2)) + '" fill="' + (o.type === 'door' ? '#faf8f2' : '#bfe4ea') + '" stroke="#253a33" stroke-width="1"/>'); });
+      });
+      /* the doorway through the container wall beside the hall */
+      modules.forEach(function (m) { (m.openings || []).filter(function (o) { return /stair hall/i.test(o.name); }).forEach(function (o) {
+        var g = Model.openingSegment(m, o).map(P);
+        out.push('<line x1="' + n(g[0][0]) + '" y1="' + n(g[0][1]) + '" x2="' + n(g[1][0]) + '" y2="' + n(g[1][1]) + '" stroke="#faf8f2" stroke-width="8"/>');
+      }); });
     });
     partitions.forEach(function (p) {
       var m = moduleById(d, p.module);
@@ -440,7 +462,7 @@
 
   return {
     SCHEMA: SCHEMA, ROOM_TYPES: ROOM_TYPES, FIXTURE_TYPES: FIXTURE_TYPES, CLEARANCE_TYPES: CLEARANCE_TYPES,
-    LINING_M: LINING_M, clearEnvelope: clearEnvelope, pointInPoly: pointInPoly, polygonArea: polygonArea,
+    LINING_M: LINING_M, clearEnvelope: clearEnvelope, roomEnvelope: roomEnvelope, pointInPoly: pointInPoly, polygonArea: polygonArea,
     rectPolygon: rectPolygon, rectCorners: rectCorners, doorCenter: doorCenter,
     LINK_TYPES: LINK_TYPES, fromZones: fromZones, migrate: migrate, validate: validate, accessibilityEvidence: accessibilityEvidence, schedule: schedule, planSVG: planSVG,
     roomById: roomById, moduleById: moduleById, partitionById: partitionById

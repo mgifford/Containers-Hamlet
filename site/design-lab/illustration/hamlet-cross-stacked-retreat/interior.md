@@ -7,17 +7,18 @@ Rooms:
 - Bathroom (bathroom, d-bath): 2.8 m², m1, authored, fixtures: shower, wc, sink.
 - Passage (circulation, d-passage): 1.8 m², m1, authored.
 - Kitchen and dining (kitchen, d-kitchen): 7.81 m², m1, authored, fixtures: counter, table, heater.
-- Entry and stair (circulation, d-hall): 5.86 m², m1, authored, fixtures: stair, stair, stair.
+- Sitting room (living, d-hall): 5.86 m², m1, authored, fixtures: sofa.
+- Stair hall (circulation, d-stair): 9.66 m², m1, authored, fixtures: stair, stair, stair.
 - Gear store (storage, d-gear): 2.69 m², m1, authored.
-- Second bedroom (sleeping, d-bed2): 8.57 m², m2, authored, fixtures: bed, wardrobe.
-- Upper bathroom (bathroom, d-bath2): 2.8 m², m2, authored, fixtures: shower, wc, sink.
-- Upper passage (circulation, d-passage2): 1.8 m², m2, authored.
-- Landing and studio (work, d-landing): 8.04 m², m2, authored, fixtures: desk, stair-void, stair-void.
+- Second bedroom (sleeping, d-bed2): 7.44 m², m2, authored, fixtures: bed, wardrobe.
+- Upper bathroom (bathroom, d-bath2): 2.66 m², m2, authored, fixtures: shower, wc, sink.
+- Upper passage (circulation, d-passage2): 1.71 m², m2, authored.
+- Landing and studio (work, d-landing): 9.41 m², m2, authored, fixtures: desk, stair-void.
 - Meadow room (living, d-meadow): 6.48 m², m2, authored, fixtures: sofa, heater.
 
-Partitions and doors: 7 partitions and 4 doors are modeled. Preserve the room boundaries and door connections shown in the reference plan.
+Partitions and doors: 8 partitions and 4 doors are modeled. Preserve the room boundaries and door connections shown in the reference plan.
 The plan does not reconcile every recorded opening with a room. Do not move or resize an opening to make a room work; report the conflict instead.
-Fixtures: bed in d-bed; wardrobe in d-bed; shower in d-bath; wc in d-bath; sink in d-bath; counter in d-kitchen; table in d-kitchen; stair in d-hall; stair in d-hall; stair in d-hall; bed in d-bed2; wardrobe in d-bed2; shower in d-bath2; wc in d-bath2; sink in d-bath2; desk in d-landing; sofa in d-meadow; stair-void in d-landing; stair-void in d-landing; heater in d-kitchen; heater in d-meadow. Show only these modeled fixtures. Do not add loose furniture, rugs, lamps, art or dishes.
+Fixtures: bed in d-bed; wardrobe in d-bed; shower in d-bath; wc in d-bath; sink in d-bath; counter in d-kitchen; table in d-kitchen; bed in d-bed2; wardrobe in d-bed2; shower in d-bath2; wc in d-bath2; sink in d-bath2; desk in d-landing; sofa in d-meadow; heater in d-kitchen; heater in d-meadow; stair in d-stair; stair in d-stair; stair in d-stair; stair-void in d-landing; sofa in d-hall. Show only these modeled fixtures. Do not add loose furniture, rugs, lamps, art or dishes.
 Windows: the room polygons reference the documented opening ids. Do not add windows or move them.
 
 Camera: no interior camera position is modeled. Choose a plausible eye-level view, but label the result as a conceptual interpretation, not a measured perspective.
@@ -31,6 +32,7 @@ Unresolved interior matters:
 - room-accessibility: Room d-passage accessibility is not professionally verified.
 - room-accessibility: Room d-kitchen accessibility is not professionally verified.
 - room-accessibility: Room d-hall accessibility is not professionally verified.
+- room-accessibility: Room d-stair accessibility is not professionally verified.
 - room-accessibility: Room d-gear accessibility is not professionally verified.
 - room-accessibility: Room d-bed2 accessibility is not professionally verified.
 - room-accessibility: Room d-bath2 accessibility is not professionally verified.

@@ -464,7 +464,7 @@
           "pattern": 127,
           "status": "evidence-needed",
           "geometry": "authored",
-          "summary": "Daily life fits on the ground floor. The upper container holds a second bedroom, bathroom, landing and a meadow room, reached only by stairs.",
+          "summary": "Daily life fits on the ground floor. The upper container holds a second bedroom, a landing with a desk, a bathroom and a meadow room, reached only by stairs.",
           "selectors": [
             "#room-d-bed",
             "#room-d-bath",
@@ -474,8 +474,8 @@
           ],
           "observations": [
             "The ground-floor bedroom and bathroom open off a short passage behind the kitchen.",
-            "Upstairs, the stair lands between the private end and the meadow room.",
-            "The gear store can only be entered from outside, because the stair closes off that end."
+            "Upstairs, the stair lands between the bedroom and the bathroom, with the meadow room beyond.",
+            "The gear store can only be entered from outside."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
@@ -484,21 +484,22 @@
         },
         {
           "pattern": 112,
-          "status": "trade-off-identified",
+          "status": "evidence-needed",
           "geometry": "authored",
-          "summary": "The path passes between the building and the rear store, so people arrive under the upper container.",
+          "summary": "People arrive at an insulated stair hall under the upper container, then go through a second door into the house.",
           "selectors": [
+            "#room-d-stair",
             "#room-d-hall"
           ],
           "observations": [
-            "The entry door is on the north side, beneath the crossing, beside the foot of the stair.",
-            "The store and support pier stands behind the entry.",
-            "No enclosed vestibule is modelled."
+            "The front door is on the west side of the stair hall, under the landing of the outside stair.",
+            "The hall works as a vestibule, with a door between it and the sitting room.",
+            "The stair is in the hall, so nobody goes outside to change floors."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Is the passage under the crossing clear of dripping water and sliding snow?"
+          "question": "Is there room in the hall for boots, coats and a wheelchair turn?"
         },
         {
           "pattern": 159,
@@ -513,7 +514,8 @@
           "observations": [
             "The meadow room has a south end window and windows on both long sides.",
             "The ground-floor bedroom has south and west windows.",
-            "The upper bathroom has no window."
+            "The upper bathroom has no window.",
+            "The stair hall has one window beside the door and one at the stair landing."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
@@ -524,7 +526,7 @@
           "pattern": 163,
           "status": "trade-off-identified",
           "geometry": "authored",
-          "summary": "The overhanging container partly shelters the porch, and leaves a second covered space between the entry and the store.",
+          "summary": "The overhanging container partly shelters the south porch.",
           "selectors": [
             "#room-d-kitchen",
             "#room-d-hall"

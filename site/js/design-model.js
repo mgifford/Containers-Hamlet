@@ -65,7 +65,26 @@
   function landingCorners(c, l) {
     var L = c.length_m / 2, W = c.width_m / 2, dep = l.depth_m;
     var r = { south: [[-L, W], [L, W], [L, W + dep], [-L, W + dep]], north: [[-L, -W - dep], [L, -W - dep], [L, -W], [-L, -W]], east: [[L, -W], [L + dep, -W], [L + dep, W], [L, W]], west: [[-L - dep, -W], [-L, -W], [-L, W], [-L - dep, W]] }[l.face];
+    if (l.length_m) { /* only part of the face, measured from its west or north end */
+      var a = l.start_m || 0, b = a + l.length_m, along = l.face === 'south' || l.face === 'north' ? 0 : 1, from = along ? -W : -L;
+      r = r.map(function (p) { var q = p.slice(); q[along] = p[along] < 0 ? from + a : from + b; return q; });
+    }
     return r.map(function (p) { var q = rotatePoint(p, c.rotation_deg || 0); return [c.position_m[0] + q[0], c.position_m[1] + q[1]]; });
+  }
+  /* An insulated hall between modules: each wall as an outline and its openings, in world metres. Halls are not rotated. */
+  function hallWalls(c) {
+    if (!c.enclosed) return [];
+    var x0 = c.position_m[0] - c.length_m / 2, x1 = x0 + c.length_m, y0 = c.position_m[1] - c.width_m / 2, y1 = y0 + c.width_m, t = c.wall_m;
+    return ['north', 'east', 'south', 'west'].filter(function (f) { return f !== c.open_face; }).map(function (f) {
+      var side = f === 'east' || f === 'west';
+      /* side walls stop at a closed north or south wall, so corners are not built twice */
+      var a = side && c.open_face !== 'north' ? t : 0, b = side ? c.width_m - (c.open_face !== 'south' ? t : 0) : c.length_m;
+      var strip = function (u, v, out) { out = out || 0;
+        return f === 'north' ? [[x0 + u, y0 - out], [x0 + v, y0 - out], [x0 + v, y0 + t], [x0 + u, y0 + t]] : f === 'south' ? [[x0 + u, y1 - t], [x0 + v, y1 - t], [x0 + v, y1 + out], [x0 + u, y1 + out]]
+          : f === 'east' ? [[x1 - t, y0 + u], [x1 + out, y0 + u], [x1 + out, y0 + v], [x1 - t, y0 + v]] : [[x0 - out, y0 + u], [x0 + t, y0 + u], [x0 + t, y0 + v], [x0 - out, y0 + v]];
+      };
+      return { face: f, from: a, to: b, strip: strip, openings: (c.openings || []).filter(function (o) { return o.face === f; }).sort(function (p, q) { return p.position_m - q.position_m; }) };
+    });
   }
   /* Outside stairs as flat pieces: level landings, and flights whose corners carry their own height. World metres. */
   function externalStairParts(d) {
@@ -134,15 +153,15 @@
     return total;
   }
   function footprintArea(d) {
-    var polys = d.modules.map(moduleCorners).concat(d.connections.filter(function (c) { return c.glazed; }).map(connectionCorners));
+    var polys = d.modules.map(moduleCorners).concat(d.connections.filter(function (c) { return c.glazed || c.enclosed; }).map(connectionCorners));
     return unionArea(polys);
   }
   /* Ground covered by the finished building, insulation and cladding included. */
-  function outerFootprint(d) { return unionArea(d.modules.map(function (m) { return moduleBox3D(m).corners; }).concat(d.connections.filter(function (c) { return c.glazed; }).map(connectionCorners))); }
+  function outerFootprint(d) { return unionArea(d.modules.map(function (m) { return moduleBox3D(m).corners; }).concat(d.connections.filter(function (c) { return c.glazed || c.enclosed; }).map(connectionCorners))); }
   function floorAreaByStorey(d) {
     var out = {};
     d.modules.forEach(function (m) { var s = num(m.storey, 0); out[s] = (out[s] || 0) + moduleArea(m); });
-    d.connections.filter(function (c) { return c.glazed; }).forEach(function (c) { out[0] = (out[0] || 0) + c.length_m * c.width_m; });
+    d.connections.filter(function (c) { return c.glazed || c.enclosed; }).forEach(function (c) { out[0] = (out[0] || 0) + c.length_m * c.width_m; });
     return out;
   }
 
@@ -178,7 +197,7 @@
     var d = Schema.canonicalize(input);
     var rg = roofGeometry(d);
     var byStorey = floorAreaByStorey(d);
-    var gross = d.modules.reduce(function (t, m) { return t + moduleArea(m); }, 0) + d.connections.filter(function (c) { return c.glazed; }).reduce(function (t, c) { return t + c.length_m * c.width_m; }, 0);
+    var gross = d.modules.reduce(function (t, m) { return t + moduleArea(m); }, 0) + d.connections.filter(function (c) { return c.glazed || c.enclosed; }).reduce(function (t, c) { return t + c.length_m * c.width_m; }, 0);
     var envelope = d.modules.reduce(function (t, m) {
       var t2 = envelopeThickness(m);
       return t + 2 * (m.nominal.length_m + m.nominal.width_m + 4 * t2) * m.nominal.height_m;
@@ -213,7 +232,7 @@
     var rf = d.roof_form;
     var parts = Energy && Energy.roofSegments ? Energy.roofSegments(d) : null;
     if (parts && parts.length) return Object.assign(Energy.segmentedInfo(d, parts), { green: !!rf.green_roof || rf.type === 'green', drainage: rf.drainage, snow: rf.snow, wind: rf.wind, maintenance: rf.maintenance });
-    var polys = d.modules.map(Energy.skinCorners).concat(d.connections.filter(function (c) { return c.glazed; }).map(connectionCorners));
+    var polys = d.modules.map(Energy.skinCorners).concat(d.connections.filter(function (c) { return c.glazed || c.enclosed; }).map(connectionCorners));
     if (!polys.length) return { type: rf.type, top_m: 0, pitch_deg: rf.pitch_deg, roofArea_m2: 0, solarArea_m2: 0, minX: 0, maxX: 0, minY: 0, maxY: 0 };
     var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
     polys.forEach(function (poly) { poly.forEach(function (p) { minX = Math.min(minX, p[0]); minY = Math.min(minY, p[1]); maxX = Math.max(maxX, p[0]); maxY = Math.max(maxY, p[1]); }); });
@@ -859,7 +878,7 @@
     warn('foundation', 'Foundation type, frost depth, bedrock, groundwater and wetland proximity need geotechnical review.', 'review');
     warn('fire', 'Spatial separation, cladding, roof coverings, PV and battery safety and wildfire interface need fire review.', 'review');
     var glazingArea = d.modules.reduce(function (t, m) { return t + m.openings.filter(function (o) { return o.type === 'window' || o.type === 'sliding-door'; }).reduce(function (u, o) { return u + o.width_m * o.height_m; }, 0); }, 0) + d.connections.reduce(function (t, c) { return t + (c.glazed ? c.glazing_area_m2 || 0 : 0); }, 0);
-    var conditioned = d.modules.reduce(function (t, m) { return t + m.nominal.length_m * m.nominal.width_m; }, 0) + d.connections.filter(function (c) { return c.glazed; }).reduce(function (t, c) { return t + c.length_m * c.width_m; }, 0);
+    var conditioned = d.modules.reduce(function (t, m) { return t + m.nominal.length_m * m.nominal.width_m; }, 0) + d.connections.filter(function (c) { return c.glazed || c.enclosed; }).reduce(function (t, c) { return t + c.length_m * c.width_m; }, 0);
     if (conditioned > 0 && glazingArea / conditioned > 0.28) warn('glazing-ratio', 'Glazing is about ' + Math.round(glazingArea / conditioned * 100) + '% of the nominal conditioned area. Large glazed areas can overheat in summer and lose heat in winter; model shading and window performance before deciding.', 'engineering');
     if (d.thermal && /none|not decided/i.test(d.thermal.external_shading)) warn('no-shading', 'External shading is not resolved. West and south glazing need a summer overheating strategy.', 'engineering');
     if (d.thermal && d.thermal.heat_recovery_ventilation === false) warn('no-hrv', 'No heat-recovery ventilation is selected. Winter ventilation and moisture control need a designed strategy.', 'engineering');
@@ -1153,6 +1172,10 @@
       var poly = connectionCorners(c);
       (c.landings || []).forEach(function (l) { out.push('<path d="' + path(landingCorners(c, l)) + '" fill="#d9b98a" fill-opacity="0.6" stroke="#8a6a44" stroke-width="1.2"/>'); });
       out.push('<path d="' + path(poly) + '" fill="' + (c.glazed ? '#cfe8ec' : 'url(#' + pre + '-link)') + '" fill-opacity="' + (c.glazed ? '0.82' : '1') + '" stroke="' + (c.glazed ? '#2d6b78' : '#7b6a4d') + '" stroke-width="1.5"/>');
+      hallWalls(c).forEach(function (w) {
+        out.push('<path d="' + path(w.strip(w.from, w.to)) + '" fill="#253a33"/>');
+        w.openings.forEach(function (o) { out.push('<path d="' + path(w.strip(o.position_m - o.width_m / 2, o.position_m + o.width_m / 2)) + '" fill="' + (o.type === 'door' ? '#faf8f2' : '#bfe4ea') + '" stroke="#253a33" stroke-width="1"/>'); });
+      });
       if (c.glazed) {
         for (var gi = 0; gi < poly.length; gi++) {
           var a = P(poly[gi]), b = P(poly[(gi + 1) % poly.length]);
@@ -1874,7 +1897,7 @@
       var us = connectionCorners(c).map(uOf), wet = !!c.glazed;
       var ground = d.modules.filter(function (m) { return num(m.storey, 0) === 0; });
       var top = c.top_m || (wet && !rg.segments ? rg.base_m : Math.max.apply(null, ground.map(moduleTop)) - 0.2);
-      return { u0: Math.min.apply(null, us), u1: Math.max.apply(null, us), z0: c.top_m ? 0 : num(d.foundation.clearance_m, 0.6), z1: top, fill: wet ? '#d3e9ee' : '#8d7355', stroke: wet ? '#2d6b78' : '#4a3b2a' };
+      return { link: c, u0: Math.min.apply(null, us), u1: Math.max.apply(null, us), z0: c.top_m && !c.enclosed ? 0 : num(d.foundation.clearance_m, 0.6), z1: top, fill: wet ? '#d3e9ee' : '#8d7355', stroke: wet ? '#2d6b78' : '#4a3b2a' };
     }).concat(Energy.soffits(d).map(function (s) {
       var us = [[s.x0, s.y0], [s.x1, s.y1]].map(uOf);
       return { u0: Math.min.apply(null, us), u1: Math.max.apply(null, us), z0: s.z0, z1: s.z1, fill: '#d8bd87', stroke: '#4a3b2a' };
@@ -1933,7 +1956,15 @@
       var u1 = Math.max(uOf([b.minX, b.minY]), uOf([b.maxX, b.maxY]));
       out.push('<path d="' + [u0 + 0.12, (u0 + u1) / 2, u1 - 0.12].map(function (u) { return 'M' + n(X(u)) + ' ' + n(Y(0)) + 'V' + n(Y(b.minZ)); }).join('') + '" stroke="#5d6f6a" stroke-width="4"/>');
     });
-    out.push(connectionRects(connectionBands(d, rg, uOf), X, Y, scale));
+    var bands = connectionBands(d, rg, uOf), viewOf = function (p) { return side === 'south' ? p[1] : side === 'north' ? -p[1] : side === 'east' ? p[0] : -p[0]; };
+    /* a hall or pier on the near side is drawn after the containers it stands in front of */
+    var inFront = function (b) {
+      return !!b.link && !!b.link.top_m && !boxes.some(function (x) {
+        var us = x.corners.map(uOf);
+        return x.minZ < 1 && b.u0 < Math.max.apply(null, us) - 0.4 && b.u1 > Math.min.apply(null, us) + 0.4 && viewOf(b.link.position_m) < Math.max.apply(null, x.corners.map(viewOf));
+      });
+    };
+    out.push(connectionRects(bands.filter(function (b) { return !inFront(b); }), X, Y, scale));
     /* A stair on the far side of a container it lines up with is drawn first, so the container hides it. */
     var stairs = externalStairParts(d);
     var nearness = function (p) { return side === 'south' ? p[1] : side === 'north' ? -p[1] : side === 'east' ? p[0] : -p[0]; };
@@ -1970,6 +2001,15 @@
         var fillO = o.type === 'window' ? '#9fd3e0' : o.type === 'sliding-door' ? '#c6e8ee' : '#5d432c';
         out.push('<rect x="' + n(X(uu0)) + '" y="' + n(Y(z1)) + '" width="' + n(Math.max(3, (uu1 - uu0) * scale)) + '" height="' + n((z1 - z0) * scale) + '" fill="' + fillO + '" stroke="#2d3a35" stroke-width="1.6"/>');
         out.push('<text x="' + n(X((uu0 + uu1) / 2)) + '" y="' + n(Y(z0) - 3) + '" text-anchor="middle" font-size="8" fill="#1d392c">' + esc(o.id) + '</text>');
+      });
+    });
+    bands.filter(inFront).sort(function (a, b) { return viewOf(a.link.position_m) - viewOf(b.link.position_m); }).forEach(function (b) {
+      out.push(connectionRects([b], X, Y, scale));
+      hallWalls(b.link).filter(function (w) { return w.face === side; }).forEach(function (w) {
+        w.openings.forEach(function (o) {
+          var us = w.strip(o.position_m - o.width_m / 2, o.position_m + o.width_m / 2).map(uOf), a = Math.min.apply(null, us), z = b.z0 + o.sill_m;
+          out.push('<rect x="' + n(X(a)) + '" y="' + n(Y(z + o.height_m)) + '" width="' + n(o.width_m * scale) + '" height="' + n(o.height_m * scale) + '" fill="' + (o.type === 'window' ? '#9fd3e0' : '#5d432c') + '" stroke="#2d3a35" stroke-width="1.6"/>');
+        });
       });
     });
     // porches and decks, so covered outdoor areas appear in elevation
@@ -2099,7 +2139,21 @@
     });
     if (d.access.stair && d.access.stair.present) {
       var sm = moduleById(d, d.access.stair.module) || d.modules.filter(function (m) { return num(m.storey, 0) === 0; })[0];
-      if (sm) {
+      var flights = ((d.interior && d.interior.fixtures) || []).filter(function (f) { return f.type === 'stair' && f.steps; });
+      if (sm && flights.length) { /* the stair as modelled, seen along the cut */
+        var seen = [];
+        flights.forEach(function (f) {
+          var k = f.direction[1] === 'x' ? 0 : 1, sign = f.direction[0] === '+' ? 1 : -1, len = f.size_m[k], wide = f.size_m[1 - k];
+          for (var i = 0; i < f.steps; i++) {
+            var us = [[i, -1], [i + 1, 1]].map(function (e) { var q = f.position_m.slice(); q[k] += sign * (-len / 2 + e[0] * len / f.steps); q[1 - k] += e[1] * wide / 2; var w = rotatePoint(q, sm.rotation_deg || 0); w = [w[0] + sm.position_m[0], w[1] + sm.position_m[1]]; return axis === 'y' ? w[0] : w[1]; });
+            var one = (f.rise_m[1] - f.rise_m[0]) / f.steps;
+            seen.push([Math.min(us[0], us[1]), Math.max(us[0], us[1]), f.rise_m[0] + one * i, f.rise_m[0] + one * (i + 1)]);
+          }
+        });
+        seen.forEach(function (r) { out.push('<rect x="' + n(X(r[0])) + '" y="' + n(Y(moduleBase(sm) + r[3])) + '" width="' + n((r[1] - r[0]) * scale) + '" height="' + n((r[3] - r[2]) * scale) + '" fill="#c9b28a" stroke="#7b6344" stroke-width="0.8"/>'); });
+        var u0 = Math.min.apply(null, seen.map(function (r) { return r[0]; }));
+        out.push('<text x="' + n(X(u0) - 6) + '" y="' + n(Y(moduleBase(sm) + 1.6)) + '" text-anchor="end" font-size="9" font-weight="700" fill="#5c4c34">stair · ' + n(d.access.stair.rise_m, 1) + ' m rise</text>');
+      } else if (sm) {
         var run = Math.max(1.2, Math.min(4.2, d.access.stair.run_m || 2.8));
         var rise = Math.max(1.8, d.access.stair.rise_m || 2.9);
         var sx = axis === 'y' ? sm.position_m[0] - run / 2 : sm.position_m[1] - run / 2;
@@ -2434,7 +2488,7 @@
     var envWall = d.envelope && d.envelope.layers ? d.envelope.layers.filter(function (l) { return l.role === 'insulation'; }).reduce(function (t, l) { return t + l.thickness_mm; }, 0) : 0;
     var wall = envWall || Math.round(d.modules.reduce(function (t, m) { return t + m.insulation.thickness_mm; }, 0) / Math.max(1, d.modules.length));
     var glazing = d.modules.reduce(function (t, m) { return t + m.openings.filter(function (o) { return o.type === 'window' || o.type === 'sliding-door'; }).reduce(function (u, o) { return u + o.width_m * o.height_m; }, 0); }, 0) + d.connections.reduce(function (t, c) { return t + (c.glazed ? c.glazing_area_m2 || 0 : 0); }, 0);
-    var conditioned = d.modules.reduce(function (t, m) { return t + m.nominal.length_m * m.nominal.width_m; }, 0) + d.connections.filter(function (c) { return c.glazed; }).reduce(function (t, c) { return t + c.length_m * c.width_m; }, 0);
+    var conditioned = d.modules.reduce(function (t, m) { return t + m.nominal.length_m * m.nominal.width_m; }, 0) + d.connections.filter(function (c) { return c.glazed || c.enclosed; }).reduce(function (t, c) { return t + c.length_m * c.width_m; }, 0);
     var porch = d.porches.reduce(function (t, p) { return t + p.length_m * p.depth_m; }, 0);
     var screened = d.porches.filter(function (p) { return p.screened; }).reduce(function (t, p) { return t + p.length_m * p.depth_m; }, 0);
     var ratio = conditioned ? glazing / conditioned : 0;
@@ -2525,7 +2579,7 @@
   }
 
   return {
-    moduleById: moduleById, porchById: porchById, moduleCorners: moduleCorners, connectionCorners: connectionCorners, landingCorners: landingCorners, externalStairParts: externalStairParts, porchCorners: porchCorners, deckCorners: deckCorners,
+    moduleById: moduleById, porchById: porchById, moduleCorners: moduleCorners, connectionCorners: connectionCorners, hallWalls: hallWalls, landingCorners: landingCorners, externalStairParts: externalStairParts, porchCorners: porchCorners, deckCorners: deckCorners,
     openingSegment: openingSegment, faceNormalWorld: faceNormalWorld, faceLength: faceLength,
     polygonsOverlap: polygonsOverlap, overlapArea: overlapArea, bounds: bounds,
     moduleBase: moduleBase, moduleTop: moduleTop, moduleBox3D: moduleBox3D, boxOverlap3D: boxOverlap3D, verticalGap: verticalGap, transformModulePoint: transform,
