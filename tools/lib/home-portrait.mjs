@@ -267,11 +267,12 @@ function stairOpening(m, f, z, solids) {
 function stairSteps(m, f, z, solids) {
   const [x, y] = f.position_m, [w, h] = f.size_m, [from, to] = f.rise_m;
   const alongX = f.direction[1] === 'x', up = f.direction[0] === '+' ? 1 : -1, len = alongX ? w : h;
-  const count = Math.max(1, Math.round((to - from) / 0.29)), tread = len / count;
+  const count = f.steps || Math.max(1, Math.round((to - from) / 0.29)), tread = len / count;
   for (let i = 0; i < count; i++) {
     const a = up * (-len / 2 + i * tread), b = up * (-len / 2 + (i + 1) * tread), lo = Math.min(a, b), hi = Math.max(a, b);
     const box = alongX ? rect(m, x + lo, x + hi, y - h / 2, y + h / 2) : rect(m, x - w / 2, x + w / 2, y + lo, y + hi);
-    solids.push(solid(box, z, z + Math.min(CUT, from + ((to - from) * (i + 1)) / count), { kind: 'fixture', fill: '#a98a5f' }));
+    const top = from + ((to - from) * (i + 1)) / count, under = f.steps ? Math.max(0, top - 0.4) : 0; /* recorded steps are open below */
+    if (under < CUT - 0.02) solids.push(solid(box, z + under, z + Math.min(CUT, top), { kind: 'fixture', fill: '#a98a5f' }));
   }
 }
 

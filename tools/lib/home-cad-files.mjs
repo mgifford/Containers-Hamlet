@@ -14,7 +14,7 @@ const WARNING = 'Concept only. Not for construction. Structure, foundations, con
 export function homeCadFiles(concept, { slug, title }) {
   const home = homeElements(concept);
   const flights = home.elements.filter((e) => e.cls === 'IfcStairFlight' && !e.external);
-  const stair = home.stairRise ? { drawn_m: home.stairRise.drawn, needed_m: home.stairRise.needed, riser_mm: Math.round(Math.max(...flights.map((e) => e.attrs.riser)) * 1000), tread_mm: Math.round(Math.min(...flights.map((e) => e.attrs.tread)) * 1000) } : null;
+  const stair = home.stairRise && !home.stairRise.fixed ? { drawn_m: home.stairRise.drawn, needed_m: home.stairRise.needed, riser_mm: Math.round(Math.max(...flights.map((e) => e.attrs.riser)) * 1000), tread_mm: Math.round(Math.min(...flights.map((e) => e.attrs.tread)) * 1000) } : null;
   const files = [[`${slug}.ifc`, toIFC(home, { title, warning: WARNING, file: `${slug}.ifc` })]];
   home.storeys.forEach((s) => files.push([`${slug}-${s.name.toLowerCase().replace(/ /g, '-')}.dxf`, toDXF(home, s.storey, { title, floor: s.name, notes: ['Concept only. Not for construction. Door swings are assumed.', 'CC BY-SA 4.0, Containers Hamlet contributors.'] })]));
   const about = [

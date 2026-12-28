@@ -566,22 +566,22 @@
           "pattern": 127,
           "status": "trade-off-identified",
           "geometry": "authored",
-          "summary": "Living, kitchen and bathroom are on the ground floor. The bedroom and studio are upstairs, so this home does not suit someone who needs step-free sleeping.",
+          "summary": "Living, kitchen and bathroom are on the ground floor. The one bedroom is upstairs and doubles as the studio, so this home does not suit someone who needs step-free sleeping.",
           "selectors": [
             "#room-f-living",
             "#room-f-bath",
-            "#room-f-bed",
-            "#room-f-studio"
+            "#room-f-studio",
+            "#room-f-bed"
           ],
           "observations": [
-            "The kitchen is one short counter in the living room, and the bathroom opens off the same room.",
-            "The bedroom is reached through the studio.",
-            "The stair is an alternating-tread type, which many people cannot use."
+            "The kitchen is one short counter under the stair, and the bathroom opens off the living room.",
+            "The bed and the desk share the upper room, with no wall between them.",
+            "The stair has 194 mm risers and 255 mm treads. It takes a strip along most of the north wall."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Is the steep stair acceptable for daily use, even by a fit resident?"
+          "question": "Is one shared upper room private enough when a guest visits?"
         },
         {
           "pattern": 112,
@@ -589,11 +589,11 @@
           "geometry": "authored",
           "summary": "The front door is at the east end, sheltered by the studio above it.",
           "selectors": [
-            "#room-f-hall"
+            "#room-f-living"
           ],
           "observations": [
-            "The upper container overhangs the entry by 1.6 m.",
-            "The door opens into a small space beside the stair, open to the living room."
+            "The upper container overhangs the entry by 1.9 m.",
+            "The door opens into the living room, between the kitchen counter and the south wall."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
@@ -604,16 +604,16 @@
           "pattern": 159,
           "status": "not-evaluated",
           "geometry": "authored",
-          "summary": "The studio has a wide south window and an end window. The bedroom has one north window. No daylight study exists.",
+          "summary": "The upper room has a wide south window, an end window and a north window over the stair. No daylight study exists.",
           "selectors": [
             "#room-f-living",
-            "#room-f-bed",
-            "#room-f-studio"
+            "#room-f-studio",
+            "#room-f-bed"
           ],
           "observations": [
             "The studio window is 2.8 m wide and meets an end window.",
             "The living room has south doors and a small north window over the counter.",
-            "The bedroom has one north window."
+            "The north window lights the stair opening."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
@@ -624,10 +624,10 @@
           "pattern": 163,
           "status": "conceptual",
           "geometry": "authored",
-          "summary": "The home has an open south terrace on the ground and a small roof terrace beside the upper bedroom.",
+          "summary": "The home has an open south terrace on the ground and a small roof terrace beside the upper room.",
           "selectors": [
             "#room-f-living",
-            "#room-f-bed"
+            "#room-f-studio"
           ],
           "observations": [
             "The ground terrace is 5.4 by 2.4 m and has no roof.",
@@ -643,19 +643,20 @@
           "pattern": 180,
           "status": "not-evaluated",
           "geometry": "authored",
-          "summary": "The studio has glass on two sides over the cove, but no window seat or alcove is modelled.",
+          "summary": "The upper room has glass on two sides over the cove, but no window seat or alcove is modelled.",
           "selectors": [
+            "#room-f-bed",
             "#room-f-studio"
           ],
           "observations": [
             "The end window is 1.7 m wide.",
-            "An armchair-sized seat stands near the corner and a desk runs under the south window.",
+            "The bed stands across the end window and a desk runs under the south window. No armchair is drawn.",
             "No built-in seat is modelled."
           ],
           "limits": [
             "No visitor, resident or professional has tested this; it is read from the concept plan only."
           ],
-          "question": "Is there room to sit at the end window in a 3.5 m studio?"
+          "question": "Is there room to sit at the end window beside the bed?"
         }
       ]
     }

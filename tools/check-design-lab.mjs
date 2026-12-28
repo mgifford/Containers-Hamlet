@@ -522,6 +522,41 @@ for (const c of selectedHomes.filter((h) => h.levels.length > 1)) {
   const cutOff = clone(c); cutOff.interior.links = cutOff.interior.links.filter((l) => l.type !== 'stair');
   ok(Interior.validate(cutOff).invalid.some((i) => i.code === 'room-connectivity'), `${c.id}: upper rooms without a stair are rejected`);
 }
+section('Inside stairs');
+for (const c of selectedHomes.filter((h) => h.interior.fixtures.some((f) => f.type === 'stair' && f.steps))) {
+  const list = c.interior.fixtures, flights = list.filter((f) => f.type === 'stair').sort((a, b) => a.rise_m[0] - b.rise_m[0]), low = c.modules[0], high = c.modules[1];
+  const rise = high.elevation_m - low.elevation_m, treads = flights.flatMap((f) => { const len = f.direction[1] === 'x' ? f.size_m[0] : f.size_m[1], sign = f.direction[0] === '+' ? 1 : -1, k = f.direction[1] === 'x' ? 0 : 1; return Array.from({ length: f.steps }, (_, i) => ({ f, going: len / f.steps, top: f.rise_m[0] + (f.rise_m[1] - f.rise_m[0]) * (i + 1) / f.steps, at: [0, 1].map((q) => f.position_m[q] + (q === k ? sign * (-len / 2 + (i * len) / f.steps) : 0)), mid: [0, 1].map((q) => f.position_m[q] + (q === k ? sign * (-len / 2 + ((i + 0.5) * len) / f.steps) : 0)) })); });
+  const risers = [...treads.map((t, i) => t.top - (i ? treads[i - 1].top : 0)), rise - treads.at(-1).top];
+  ok(risers.every((r) => near(r, risers[0], 0.003) && r <= 0.2), `${c.id}: ${risers.length} equal risers of ${Math.round(risers[0] * 1000)} mm reach the upper floor`);
+  ok(treads.every((t) => t.going >= 0.255 - 1e-6) && flights.every((f) => (f.direction[1] === 'x' ? f.size_m[1] : f.size_m[0]) >= 0.86 - 1e-6), `${c.id}: treads are at least 255 mm deep and flights 0.86 m wide`);
+  const voids = list.filter((f) => f.type === 'stair-void'), open = (p) => { const w = Model.transformModulePoint(low, p), q = [w[0] - high.position_m[0], w[1] - high.position_m[1]]; return voids.some((v) => Math.abs(q[0] - v.position_m[0]) <= v.size_m[0] / 2 + 1e-6 && Math.abs(q[1] - v.position_m[1]) <= v.size_m[1] / 2 + 1e-6); };
+  const under = treads.flatMap((t) => [t.at, t.mid].filter((p) => !open(p)).map(() => low.nominal.height_m - t.top));
+  ok(under.length > 0 && Math.min(...under) >= 1.9, `${c.id}: headroom under the upper floor is at least 1.9 m (lowest ${Math.min(...under).toFixed(2)} m)`);
+  const box = (f) => { const p = Interior.rectCorners(f); return [Math.min(...p.map((q) => q[0])), Math.max(...p.map((q) => q[0])), Math.min(...p.map((q) => q[1])), Math.max(...p.map((q) => q[1]))]; };
+  const hit = (a, b) => Math.min(a[1], b[1]) - Math.max(a[0], b[0]) > 0.005 && Math.min(a[3], b[3]) - Math.max(a[2], b[2]) > 0.005;
+  const mod = (f) => c.interior.rooms.find((r) => r.id === f.room).module;
+  const clash = list.flatMap((a, i) => list.slice(i + 1).filter((b) => mod(a) === mod(b) && hit(box(a), box(b))).map((b) => [a, b])).filter(([a, b]) => !(a.type === 'counter' && b.type === 'stair'));
+  ok(!clash.length, `${c.id}: no fittings overlap${clash.length ? ': ' + clash.map((p) => p.map((f) => f.id).join(' and ')).join(', ') : ''}`);
+  /* Walk a 0.84 m wide disc through each floor: front door to every room door and the stair foot, then stair head to every room door and outside door. */
+  const R = 0.42, G = 0.02, cell = (p) => `${Math.round(p[0] / G)},${Math.round(p[1] / G)}`;
+  const walk = (m, from, goals) => {
+    const env = Interior.innerEnvelope ? Interior.innerEnvelope(m) : { minX: -m.nominal.length_m / 2 + 0.07, maxX: m.nominal.length_m / 2 - 0.07, minY: -1.149, maxY: 1.149 };
+    const walls = c.interior.partitions.filter((p) => p.module === m.id).flatMap((p) => { const len = Math.hypot(p.to[0] - p.from[0], p.to[1] - p.from[1]), u = [(p.to[0] - p.from[0]) / len, (p.to[1] - p.from[1]) / len], cuts = c.interior.doors.filter((x) => x.partition === p.id).map((x) => { const mid = x.position_m * len; return [mid - x.width_m / 2, mid + x.width_m / 2]; }).sort((q, w) => q[0] - w[0]); let s = 0; const out = []; [...cuts, [len, len]].forEach(([q, w]) => { if (q > s) out.push([[p.from[0] + u[0] * s, p.from[1] + u[1] * s], [p.from[0] + u[0] * q, p.from[1] + u[1] * q]]); s = w; }); return out.map(([q, w]) => [Math.min(q[0], w[0]), Math.max(q[0], w[0]), Math.min(q[1], w[1]), Math.max(q[1], w[1])]); });
+    const solid = [...walls, ...list.filter((f) => mod(f) === m.id).map(box)];
+    const free = (p) => p[0] >= env.minX && p[0] <= env.maxX && p[1] - R >= env.minY - 0.01 && p[1] + R <= env.maxY + 0.01 && solid.every((b) => Math.hypot(Math.max(b[0] - p[0], 0, p[0] - b[1]), Math.max(b[2] - p[1], 0, p[1] - b[3])) >= R - 0.005);
+    const seen = new Map(), queue = [[Math.round(from[0] / G) * G, Math.round(from[1] / G) * G]]; if (free(queue[0])) seen.set(cell(queue[0]), queue[0]);
+    while (queue.length && seen.size) { const p = queue.pop(); [[G, 0], [-G, 0], [0, G], [0, -G]].forEach((s) => { const q = [p[0] + s[0], p[1] + s[1]]; if (!seen.has(cell(q)) && free(q)) { seen.set(cell(q), q); queue.push(q); } }); }
+    const reached = [...seen.values()];
+    return goals.filter((g) => !reached.some((p) => Math.hypot(p[0] - g.at[0], p[1] - g.at[1]) < g.near)).map((g) => g.id);
+  };
+  const doorAt = (m) => c.interior.doors.map((x) => ({ x, p: c.interior.partitions.find((q) => q.id === x.partition) })).filter(({ p }) => p.module === m.id).map(({ x, p }) => ({ id: x.id, near: 0.5, at: [0, 1].map((k) => p.from[k] + (p.to[k] - p.from[k]) * x.position_m) }));
+  const local = (m, o) => { const s = Model.openingSegment(m, o); return [0, 1].map((k) => (s[0][k] + s[1][k]) / 2 - m.position_m[k]); };
+  const outer = (m) => m.openings.filter((o) => o.type === 'door').map((o) => ({ id: o.id, near: 0.55, at: local(m, o) }));
+  const foot = flights[0], head = voids[0], front = outer(low)[0];
+  const blocked = [...walk(low, [front.at[0] - 0.5, front.at[1]], [...doorAt(low), { id: 'stair foot', near: 0.45, at: [foot.position_m[0], foot.position_m[1] + foot.size_m[1] / 2] }]), ...walk(high, [head.position_m[0] + head.size_m[0] / 2 + R, head.position_m[1]], [...doorAt(high), ...outer(high)])];
+  ok(!blocked.length, `${c.id}: a clear 0.84 m route reaches the stair and every door on both floors${blocked.length ? ', but not ' + blocked.join(', ') : ''}`);
+  list.filter((f) => f.type === 'counter').forEach((f) => { const b = box(f), over = treads.filter((t) => t.f.direction[1] === 'x' && t.mid[0] > b[0] && t.mid[0] < b[1] && t.f.position_m[1] < 0 && hit(box(t.f), b)); if (over.length) ok(Math.min(...over.map((t) => t.top)) - 0.4 - 0.9 > 0.4, `${c.id}: the counter has clear space under the stair`); });
+}
 section('Thicker insulation in the six homes');
 for (const c of selectedHomes) {
   const added = c.envelope.layers.filter((l) => !['structure', 'air/vapour'].includes(l.role)).reduce((t, l) => t + l.thickness_mm, 0);
@@ -565,7 +600,7 @@ for (const c of selectedHomes) {
   ok(walls.length === c.modules.length * 4 && walls.every((w) => near(w.layers.reduce((t, l) => t + l.thickness_mm, 0) / 1000, w.thickness, 1e-6)), `${slug}: wall layers add up to the wall thickness`);
   ok(home.elements.every((e) => e.openings.every((o) => e.length == null || (o.x - o.width / 2 > -0.001 && o.x + o.width / 2 < e.length + 0.001 && o.sill + o.height <= e.height))), `${slug}: every opening fits inside its wall`);
   const rise = home.elements.filter((e) => e.cls === 'IfcStairFlight' && !e.external);
-  if (rise.length) ok(near(Math.max(...rise.flatMap((e) => e.items[0].profile.map((p) => p[1]))), c.modules[1].elevation_m - c.modules[0].elevation_m, 0.001), `${slug}: the modelled inside stair reaches the upper floor`);
+  if (rise.length) ok(near(Math.max(...rise.flatMap((e) => e.items[0].profile.map((p) => p[1]))) + (home.stairRise.fixed ? rise[0].attrs.riser : 0), c.modules[1].elevation_m - c.modules[0].elevation_m, 0.002), `${slug}: the modelled inside stair reaches the upper floor`);
   const plans = Object.keys(loose).filter((k) => k.endsWith('.dxf'));
   ok(plans.length === c.levels.length, `${slug}: one DXF plan per floor`);
   for (const p of plans) {
@@ -705,7 +740,7 @@ ok(illCourtyardScene.building.moduleTypes.every((t) => t === '40ft'), 'Courtyard
 ok(illCross.modules[1].openings.filter((o) => o.type !== 'window').every((o) => { const mid = [0, 1].map((k) => Model.openingSegment(illCross.modules[1], o).reduce((t, p) => t + p[k] / 2, 0) + Model.faceNormalWorld(illCross.modules[1], o.face)[k] * Energy.skinOf(illCross.modules[1])); return Model.externalStairParts(illCross).some((s) => s.kind === 'landing' && Math.abs(s.z[0] - Model.moduleBase(illCross.modules[1])) < 0.05 && Math.hypot(mid[0] - (s.poly[0][0] + s.poly[2][0]) / 2, mid[1] - (s.poly[0][1] + s.poly[2][1]) / 2) < 0.7); }) && illCrossScene.unresolved.some((u) => u.code === 'interior-ceiling') && illCrossScene.building.storeys === 2, 'Cross-Stacked Retreat is two-storey, has no upper door that opens onto nothing, and keeps its butterfly-ceiling limitation explicit');
 ok(!/fully accessible/i.test(illAccessibleScene.prompt.text) && illAccessibleScene.interior.accessibilityEvidence.bathroomTurningCircle && !illAccessibleScene.interior.validation.unresolved.some((u) => u.code === 'bathroom-turning-circle'), 'Accessible Garden Home prompt does not claim full accessibility and its accessible bathroom is modeled');
 ok(illSolarScene.building.installedPv === true && /installed PV array/i.test(illSolarScene.prompt.text), 'Solar Studio Stack prompt may show installed PV');
-ok(illSolarScene.building.storeys === 2 && illSolarScene.unresolved.some((u) => u.code === 'alternating-tread-stair'), 'Solar Studio Stack is two-storey and carries the alternating-stair usability concern');
+ok(illSolarScene.building.storeys === 2 && !illSolarScene.unresolved.some((u) => u.code === 'alternating-tread-stair'), 'Solar Studio Stack is two-storey and no longer has an alternating-tread stair');
 ok(/path approach recorded as east/i.test(illCottageScene.prompt.text) && !/main south approach/i.test(illCottageScene.prompt.text), 'Woodland Cottage prompt records the east site path approach and does not call it the main approach');
 ok(illCottageScene.unresolved.some((u) => u.code === 'site-approach'), 'Woodland Cottage site approach discrepancy is reported');
 const cottageMoved = clone(illCottage); cottageMoved.modules[0].position_m = [1.2, 0.4];

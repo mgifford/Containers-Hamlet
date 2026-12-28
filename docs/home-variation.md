@@ -11,7 +11,7 @@ Each of the six cabins uses the same kit, two containers, in a different arrange
 | C Pine | two 40-ft | L-shape around a courtyard | private outdoor room, all on one level | most outside wall, snow in the corner |
 | D Moss | two 40-ft | upper one crosses at 90 degrees | meadow view, covered porch and entry | the most structural steel, stairs |
 | E Fern | two 20-ft | wings turned 22 degrees either side of a garden room | two terraces facing one garden, step-free by design | an awkward joint to seal and roof |
-| F Juniper | two 20-ft | small tower, the upper one slid 1.6 m | smallest footprint, studio above the cove | steep stair, no bedroom on the ground floor |
+| F Juniper | two 20-ft | small tower, the upper one slid 1.9 m | smallest footprint, studio above the cove | stair takes a strip of both floors, no bedroom on the ground floor |
 
 None of this is engineered. The stacks need a structural engineer for the load path, the overhangs, the foundations and wind and earthquake loads. More complex shapes have more outside wall for the same floor area, so they lose more heat and use more material. The main page says this too.
 
@@ -35,9 +35,18 @@ The three two-storey homes each have two stairs. Both are concepts.
 
 | Home | Inside | Outside |
 |---|---|---|
-| Birch | straight, 0.9 m wide | ground to the west edge of the roof terrace |
-| Moss | quarter-turn, 0.85 m wide | two flights and a landing, up to a door in the upper passage |
-| Juniper | steep alternating-tread, 0.75 m wide | ground to the west edge of the roof terrace |
+| Birch | quarter-turn, 0.86 m wide, 194 mm risers, 255 mm treads | ground to the west edge of the roof terrace |
+| Moss | quarter-turn, 0.85 m wide, **too steep, needs a redesign** | two flights and a landing, up to a door in the upper passage |
+| Juniper | quarter-turn, 0.86 m wide, 194 mm risers, 255 mm treads | ground to the west edge of the roof terrace |
+
+In Birch and Juniper, the opening in the upper floor gives about 2.1 m of headroom over the steps, before ceiling linings. Glass beside a stair needs safety glazing. To make room:
+
+- Birch lost 0.1 m of its upper bathroom, and its upper sofa moved east.
+- Birch's dining table, heater and upstairs desk moved, so the ways between the front door, the stair and every room stay at least 0.84 m wide.
+- Juniper's upper container slides 1.9 m, not 1.6 m, so there is room to pass the bed at the top of the stair.
+- Juniper lost the wall between its upper bedroom and studio, and an armchair. The kitchen counter moved under the stair, where cooking needs a fire and ventilation review.
+
+Moss cannot use the same stair. Its two containers cross at right angles, so the stair and the upstairs passage share a square only 2.3 m wide. A stair with ordinary steps would block the way to the meadow room.
 
 Each concept records outside stairs in `external_stairs` as landings and flights in world metres. The home pictures, plans, elevations, axonometric drawings and site map all read them. Snow, ice, handrails, foundations and use as an escape route are not designed.
 

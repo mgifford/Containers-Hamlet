@@ -236,7 +236,8 @@ New imports without an interior still get provisional rooms from their bands.
 `links` records ways between rooms that have no door:
 `{ "id", "type": "open | connection | stair", "connects": [roomA, roomB] }`.
 Stairs are fixtures of type `stair` with `rise_m: [from, to]` and a `direction`
-such as `+x`. A `stair-void` fixture marks the opening in the floor above.
+such as `+x`. An optional `steps` gives the number of treads; the floor above is then
+the last step, one riser over the top tread. A `stair-void` fixture marks the opening in the floor above.
 Validation rejects upper rooms that no stair reaches, and the static check fails
 if the opening is not over the stair. A `stair-void` also has `down`, the
 direction of descent, and `guard`, the edges that need a guard. A `heater` fixture

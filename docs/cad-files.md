@@ -42,16 +42,10 @@ Ids and dates are fixed, so a rebuild gives the same files. Edit the data, not t
 Structure, roof framing, bearings between containers, foundations, connections, fire and moisture control.
 The files are concepts, not construction documents.
 
-**The inside stairs do not work yet.** The three two-storey homes had stairs drawn to climb 2.9 m, but the
-upper floor is 3.296 m above the ground floor. The model stretches them to reach. The steps are then too steep:
-
-| Home | Each step rises | Shortest tread |
-|---|---|---|
-| Birch | 206 mm | 200 mm |
-| Moss | 219 mm | 178 mm |
-| Juniper | 206 mm | 119 mm |
-
-They need more length or a turn.
+**The inside stair in Moss does not work yet.** It was drawn to climb 2.9 m, but the upper floor is 3.296 m
+above the ground floor. The model stretches it to reach. Its steps then rise 219 mm on treads as short as
+178 mm, which is too steep. Birch and Juniper have new stairs with 194 mm risers and 255 mm treads. See
+[home variation](home-variation.md#stairs).
 
 ## Checks
 

@@ -1351,8 +1351,8 @@
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "e702a232",
-            "sceneHash": "1f0b56dc",
+            "designHash": "e857d7af",
+            "sceneHash": "3ac99f21",
             "reference": "site-facing.svg"
           },
           "generation": {
@@ -1410,7 +1410,7 @@
               "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
             {
-              "item": "the straight stair rising east along the north wall",
+              "item": "the stair along the north wall: two steps, a quarter landing, then a flight rising east",
               "status": "modeled",
               "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
@@ -1454,19 +1454,19 @@
           ],
           "servicesVisible": [],
           "caption": "Conceptual interior: kitchen, dining and stair. The layout follows the concept interior plan; clearances, services and finishes are not designed or verified. Not a construction drawing.",
-          "alt": "Conceptual interior, not yet made. It will show the counter on the north wall and one table near the south doors; the straight stair rising east along the north wall; the entry door at the far end, beside the stair.",
+          "alt": "Conceptual interior, not yet made. It will show the counter on the north wall and one table near the south doors; the stair along the north wall, with a quarter landing near the bottom and a flight rising east; the entry door at the far end, beside the stair.",
           "limitations": [
             "No interior camera or perspective renderer exists; the view is an interpretation of the plan.",
             "Finishes are illustrative.",
             "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "e702a232",
-            "sceneHash": "1f0b56dc",
+            "designHash": "e857d7af",
+            "sceneHash": "3ac99f21",
             "reference": "interior-plan.svg"
           },
           "generation": {
-            "prompt": "Photorealistic interior visualization, following the interior plan, of the kitchen and dining room of the Offset Stack ground floor. Camera at 1.5 m with a 24 mm lens at the west end of the kitchen, looking east. The room is 2.3 m wide with a flat ceiling. A 2.7 m counter runs along the left-hand north wall under a window. One small dining table stands at the right near 2.4 m wide sliding doors that open south to a deck. Ahead, a straight stair 0.9 m wide rises along the north wall, away from the camera, beside the entry door at the far east end. Neutral pale lining, exposed steel at the reveals. Daylight from the south doors. A low heat-pump console stands against the south wall opposite the stair. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 375 mm external envelope. No people, no text, no watermark.",
+            "prompt": "Photorealistic interior visualization, following the interior plan, of the kitchen and dining room of the Offset Stack ground floor. Camera at 1.5 m with a 24 mm lens at the west end of the kitchen, looking east. The room is 2.3 m wide with a flat ceiling. A 2.7 m counter runs along the left-hand north wall under a window. One small dining table stands at the right near 2.4 m wide sliding doors that open south to a deck. Ahead, past the counter, two steps lead up to a small quarter landing in the north corner, and from there a flight 0.86 m wide rises along the north wall, away from the camera, beside the entry door at the far east end. Neutral pale lining, exposed steel at the reveals. Daylight from the south doors. A low heat-pump console stands against the south wall opposite the stair. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 375 mm external envelope. No people, no text, no watermark.",
             "negativePrompt": "extra rooms, extra windows, extra doors, second table, rug, lamp, loose furniture, range hood, stove, chimney, service core, balcony, vaulted ceiling, sloping ceiling, room wider than the plan, bare corrugated steel lining, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "high",
             "reference": "interior-plan.svg",
@@ -2890,7 +2890,7 @@
           },
           "mustShow": [
             {
-              "item": "red metal upper module offset 1.6 m east of the timber lower module",
+              "item": "red metal upper module offset 1.9 m east of the timber lower module",
               "status": "modeled",
               "evidence": "modules[m2].position_m"
             },
@@ -2962,12 +2962,12 @@
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "dd04fb37",
-            "sceneHash": "b857f98f",
+            "designHash": "2fa83a87",
+            "sceneHash": "6840737d",
             "reference": "site-facing.svg"
           },
           "generation": {
-            "prompt": "Photorealistic architectural visualization of the Solar Studio Stack, a small two-storey home of two 20 ft modules. Camera at 1.6 m on the cove side at the south-east corner, 35 mm lens. Timber lower module at 0.6 m; rust-red metal upper module at 3.896 m slid 1.6 m east over the entry door, with a wide corner of studio glass facing the cove. The uncovered west end of the lower module is a small guarded roof terrace, reached from the ground by a straight 1 m wide outside stair at that end. One 12-degree shed roof with a 0.9 m overhang and six PV panels, no dormer or cross-gable; an open south terrace 5.4 x 2.4 m; a separate steep solar canopy to the west. Exposed helical piles, no stone base; visible steel corner castings. Conceptual gutter, downspout, fine-mesh ember vent and low-fuel planting near the walls. Juniper, cedar and a rocky cove shore. Soft daylight. Each 20 ft module is finished about 6.47 x 2.85 m with 375 mm external insulation, drained cavity and rainscreen; deep reveals; not a bare container. No people, no text, no watermark.",
+            "prompt": "Photorealistic architectural visualization of the Solar Studio Stack, a small two-storey home of two 20 ft modules. Camera at 1.6 m on the cove side at the south-east corner, 35 mm lens. Timber lower module at 0.6 m; rust-red metal upper module at 3.896 m slid 1.9 m east over the entry door, with a wide corner of studio glass facing the cove. The uncovered west end of the lower module is a small guarded roof terrace, reached from the ground by a straight 1 m wide outside stair at that end. One 12-degree shed roof with a 0.9 m overhang and six PV panels, no dormer or cross-gable; an open south terrace 5.4 x 2.4 m; a separate steep solar canopy to the west. Exposed helical piles, no stone base; visible steel corner castings. Conceptual gutter, downspout, fine-mesh ember vent and low-fuel planting near the walls. Juniper, cedar and a rocky cove shore. Soft daylight. Each 20 ft module is finished about 6.47 x 2.85 m with 375 mm external insulation, drained cavity and rainscreen; deep reveals; not a bare container. No people, no text, no watermark.",
             "negativePrompt": "balcony, upper balcony railing, third module, third storey, wide cabin, single storey bungalow, snow guards, chimney, wood stove, hydrant, fire cistern, noncombustible deck claim, potable water label, battery, inverter, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "medium",
             "reference": "site-facing.svg",
@@ -2985,15 +2985,15 @@
         },
         {
           "id": "solar-studio-stack-interior-hero",
-          "title": "Solar Studio Stack — upper studio",
+          "title": "Solar Studio Stack — upper studio bedroom",
           "view": "interior",
           "status": "ready",
-          "purpose": "Show the upper studio as planned in the current interior.",
+          "purpose": "Show the upper studio bedroom as planned in the current interior.",
           "camera": {
-            "position": "at the bedroom door, looking east across the studio",
+            "position": "at the terrace door, looking east across the room",
             "height_m": 1.5,
             "lens_mm": 24,
-            "framing": "stair opening on the left, desk under the south window, seat near the end window"
+            "framing": "stair opening on the left, desk under the south window on the right, bed beyond it near the end window"
           },
           "geometry": {
             "storeys": 2,
@@ -3004,9 +3004,11 @@
           "interior": {
             "provenance": "authored",
             "rooms": [
-              "f-studio"
+              "f-studio",
+              "f-bed"
             ],
             "openings": [
+              "m2-n1",
               "m2-s1",
               "m2-e1"
             ]
@@ -3023,7 +3025,7 @@
               "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
             {
-              "item": "the seat beside the east end window",
+              "item": "one double bed beyond the desk, across the east end by the window",
               "status": "modeled",
               "evidence": "interior.rooms; interior.fixtures; modules.openings"
             },
@@ -3040,7 +3042,7 @@
           ],
           "mustNotShow": [
             {
-              "item": "the bed in the same room",
+              "item": "a wall or door between the desk and the bed",
               "reason": "It is not in the interior model for this view.",
               "check": "custom"
             },
@@ -3061,20 +3063,20 @@
             }
           ],
           "servicesVisible": [],
-          "caption": "Conceptual interior: upper studio. The layout follows the concept interior plan; clearances, services and finishes are not designed or verified. Not a construction drawing.",
-          "alt": "Conceptual interior, not yet made. It will show the desk under the 2.8 m south window; the guarded stair opening along the north wall; the seat beside the east end window.",
+          "caption": "Conceptual interior: upper studio bedroom. The layout follows the concept interior plan; clearances, services and finishes are not designed or verified. Not a construction drawing.",
+          "alt": "Conceptual interior, not yet made. It will show the desk under the 2.8 m south window; the guarded stair opening along the north wall; one double bed near the east end window.",
           "limitations": [
             "No interior camera or perspective renderer exists; the view is an interpretation of the plan.",
             "Finishes are illustrative.",
             "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "dd04fb37",
-            "sceneHash": "b857f98f",
+            "designHash": "2fa83a87",
+            "sceneHash": "6840737d",
             "reference": "interior-plan-upper.svg"
           },
           "generation": {
-            "prompt": "Photorealistic interior visualization, following the interior plan, of the upper studio of the Solar Studio Stack. Camera at 1.5 m with a 24 mm lens at the bedroom door, looking east. The room is 3.5 m long and 2.3 m wide with a flat ceiling. On the left, along the north wall, a guarded opening in the floor shows a steep alternating-tread stair below. On the right, a 1.6 m desk stands under a 2.8 m wide south window. One armchair-sized seat stands at the far left, beside a 1.7 m wide end window with juniper and cove light beyond. Neutral pale lining, exposed steel at the reveals. Soft daylight from the south and east. A low heat-pump console stands against the north wall beside the seat. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 375 mm external envelope. No people, no text, no watermark.",
+            "prompt": "Photorealistic interior visualization, following the interior plan, of the upper studio bedroom of the Solar Studio Stack. Camera at 1.5 m with a 24 mm lens at the terrace door, looking east. The room is 5.9 m long and 2.3 m wide with a flat ceiling. On the left, along the north wall, a long guarded opening in the floor shows the stair below. On the right, a 1.6 m desk stands under a 2.8 m wide south window. Beyond the desk, one double bed stands crosswise at the east end, under a 1.7 m wide end window with juniper and cove light beyond, with a clear passage between the stair opening and the bed. Neutral pale lining, exposed steel at the reveals. Soft daylight from the south and east. A low heat-pump console stands against the north wall opposite the bed. Show only these modeled rooms, doors and fixtures; do not add loose furniture, a range hood or a stove. Window reveals are deep because of the 375 mm external envelope. No people, no text, no watermark.",
             "negativePrompt": "extra rooms, extra windows, extra doors, second table, rug, lamp, loose furniture, range hood, stove, chimney, service core, balcony, vaulted ceiling, sloping ceiling, room wider than the plan, bare corrugated steel lining, people, text, watermark, cartoon, illustration, painting, low resolution, distorted geometry, blurry, oversaturated colors, HDR halos, floating objects, duplicate elements",
             "risk": "high",
             "reference": "interior-plan-upper.svg",

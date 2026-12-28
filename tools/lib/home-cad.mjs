@@ -153,26 +153,27 @@ export function homeElements(design) {
     });
   });
 
-  /* Inside stairs. The drawn rise is stretched to meet the upper floor. */
+  /* Inside stairs. Flights with recorded steps are used as they are; the floor above is the last step. Older ones are stretched to meet the upper floor. */
   const flights = interior.fixtures.filter((f) => f.type === 'stair');
   if (flights.length) {
     const lower = d.modules.find((m) => m.id === room[flights[0].room].module), upper = d.modules.find((m) => m.storey === 1);
-    const F = frameOf(lower), toFloor = Model.moduleBase(upper) - Model.moduleBase(lower), drawn = Math.max(...flights.map((f) => f.rise_m[1])), k = toFloor / drawn;
+    const F = frameOf(lower), toFloor = Model.moduleBase(upper) - Model.moduleBase(lower), drawn = Math.max(...flights.map((f) => f.rise_m[1])), fixed = flights.every((f) => f.steps), k = fixed ? 1 : toFloor / drawn;
     const riser = toFloor / Math.round(toFloor / 0.2);
     flights.forEach((f) => {
       const from = f.rise_m[0] * k, to = f.rise_m[1] * k, alongX = f.direction[1] === 'x', sign = f.direction[0] === '+' ? 1 : -1;
       const len = alongX ? f.size_m[0] : f.size_m[1], w = alongX ? f.size_m[1] : f.size_m[0];
-      const count = Math.max(1, Math.round((to - from) / riser)), going = len / count, rise = (to - from) / count;
+      const count = f.steps || Math.max(1, Math.round((to - from) / riser)), going = len / count, rise = (to - from) / count;
       /* design y is south, so "-y" climbs north */
       const ang = alongX ? (sign > 0 ? 0 : Math.PI) : sign > 0 ? -Math.PI / 2 : Math.PI / 2;
       const local = { o: toWorld(F, [f.position_m[0], -f.position_m[1], 0]), a: F.a + ang };
-      const xz = [[-len / 2, 0]];
+      const WAIST = 0.2, foot = fixed ? from - WAIST + rise : 0, head = fixed ? to - WAIST : 0, bottom = Math.max(0, head), cross = foot < 0 && head > 0 ? -len / 2 + (len * -foot) / (head - foot) : null;
+      const xz = [...(cross == null ? [] : [[cross, 0]]), [-len / 2, Math.max(0, foot)]];
       for (let i = 0; i < count; i++) xz.push([-len / 2 + i * going, from + (i + 1) * rise], [-len / 2 + (i + 1) * going, from + (i + 1) * rise]);
-      xz.push([len / 2, 0]);
+      xz.push([len / 2, bottom]);
       const lines = Array.from({ length: count - 1 }, (_, i) => { const x = -len / 2 + (i + 1) * going; return [[x, -w / 2], [x, w / 2]]; });
       const landing = count === 1;
       add({ cls: landing ? 'IfcSlab' : 'IfcStairFlight', id: `stair-${f.id}`, name: landing ? 'Inside stair landing' : 'Inside stair', storey: 0, frame: local, items: [across(xz, -w / 2, w / 2, COLOUR.stair)], material: 'timber (not designed)', attrs: landing ? { predefined: 'LANDING' } : { predefined: 'STRAIGHT', risers: count, riser: rise, tread: going }, external: false,
-        note: `Drawn to climb ${drawn} m; stretched here to the ${toFloor.toFixed(3)} m between floors. Needs redesign before use.`,
+        note: fixed ? 'Concept stair. Structure, handrails and code acceptance are not designed or checked.' : `Drawn to climb ${drawn} m; stretched here to the ${toFloor.toFixed(3)} m between floors. Needs redesign before use.`,
         plan: [{ layer: 'A-STRS', poly: box(-len / 2, len / 2, -w / 2, w / 2), lines, arrow: landing ? null : [[-len / 2 + 0.1, 0], [len / 2 - 0.1, 0]], text: landing ? null : 'UP' }] });
     });
   }
@@ -322,7 +323,7 @@ export function homeElements(design) {
     add({ cls: 'IfcColumn', id: `solar-${a.panels[0].array}-legs`, name: 'Solar frame legs (illustrative)', items: spots.map((v) => up(box(v[0] - 0.04, v[0] + 0.04, v[1] - 0.04, v[1] + 0.04), 0, v[2], COLOUR.steel)), material: 'steel (not designed)', attrs: { predefined: 'NOTDEFINED' } });
   });
 
-  return { design: d, elements: out, storeys: d.levels.map((l) => ({ storey: l.storey, name: l.name, elevation: l.elevation_m })), stairRise: flights.length ? { drawn: Math.max(...flights.map((f) => f.rise_m[1])), needed: Model.moduleBase(d.modules[1]) - Model.moduleBase(d.modules[0]) } : null };
+  return { design: d, elements: out, storeys: d.levels.map((l) => ({ storey: l.storey, name: l.name, elevation: l.elevation_m })), stairRise: flights.length ? { fixed: flights.every((f) => f.steps), drawn: Math.max(...flights.map((f) => f.rise_m[1])), needed: Model.moduleBase(d.modules[1]) - Model.moduleBase(d.modules[0]) } : null };
 }
 
 /* Two rails and posts between two points; posts stay upright on a slope. */
