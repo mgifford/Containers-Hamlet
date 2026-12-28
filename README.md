@@ -73,7 +73,7 @@ The site includes:
 - six individually oriented homes and a common lodge, with principal view arrows and generated view diagrams
 - an interactive hamlet map with layers for terrain, buffers, woodland, rocks, clearings, potential building areas, paths, views and construction
 - structured, keyboard-accessible home briefs
-- Six cabins, each a different arrangement of two containers, with outside pictures and a cutaway of every floor ([home variation](docs/home-variation.md))
+- Six cabins, each a different arrangement of two containers, with outside pictures and a cutaway of every floor ([home variation](docs/home-variation.md)) and [CAD files](docs/cad-files.md) in open formats (IFC and DXF)
 - Common lodge and one-container study drawings, and a cutaway explorer for the lodge
 - material passports, provenance and a review register
 - downloadable site, terrain, home, drawing and 3D assets
@@ -175,7 +175,7 @@ Third-party plans are **not bundled** because free download is not the same as a
 - A generic home builder; the project remains container-focused.
 - Direct drag-and-drop manipulation of every component (numeric/keyboard controls and click-to-select are the current route).
 - An hourly building-performance simulation or a certified heating/cooling load calculation. The energy and heat-pump models are transparent concept estimates with assumed U-values, airtightness, gains, climate and equipment curves; they require professional design. Structural, geotechnical, hygrothermal, fire, acoustic, carbon, cost and life-cycle calculations remain outside scope.
-- A full 3D walkthrough, BIM/IFC/DXF export or construction documents.
+- A full 3D walkthrough or construction documents. The six homes have concept [CAD files](docs/cad-files.md) (IFC and DXF); the lodge and the design editor do not.
 - Public repository write access or a design submission service.
 - Rental booking, financial modelling, legal lease templates or real property mapping.
 - Final housing designs or a claim that every configuration is buildable.

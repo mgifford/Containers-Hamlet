@@ -102,6 +102,8 @@ Each of the six cabins takes its footprint, floor area and pictures from its own
 | `models/<id>/section.svg` | vertical cut at `section_x_m`, plus the wall build-up |
 | `models/<id>/axonometric.svg`, `cutaway.svg` | isometric view, exterior and cut |
 | `models/<id>/<id>.obj` + `.mtl` | all solids except room floor zones; Y up, +X east, +Z south |
+| `models/homes/<home>/` | IFC model, a DXF plan per floor and a read-me for each of the six homes ([CAD files](cad-files.md)) |
+| `site/models/homes/<home>-cad.zip` | the same files as one download |
 | `site/assets/site-plan.svg` | site data, terrain, access, views and analysis |
 | `site/assets/views/<id>.svg` | plan-centred view diagram for each home and the lodge |
 | `site/assets/lake-impression.svg` | original concept illustration |

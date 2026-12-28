@@ -318,7 +318,7 @@ The existing Cabin A and lodge data remain under their existing provenance. The 
 - Six homes and the common lodge are inspiration-only.
 - Envelope, planting, irrigation, fire, moisture, foundation and bridge performance are qualitative; no hygrothermal, geotechnical or structural calculation is performed.
 - No visual drag manipulation; numeric and keyboard controls are the editable route.
-- No full 3D walkthrough, BIM, IFC or DXF.
+- No full 3D walkthrough. The six homes have concept [IFC and DXF files](cad-files.md); the editor does not export them.
 - No structural, fire, acoustic, cost or code calculation. The energy and heat-pump models are conceptual estimates, not certified simulations or equipment selections.
 - Room zones do not model partitions or fixtures.
 - The hamlet preview is illustrative and does not add a design to the community.

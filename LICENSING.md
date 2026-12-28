@@ -7,7 +7,7 @@ This repository currently contains material under more than one licence. This fi
 | Core application code (`tools/`, `site/js/`, `site/script.js`, HTML/CSS) | MIT (`LICENSE`) | AGPL-3.0-or-later, subject to contributor review |
 | Core original text, site illustration, SVG drawings, OBJ geometry, data | CC BY 4.0 (`CONTENT-LICENSE.md`) | CC BY-SA 4.0 for new original work, subject to review |
 | Design Lab code (`site/design-lab/`, `site/js/design-*.js`, adapter) | AGPL-3.0-or-later (`site/design-lab/LICENSE.txt`) | AGPL-3.0-or-later |
-| Design Lab documentation, diagrams, concept data, generated views | CC BY-SA 4.0 (`site/design-lab/CONTENT-LICENSE.md`) | CC BY-SA 4.0 |
+| Design Lab documentation, diagrams, concept data, generated views, and CAD files for the six homes (`models/homes/`) | CC BY-SA 4.0 (`site/design-lab/CONTENT-LICENSE.md`) | CC BY-SA 4.0 |
 | Phase 1.5 resident guides, scenarios, ownership/cost/roadmap/living text | New original work | CC BY-SA 4.0 |
 | Phase 1.5 original diagrams and new arrangement images | New original work | CC BY-SA 4.0 |
 | Third-party plans, photographs, product designs, supplier images | Not bundled unless separately cleared | Retain original notices; do not relicense |

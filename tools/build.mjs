@@ -36,6 +36,8 @@ import { designShellNav } from './lib/design-nav.mjs';
 import { guidesPage } from './lib/design-guides.mjs';
 import { communityPage, scenariosPage, ownershipPage, costsPage, roadmapPage, livingPage, participatePage, usabilityPage, licensingPage } from './lib/community-pages.mjs';
 import { homePortrait, homeRooms } from './lib/home-portrait.mjs';
+import { homeCadFiles } from './lib/home-cad-files.mjs';
+import { compactSvg } from './lib/svg-compact.mjs';
 import { homeSiteModel } from './lib/home-site.mjs';
 import { firePage, fireZonesSVG } from './lib/design-fire.mjs';
 import { twoStoreyPage, twoStoreySVG } from './lib/design-two-storey.mjs';
@@ -100,7 +102,7 @@ export function generate() {
   /* The model drawings hold thousands of upright rectangles, which need only four numbers: the same shape in fewer bytes. */
   const N = '(-?[\\d.]+)', upright = new RegExp(`M${N} ${N}L${N} ${N}L${N} ${N}L${N} ${N}Z`, 'g');
   const shorter = (svg) => svg.replace(upright, (all, x0, y0, x1, y1, x2, y2, x3, y3) => (y0 === y1 && x1 === x2 && y2 === y3 && x3 === x0 ? `M${x0} ${y0}H${x1}V${y2}H${x0}Z` : all));
-  const put = (p, c) => files.set(p, /^(site\/)?models\/.*\.svg$/.test(p) && typeof c === 'string' ? shorter(c) : c);
+  const put = (p, c) => files.set(p, p.endsWith('.svg') && typeof c === 'string' ? compactSvg(/^(site\/)?models\//.test(p) ? shorter(c) : c) : c);
   const sizes = {};
   for (const id of BUILDINGS) {
     const model = models[id];
@@ -256,6 +258,10 @@ export function generate() {
     const pics = pictures.map(({ svg, ...p }) => ({ ...p, ...svgSize(svg) }));
     const rooms = homeRooms(concept).map((r) => ({ id: r.id, name: r.name, storey: r.storey, length_m: +r.length_m.toFixed(1), width_m: +r.width_m.toFixed(1), area_m2: +(r.length_m * r.width_m).toFixed(1), note: r.note || '' }));
     interiors[h.id] = { name: h.name, levels, pictures: pics, rooms };
+    const cad = homeCadFiles(concept, { slug: meta.name.toLowerCase(), title: `${h.name}, ${h.short_name}` });
+    cad.files.forEach(([name, content]) => put(`models/homes/${cad.slug}/${name}`, content));
+    put(`site/models/homes/${cad.zipName}`, cad.zip);
+    meta.cad = { zip: cad.zipName, kb: kb(cad.zip), stair: cad.stair };
     meta.pictures = pics; meta.rooms = rooms; meta.levels = levels; meta.heating = homeHeating(concept);
   });
   put('site/data/homes.json', JSON.stringify(homesPublic) + '\n');
@@ -546,6 +552,7 @@ export function generate() {
       ['data/site-analysis.json', 'Computed siting, view and access observations', 'JSON'],
       ['data/homes.json', 'Home briefs with placements, orientations and views', 'JSON'],
     ]],
+    ['CAD files for the six homes', homesPublic.buildings.filter((h) => HOME_META[h.id].cad).map((h) => [`models/homes/${HOME_META[h.id].cad.zip}`, `${h.name}, ${h.short_name}: 3D building model and floor plans`, 'ZIP with IFC and DXF'])],
     ...BUILDINGS.map((id) => [models[id].spec.name, [
       [`models/${id}/floor-plan.svg`, 'Floor plan', 'SVG'],
       [`models/${id}/elevations.svg`, 'Elevations', 'SVG'],

@@ -12,6 +12,7 @@ import { analyseSite, terrainGrid, terrainHash, angularDiff } from './lib/site.m
 import { parseOBJ } from './lib/obj.mjs';
 import { SCALE } from './lib/drawings.mjs';
 import { pointInPolygon } from './lib/geo.mjs';
+import { compactSvg } from './lib/svg-compact.mjs';
 import { homeSiteModel } from './lib/home-site.mjs';
 
 const require = createRequire(import.meta.url);
@@ -109,7 +110,7 @@ const hamletHtml = read('site/hamlet/index.html');
 const mapPlan = read('site/assets/site-plan.svg');
 for (const b of site.buildings) {
   const shape = (svg) => ((svg.match(new RegExp(`data-building="${b.id}"[^>]*>[\\s\\S]*?</g>`)) || [''])[0].match(/part-building" d="[^"]+"/g) || []).join();
-  ok(shape(mapPlan).length > 0 && shape(hamletHtml) === shape(mapPlan), `the map page draws the current shape of building ${b.id}`);
+  ok(shape(mapPlan).length > 0 && shape(compactSvg(hamletHtml)) === shape(mapPlan), `the map page draws the current shape of building ${b.id}`);
 }
 ok(/<h1 id="explore-title">A 15-acre woodland/.test(hamletHtml) && /15 acres \(6\.07 ha\)/.test(hamletHtml) && !/13\.5|5\.46/.test(hamletHtml.replace(/<svg[\s\S]*?<\/svg>/g, '')), 'the hamlet map page uses the 15-acre woodland area');
 ok(/class="map-layout"[\s\S]*?<aside class="map-side" id="map-key" tabindex="-1" aria-labelledby="map-key-title">[\s\S]*?<\/aside>[\s\S]*?<\/div>/.test(hamletHtml), 'the map key is a sibling of the map inside the map layout');
