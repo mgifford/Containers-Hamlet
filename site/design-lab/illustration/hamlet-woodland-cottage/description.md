@@ -1,6 +1,6 @@
 # Woodland Cottage — illustration reference
 
-Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash c3319d8a
+Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 9ec9207d
 
 This description is generated from the canonical design model. The reference SVG is the authoritative geometric reference. The illustration prompt is an interpretation.
 
@@ -51,11 +51,11 @@ This description is generated from the canonical design model. The reference SVG
 
 ## Interior schedule
 - Bedroom (sleeping) — 7.12 m², m1, authored, fixtures: bed, heater.
-- Bathroom (bathroom) — 6.43 m², m1, authored, fixtures: wc, sink, shower.
+- Bathroom (bathroom) — 6.43 m², m1, authored, fixtures: wc, sink, shower, electric-heater.
 - Entrance hall (circulation) — 3.12 m², m1, authored.
-- Kitchen (kitchen) — 5.75 m², m2, authored, fixtures: counter, heater.
-- Living (living) — 7.81 m², m2, authored, fixtures: sofa, table.
-- Partitions: 3 · doors: 3 · fixtures: 9.
+- Kitchen (kitchen) — 5.75 m², m2, authored, fixtures: counter, heater, electrical-panel.
+- Living (living) — 7.81 m², m2, authored, fixtures: sofa, table, electric-heater.
+- Partitions: 3 · doors: 3 · fixtures: 12.
 - Validation: 0 invalid, 0 unresolved, 7 review.
 
 ## Fire and water services

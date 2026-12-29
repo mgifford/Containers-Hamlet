@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 390" role="img" aria-labelledby="water-t water-d">
-<title id="water-t">Concept water cycle for one home and the hamlet</title>
-<desc id="water-d">Original diagram: rain falls on the roof, passes a first-flush diverter and filter into a cistern. A pump supplies non-potable use and a separate fire reserve. Greywater goes to subsurface irrigation or a treatment system. Blackwater goes to a septic or permitted alternative system. Overflow goes to a rain garden or swale. Potable water needs treatment and testing.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 390" role="img" aria-labelledby="t d">
+<title id="t">Concept water cycle for one home and the hamlet</title>
+<desc id="d">Original diagram: rain falls on the roof, passes a first-flush diverter and filter into a cistern. A pump supplies non-potable use and a separate fire reserve. Greywater goes to subsurface irrigation or a treatment system. Blackwater goes to a septic or permitted alternative system. Overflow goes to a rain garden or swale. Potable water needs treatment and testing.</desc>
 <rect width="1040" height="390" fill="#faf8f2"/>
 <rect x="40" y="64" width="250" height="120" rx="8" fill="#eef3e7" stroke="#8aa184"/><path d="M40 96h250" stroke="#8aa184"/><text x="56" y="86" font-family="system-ui" font-size="11" font-weight="700" fill="#1d392c">Rain on the roof</text><text x="56" y="120" font-family="system-ui" font-size="10" fill="#31573f">catchment area × rainfall</text><text x="56" y="138" font-family="system-ui" font-size="10" fill="#31573f">× runoff efficiency</text><text x="56" y="160" font-family="system-ui" font-size="9" fill="#5e6a58">first flush, leaf screen, filter</text>
 <path d="M290 124h60" stroke="#2f6b57" stroke-width="3"/><path d="M350 124l-10-6v12z" fill="#2f6b57"/>

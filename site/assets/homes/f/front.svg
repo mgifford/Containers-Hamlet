@@ -1,27 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="f-front-t f-front-d"><title id="f-front-t">Cabin F, Juniper: view side</title><desc id="f-front-d">A small two-storey home: a rust-red container sits on a timber-clad one, slid to the right over the front door. An outside stair climbs to a railed roof terrace on the uncovered end at the left. Concept drawing, not for construction. Containers Hamlet, CC BY-SA 4.0.</desc>
-<symbol id="t" overflow="visible"><path d="M0 0l11 34h-4l9 28h-5l9 28h-40l9-28h-5l9-28h-4z"/><path d="M0 90v10" stroke="#5b4a35" stroke-width="2"/></symbol>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="t d"><title id="t">Cabin F, Juniper: view side</title><desc id="d">A small two-storey home: a rust-red container sits on a timber-clad one, slid to the right over the front door. An outside stair climbs to a railed roof terrace on the uncovered end at the left. Concept drawing, not for construction. Containers Hamlet, CC BY-SA 4.0.</desc>
+<symbol id="c" overflow="visible"><path d="M0 0l11 34h-4l9 28h-5l9 28h-40l9-28h-5l9-28h-4z"/><path d="M0 90v10" stroke="#5b4a35" stroke-width="2"/></symbol>
 <rect width="960" height="600" fill="#e9eee2"/>
 <path d="M0 250H960V290H0Z" fill="#bfd8de"/><path d="M0 250q192 -26 403.2 -8t556.8 2V252H0Z" fill="#a9bfae"/>
 <path d="M0 282Q480 258 960 282V600H0Z" fill="#cfdbb9"/>
-<use href="#t" fill="#5d7d62" transform="translate(0 35.5)scale(2.48)"/>
-<use href="#t" fill="#6d8b6c" transform="translate(47.9 118)scale(1.8)"/>
-<use href="#t" fill="#4c6d55" transform="translate(94.4 99.7)scale(1.89)"/>
-<use href="#t" fill="#5d7d62" transform="translate(174.4 60.9)scale(2.35)"/>
-<use href="#t" fill="#6d8b6c" transform="translate(184.3 99.9)scale(1.94)"/>
-<use href="#t" fill="#4c6d55" transform="translate(234.2 119.5)scale(1.78)"/>
-<use href="#t" fill="#5d7d62" transform="translate(289.6 126.9)scale(1.56)"/>
-<use href="#t" fill="#5d7d62" transform="translate(427.6 146.3)scale(1.39)"/>
-<use href="#t" fill="#5d7d62" transform="translate(529.6 86.9)scale(1.96)"/>
-<use href="#t" fill="#5d7d62" transform="translate(662.5 147.6)scale(1.46)"/>
-<use href="#t" fill="#6d8b6c" transform="translate(702.6 99.2)scale(1.95)"/>
-<use href="#t" fill="#4c6d55" transform="translate(777 118.6)scale(1.71)"/>
-<use href="#t" fill="#5d7d62" transform="translate(796 53.3)scale(2.43)"/>
-<use href="#t" fill="#6d8b6c" transform="translate(844.1 57.6)scale(2.26)"/>
-<use href="#t" fill="#4c6d55" transform="translate(896.5 90.2)scale(1.94)"/>
-<use href="#t" fill="#5d7d62" transform="translate(958.9 75.8)scale(2.38)"/>
+<use href="#c" fill="#5d7d62" transform="translate(0 35.5)scale(2.48)"/>
+<use href="#c" fill="#6d8b6c" transform="translate(47.9 118)scale(1.8)"/>
+<use href="#c" fill="#4c6d55" transform="translate(94.4 99.7)scale(1.89)"/>
+<use href="#c" fill="#5d7d62" transform="translate(174.4 60.9)scale(2.35)"/>
+<use href="#c" fill="#6d8b6c" transform="translate(184.3 99.9)scale(1.94)"/>
+<use href="#c" fill="#4c6d55" transform="translate(234.2 119.5)scale(1.78)"/>
+<use href="#c" fill="#5d7d62" transform="translate(289.6 126.9)scale(1.56)"/>
+<use href="#c" fill="#5d7d62" transform="translate(427.6 146.3)scale(1.39)"/>
+<use href="#c" fill="#5d7d62" transform="translate(529.6 86.9)scale(1.96)"/>
+<use href="#c" fill="#5d7d62" transform="translate(662.5 147.6)scale(1.46)"/>
+<use href="#c" fill="#6d8b6c" transform="translate(702.6 99.2)scale(1.95)"/>
+<use href="#c" fill="#4c6d55" transform="translate(777 118.6)scale(1.71)"/>
+<use href="#c" fill="#5d7d62" transform="translate(796 53.3)scale(2.43)"/>
+<use href="#c" fill="#6d8b6c" transform="translate(844.1 57.6)scale(2.26)"/>
+<use href="#c" fill="#4c6d55" transform="translate(896.5 90.2)scale(1.94)"/>
+<use href="#c" fill="#5d7d62" transform="translate(958.9 75.8)scale(2.38)"/>
 <path d="M480.6 409.2l238.6 60.4-64.5 49-238.6-60.4zm84.1 3.8l238.6 60.3-64.5 49-238.6-60.4z" fill="#5f6f4c" fill-opacity=".3"/>
 <g stroke="#2f2a24" stroke-width=".8" stroke-linejoin="round">
+<path d="M502.4 413.6v-16.3m30.3 24v-16.4m-8.8 23v-16.3m-30.2 8.7v-16.4" stroke="#4d5a55" stroke-width="2.6"/><path d="M501.9 338.8l31.6 8-9.1 6.9-31.6-8z" fill="#244f64" stroke-width="1.1"/><path d="M533.5 405l-9.1 6.9v-58.2l9.1-6.9z" fill="#1d4253" stroke-width="1.1"/><path d="M524.4 411.9l-31.6-8v-58.2l31.6 8z" fill="#2f6b87" stroke-width="1.1"/>
 <path d="M132.4 392.4v-86.9m163.2 128.2v-86.9m15 75.5v-145m-163.1 103.7v-145" stroke="#5d6f6a" stroke-width="2.6"/><path d="M132.4 303.7l163.2 41.3 15-69.5-163.1-41.3z" fill="#1d4a60"/><path d="M173.2 314l15.1-69.5m25.7 79.8l15.1-69.5m25.7 79.8l15.1-69.5" stroke="#7fa6b5" stroke-width="1"/><path d="M132.4 305.5l163.2 41.3v-1.8l-163.2-41.3z" fill="#0f2f3e"/><path d="M295.6 346.8l15-69.5v-1.8l-15 69.5z" fill="#091d26"/>
+<path d="M547.5 366.7l33.3 8.4-9.1 6.9-33.3-8.4z" fill="#b9c2be" stroke-width="1.1"/><path d="M580.8 404.2l-9.1 6.9v-29.1l9.1-6.9z" fill="#848785" stroke-width="1.1"/><path d="M571.7 411.1l-33.3-8.4v-29.1l33.3 8.4z" fill="#d7dcd9" stroke-width="1.1"/>
 <path d="M392.5 432.4v-135.1m33.6 143.6v-135.1m-19.4 149.9v-135.2m-33.6 126.7v-135.2" stroke="#4d5a55" stroke-width="2.6"/><path d="M392.2 291l35 8.8-20.2 15.4-35-8.9z" fill="#c79f6b" stroke-width="1.1"/><path d="M427.2 305.7l-20.2 15.3v-5.8l20.2-15.4z" fill="#56422a" stroke-width="1.1"/><path d="M407 321l-35-8.8v-5.9l35 8.9z" fill="#8b6b45" stroke-width="1.1"/>
 <path d="M476.2 417.3v-13.8m229 71.8v-13.8m-61.9 60.8v-13.8m-229-44.1v-13.9m176.4-4.2v-13.8m-61.9 60.8v-13.8" stroke="#4d5a55" stroke-width="4"/><path d="M472.7 288l238.6 60.4-64.5 49-238.6-60.4z" fill="#8b8d80" stroke-width="1.1"/><path d="M711.3 461.7l-64.5 49v-113.3l64.5-49z" fill="#564732" stroke-width="1.1"/><path d="M703.2 467.8v-113.3m-8.1 119.5v-113.4m-8 119.5v-113.3m-8.1 119.4v-113.3m-8.1 119.4v-113.3m-8 119.4v-113.3m-8.1 119.5v-113.4" stroke="#443928" stroke-width="1"/><path d="M678.5 476.8l-19.2 14.6v-76.4l19.2-14.6z" fill="#c8923f" stroke="#2b3632" stroke-width="2"/><path d="M646.8 510.7l-238.6-60.4v-113.3l238.6 60.4z" fill="#8b7451" stroke-width="1.1"/><path d="M631.8 506.9v-113.3m-14.9 109.5v-113.3m-14.9 109.6v-113.4m-14.9 109.6v-113.3m-14.9 109.5v-113.3m-14.9 109.5v-113.3m-14.9 109.6v-113.3m-14.9 109.5v-113.3m-14.9 109.5v-113.3m-14.9 109.6v-113.4m-15 109.6v-113.3m-14.9 109.5v-113.3m-14.9 109.5v-113.3m-14.9 109.6v-113.4m-14.9 109.6v-113.3" stroke="#6f5d41" stroke-width="1"/><path d="M477.4 458l77.1 19.5v-76.4l-77.1-19.5zm105.1-9.8l28.1 7.1v-43.6l-28.1-7.1z" fill="#a9d3dc" stroke="#2b3632" stroke-width="2"/><path d="M515.9 467.8v-76.4" stroke="#2b3632" stroke-width="1.4"/>
 <path d="M291.7 543.7l115.3-228.5-35-8.9-115.4 228.6z" fill="#c79f6b" stroke-width="1.1"/><path d="M296.9 533.3l-35-8.8m40.3-1.5l-35.1-8.9m40.3-1.5l-35-8.9m40.2-1.5l-35-8.9m40.3-1.5l-35.1-8.9m40.3-1.5l-35-8.9m40.3-1.5l-35.1-8.9m40.3-1.5l-35-8.8m40.3-1.6l-35.1-8.8m40.3-1.5l-35-8.9m40.2-1.5l-35-8.9m40.3-1.5l-35.1-8.9m40.3-1.5l-35-8.9m40.3-1.5l-35.1-8.9m40.3-1.5l-35-8.8m40.2-1.6l-35-8.8m40.3-1.6l-35.1-8.8m40.3-1.5l-35-8.9m40.3-1.5l-35.1-8.9m40.3-1.5l-35-8.9m40.3-1.5l-35.1-8.9" stroke="#6b5233" stroke-width="1.4"/><path d="M291.7 551l115.3-228.5v-7.3l-115.3 228.5z" fill="#56422a" stroke-width="1.1"/><path d="M256.6 542.1l35.1 8.9v-7.3l-35.1-8.8z" fill="#8b6b45" stroke-width="1.1"/><path d="M291.7 509.2l115.3-228.5m-115.3 263v-34.5m28.8-22.6v-34.6m28.8-22.5v-34.6m28.9-22.6v-34.5m28.8-22.6v-34.5m-150.4 219.6l115.4-228.5m-115.4 263.1v-34.6m28.9-22.6v-34.5m28.8-22.6v-34.6m28.8-22.5v-34.6m28.9-22.6v-34.5" stroke="#39433f" stroke-width="1.6" fill="none"/>

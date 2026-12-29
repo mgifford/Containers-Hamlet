@@ -179,6 +179,7 @@ function buildWhole(d, solids) {
   d.decks.forEach((dk) => { const p = Model.porchById(d, dk.porch), m = p && Model.moduleById(d, p.module); if (m) solids.push(solid(Model.deckCorners(m, p, dk), Model.moduleBase(m) - 0.18, Model.moduleBase(m) - 0.04, { kind: 'deck', fill: '#8a6a44', top: '#d3b384', posts: true })); });
   (d.roof_form.posts || []).forEach(([x, y]) => solids.push(solid([[x - 0.08, y - 0.08], [x + 0.08, y - 0.08], [x + 0.08, y + 0.08], [x - 0.08, y + 0.08]], 0, rg.base_m, { kind: 'post', fill: '#7a5f41' })));
   outsideStairs(d, solids);
+  services(d, solids);
   const pv = Energy.panelGeometry(d);
   pv.arrays.forEach((a) => {
     const rows = {};
@@ -197,6 +198,16 @@ function outsideStairs(d, solids, labels) {
   parts.forEach((s) => solids.push(solid(s.poly, s.z.map((v) => v - (s.kind === 'flight' ? 0.2 : 0.16)), s.z, { kind: 'stair', fill: '#8a6a44', top: DECK, posts: s.kind === 'landing', steps: s.steps, rise: s.kind === 'flight' })));
   const top = parts.find((s) => s.kind === 'flight');
   if (labels && top) labels.push({ at: [...mix(top.poly[0], top.poly[2], 0.5), (top.z[0] + top.z[1]) / 2], text: 'Outside stair' });
+}
+
+/* The battery cupboard stands on legs. The heat pump hangs on wall brackets, above the snow. */
+function services(d, solids, labels) {
+  const top = d.foundation.clearance_m + CUT;
+  Model.serviceBoxes(d).forEach((s) => {
+    const battery = s.type === 'battery-cupboard', z1 = labels ? Math.min(top, s.z1) : s.z1;
+    solids.push(solid(s.corners, s.z0, z1, { kind: 'service', fill: battery ? '#2f6a86' : '#d5dad7', top: battery ? '#244f64' : '#b9c2be', posts: battery, fan: battery ? null : s.face, doors: battery && s.face }));
+    if (labels) labels.push({ at: [(s.corners[0][0] + s.corners[2][0]) / 2, (s.corners[0][1] + s.corners[2][1]) / 2, z1], text: battery ? 'Battery' : 'Heat pump' });
+  });
 }
 
 function buildCut(d, storey, solids, labels) {
@@ -238,6 +249,7 @@ function buildCut(d, storey, solids, labels) {
         const [x, y] = f.position_m, [w, h] = f.size_m;
         if (f.type === 'stair') { stairSteps(m, f, z, solids); return; }
         if (f.type === 'stair-void') { stairOpening(m, f, z, solids); return; }
+        if (f.type === 'electric-heater' || f.type === 'electrical-panel') { const low = f.type === 'electric-heater' ? [0.15, 0.65] : [0.6, CUT]; solids.push(solid(rect(m, x - w / 2, x + w / 2, y - h / 2, y + h / 2), z + low[0], z + low[1], { kind: 'fixture', fill: f.type === 'electric-heater' ? '#f0b48a' : '#2f6a86' })); return; }
         if (f.type === 'heater') labels.push({ at: [...local(m, x, y), z + 0.6], text: 'Heater' });
         solids.push(solid(rect(m, x - w / 2, x + w / 2, y - h / 2, y + h / 2), z, z + (TALL[f.type] || 0.5), { kind: 'fixture', fill: f.type === 'heater' ? '#e2703a' : f.type === 'bed' || f.type === 'sofa' ? '#8d9fb0' : ['counter', 'table', 'desk', 'wardrobe'].includes(f.type) ? '#b98d5c' : '#f4f6f4' }));
       });
@@ -252,6 +264,7 @@ function buildCut(d, storey, solids, labels) {
   });
   if (storey === 0) {
     const base = d.foundation.clearance_m;
+    services(d, solids, labels);
     d.connections.forEach((c) => {
       const o = Model.connectionCorners(c);
       if (c.enclosed) { hallCut(d, c, base, solids); (c.landings || []).forEach((l) => solids.push(solid(Model.landingCorners(c, l), base - 0.16, base - 0.02, { kind: 'deck', fill: '#8a6a44', top: DECK, posts: true }))); return; }
@@ -390,6 +403,11 @@ function paint(s, S, view, light) {
       if (s.module && FACE[f.side] !== s.bare && (!s.only || FACE[f.side] === s.only)) out += decals(s.module, FACE[f.side], S);
       if (s.hall) out += hallDecals(s, FACE[f.side], S);
     }
+    const front = s.fan || s.doors;
+    if (front && FACE[f.side] === front) {
+      const at = (u, v) => mix(mix(f.pts[0], f.pts[1], u), mix(f.pts[3], f.pts[2], u), v), ring = Array.from({ length: 16 }, (_, i) => at(0.4 + 0.3 * Math.cos(i * Math.PI / 8), 0.5 + 0.36 * Math.sin(i * Math.PI / 8)));
+      out += s.fan ? `<path d="${poly(ring)}" fill="#6f7d78" stroke="#2b3632" stroke-width="1.2"/>` : `<path d="${line(at(0.5, 0.04), at(0.5, 0.96))}" stroke="#d9e6ec" stroke-width="1.6"/>`;
+    }
     if (s.steps && top) { let q = ''; for (let i = 1; i < s.steps; i++) q += line(mix(f.pts[0], f.pts[1], i / s.steps), mix(f.pts[3], f.pts[2], i / s.steps)); out += `<path d="${q}" stroke="#6b5233" stroke-width="1.4"/>`; }
     if (s.cells && top) { let q = ''; for (let i = 1; i < s.cells; i++) q += line(mix(f.pts[0], f.pts[1], i / s.cells), mix(f.pts[3], f.pts[2], i / s.cells)); out += `<path d="${q}" stroke="#7fa6b5" stroke-width="1"/>`; }
     if (s.sedum && top) { let q = ''; for (let i = 0; i < 26; i++) { const p = S(mix(mix(f.pts[0], f.pts[1], (i * 0.618) % 1 * 0.94 + 0.03), mix(f.pts[3], f.pts[2], (i * 0.618) % 1 * 0.94 + 0.03), (i * 0.37) % 1 * 0.84 + 0.08)); q += `M${p.join(' ')}h3`; } out += `<path d="${q}" stroke="#5f8248" stroke-width="3" stroke-linecap="round"/>`; }
@@ -413,8 +431,8 @@ function paint(s, S, view, light) {
 }
 
 /* One tree outline, reused at different sizes and colours. Drawn 100 units tall from its tip. */
-const CONIFER = '<symbol id="t" overflow="visible"><path d="M0 0l11 34h-4l9 28h-5l9 28h-40l9-28h-5l9-28h-4z"/><path d="M0 90v10" stroke="#5b4a35" stroke-width="2"/></symbol>';
-function conifer(x, y, h, c) { return `<use href="#t" fill="${c}" transform="translate(${n(x)} ${n(y - h)})scale(${Math.round(h) / 100})"/>`; }
+const CONIFER = '<symbol id="c" overflow="visible"><path d="M0 0l11 34h-4l9 28h-5l9 28h-40l9-28h-5l9-28h-4z"/><path d="M0 90v10" stroke="#5b4a35" stroke-width="2"/></symbol>';
+function conifer(x, y, h, c) { return `<use href="#c" fill="${c}" transform="translate(${n(x)} ${n(y - h)})scale(${Math.round(h) / 100})"/>`; }
 
 /*
  * options.turn    camera direction in degrees; 0 looks at the principal facade

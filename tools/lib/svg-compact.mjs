@@ -46,6 +46,15 @@ function shorten(d) {
   return out.length < d.length ? out : d;
 }
 
+/* A drawing in a file of its own can have short ids, and need not repeat a line width of 1, which is the default. */
+function lean(svg) {
+  if (!svg.startsWith('<svg')) return svg;
+  const id = svg.match(/<title id="([^"]*-)t"/);
+  if (id) svg = svg.replaceAll(`"${id[1]}`, '"').replaceAll(` ${id[1]}`, ' ').replaceAll(`url(#${id[1]}`, 'url(#');
+  return /<(g|svg)\b[^>]*stroke-width/.test(svg) ? svg : svg.replaceAll(' stroke-width="1"', '');
+}
+
 export function compactSvg(svg) {
+  svg = lean(svg);
   return svg.replace(/(<g class="dim"[^>]*>)?<path\b[^>]*>/g, (tag, dim) => (dim ? tag : tag.replace(/(\sd=")([^"]*)(")/, (_, a, d, b) => a + shorten(d) + b)));
 }

@@ -106,3 +106,10 @@ Each container is one heating zone with one low heat-pump console, recorded as a
 - The interiors are concept plans. Headroom on the stairs, clear widths, storage, plumbing and ventilation are not verified. The upper bathrooms in Birch and Moss have no window.
 - Guards, waterproofing and loading of the two roof terraces are not designed.
 - Nobody has measured how much the arrangements differ in energy use.
+
+## Power and backup heat in the buildings
+
+Each home now has a place for its battery cupboard, heat pump, electrical panel and electric heaters. Positions and checks are in [electrical-solar-battery.md](electrical-solar-battery.md). Pellet heaters are no longer recommended: with clear space around the heater and its flue 1.2 m from openings, only Birch and Pine have a place for one.
+
+- Juniper's panel is upstairs, because the ground floor has no clear wall for it.
+- Cedar's bedroom has a heat pump unit, so its electric heaters are in the bathroom and living room.

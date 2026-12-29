@@ -1,6 +1,6 @@
 # Offset Stack — illustration reference
 
-Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash e857d7af
+Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash a4b2a60d
 
 This description is generated from the canonical design model. The reference SVG is the authoritative geometric reference. The illustration prompt is an interpretation.
 
@@ -58,17 +58,17 @@ This description is generated from the canonical design model. The reference SVG
 - Camera: exterior three-quarter view, 1.6 m, 35 mm, bearing 173°.
 
 ## Interior schedule
-- Bedroom (sleeping) — 6.73 m², m1, authored, fixtures: bed, wardrobe.
-- Bathroom (bathroom) — 2.8 m², m1, authored, fixtures: shower, wc, sink.
+- Bedroom (sleeping) — 6.73 m², m1, authored, fixtures: bed, wardrobe, electric-heater.
+- Bathroom (bathroom) — 2.8 m², m1, authored, fixtures: shower, wc, sink, electric-heater.
 - Passage (circulation) — 1.8 m², m1, authored.
 - Kitchen and dining (kitchen) — 6.61 m², m1, authored, fixtures: counter, table.
-- Entry and stair (circulation) — 9.76 m², m1, authored, fixtures: stair, stair, stair, heater.
-- Second bedroom (sleeping) — 7.65 m², m2, authored, fixtures: bed.
-- Upper bathroom (bathroom) — 2.66 m², m2, authored, fixtures: shower, wc, sink.
+- Entry and stair (circulation) — 9.76 m², m1, authored, fixtures: stair, stair, stair, heater, electrical-panel.
+- Second bedroom (sleeping) — 7.65 m², m2, authored, fixtures: bed, electric-heater.
+- Upper bathroom (bathroom) — 2.66 m², m2, authored, fixtures: shower, wc, sink, electric-heater.
 - Upper passage (circulation) — 1.71 m², m2, authored.
 - Landing and desk (work) — 7.34 m², m2, authored, fixtures: desk, stair-void.
 - Upper living room (living) — 8.33 m², m2, authored, fixtures: sofa, table, heater.
-- Partitions: 6 · doors: 4 · fixtures: 20.
+- Partitions: 6 · doors: 4 · fixtures: 25.
 - Validation: 0 invalid, 0 unresolved, 10 review.
 
 ## Fire and water services

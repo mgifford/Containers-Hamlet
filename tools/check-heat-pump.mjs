@@ -146,6 +146,13 @@ section('Winter heating plan');
   ok(plan.mixed.panels < plan.insulated.panels && plan.insulated.panels < plan.today.panels, 'insulation, then pellet heaters, each shrink the extra solar array');
   ok([plan.today, plan.insulated, plan.mixed].every((s) => s.battery_kwh >= 0 && s.short_day.every((x) => x >= 0)), 'battery and shortfall figures are never negative');
   ok(plan.pipe.loss_kwh > plan.need, 'the reason given against a shared boiler still holds: pipe loss exceeds the heat needed');
+  for (const h of plan.homes) {
+    ok(h.backup.alone && h.backup.together, `${h.id}: the electric heaters can hold the home at −30 °C without the heat pump`);
+    ok(h.backup.rooms.every((r) => r.watts > 0 && r.watts <= 1000), `${h.id}: each electric heater is small`);
+    ok(h.cut.battery_h > 0 && h.cut.to_12c_h > 0 && h.cut.to_5c_h > h.cut.to_12c_h, `${h.id}: the power-cut times are in order`);
+  }
+  ok(plan.snap.day > plan.insulated.january_day, 'a cold-snap day uses more electricity than an average January day');
+  ok(plan.pellet_homes.length < 6 && plan.homes.find((h) => h.id === 'hamlet-accessible-garden-home').pellet_places.length === 0, 'the reason given against pellet heaters still holds: most homes have no place for one');
   const page = fs.readFileSync(path.join(ROOT, 'site/design-lab/winter-heat/index.html'), 'utf8');
   ok(!/NaN|undefined|Infinity/.test(page) && /A proposal, not a design/.test(page), 'the winter plan page has real numbers and states that it is a proposal');
 }

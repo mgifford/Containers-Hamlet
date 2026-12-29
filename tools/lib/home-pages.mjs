@@ -211,7 +211,7 @@ function arrangementSections(h, m) {
     </table></div>
   </section>
 
-  ${heatingSection(h, m)}${cadSection(h, m)}`;
+  ${heatingSection(h, m)}${powerSection(h, m)}${cadSection(h, m)}`;
 }
 
 function cadSection(h, m) {
@@ -246,13 +246,33 @@ function heatingSection(h, m) {
       <li><strong>Temperature.</strong> The model assumes ${q.setpoints.occupied_c} °C when someone is home and ${q.setpoints.unoccupied_c} °C when nobody is. Cooling starts at ${q.setpoints.cooling_c} °C.</li>
       ${tall ? `<li><strong>Upstairs and downstairs.</strong> ${q.hall ? 'Warm air rises up the stair, but the door to the stair hall can hold it back.' : 'Warm air rises up the open stair.'} The ground-floor heater should do most of the work, with the upper thermostat set lower.${q.hall ? '' : ' A door at the stair would hold the heat better; none is drawn.'}</li>` : ''}${q.hall ? `<li><strong>The ${tall ? 'stair' : 'entrance'} hall.</strong> It is insulated but has no heater. The figures on this page count it as a heated room, so they are on the safe side.</li>` : ''}
       <li><strong>Shape.</strong> Less outside surface means less heat loss and less to build. This home has about ${q.surface.ratio.toFixed(1)} m² of walls, roof and floor facing the weather for each square metre of floor.${q.surface.shared_wall_m2 > 1 ? ` The two containers share about ${Math.round(q.surface.shared_wall_m2)} m² of wall, which needs no insulation or cladding.` : ''}</li>
-      <li><strong>Closed rooms.</strong> Bathrooms and bedrooms with the door shut need a small electric heater of their own. These are not drawn.</li>
+      <li><strong>Closed rooms.</strong> Every bathroom and bedroom has a heater of its own, for when the door is shut. There are small electric heaters in: ${esc(q.backup.rooms.map((r) => r.room.toLowerCase()).join(', '))}. They should stay cool enough to touch.</li>
       <li><strong>Steel walls.</strong> Steel carries heat out quickly. About ${q.wall_mm} mm of insulation goes outside the steel, which keeps the steel warm and lowers the risk of damp inside the walls.</li>
       <li><strong>Fresh air.</strong> A ventilator passes heat from the stale air going out to the fresh air coming in.</li>
       <li><strong>Controls.</strong> Thermostats should be within reach from a seat, with buttons you can feel, and should work without a phone.</li>
     </ul>
-    <p><strong>Not solved yet: deep winter.</strong> At −30 °C this home needs about ${q.need_kw} kW of heat, and the heat pump modelled can give about ${q.pump_kw} kW. In an average January it would use about ${q.january_kwh} kWh of electricity a day, more than the solar panels can spare after household use. The thick insulation now drawn helps: the first version needed about ${q.first_kw} kW. The home still needs winter power${q.pump_kw < q.need_kw ? ', and a bigger heat pump' : ''} or a second heater. No safe place for a stove or pellet heater has been designed. <a href="../../design-lab/winter-heat/">Read the winter heating plan</a>.</p>
+    <h3>Deep winter</h3>
+    <p>At −30 °C this home needs about ${q.need_kw} kW of heat. The heat pump can give about ${q.pump_kw} kW, and the electric heaters another ${q.backup.backup_kw.toFixed(1)} kW. The electric heaters alone can keep the home warm if the heat pump breaks.</p>
+    <p>In an average January the heat pump would use about ${q.january_kwh} kWh of electricity a day. That is more than the solar panels can spare after household use, so the home still needs a power line or shared power in winter.</p>
+    <p>If the power fails at −25 °C, a full battery can run the heat for about ${Math.round(q.cut.battery_h)} hours. The home would then fall to 12 °C in about ${Math.round(q.cut.to_12c_h)} more hours. <a href="../../design-lab/winter-heat/">Read the winter heating plan</a>.</p>
     <p class="small">These are estimates, not a heating design. <a href="../../design-lab/heat-pumps/">See the heat-pump study</a>.</p>
+  </section>
+
+  `;
+}
+
+function powerSection(h, m) {
+  const p = m.power, many = p.cupboards > 1;
+  return `<section aria-labelledby="power">
+    ${heading('power', 'Solar, battery and power')}
+    <ul>
+      <li><strong>Solar panels:</strong> ${p.roof + p.other} panels, ${p.kwp.toFixed(1)} kW in all. ${p.other ? `${p.roof} are on the roof and ${p.other} stand beside the home.` : 'All are on the roof.'}</li>
+      <li><strong>Battery:</strong> ${p.battery_kwh} kWh. ${esc(p.location)} ${many ? 'Each cupboard' : 'The cupboard'} is at least 1 m from any door or window, with 1 m of clear ground in front.</li>
+      <li><strong>Inverter:</strong> ${p.inverter_kw} kW, in the top of the ${many ? 'first ' : ''}battery cupboard with the main switches. It turns battery power into household power, and is sized to run the heat pump on the coldest day as well as everyday use. On battery power, the electric heaters should stay off.</li>
+      <li><strong>Electrical panel:</strong> inside, in the ${esc(p.panel_room.toLowerCase())}${p.upstairs ? ' upstairs, because the ground floor has no clear wall for it' : ''}.</li>
+      <li><strong>Heat pump:</strong> on the outside wall, 0.8 m above the ground to stay clear of snow.</li>
+    </ul>
+    <p>These parts are drawn on the pictures above and in the CAD files. The wiring, the fire-resistant wall behind the battery and the heating inside the cupboard are not designed. A licensed electrician must design and install the system.</p>
   </section>
 
   `;

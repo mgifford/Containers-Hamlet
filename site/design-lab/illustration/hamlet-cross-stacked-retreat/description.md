@@ -1,6 +1,6 @@
 # Cross-Stacked Retreat — illustration reference
 
-Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 01471532
+Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 58c3a18b
 
 This description is generated from the canonical design model. The reference SVG is the authoritative geometric reference. The illustration prompt is an interpretation.
 
@@ -61,19 +61,19 @@ This description is generated from the canonical design model. The reference SVG
 - Camera: exterior three-quarter view, 1.6 m, 35 mm, bearing 231°.
 
 ## Interior schedule
-- Bedroom (sleeping) — 6.73 m², m1, authored, fixtures: bed, wardrobe.
-- Bathroom (bathroom) — 2.8 m², m1, authored, fixtures: shower, wc, sink.
+- Bedroom (sleeping) — 6.73 m², m1, authored, fixtures: bed, wardrobe, electric-heater.
+- Bathroom (bathroom) — 2.8 m², m1, authored, fixtures: shower, wc, sink, electric-heater.
 - Passage (circulation) — 1.8 m², m1, authored.
 - Kitchen and dining (kitchen) — 7.81 m², m1, authored, fixtures: counter, table, heater.
-- Sitting room (living) — 5.86 m², m1, authored, fixtures: sofa.
+- Sitting room (living) — 5.86 m², m1, authored, fixtures: sofa, electric-heater.
 - Stair hall (circulation) — 9.66 m², m1, authored, fixtures: stair, stair, stair.
-- Gear store (storage) — 2.69 m², m1, authored.
-- Second bedroom (sleeping) — 7.44 m², m2, authored, fixtures: bed, wardrobe.
-- Upper bathroom (bathroom) — 2.66 m², m2, authored, fixtures: shower, wc, sink.
+- Gear store (storage) — 2.69 m², m1, authored, fixtures: electrical-panel.
+- Second bedroom (sleeping) — 7.44 m², m2, authored, fixtures: bed, wardrobe, electric-heater.
+- Upper bathroom (bathroom) — 2.66 m², m2, authored, fixtures: shower, wc, sink, electric-heater.
 - Upper passage (circulation) — 1.71 m², m2, authored.
 - Landing and studio (work) — 9.41 m², m2, authored, fixtures: desk, stair-void.
 - Meadow room (living) — 6.48 m², m2, authored, fixtures: sofa, heater.
-- Partitions: 8 · doors: 4 · fixtures: 21.
+- Partitions: 8 · doors: 4 · fixtures: 27.
 - Validation: 0 invalid, 0 unresolved, 12 review.
 
 ## Fire and water services

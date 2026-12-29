@@ -533,3 +533,29 @@ contractor, a Professional Engineer, ESA or the AHJ. It does not change
 - CSA C22.1 (Canadian Electrical Code) — current edition, as adopted.
 - Manufacturer instructions for the selected PV modules, MPPT, inverter, battery
   and rapid-shutdown device.
+
+## Equipment positions in the six homes
+
+Everything above is about Cabin A. The six hamlet homes record their positions in
+`services.items` (outside equipment) and `interior.fixtures` (types
+`electrical-panel` and `electric-heater`) in `data/design-lab.json`. They appear
+in the pictures, plans, elevations, IFC models and DXF plans.
+
+| Rule checked by `tools/check-design-lab.mjs` | Source |
+| --- | --- |
+| Battery cupboard on an outside wall, at least 1 m from any door or window | [ESA Bulletin 64-8-2](https://esasafe.com/assets/files/esasafe/pdf/Electrical_Safety_Products/Bulletins/64-8-2.pdf) |
+| No unit over 20 kWh, and units at least 1 m apart (Moss has two of 12 kWh) | Same |
+| 1 m of clear space in front of each cupboard | Same |
+| 1 m of clear floor in front of the indoor panel, and not in a bathroom or bedroom | [ESA Bulletin 2-9-9](https://esasafe.com/assets/files/esasafe/pdf/Electrical_Safety_Products/Bulletins/2-9-9.pdf) for the space; the rooms are a project choice |
+| Heat pump at least 0.75 m above the ground | Project choice, for snow |
+| Electric heaters can hold the home at −30 °C without the heat pump | Project choice |
+
+The bulletins are summarised, not quoted. Check the editions in force.
+
+The inverters are sized for the heat pump on the coldest day plus the everyday
+peak (`energy.battery.household_peak_kw`). They do not cover the electric
+heaters, which should stay off on battery power.
+
+Not designed: wiring, the 24 V or 48 V system, fire-resistant board in place of
+wood fibre behind each battery, supports, cupboard heating, snow guards above the
+equipment, drainage of the heat pump, and noise near bedrooms.

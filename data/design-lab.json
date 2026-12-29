@@ -1043,6 +1043,50 @@
               0.75
             ],
             "provenance": "authored"
+          },
+          {
+            "id": "woodland-panel",
+            "room": "w-kitchen",
+            "type": "electrical-panel",
+            "position_m": [
+              -2.45,
+              -1.089
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.4,
+              0.1
+            ]
+          },
+          {
+            "id": "woodland-backup2",
+            "room": "w-bath",
+            "type": "electric-heater",
+            "position_m": [
+              -1.3,
+              -1.089
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.6,
+              0.1
+            ],
+            "watts": 750
+          },
+          {
+            "id": "woodland-backup3",
+            "room": "w-living",
+            "type": "electric-heater",
+            "position_m": [
+              2.89,
+              0.4
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.1,
+              0.6
+            ],
+            "watts": 750
           }
         ],
         "circulation": [
@@ -1770,13 +1814,14 @@
           "discharge_efficiency": 0.96,
           "max_charge_kw": 1.8,
           "max_discharge_kw": 2.5,
-          "inverter_kw": 2.5,
+          "inverter_kw": 3.5,
           "inverter_standby_w": 7,
           "essential_reserve_kwh": 3.5,
           "target_autonomy_days": 3,
           "heated_enclosure": true,
-          "location": "Insulated service bay beside the kitchen, above floor level.",
-          "note": "24 V is retained for a small cabin to keep the battery and inverter range modest. Confirm the inverter surge for the induction burner and kettle."
+          "location": "Outside cupboard on the north wall, behind the bathroom.",
+          "note": "24 V is retained for a small cabin to keep the battery and inverter range modest. Confirm the inverter surge for the induction burner and kettle.",
+          "household_peak_kw": 1.75
         },
         "optional_profiles": [
           {
@@ -2085,6 +2130,38 @@
             "note": "The thinner insulation these homes were first drawn with. Kept only so the saving can be compared."
           }
         }
+      },
+      "services": {
+        "status": "concept-only",
+        "items": [
+          {
+            "id": "sv-battery-1",
+            "type": "battery-cupboard",
+            "name": "Battery cupboard",
+            "module": "m1",
+            "face": "north",
+            "start_m": 0.2,
+            "length_m": 0.9,
+            "depth_m": 0.45,
+            "bottom_m": 0.45,
+            "height_m": 1.6,
+            "battery_kwh": 10.0,
+            "inverter": true
+          },
+          {
+            "id": "sv-heat-pump",
+            "type": "heat-pump-unit",
+            "name": "Heat pump",
+            "module": "m1",
+            "face": "north",
+            "start_m": 1.4,
+            "length_m": 0.95,
+            "depth_m": 0.45,
+            "bottom_m": 0.8,
+            "height_m": 0.8
+          }
+        ],
+        "note": "Positions are checked against the drawings. Equipment, wiring, supports and the wall behind each cupboard are not designed."
       }
     },
     {
@@ -3529,6 +3606,80 @@
               0.75,
               0.22
             ]
+          },
+          {
+            "id": "offset-panel",
+            "room": "b-hall",
+            "type": "electrical-panel",
+            "position_m": [
+              5.0,
+              1.089
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.4,
+              0.1
+            ]
+          },
+          {
+            "id": "offset-backup1",
+            "room": "b-bed",
+            "type": "electric-heater",
+            "position_m": [
+              -5.966,
+              0.65
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.1,
+              0.6
+            ],
+            "watts": 750
+          },
+          {
+            "id": "offset-backup2",
+            "room": "b-bath",
+            "type": "electric-heater",
+            "position_m": [
+              -1.156,
+              -0.3
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.1,
+              0.6
+            ],
+            "watts": 500
+          },
+          {
+            "id": "offset-backup3",
+            "room": "b-bed2",
+            "type": "electric-heater",
+            "position_m": [
+              -5.4,
+              -1.089
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.6,
+              0.1
+            ],
+            "watts": 750
+          },
+          {
+            "id": "offset-backup4",
+            "room": "b-bath2",
+            "type": "electric-heater",
+            "position_m": [
+              -0.856,
+              -0.3
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.1,
+              0.6
+            ],
+            "watts": 500
           }
         ],
         "circulation": [
@@ -4473,13 +4624,14 @@
           "discharge_efficiency": 0.96,
           "max_charge_kw": 3,
           "max_discharge_kw": 4,
-          "inverter_kw": 4,
+          "inverter_kw": 5,
           "inverter_standby_w": 8,
           "essential_reserve_kwh": 5,
           "target_autonomy_days": 3,
           "heated_enclosure": true,
-          "location": "Ground-floor service room beside the stair.",
-          "note": "Two strings at different orientations and shading need separate MPPT inputs or strings; confirm with the electrical designer."
+          "location": "Outside cupboard on the south wall, behind the ground-floor passage.",
+          "note": "Two strings at different orientations and shading need separate MPPT inputs or strings; confirm with the electrical designer.",
+          "household_peak_kw": 2.8
         },
         "optional_profiles": [
           {
@@ -4824,7 +4976,39 @@
           ],
           "note": "Weather-exposed. Treads, handrails, snow clearing, foundations and use as an exit are not designed or verified."
         }
-      ]
+      ],
+      "services": {
+        "status": "concept-only",
+        "items": [
+          {
+            "id": "sv-battery-1",
+            "type": "battery-cupboard",
+            "name": "Battery cupboard",
+            "module": "m1",
+            "face": "south",
+            "start_m": 3.5,
+            "length_m": 0.9,
+            "depth_m": 0.45,
+            "bottom_m": 0.45,
+            "height_m": 1.6,
+            "battery_kwh": 15.0,
+            "inverter": true
+          },
+          {
+            "id": "sv-heat-pump",
+            "type": "heat-pump-unit",
+            "name": "Heat pump",
+            "module": "m1",
+            "face": "north",
+            "start_m": 10.45,
+            "length_m": 0.95,
+            "depth_m": 0.45,
+            "bottom_m": 0.8,
+            "height_m": 0.8
+          }
+        ],
+        "note": "Positions are checked against the drawings. Equipment, wiring, supports and the wall behind each cupboard are not designed."
+      }
     },
     {
       "schema": "containers-hamlet-design/v2.0",
@@ -6164,6 +6348,80 @@
               0.75,
               0.22
             ]
+          },
+          {
+            "id": "courtyard-panel",
+            "room": "c-work",
+            "type": "electrical-panel",
+            "position_m": [
+              0.65,
+              1.089
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.4,
+              0.1
+            ]
+          },
+          {
+            "id": "courtyard-backup1",
+            "room": "c-bed",
+            "type": "electric-heater",
+            "position_m": [
+              3.2,
+              1.089
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.6,
+              0.1
+            ],
+            "watts": 750
+          },
+          {
+            "id": "courtyard-backup2",
+            "room": "c-bath",
+            "type": "electric-heater",
+            "position_m": [
+              2.044,
+              -0.3
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.1,
+              0.6
+            ],
+            "watts": 500
+          },
+          {
+            "id": "courtyard-backup3",
+            "room": "c-kitchen",
+            "type": "electric-heater",
+            "position_m": [
+              -3.6,
+              -1.089
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.6,
+              0.1
+            ],
+            "watts": 750
+          },
+          {
+            "id": "courtyard-backup4",
+            "room": "c-work",
+            "type": "electric-heater",
+            "position_m": [
+              -2.1,
+              1.089
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.6,
+              0.1
+            ],
+            "watts": 500
           }
         ],
         "circulation": [
@@ -7126,13 +7384,14 @@
           "discharge_efficiency": 0.96,
           "max_charge_kw": 3.6,
           "max_discharge_kw": 5,
-          "inverter_kw": 5,
+          "inverter_kw": 6,
           "inverter_standby_w": 8,
           "essential_reserve_kwh": 6,
           "target_autonomy_days": 3,
           "heated_enclosure": true,
-          "location": "Insulated service room on the north wall.",
-          "note": "The dishwasher and microwave are high-demand appliances. Confirm inverter surge and battery discharge limits."
+          "location": "Outside cupboard on the west wall, behind the storage room.",
+          "note": "The dishwasher and microwave are high-demand appliances. Confirm inverter surge and battery discharge limits.",
+          "household_peak_kw": 3.5
         },
         "optional_profiles": [
           {
@@ -7441,6 +7700,38 @@
             "note": "The thinner insulation these homes were first drawn with. Kept only so the saving can be compared."
           }
         }
+      },
+      "services": {
+        "status": "concept-only",
+        "items": [
+          {
+            "id": "sv-battery-1",
+            "type": "battery-cupboard",
+            "name": "Battery cupboard",
+            "module": "m2",
+            "face": "south",
+            "start_m": 7.9,
+            "length_m": 0.9,
+            "depth_m": 0.45,
+            "bottom_m": 0.45,
+            "height_m": 1.6,
+            "battery_kwh": 18.0,
+            "inverter": true
+          },
+          {
+            "id": "sv-heat-pump",
+            "type": "heat-pump-unit",
+            "name": "Heat pump",
+            "module": "m2",
+            "face": "south",
+            "start_m": 6.7,
+            "length_m": 0.95,
+            "depth_m": 0.45,
+            "bottom_m": 0.8,
+            "height_m": 0.8
+          }
+        ],
+        "note": "Positions are checked against the drawings. Equipment, wiring, supports and the wall behind each cupboard are not designed."
       }
     },
     {
@@ -9095,6 +9386,95 @@
               0.8
             ],
             "provenance": "authored"
+          },
+          {
+            "id": "cross-panel",
+            "room": "d-gear",
+            "type": "electrical-panel",
+            "position_m": [
+              5.5,
+              1.089
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.4,
+              0.1
+            ]
+          },
+          {
+            "id": "cross-backup1",
+            "room": "d-bed",
+            "type": "electric-heater",
+            "position_m": [
+              -5.966,
+              0.65
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.1,
+              0.6
+            ],
+            "watts": 750
+          },
+          {
+            "id": "cross-backup2",
+            "room": "d-bath",
+            "type": "electric-heater",
+            "position_m": [
+              -1.156,
+              -0.3
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.1,
+              0.6
+            ],
+            "watts": 500
+          },
+          {
+            "id": "cross-backup3",
+            "room": "d-hall",
+            "type": "electric-heater",
+            "position_m": [
+              4.2,
+              -1.089
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.6,
+              0.1
+            ],
+            "watts": 500
+          },
+          {
+            "id": "cross-backup4",
+            "room": "d-bed2",
+            "type": "electric-heater",
+            "position_m": [
+              -5.966,
+              0.65
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.1,
+              0.6
+            ],
+            "watts": 750
+          },
+          {
+            "id": "cross-backup5",
+            "room": "d-bath2",
+            "type": "electric-heater",
+            "position_m": [
+              3.144,
+              -0.3
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.1,
+              0.6
+            ],
+            "watts": 500
           }
         ],
         "circulation": [
@@ -10115,13 +10495,14 @@
           "discharge_efficiency": 0.96,
           "max_charge_kw": 4.8,
           "max_discharge_kw": 6,
-          "inverter_kw": 6,
+          "inverter_kw": 7,
           "inverter_standby_w": 10,
           "essential_reserve_kwh": 8,
           "target_autonomy_days": 3,
           "heated_enclosure": true,
-          "location": "Insulated ground-floor plant room, separated from sleeping rooms.",
-          "note": "The largest battery in the residential set. Fire separation, ventilation, lifting and egress need professional review."
+          "location": "Two outside cupboards on the south wall, about 7 m apart: one behind the gear room, one behind the passage.",
+          "note": "The largest battery in the residential set. Fire separation, ventilation, lifting and egress need professional review.",
+          "household_peak_kw": 4.2
         },
         "optional_profiles": [
           {
@@ -10489,7 +10870,53 @@
           ],
           "note": "Weather-exposed. Treads, handrails, snow clearing, foundations and use as an exit are not designed or verified."
         }
-      ]
+      ],
+      "services": {
+        "status": "concept-only",
+        "items": [
+          {
+            "id": "sv-battery-1",
+            "type": "battery-cupboard",
+            "name": "Battery cupboard 1",
+            "module": "m1",
+            "face": "south",
+            "start_m": 11.35,
+            "length_m": 0.9,
+            "depth_m": 0.45,
+            "bottom_m": 0.45,
+            "height_m": 1.6,
+            "battery_kwh": 12.0,
+            "inverter": true
+          },
+          {
+            "id": "sv-battery-2",
+            "type": "battery-cupboard",
+            "name": "Battery cupboard 2",
+            "module": "m1",
+            "face": "south",
+            "start_m": 3.5,
+            "length_m": 0.9,
+            "depth_m": 0.45,
+            "bottom_m": 0.45,
+            "height_m": 1.6,
+            "battery_kwh": 12.0,
+            "inverter": false
+          },
+          {
+            "id": "sv-heat-pump",
+            "type": "heat-pump-unit",
+            "name": "Heat pump",
+            "module": "m1",
+            "face": "north",
+            "start_m": 11.3,
+            "length_m": 0.95,
+            "depth_m": 0.45,
+            "bottom_m": 0.8,
+            "height_m": 0.8
+          }
+        ],
+        "note": "Positions are checked against the drawings. Equipment, wiring, supports and the wall behind each cupboard are not designed."
+      }
     },
     {
       "schema": "containers-hamlet-design/v2.0",
@@ -11577,6 +12004,50 @@
               0.22
             ],
             "provenance": "authored"
+          },
+          {
+            "id": "accessible-panel",
+            "room": "e-hall",
+            "type": "electrical-panel",
+            "position_m": [
+              1.56,
+              -0.2
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.1,
+              0.4
+            ]
+          },
+          {
+            "id": "accessible-backup1",
+            "room": "e-bed",
+            "type": "electric-heater",
+            "position_m": [
+              -2.84,
+              0.58
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.1,
+              0.6
+            ],
+            "watts": 750
+          },
+          {
+            "id": "accessible-backup2",
+            "room": "e-bath",
+            "type": "electric-heater",
+            "position_m": [
+              1.44,
+              -0.35
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.1,
+              0.6
+            ],
+            "watts": 500
           }
         ],
         "circulation": [
@@ -12507,8 +12978,9 @@
           "essential_reserve_kwh": 7,
           "target_autonomy_days": 3,
           "heated_enclosure": true,
-          "location": "Insulated utility cupboard at the entrance, reachable without stairs.",
-          "note": "The essential reserve is larger to protect accessibility loads and communications. Controls must be reachable from a seated position; confirm with the electrical designer."
+          "location": "Outside cupboard on the east end wall, beside the entrance porch.",
+          "note": "The essential reserve is larger to protect accessibility loads and communications. Controls must be reachable from a seated position; confirm with the electrical designer.",
+          "household_peak_kw": 3.5
         },
         "optional_profiles": [
           {
@@ -12817,6 +13289,38 @@
             "note": "The thinner insulation these homes were first drawn with. Kept only so the saving can be compared."
           }
         }
+      },
+      "services": {
+        "status": "concept-only",
+        "items": [
+          {
+            "id": "sv-battery-1",
+            "type": "battery-cupboard",
+            "name": "Battery cupboard",
+            "module": "m2",
+            "face": "east",
+            "start_m": -0.1,
+            "length_m": 0.9,
+            "depth_m": 0.45,
+            "bottom_m": 0.45,
+            "height_m": 1.6,
+            "battery_kwh": 18.0,
+            "inverter": true
+          },
+          {
+            "id": "sv-heat-pump",
+            "type": "heat-pump-unit",
+            "name": "Heat pump",
+            "module": "m2",
+            "face": "east",
+            "start_m": 1.2,
+            "length_m": 0.95,
+            "depth_m": 0.45,
+            "bottom_m": 0.8,
+            "height_m": 0.8
+          }
+        ],
+        "note": "Positions are checked against the drawings. Equipment, wiring, supports and the wall behind each cupboard are not designed."
       }
     },
     {
@@ -13767,6 +14271,50 @@
               0.62,
               0.22
             ]
+          },
+          {
+            "id": "solar-panel",
+            "room": "f-studio",
+            "type": "electrical-panel",
+            "position_m": [
+              -2.6,
+              1.089
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.4,
+              0.1
+            ]
+          },
+          {
+            "id": "solar-backup1",
+            "room": "f-bath",
+            "type": "electric-heater",
+            "position_m": [
+              -2.1,
+              1.089
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.6,
+              0.1
+            ],
+            "watts": 500
+          },
+          {
+            "id": "solar-backup2",
+            "room": "f-studio",
+            "type": "electric-heater",
+            "position_m": [
+              -1.8,
+              1.089
+            ],
+            "rotation_deg": 0,
+            "size_m": [
+              0.6,
+              0.1
+            ],
+            "watts": 750
           }
         ],
         "circulation": [
@@ -14744,13 +15292,14 @@
           "discharge_efficiency": 0.96,
           "max_charge_kw": 2.4,
           "max_discharge_kw": 3.5,
-          "inverter_kw": 3.5,
+          "inverter_kw": 4,
           "inverter_standby_w": 6,
           "essential_reserve_kwh": 4,
           "target_autonomy_days": 3,
           "heated_enclosure": true,
-          "location": "Insulated service cupboard under the stair, accessible from the studio.",
-          "note": "A modest battery matched to a modest load. Do not size it for electric heating."
+          "location": "Outside cupboard on the north wall, behind the bathroom.",
+          "note": "A modest battery matched to a modest load. Do not size it for electric heating.",
+          "household_peak_kw": 2.45
         },
         "optional_profiles": [
           {
@@ -15095,7 +15644,39 @@
           ],
           "note": "Weather-exposed. Treads, handrails, snow clearing, foundations and use as an exit are not designed or verified."
         }
-      ]
+      ],
+      "services": {
+        "status": "concept-only",
+        "items": [
+          {
+            "id": "sv-battery-1",
+            "type": "battery-cupboard",
+            "name": "Battery cupboard",
+            "module": "m1",
+            "face": "north",
+            "start_m": 0.2,
+            "length_m": 0.9,
+            "depth_m": 0.45,
+            "bottom_m": 0.45,
+            "height_m": 1.6,
+            "battery_kwh": 12.0,
+            "inverter": true
+          },
+          {
+            "id": "sv-heat-pump",
+            "type": "heat-pump-unit",
+            "name": "Heat pump",
+            "module": "m1",
+            "face": "north",
+            "start_m": 1.5,
+            "length_m": 0.95,
+            "depth_m": 0.45,
+            "bottom_m": 0.8,
+            "height_m": 0.8
+          }
+        ],
+        "note": "Positions are checked against the drawings. Equipment, wiring, supports and the wall behind each cupboard are not designed."
+      }
     },
     {
       "id": "woodland-retreat",
