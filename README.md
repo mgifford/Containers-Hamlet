@@ -40,7 +40,7 @@ These are conceptual studies, not construction drawings or engineering approvals
 
    ```sh
    node tools/build.mjs       # Node.js 22+ (CI uses 26 LTS, see .nvmrc), no dependencies
-   node tools/check.mjs       # 520 main-site static checks
+   node tools/check.mjs       # main-site static checks
    node tools/check-design-lab.mjs   # Design Lab schema, geometry, interior, illustration, migration and pattern-language checks
    node tools/check-energy.mjs       # residential energy and battery tests
    node tools/check-heat-pump.mjs    # thermal and heat-pump tests
