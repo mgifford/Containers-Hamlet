@@ -63,10 +63,25 @@ Pairings are for evaluation only. The existing `/community/scenarios/` page keep
 the broader resident prompts; the Design Lab page turns them into testable
 sequences.
 
+## Guidance for a later stage: nobody acts the part of a disabled person
+
+This is guidance for a later stage. The hamlet is an idea for discussion, and no
+walkthroughs are planned now.
+
+If walkthroughs ever take place:
+
+- Nobody should act the part of a disabled person. That includes using a
+  wheelchair, a blindfold or any other simulation to stand in for experience.
+- Disabled people take part as themselves, are paid for their time and are not
+  asked to speak for all disabled people.
+- If nobody with the relevant experience is taking part, leave the record open
+  and say so.
+
 ## Completing a record
 
 1. Choose one scenario and design.
-2. Walk the sequence with a resident or a person acting the part, without coaching.
+2. Walk the sequence with a resident, or with a person speaking from their own
+   experience, without coaching. Nobody acts the part of a disabled person.
 3. Record what happened, where, when and with what assistance.
 4. Record evidence and limitations; leave the record open if evidence is missing.
 5. Name the reviewer and date. Do not convert the outcome into a score.

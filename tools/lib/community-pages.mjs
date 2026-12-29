@@ -47,6 +47,7 @@ export function communityPage(data) {
 <h1>Six woodland retreats that happen to share a community.</h1>
 <p class="lede">Containers Hamlet is a design exploration of six small homes and a shared lodge in a Canadian Shield forest. It is not a property sale, a lease offer or an approved development. It is a way to test how privacy, shared responsibility and a lighter footprint could fit together.</p>
 <div class="notice"><strong>Start with the honest version.</strong> The buildings are concept models. The land is fictional. The ownership, costs, water, fire response and approvals are questions to resolve, not settled facts.</div>
+<p><a class="action" href="story/">Read why it might matter: a story of change</a></p>
 
 <section aria-labelledby="questions-title">
   <h2 id="questions-title">Five questions to start with</h2>
@@ -84,6 +85,64 @@ export function communityPage(data) {
 </section>
 
 <p class="lab-note"><strong>Do not rely on this page for a real decision.</strong> Confirm land status, planning, water, sewage, fire, insurance, accessibility and tenure with the relevant authorities and professionals.</p>
+` });
+}
+
+/* The three voices stay apart: what Biggar says, what we take from it, and what he does not cover. */
+export function storyPage() {
+  const prefix = '../../';
+  const lever = ([title, says, ours]) => `<article class="living-card"><h3>${title}</h3><dl><div><dt>Biggar says</dt><dd>${says}</dd></div><div><dt>For the hamlet</dt><dd>${ours}</dd></div></dl></article>`;
+  const levers = [
+    ['Shift power', 'Power can move to local communities and people working together. One example: local contractors in South Bend, Indiana, who together became the city\u2019s largest developer.', 'Land held in trust, not for resale. Residents who decide on budgets and rules. Local trades who gain skills and ownership. Open plans anyone can adapt.'],
+    ['Transform land use', 'Land use can mean a strip of sidewalk or a whole district. Detroit groups turned about 1,500 urban spaces into farms and gardens.', 'Small building sites in a forest that stays a forest. One shared arrival area in place of six driveways. A lodge for laundry, tools, guests and large meals.'],
+    ['Reset culture', 'Experience changes what people see as normal. San Francisco residents used a car-free street for months before voting to keep it.', 'For now, the experience is imagined: drawings and stories of an ordinary day. Later it could be a shared weekend at an existing accessible lodge.'],
+    ['Break down silos', 'Larger change is possible when connected systems move together, such as farms that also host solar panels.', 'Housing, energy, water, food, access, care and land are one conversation. A heating choice affects who can manage it without lifting heavy bags.']
+  ].map(lever).join('\n');
+  return shell({ title: 'A story of change', description: 'Why a small hamlet might matter: power, land, culture and connection. Ideas for discussion, not a plan.', prefix, current: 'community', children: `
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="${prefix}index.html">Containers Hamlet</a> / <a href="../">Community</a> / A story of change</nav>
+<p class="eyebrow">Imagine it, then question it</p>
+<h1>A small home, the forest, and neighbours you can rely on.</h1>
+<p class="lede">Most housing makes people choose between privacy, nature and community. What would it look like to have all three, and what would have to change to make that ordinary?</p>
+<div class="notice"><strong>Status: ideas for discussion.</strong> Nothing here has been built, tested or agreed. No Indigenous Nation, community or organization has been consulted about this page or has endorsed it. Matt Biggar has not reviewed this project.</div>
+
+<section aria-labelledby="voices-title"><h2 id="voices-title">Three voices, kept apart</h2>
+<p>The buildings are only part of the answer. Who holds the land, who decides and what is shared matter at least as much. We use Matt Biggar\u2019s work on place-based systems change to think about that.</p>
+<ul><li><strong>Biggar says:</strong> ideas from one interview, in our words.</li><li><strong>For the hamlet:</strong> what we take from them.</li><li><strong>Beyond Biggar:</strong> points he does not cover, from other sources.</li></ul>
+</section>
+
+<section aria-labelledby="why-title"><h2 id="why-title">Why change how we live?</h2>
+<p><strong>Biggar says:</strong> the purpose is more and better connection: to nature, to community, and to the sources of our food, energy and goods. So change the conditions, not only the individual.</p>
+<p><strong>For the hamlet:</strong> the walk from shared parking, the lodge and the protected meadow could make connection part of an ordinary day. Each home still lets people withdraw.</p>
+</section>
+
+<section aria-labelledby="levers-title"><h2 id="levers-title">Four levers for change</h2>
+<div class="living-grid">${levers}</div>
+</section>
+
+<section aria-labelledby="land-title"><h2 id="land-title">Indigenous land and leadership</h2>
+<p>This site is fictional. Any real site in Canada would have a history, and rights and relationships that come before this project.</p>
+<p><strong>Biggar says:</strong> little on this subject. He offers <span lang="squ">Sen\u0313\u00e1\u1e35w</span> in Vancouver as a shift in power, because development revenue benefits the Squamish people.</p>
+<p><strong>Beyond Biggar:</strong> the revenue followed from something deeper. Residents were pushed out in 1913. The Squamish Nation went to court, recovered part of the land and could set its own plan. It is a Nation building on its own land, not a template for us. Authority over land comes first, and design follows.</p>
+<p><strong>For the hamlet:</strong> relationships would begin before a site or a design is chosen. A project could be led by a Nation, share decisions with one, or return land. The answer could also be no, and the project would not go ahead there.</p>
+</section>
+
+<section aria-labelledby="wrong-title"><h2 id="wrong-title">Where this story could be wrong</h2>
+<ul><li>Shared living brings disputes, unequal work and people who leave.</li><li>A strong local identity can welcome people or keep them out.</li><li>Accessibility has to be there from the start, including winter paths, meetings and heating.</li><li>Six homes on 15 acres will not solve a housing shortage, and living closer to nature may mean driving more.</li><li>Title, water, wastewater, insurance or financing could each stop a real project.</li></ul>
+</section>
+
+<section aria-labelledby="next-title"><h2 id="next-title">From idea to action</h2>
+<ol><li><strong>Imagine (now).</strong> Tell the story and name what is unknown.</li><li><strong>Gather.</strong> Find people who are curious, critical or already doing related work.</li><li><strong>Build relationships.</strong> Learn about territory, treaties and Indigenous-led work before looking for a site.</li><li><strong>Try something small.</strong> Test shared life in an existing place.</li><li><strong>Decide.</strong> Continue, change direction, support someone else\u2019s project or stop.</li></ol>
+<p>Moving on depends on people wanting to, not on finishing more drawings.</p>
+</section>
+
+<section aria-labelledby="ask-title"><h2 id="ask-title">Questions to start a conversation</h2>
+<ul><li>What part of this can you picture yourself in? What part puts you off?</li><li>What would you want to share, and what would you never share?</li><li>Who is missing from this story?</li><li>Whose land do you live on now?</li><li>If a hamlet is never built, which of these ideas could you use where you live?</li></ul>
+<p><a class="action" href="${prefix}participate/">Join the conversation</a> <a class="action secondary" href="https://github.com/mgifford/Containers-Hamlet/blob/main/docs/story-of-change.md">Read the full story</a></p>
+</section>
+
+<section aria-labelledby="sources-title"><h2 id="sources-title">Sources</h2>
+<ul><li>Collective Impact Forum, <a href="https://collectiveimpactforum.org/resource/what-does-place-based-systems-change-look-like-in-practice/">What Does Place-Based Systems Change Look Like in Practice?</a> Interview with Matt Biggar, December 10, 2026. Source for everything under \u201cBiggar says\u201d. We have not reviewed his book, <cite>Connected to Place</cite>.</li><li>The Walrus, <a href="https://thewalrus.ca/the-squamish-nations-impossibly-simple-solution-to-vancouvers-housing-crisis/">The Squamish Nation\u2019s Impossibly Simple Solution to Vancouver\u2019s Housing Crisis</a>.</li><li>International Center for Community Land Trusts, <a href="https://www.cltweb.org/resources/indigenous-led-clts/">Indigenous-Led Community Land Trusts in the United States and Canada</a>.</li><li>Canadian Network of Community Land Trusts, <a href="https://www.communityland.ca/solidarity/">Indigenous Solidarity</a>.</li><li>Government of Ontario, <a href="https://www.ontario.ca/page/duty-consult-aboriginal-peoples-ontario">Duty to consult with Aboriginal peoples in Ontario</a>.</li></ul>
+</section>
 ` });
 }
 

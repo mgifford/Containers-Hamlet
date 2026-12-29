@@ -161,10 +161,15 @@ const communityData = JSON.parse(read('data/community.json'));
 ok(communityData.scenarios.length === 6 && communityData.scenarios.every((x) => x.home && exists(`site/homes/${x.home}/index.html`)), 'six resident scenarios link to existing home pages');
 ok(communityData.costs.initial.length === 12 && communityData.costs.recurring.length === 10 && communityData.costs.individual.length === 6, 'cost worksheet has capital, operating and individual categories');
 ok(communityData.roadmap.length === 10 && communityData.living.length >= 16, 'roadmap has ten stages and the practical-living guide covers the required topics');
-for (const p of ['community/index.html','community/scenarios/index.html','community/ownership/index.html','community/costs/index.html','community/roadmap/index.html','living/index.html','participate/index.html','community/usability/index.html','licensing/index.html']) {
+for (const p of ['community/index.html','community/story/index.html','community/scenarios/index.html','community/ownership/index.html','community/costs/index.html','community/roadmap/index.html','living/index.html','participate/index.html','community/usability/index.html','licensing/index.html']) {
   ok(exists(`site/${p}`), `resident page exists: ${p}`);
 }
 const communityHtml = read('site/community/index.html');
+const storyHtml = read('site/community/story/index.html');
+ok(communityHtml.includes('href="story/"') && read('README.md').includes('docs/story-of-change.md') && exists('docs/story-of-change.md'), 'the story of change is linked from the community page and the README');
+ok(['Biggar says', 'For the hamlet', 'Beyond Biggar'].every((x) => storyHtml.includes(x)) && /Nothing here has been built, tested or agreed/.test(storyHtml) && /has endorsed it/.test(storyHtml) && /Biggar has not reviewed/.test(storyHtml), 'the story page keeps its three voices apart and its status note');
+ok(['collectiveimpactforum.org', 'thewalrus.ca', 'cltweb.org', 'communityland.ca', 'ontario.ca'].every((x) => storyHtml.includes(x)) && !storyHtml.includes('\u2014'), 'the story page lists its five sources and uses no em dashes');
+ok(/treaties/.test(communityData.roadmap[0].questions.join()) && /First Nation territory/.test(communityData.roadmap[2].questions.join()), 'territory and treaties are in roadmap stage 1, and site questions stay in stage 3');
 ok(/What is it\?/.test(communityHtml) && /What would I have privately\?/.test(communityHtml) && /What is unresolved\?/.test(communityHtml), 'community page answers the five resident questions');
 ok(/Community/.test(homeHtml) && /Living Here/.test(homeHtml) && /Participate/.test(homeHtml), 'main navigation exposes Community, Living Here and Participate');
 const costsHtml = read('site/community/costs/index.html');

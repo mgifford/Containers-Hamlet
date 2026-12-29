@@ -289,6 +289,11 @@ try {
   await shot(community.page, 'community-page', true);
   await community.context.close();
 
+  const story = await open('community/story/', { viewport: { width: 320, height: 640 } });
+  ok(story.errors.length === 0 && await story.page.evaluate(() => document.documentElement.scrollWidth <= 320), 'story of change: no console errors and no horizontal scrolling at 320 px');
+  await axe(story.page, 'story of change at 320 px');
+  await story.context.close();
+
   const ownership = await open('community/ownership/');
   ok(/Who owns what/.test(await ownership.page.textContent('main')) && /No binding model/.test(await ownership.page.textContent('main')), 'ownership guide separates land, home, lease, membership and association');
   await axe(ownership.page, 'ownership guide');

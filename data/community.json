@@ -230,20 +230,27 @@
       "title": "Find people and shared goals",
       "questions": [
         "Who wants to live here, and who is only curious?",
-        "What must the community do that a normal house cannot?"
+        "What must the community do that a normal house cannot?",
+        "Whose territory do we live on, and which treaties apply in the areas we might consider?",
+        "Which Indigenous-led housing and land work already exists, and does it want our support?",
+        "How do we begin relationships before choosing a site or fixing a design, and accept no as an answer?"
       ],
       "responsible": [
         "Founding participants",
-        "Facilitator"
+        "Facilitator",
+        "Indigenous partners, if they choose to take part and on terms they agree to"
       ],
       "evidence": [
         "Written purpose",
         "Participant roles",
-        "Decision log"
+        "Decision log",
+        "Notes on territory, treaties and existing Indigenous-led work",
+        "Written agreement on pay for time and knowledge, and on what may be recorded or shared"
       ],
       "blockers": [
         "Unclear mandate",
-        "One person carrying everything"
+        "One person carrying everything",
+        "A site or design fixed before relationships begin"
       ],
       "dependencies": [
         "Time",
