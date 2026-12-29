@@ -500,8 +500,8 @@ More interesting shapes are not free. Compared with one plain box of the same fl
 <!-- /gen:model-cards -->
   <h3>How the data is structured</h3>
   <p>Each building is a JSON file describing modules, bays, envelope layers, rooms, openings, fixtures, porches, ramps, trellis, foundations and roof options. <code>data/site.json</code> holds the landscape and a building entry with a model name, position and rotation. The generator and the browser read the same model, so a repositioned or rotated building keeps its floor plan, elevations, sections, cutaway and OBJ geometry. A new housing model can be added as another JSON file and referenced from a homesite without rewriting the landscape. See <a href="https://github.com/mgifford/Containers-Hamlet/blob/main/docs/data-model.md">the data model notes</a>.</p>
-  <h3>A future architectural editor</h3>
-  <p>A later phase could offer a browser-based editor to choose a cabin design, move windows, adjust partitions, add or remove a screened porch, select finishes and roof options, and download modified plans. <strong>It is not implemented in Phase 1.2.</strong> What exists now is the supporting data: parametric rooms and openings, configurable porches and roofs, a building registry and generated drawings. There is no promise that every future change can be made safely without professional review.</p>
+  <h3>The design editor</h3>
+  <p>The <a href="design-lab/editor/">Design Lab editor</a> runs in your browser. Choose a home, move its containers, windows and doors, change the room bands, porch, finishes and roof, then download your version. <strong>It gives warnings, not approval.</strong> Any design still needs professional review.</p>
   <p>Also deliberately deferred: a sophisticated privacy optimiser, guaranteed visual privacy, detailed construction engineering, ground lease templates, rental booking, financial modelling, real property mapping and a backend service.</p>
 </section>
 
@@ -559,8 +559,8 @@ More interesting shapes are not free. Compared with one plain box of the same fl
 <h3>One-container study: The Retreat</h3>
 <ul class="downloads">
   <li><a href="models/cabin-a/floor-plan.svg" download>Floor plan</a> <span class="meta">(SVG, 17 KB)</span></li>
-  <li><a href="models/cabin-a/elevations.svg" download>Elevations</a> <span class="meta">(SVG, 55 KB)</span></li>
-  <li><a href="models/cabin-a/section.svg" download>Section and wall build-up</a> <span class="meta">(SVG, 14 KB)</span></li>
+  <li><a href="models/cabin-a/elevations.svg" download>Elevations</a> <span class="meta">(SVG, 48 KB)</span></li>
+  <li><a href="models/cabin-a/section.svg" download>Section and wall build-up</a> <span class="meta">(SVG, 13 KB)</span></li>
   <li><a href="models/cabin-a/axonometric.svg" download>Exterior axonometric</a> <span class="meta">(SVG, 43 KB)</span></li>
   <li><a href="models/cabin-a/cutaway.svg" download>Cutaway axonometric</a> <span class="meta">(SVG, 31 KB)</span></li>
   <li><a href="models/cabin-a/cabin-a.obj.gz" download>3D geometry for Blender or FreeCAD</a> <span class="meta">(OBJ, gzip-compressed, metres, Y up; decompress before importing, 14 KB)</span></li>
@@ -569,8 +569,8 @@ More interesting shapes are not free. Compared with one plain box of the same fl
 </ul>
 <h3>Short-container study: The Micro</h3>
 <ul class="downloads">
-  <li><a href="models/cabin-20/floor-plan.svg" download>Floor plan</a> <span class="meta">(SVG, 15 KB)</span></li>
-  <li><a href="models/cabin-20/elevations.svg" download>Elevations</a> <span class="meta">(SVG, 42 KB)</span></li>
+  <li><a href="models/cabin-20/floor-plan.svg" download>Floor plan</a> <span class="meta">(SVG, 14 KB)</span></li>
+  <li><a href="models/cabin-20/elevations.svg" download>Elevations</a> <span class="meta">(SVG, 37 KB)</span></li>
   <li><a href="models/cabin-20/section.svg" download>Section and wall build-up</a> <span class="meta">(SVG, 11 KB)</span></li>
   <li><a href="models/cabin-20/axonometric.svg" download>Exterior axonometric</a> <span class="meta">(SVG, 32 KB)</span></li>
   <li><a href="models/cabin-20/cutaway.svg" download>Cutaway axonometric</a> <span class="meta">(SVG, 23 KB)</span></li>
@@ -581,8 +581,8 @@ More interesting shapes are not free. Compared with one plain box of the same fl
 <h3>Common lodge</h3>
 <ul class="downloads">
   <li><a href="models/lodge/floor-plan.svg" download>Floor plan</a> <span class="meta">(SVG, 30 KB)</span></li>
-  <li><a href="models/lodge/elevations.svg" download>Elevations</a> <span class="meta">(SVG, 131 KB)</span></li>
-  <li><a href="models/lodge/section.svg" download>Section and wall build-up</a> <span class="meta">(SVG, 27 KB)</span></li>
+  <li><a href="models/lodge/elevations.svg" download>Elevations</a> <span class="meta">(SVG, 110 KB)</span></li>
+  <li><a href="models/lodge/section.svg" download>Section and wall build-up</a> <span class="meta">(SVG, 25 KB)</span></li>
   <li><a href="models/lodge/axonometric.svg" download>Exterior axonometric</a> <span class="meta">(SVG, 104 KB)</span></li>
   <li><a href="models/lodge/cutaway.svg" download>Cutaway axonometric</a> <span class="meta">(SVG, 64 KB)</span></li>
   <li><a href="models/lodge/lodge.obj.gz" download>3D geometry for Blender or FreeCAD</a> <span class="meta">(OBJ, gzip-compressed, metres, Y up; decompress before importing, 35 KB)</span></li>
@@ -596,7 +596,7 @@ More interesting shapes are not free. Compared with one plain box of the same fl
     <li><strong>Code:</strong> MIT (<a href="https://opensource.org/license/mit">licence</a>). <strong>Original text, drawings, illustration, geometry and data:</strong> CC BY 4.0 (<a href="https://creativecommons.org/licenses/by/4.0/">licence</a>). Attribution: Containers Hamlet contributors.</li>
     <li><strong>Fictional site:</strong> no cadastral, topographic, lidar, photographic, coordinate or environmental survey data is used or represented. Terrain, water, wetland, woodland, rock, clearings, paths and views are invented from a written description with a fixed seed.</li>
     <li><strong>Dimensions are conceptual.</strong> Container dimensions are typical published values; envelope thicknesses, buffers, slopes, crane reach, lane widths, ramp lengths and building benches are placeholders, not code or regulatory values.</li>
-    <li><strong>No professional review.</strong> Structure, envelope, fire, accessibility, mechanical, electrical, wastewater, wetland, shoreline, archaeology, species at risk, title and planning have not been reviewed. See the reviews table above and <a href="https://github.com/mgifford/Containers-Hamlet/blob/main/docs/phase-1.2.md">the Phase 1.2 report</a>.</li>
+    <li><strong>No professional review.</strong> Structure, envelope, fire, accessibility, mechanical, electrical, wastewater, wetland, shoreline, archaeology, species at risk, title and planning have not been reviewed. See the reviews table above and <a href="https://github.com/mgifford/Containers-Hamlet/blob/main/docs/phase-1.2.md">the landscape report</a>.</li>
   </ul>
   <p><strong>Disclaimer:</strong> Concept only. No real site, approved zoning, structural analysis, energy modelling, code review, environmental approval or ground lease is provided. Do not build from these drawings.</p>
 </section>

@@ -34,7 +34,7 @@ import { modelPage } from './lib/model-pages.mjs';
 import { accessibleHomePage, accessiblePlanSVG } from './lib/accessible-home.mjs';
 import { designShellNav } from './lib/design-nav.mjs';
 import { guidesPage } from './lib/design-guides.mjs';
-import { communityPage, scenariosPage, ownershipPage, costsPage, roadmapPage, livingPage, participatePage, usabilityPage, licensingPage } from './lib/community-pages.mjs';
+import { communityPage, storyPage, scenariosPage, ownershipPage, costsPage, roadmapPage, livingPage, participatePage, usabilityPage, licensingPage } from './lib/community-pages.mjs';
 import { homePortrait, homeRooms } from './lib/home-portrait.mjs';
 import { homeCadFiles } from './lib/home-cad-files.mjs';
 import { compactSvg } from './lib/svg-compact.mjs';
@@ -395,6 +395,7 @@ export function generate() {
   put('site/homes/Cedar-Accessible/index.html', accessibleHomePage());
   put('site/homes/Cedar-Accessible/accessibility-plan.svg', accessiblePlanSVG());
   put('site/community/index.html', communityPage(community));
+  put('site/community/story/index.html', storyPage());
   put('site/community/scenarios/index.html', scenariosPage(community));
   put('site/community/ownership/index.html', ownershipPage());
   put('site/community/costs/index.html', costsPage(community));

@@ -45,7 +45,7 @@ ${designShellNav(2, 'evaluation')}
 
   <section aria-labelledby="how-title">
     <h2 id="how-title">How a record is completed</h2>
-    <ol class="evaluation-steps"><li>Choose one scenario and its paired design.</li><li>Walk the activity sequence with a resident or a person acting the part; do not coach the result.</li><li>Record what happened, where, when and with what assistance.</li><li>Record the evidence and its limits; leave the record open if evidence is missing.</li><li>Name the reviewer and date. Do not turn the outcome into a score.</li></ol>
+    <ol class="evaluation-steps"><li>Choose one scenario and its paired design.</li><li>Walk the activity sequence with a resident, or with a person speaking from their own experience; do not coach the result. Nobody acts the part of a disabled person.</li><li>Record what happened, where, when and with what assistance.</li><li>Record the evidence and its limits; leave the record open if evidence is missing.</li><li>Name the reviewer and date. Do not turn the outcome into a score.</li></ol>
     <p class="small">The blank template is <a href="record-template.json">record-template.json</a>. A completed record must add a reviewer, date, observations and evidence. The current records deliberately have none of those.</p>
   </section>
 
