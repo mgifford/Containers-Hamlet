@@ -25,6 +25,7 @@ A-DECK: decks, porches and terraces
 A-COLS: posts
 A-FNDN: piles below
 A-FURN: furniture and fittings
+A-POWR: battery, heat pump, electrical panel and electric heaters
 A-SOLR: ground solar panels
 A-ROOF: roof edges above
 A-AREA: room names and areas

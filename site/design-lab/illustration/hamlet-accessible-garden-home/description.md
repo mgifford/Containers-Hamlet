@@ -1,6 +1,6 @@
 # Accessible Garden Home — illustration reference
 
-Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 19141536
+Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 230cbb3b
 
 This description is generated from the canonical design model. The reference SVG is the authoritative geometric reference. The illustration prompt is an interpretation.
 
@@ -56,10 +56,10 @@ This description is generated from the canonical design model. The reference SVG
 ## Interior schedule
 - Living (living) — 6.66 m², m2, authored, fixtures: sofa, heater.
 - Kitchen and dining (kitchen) — 6.66 m², m2, authored, fixtures: counter, table.
-- Entrance hall (circulation) — 3.22 m², m1, authored, fixtures: wardrobe.
-- Bathroom (bathroom) — 4.14 m², m1, authored, fixtures: shower, wc, sink.
-- Bedroom (sleeping) — 5.97 m², m1, authored, fixtures: bed, wardrobe, heater.
-- Partitions: 4 · doors: 4 · fixtures: 11.
+- Entrance hall (circulation) — 3.22 m², m1, authored, fixtures: wardrobe, electrical-panel.
+- Bathroom (bathroom) — 4.14 m², m1, authored, fixtures: shower, wc, sink, electric-heater.
+- Bedroom (sleeping) — 5.97 m², m1, authored, fixtures: bed, wardrobe, heater, electric-heater.
+- Partitions: 4 · doors: 4 · fixtures: 14.
 - Validation: 0 invalid, 0 unresolved, 7 review.
 
 ## Fire and water services

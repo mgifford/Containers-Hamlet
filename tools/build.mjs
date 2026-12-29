@@ -234,9 +234,16 @@ export function generate() {
       surface: DesignModel.outsideSurface(concept),
       wall_mm: concept.envelope.layers.find((l) => l.role === 'insulation').thickness_mm,
       need_kw: kw(cold.peak_heating_w), first_kw: kw(DesignThermal.demandAt(DesignThermal.firstVersion(concept), { outdoor_c: -30, monthIndex: 0, includeSolar: false }).peak_heating_w), pump_kw: kw(DesignThermal.heatPumpPerformance(concept, -30).capacity_kw * 1000),
+      backup: DesignThermal.electricBackup(concept), cut: DesignThermal.powerCut(concept, -25),
       january_kwh: Math.round(DesignThermal.heatPumpMonthly(concept).months[0].heating_electric_kwh_day),
       setpoints: DesignThermal.thermalFor(concept).setpoints
     };
+  };
+  /* The solar, battery and electrical parts that are drawn on the home. */
+  const homePower = (concept) => {
+    const s = concept.services, cupboards = s.items.filter((x) => x.type === 'battery-cupboard'), panel = concept.interior.fixtures.find((f) => f.type === 'electrical-panel'), arrays = concept.energy.solar.arrays;
+    const at = (kind) => arrays.filter((a) => (kind === 'roof' ? a.surface.kind === 'roof' : a.surface.kind !== 'roof')).reduce((t, a) => t + a.module_count, 0);
+    return { roof: at('roof'), other: at('other'), kwp: DesignEnergy.installedKwp(concept), battery_kwh: concept.energy.battery.nominal_kwh, cupboards: cupboards.length, location: concept.energy.battery.location, inverter_kw: concept.energy.battery.inverter_kw, panel_room: concept.interior.rooms.find((r) => r.id === panel.room).name, upstairs: concept.modules.find((m) => m.id === concept.interior.rooms.find((r) => r.id === panel.room).module).storey > 0 };
   };
   const interiors = {};
   homesPublic.buildings.filter((h) => h.id !== 'lodge').forEach((h) => {
@@ -263,7 +270,7 @@ export function generate() {
     cad.files.forEach(([name, content]) => put(`models/homes/${cad.slug}/${name}`, content));
     put(`site/models/homes/${cad.zipName}`, cad.zip);
     meta.cad = { zip: cad.zipName, kb: kb(cad.zip), stair: cad.stair };
-    meta.pictures = pics; meta.rooms = rooms; meta.levels = levels; meta.heating = homeHeating(concept);
+    meta.pictures = pics; meta.rooms = rooms; meta.levels = levels; meta.heating = homeHeating(concept); meta.power = homePower(concept);
   });
   put('site/data/homes.json', JSON.stringify(homesPublic) + '\n');
   HOME_META.lodge.picture = { ...sizes.lodge['axonometric.svg'], alt: 'The common lodge: two timber-clad containers stand either side of a taller glazed hall with solar panels, a screened porch and two ramps.' };

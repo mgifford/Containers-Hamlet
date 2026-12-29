@@ -21,6 +21,7 @@ export const LAYERS = {
   'A-COLS': [8, 'CONTINUOUS', 'posts'],
   'A-FNDN': [8, 'DASHED', 'piles below'],
   'A-FURN': [8, 'CONTINUOUS', 'furniture and fittings'],
+  'A-POWR': [5, 'CONTINUOUS', 'battery, heat pump, electrical panel and electric heaters'],
   'A-SOLR': [150, 'CONTINUOUS', 'ground solar panels'],
   'A-ROOF': [8, 'DASHED', 'roof edges above'],
   'A-AREA': [94, 'CONTINUOUS', 'room names and areas'],
@@ -88,7 +89,7 @@ export function toDXF({ design, elements }, storey, meta) {
       (p.lines || []).forEach(([a, b]) => line(p.layer, W(a), W(b)));
       if (p.line) line(p.layer, W(p.line[0]), W(p.line[1]));
       if (p.arrow) { const [a, b] = p.arrow; line(p.layer, W(a), W(b)); line(p.layer, W(b), W([b[0] - 0.15, b[1] + 0.08])); line(p.layer, W(b), W([b[0] - 0.15, b[1] - 0.08])); }
-      if (p.text && p.layer !== 'A-FURN') { const c = [0, 1].map((k) => poly2.reduce((t, q) => t + q[k] / poly2.length, 0)); if (p.layer !== 'A-DECK') label(p.layer, c, p.text, 0.09); else label(p.layer, c, p.text, 0.12, x.frame.a * DEG); }
+      if (p.text && p.layer !== 'A-FURN' && (p.layer !== 'A-POWR' || x.id.startsWith('sv-'))) { const c = [0, 1].map((k) => poly2.reduce((t, q) => t + q[k] / poly2.length, 0)); if (p.layer !== 'A-DECK') label(p.layer, c, p.text, 0.09); else label(p.layer, c, p.text, 0.12, x.frame.a * DEG); }
     });
   });
   design.modules.filter((m) => m.storey === storey).forEach((m) => {

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 470" role="img" aria-labelledby="fire-t fire-d">
-<title id="fire-t">Conceptual forest-home fire-resilience zones</title>
-<desc id="fire-d">Original diagram of a steel-hulled home in a managed forest. A noncombustible 0 to 1.5 metre zone surrounds the building, a reduced-fuel 1.5 to 10 metre zone follows, and a managed 10 to 30 metre forest zone beyond. Ember exposure, roof and vent vulnerabilities, access, water and evacuation are labelled. Not a code or fire-engineering drawing.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 470" role="img" aria-labelledby="t d">
+<title id="t">Conceptual forest-home resilience zones</title>
+<desc id="d">Original diagram of a steel-hulled home in a managed forest. A noncombustible 0 to 1.5 metre zone surrounds the building, a reduced-fuel 1.5 to 10 metre zone follows, and a managed 10 to 30 metre forest zone beyond. Ember exposure, roof and vent vulnerabilities, access, water and evacuation are labelled. Not a code or engineering drawing.</desc>
 <rect width="1040" height="470" fill="#faf8f2"/>
 <text x="34" y="38" font-family="system-ui, sans-serif" font-size="24" font-weight="800" fill="#1d392c">Fire resilience is a site strategy, not just a steel wall</text>
 <text x="34" y="60" font-family="system-ui, sans-serif" font-size="12" fill="#3f5a4c">Defensible space · ember-resistant detailing · access and water · a home that can be defended</text>
@@ -26,5 +26,5 @@
 <rect x="72" y="348" width="240" height="52" rx="8" fill="#f7f5ed" stroke="#b9c4b3"/>
 <text x="86" y="367" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#1d392c">Access + water</text>
 <text x="86" y="383" font-family="system-ui, sans-serif" font-size="9" fill="#3f5a4c">turnaround · bridge load · hydrant/draft · address</text>
-<text x="34" y="450" font-family="system-ui, sans-serif" font-size="9" fill="#5e6a58">Concept only · not a code, WUI, fire-engineering or insurance assessment · Containers Hamlet Design Lab · CC BY-SA 4.0</text>
+<text x="34" y="450" font-family="system-ui, sans-serif" font-size="9" fill="#5e6a58">Concept only · not a code, WUI, engineering or insurance assessment · Containers Hamlet Design Lab · CC BY-SA 4.0</text>
 </svg>

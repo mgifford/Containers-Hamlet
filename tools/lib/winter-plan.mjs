@@ -14,8 +14,34 @@ export const WINTER = {
   pellet: { kwh_kg: 4.6, efficiency: 0.85, electric_w: 60, bag_kg: 18, months: [0, 1, 10, 11] },
   pipe: { w_m_at_60k: 8.7, water_c: 50, ground_c: 5, heating_days: 200 },
   /* Pellet bags are heavy, so the wheelchair-accessible home stays on its heat pump all year. */
-  no_pellets: ['hamlet-accessible-garden-home']
+  no_pellets: ['hamlet-accessible-garden-home'],
+  heater_place: { width_m: 0.55, depth_m: 0.6, side_m: 0.2, front_m: 0.9, vent_m: 1.2 },
+  snap: { outdoor_c: -25, days: 5 },
+  generator: { l_kwh: 0.35, co2_kg_l: 2.7 }
 };
+
+/* Places on an outside wall where a small pellet heater, its clear space and its flue would fit without moving anything. */
+export function pelletPlaces(c) {
+  const P = WINTER.heater_place, places = [], hit = (q, list) => list.some((f) => q[0] < f[1] && q[1] > f[0] && q[2] < f[3] && q[3] > f[2]);
+  const room = Object.fromEntries(c.interior.rooms.map((r) => [r.id, r]));
+  c.interior.rooms.filter((r) => !r.connection && ['living', 'kitchen', 'dining', 'work', 'circulation'].includes(r.type)).forEach((r) => {
+    const m = c.modules.find((x) => x.id === r.module), half = [m.nominal.length_m / 2, m.nominal.width_m / 2], xs = r.polygon.map((p) => p[0]), ys = r.polygon.map((p) => p[1]);
+    const b = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+    const solid = [...c.interior.fixtures.filter((f) => room[f.room].module === m.id).map((f) => [0, 1].flatMap((k) => [f.position_m[k] - f.size_m[k] / 2, f.position_m[k] + f.size_m[k] / 2])),
+      ...c.interior.partitions.filter((p) => p.module === m.id).map((p) => [0, 1].flatMap((k) => [Math.min(p.from[k], p.to[k]), Math.max(p.from[k], p.to[k]) + 0.001]))];
+    ['north', 'south', 'east', 'west'].filter((f) => f !== m.shared_face).forEach((face) => {
+      const along = face === 'north' || face === 'south' ? 0 : 1, sign = face === 'north' || face === 'west' ? 1 : -1, wall = { north: b[2], south: b[3], west: b[0], east: b[1] }[face];
+      if (half[1 - along] - Math.abs(wall) > 0.12) return; /* an inside wall */
+      const near = m.openings.filter((o) => o.face === face).map((o) => [o.position_m - o.width_m / 2 - half[along] - P.vent_m, o.position_m + o.width_m / 2 - half[along] + P.vent_m]);
+      for (let at = b[2 * along] + P.width_m / 2 + P.side_m; at <= b[2 * along + 1] - P.width_m / 2 - P.side_m; at += 0.05) {
+        const deep = [wall + sign * 0.01, wall + sign * (P.depth_m + P.front_m)].sort((x, y) => x - y), wide = [at - P.width_m / 2 - P.side_m, at + P.width_m / 2 + P.side_m];
+        if (hit(along ? [...deep, ...wide] : [...wide, ...deep], solid) || near.some(([p, q]) => at > p && at < q)) continue;
+        places.push({ room: r.name, face, at_m: at }); return;
+      }
+    });
+  });
+  return places;
+}
 const sum = (a, f) => a.reduce((t, x) => t + f(x), 0);
 
 /* Shortest set of straight pipe runs that joins every building. Real trenches would be longer. */
@@ -49,7 +75,8 @@ export function winterPlan(concepts, buildings) {
     const s = Energy.summary(c), gen = Energy.monthlyGeneration(c).months, use = s.consumption;
     const cold = Thermal.heatPumpPerformance(c, -30);
     return {
-      id: c.id, before: measure(Thermal.firstVersion(c)), after: measure(c), pump_kw: cold.capacity_kw, cold_factor: cold.capacity_factor,
+      id: c.id, backup: Thermal.electricBackup(c), cut: Thermal.powerCut(c, W.snap.outdoor_c), pellet_places: pelletPlaces(c), peak_kw: Thermal.inverterRequirement(c, Thermal.heatPumpMonthly(c)).total_peak_kw, people: c.energy.occupancy.household_size,
+      before: measure(Thermal.firstVersion(c)), after: measure(c), pump_kw: cold.capacity_kw, cold_factor: cold.capacity_factor,
       battery_kwh: s.battery.usable_kwh, panels: s.panels, days: gen.map((g) => g.days), gen_day: gen.map((g) => g.kwh / g.days),
       house_day: gen.map((g) => ({ summer: use.summer_daily_kwh, winter: use.winter_full_time_daily_kwh }[g.season] ?? use.shoulder_daily_kwh)),
       loss: gen.map((g) => g.loss_factor), snow: gen.map((g) => g.snow_availability)
@@ -70,6 +97,7 @@ export function winterPlan(concepts, buildings) {
   const all = (key) => (i) => sum(homes, (h) => h.house_day[i] + h[key].electric_day[i]);
   const mixed = (i) => sum(homes, (h) => h.house_day[i] + (onPellets(h, i) ? W.pellet.electric_w * 24 / 1000 : h.after.electric_day[i]));
   const pelletHeat = sum(homes, (h) => sum(months.filter((i) => onPellets(h, i)), (i) => h.after.heat_day[i] * h.days[i]));
+  const snapDay = sum(homes, (h) => h.house_day[0] + h.cut.electric_kwh_day);
   const run = pipeRun(buildings), wm = W.pipe.w_m_at_60k * (W.pipe.water_c - W.pipe.ground_c) / 60;
   const need = sum(homes, (h) => h.after.annual_kwh), pellets = pelletHeat / (W.pellet.kwh_kg * W.pellet.efficiency), burners = homes.length - W.no_pellets.length;
   return {
@@ -77,6 +105,7 @@ export function winterPlan(concepts, buildings) {
     load: sum(homes, (h) => h.after.load_kw), load_before: sum(homes, (h) => h.before.load_kw),
     generated_january: generated[0], today: supply(all('before')), insulated: supply(all('after')), mixed: supply(mixed),
     pellets: { kg: pellets, kg_home: pellets / burners, bags_home: Math.ceil(pellets / burners / W.pellet.bag_kg) },
+    snap: { day: snapDay, days: W.snap.days }, peak_kw: sum(homes, (h) => h.peak_kw), people: sum(homes, (h) => h.people), pellet_homes: homes.filter((h) => h.pellet_places.length).map((h) => h.id),
     pipe: { run_m: run, loss_kwh: run * wm * 24 * W.pipe.heating_days / 1000 },
     drawn: drawnEnvelope(concepts)
   };
@@ -90,6 +119,7 @@ const hundred = (v) => (Math.round(v / 100) * 100).toLocaleString('en-CA');
 export function winterPlanPage(p, names) {
   const pct = (a, b) => Math.round((1 - b / a) * 100), W = WINTER, D = p.drawn;
   const covered = p.homes.filter((h) => h.pump_kw >= h.after.load_kw).length;
+  const fuel = Math.max(0, p.insulated.short_year) * W.generator.l_kwh, span = (f) => { const v = p.homes.map(f); return [Math.min(...v), Math.max(...v)].map((x) => Math.round(x)).join(' to '); };
   const table = (label, caption, head, rows) => `<div class="table-wrap" tabindex="0" role="region" aria-label="${label}"><table>
       <caption>${caption}</caption>
       <thead><tr>${head.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead>
@@ -112,15 +142,15 @@ ${designShellNav(2, 'winter-heat')}
 <main id="main" class="lab-main">
   <p class="eyebrow">Heating the six homes</p>
   <h1>Winter heating plan</h1>
-  <p class="lede">Insulate first. The homes are now drawn with thicker insulation, which cuts the heat they need in a year by about ${pct(p.need_before, p.need)}%. The next step is to choose between a grid connection and pellet heaters for the darkest months. Solar panels alone are a poor fit.</p>
+  <p class="lede">Insulate first. The homes are now drawn with thicker insulation, which cuts the heat they need in a year by about ${pct(p.need_before, p.need)}%. Each home now also has electric backup heaters and a planned place for its battery and heat pump. The hamlet still needs a power line, or a generator, for the darkest months. Solar panels alone are a poor fit.</p>
   <p class="notice"><strong>A proposal, not a design.</strong> The drawings show the thicker walls, roofs and floors, but nobody has engineered them. These are estimates from average weather. A mechanical and an electrical designer need to check them.</p>
 
   <section aria-labelledby="insulate-title">
     <h2 id="insulate-title">Step 1: better insulation</h2>
     <p>As first drawn, the six homes together needed about ${n1(p.load_before)} kW of heat at −30 °C. As drawn now, they need about ${n1(p.load)} kW.</p>
-    ${table('Heat needed by each home', 'Heat needed as first drawn and as drawn now', ['Home', 'At −30 °C, first', 'At −30 °C, now', 'Heat pump gives at −30 °C', 'Pump size needed (rated)', 'Heat in a year, first', 'Heat in a year, now'],
-    p.homes.map((h) => [esc(names[h.id]), n1(h.before.load_kw) + ' kW', n1(h.after.load_kw) + ' kW', n1(h.pump_kw) + ' kW', n1(h.after.load_kw / h.cold_factor) + ' kW', hundred(h.before.annual_kwh) + ' kWh', hundred(h.after.annual_kwh) + ' kWh']))}
-    <p>The heat pump modelled is big enough at −30 °C in ${covered} of the 6 homes. The others need a larger one, or a second heater.</p>
+    ${table('Heat needed by each home', 'Heat needed as first drawn and as drawn now', ['Home', 'At −30 °C, first', 'At −30 °C, now', 'Heat pump gives at −30 °C', 'Heat in a year, first', 'Heat in a year, now'],
+    p.homes.map((h) => [esc(names[h.id]), n1(h.before.load_kw) + ' kW', n1(h.after.load_kw) + ' kW', n1(h.pump_kw) + ' kW', hundred(h.before.annual_kwh) + ' kWh', hundred(h.after.annual_kwh) + ' kWh']))}
+    <p>The heat pump modelled is big enough at −30 °C in ${covered} of the 6 homes. Step 2 covers the gap in the others.</p>
     <h3>What changed in the drawings</h3>
     <ul>
       <li><strong>Walls:</strong> ${D.wall_mm} mm of wood-fibre board outside the steel. The finished wall now reaches ${D.skin_mm} mm past the steel, up from ${D.was_skin_mm} mm.</li>
@@ -138,31 +168,62 @@ ${designShellNav(2, 'winter-heat')}
     <p>A finished wall makes each container about ${n1(D.transport_m)} m wide. That likely needs an oversize-load permit. The other choice is to fit the insulation on site.</p>
   </section>
 
+  <section aria-labelledby="backup-title">
+    <h2 id="backup-title">Step 2: electric backup heaters</h2>
+    <p>Each home is now drawn with small electric wall heaters. They fill the gap on the coldest days, and warm bathrooms and bedrooms when the door is shut. They are large enough to heat the whole home at −30 °C if the heat pump breaks.</p>
+    ${table('Backup heaters in each home', 'Heat needed and heat available at −30 °C', ['Home', 'Heat needed', 'Heat pump', 'Electric heaters', 'Electric heaters are in'],
+    p.homes.map((h) => [esc(names[h.id]), n1(h.backup.need_kw) + ' kW', n1(h.backup.pump_kw) + ' kW', n1(h.backup.backup_kw) + ' kW', esc(h.backup.rooms.map((r) => r.room.toLowerCase()).join(', '))]))}
+    <p>Why not a bigger heat pump? It would switch on and off too often in mild weather, which wastes power and wears it out. Electric heaters cost little, and use two to three times as much power as the heat pump for the same heat in average January weather. They should run only when the heat pump cannot keep up.</p>
+  </section>
+
+  <section aria-labelledby="place-title">
+    <h2 id="place-title">Step 3: a place for the equipment</h2>
+    <p>The battery, inverter, electrical panel and outdoor heat pump are now part of each building's drawings and CAD files.</p>
+    <ul>
+      <li><strong>The battery is outside,</strong> in an insulated cupboard on legs against the wall. That puts a battery fire on the far side of the wall from the rooms, and leaves the floor free.</li>
+      <li><strong>It is at least 1 m from every door and window,</strong> with 1 m of clear ground in front. No single battery is over 20 kWh, so Moss has two, set well apart. These follow the <a href="https://esasafe.com/assets/files/esasafe/pdf/Electrical_Safety_Products/Bulletins/64-8-2.pdf">Ontario Electrical Safety Authority's bulletin on home batteries</a>.</li>
+      <li><strong>The heat pump hangs on the wall</strong> 0.8 m above the ground, to stay clear of snow.</li>
+      <li><strong>The electrical panel is inside,</strong> with about 1 m of clear floor in front, and never in a bathroom.</li>
+    </ul>
+    <p>The wall behind each battery needs fire-resistant board in place of wood fibre. The cupboard needs a little heat, because these batteries must not be charged below 0 °C. Snow must not slide off a roof onto either unit. None of this is detailed yet.</p>
+  </section>
+
   <section aria-labelledby="power-title">
-    <h2 id="power-title">Step 2: power for the hamlet</h2>
+    <h2 id="power-title">Step 4: power for the hamlet</h2>
     <p>On an average January day the six insulated homes would use about ${ten(p.insulated.january_day)} kWh, counting heat pumps and everyday use. Their own panels make about ${ten(p.generated_january)} kWh.</p>
     ${table('Ways to supply the hamlet in winter', `Extra supply for all six homes. Battery size covers ${W.dark_days} dark days.`, ['Option', 'Extra panels', 'Open ground for them', 'Extra battery', 'Bought in each year'], [
       ['Solar only, homes as first drawn', ten(p.today.panels), ten(p.today.ground_m2) + ' m²', ten(p.today.battery_kwh) + ' kWh', 'Nothing'],
       ['Solar only, homes as drawn now', ten(p.insulated.panels), ten(p.insulated.ground_m2) + ' m²', ten(p.insulated.battery_kwh) + ' kWh', 'Nothing'],
-      ['Pellet heaters November to February, heat pumps the rest of the year', ten(p.mixed.panels), ten(p.mixed.ground_m2) + ' m²', ten(p.mixed.battery_kwh) + ' kWh', `About ${n1(p.pellets.kg / 1000)} tonnes of pellets`],
+      ['Pellet heaters November to February, heat pumps the rest of the year (does not fit the homes)', ten(p.mixed.panels), ten(p.mixed.ground_m2) + ' m²', ten(p.mixed.battery_kwh) + ' kWh', `About ${n1(p.pellets.kg / 1000)} tonnes of pellets`],
+      ['Shared diesel generator for what the panels cannot supply', 'None', 'None', 'Not sized', `About ${hundred(fuel)} L of diesel, ${n1(fuel * W.generator.co2_kg_l / 1000)} tonnes of CO₂`],
       ['Grid connection, heat pumps all year', 'None', 'None', 'None for heating', `About ${hundred(p.insulated.short_year)} kWh of electricity`]
     ])}
     <ul>
       <li><strong>Solar only</strong> needs a large open area in a wooded hamlet, and most of those panels would have nothing to do in summer.</li>
-      <li><strong>Pellet heaters</strong> work off-grid. Each home would burn about ${ten(p.pellets.kg_home)} kg a winter, or ${p.pellets.bags_home} bags of ${W.pellet.bag_kg} kg. The bags are a barrier for many people, so Fern keeps its heat pump all year. Pellet heaters also make some smoke, and need a flue, their own outside air supply and a little electricity.</li>
-      <li><strong>The grid</strong> is the simplest and needs no lifting. It fails in an ice storm, so the lodge would still need its own heat and power as a refuge. Nobody has asked the utility whether a line is possible or what it would cost.</li>
+      <li><strong>Pellet heaters</strong> work off-grid, but they do not fit. With safe space around the heater, and its flue ${W.heater_place.vent_m} m from doors and windows, a place exists in only ${p.pellet_homes.length} of the 6 homes${p.pellet_homes.length ? ` (${p.pellet_homes.map((id) => esc(names[id])).join(' and ')})` : ''}. Each home would also burn about ${ten(p.pellets.kg_home)} kg a winter, or ${p.pellets.bags_home} bags of ${W.pellet.bag_kg} kg. The bags are a barrier for many people, and burning pellets makes some smoke.</li>
+      <li><strong>A generator</strong> needs the least building, but it burns fossil fuel every winter. It suits emergencies better than daily use.</li>
+      <li><strong>The grid</strong> is the simplest and needs no lifting. It can fail in an ice storm, so the lodge still needs its own heat and power. Nobody has asked the utility whether a line is possible or what it would cost.</li>
     </ul>
     <h3>Why not one shared boiler?</h3>
     <p>The homes are too far apart. Joining the lodge and six homes takes at least ${ten(p.pipe.run_m)} m of buried pipe. Even very well insulated pipe would lose about ${hundred(p.pipe.loss_kwh)} kWh of heat a year. The insulated homes only need about ${hundred(p.need)} kWh.</p>
+  </section>
+
+  <section aria-labelledby="snap-title">
+    <h2 id="snap-title">Cold snaps and power cuts</h2>
+    <p>${W.snap.outdoor_c.toString().replace('-', '−')} °C is the winter temperature the <a href="https://www.ontario.ca/document/2024-building-code-compendium/sb-1-climatic-and-seismic-data">Ontario Building Code data</a> lists for sizing heating in Ottawa. On a day that stays that cold, the six homes would use about ${ten(p.snap.day)} kWh, against about ${ten(p.insulated.january_day)} kWh on an average January day. Five such days would take about ${hundred(p.snap.day * p.snap.days)} kWh. That is why batteries alone cannot carry the hamlet through a cold snap.</p>
+    ${table('Time without power in each home', `Power cut at ${W.snap.outdoor_c.toString().replace('-', '−')} °C, starting with a full battery`, ['Home', 'Battery runs the heat for', 'Then falls to 12 °C in', 'And to 5 °C in'],
+    p.homes.map((h) => [esc(names[h.id]), `About ${Math.round(h.cut.battery_h)} hours`, `About ${Math.round(h.cut.to_12c_h)} hours`, `About ${Math.round(h.cut.to_5c_h)} hours`]))}
+    <p>So a power cut in deep cold becomes urgent within a day. The lodge must be a warm refuge for all ${p.people} residents, with heat that does not depend on the power line. Water pipes in the homes need a quick way to drain. Neither is designed yet.</p>
   </section>
 
   <section aria-labelledby="advice-title">
     <h2 id="advice-title">Recommendation</h2>
     <ol>
       <li>Keep the better insulation now drawn. It makes every option smaller.</li>
-      <li>Ask the electricity utility for a price to connect the hamlet.</li>
-      <li>If that is affordable, use heat pumps all year and keep a heated refuge in the lodge.</li>
-      <li>If not, use pellet heaters in the darkest months, with a small shared solar array.</li>
+      <li>Heat the homes with electricity only: heat pumps first, electric heaters for the coldest days. Burn nothing in the homes.</li>
+      <li>Ask the electricity utility for a price to connect the hamlet. The six homes could draw up to about ${Math.round(p.peak_kw)} kW together, before counting the electric heaters or the lodge.</li>
+      <li>Give the lodge its own backup heat and power, so it can be the refuge.</li>
+      <li>If a power line costs too much, plan a shared solar array and a generator for cold snaps, or close some homes in deep winter.</li>
     </ol>
   </section>
 
@@ -170,10 +231,11 @@ ${designShellNav(2, 'winter-heat')}
     <h2 id="limits-title">What these numbers leave out</h2>
     <ul>
       <li>Hot water, the lodge's own heating, and all costs.</li>
-      <li>Cold snaps. Power is sized on average months, and a −30 °C week would use much more.</li>
+      <li>Cold snaps, in the table of options. It uses average months.</li>
       <li>Wasted sunshine. The yearly figures count all winter sun through the windows as useful heat, so the real saving may be smaller.</li>
       <li>Part-time use. Every home is counted as lived in all winter, although Cedar is meant for shorter winter visits.</li>
-      <li>A place for the panels, battery, pellet heaters or flues. None has been chosen.</li>
+      <li>Electric heater use on the coldest days. It is small in an average winter.</li>
+      <li>A place for extra shared panels, a shared battery or a generator. None has been chosen.</li>
     </ul>
     <details><summary>Assumptions and sources</summary>
       <ul>
@@ -182,6 +244,9 @@ ${designShellNav(2, 'winter-heat')}
         <li>The Ottawa building is <a href="https://database.passivehouse.com/en/persons/buildingdocumentation/documentation/download/295/">Karen's Place</a>: wall 0.106, window 0.8, 0.3 air changes. It is an apartment building, so it is easier to keep warm than a long, narrow home.</li>
         <li>Extra panels are 450 W, on the ground, facing south at ${W.panel.tilt_deg}°, with ${W.panel.shade * 100}% shade. Rows are spaced so they do not shade each other at noon in December.</li>
         <li>Pellets hold ${W.pellet.kwh_kg} kWh/kg, the lower limit in <a href="https://publications.gc.ca/collections/collection_2016/rncan-nrcan/M153-1-4-eng.pdf">Natural Resources Canada's pellet guide</a>. Heaters are assumed ${W.pellet.efficiency * 100}% efficient and to use ${W.pellet.electric_w} W.</li>
+        <li>A pellet heater is taken as ${W.heater_place.width_m} m wide and ${W.heater_place.depth_m} m deep, with ${W.heater_place.side_m} m clear at the sides and ${W.heater_place.front_m} m in front. Real clearances come from the maker and the code.</li>
+        <li>A generator is assumed to burn ${W.generator.l_kwh} L of diesel for each kWh and release ${W.generator.co2_kg_l} kg of CO₂ a litre.</li>
+        <li>Power cuts: each home holds 80 kJ of heat per °C for each square metre of floor, which is a light building. The battery also runs 0.1 kW of lights and ventilation. Only body heat is counted once the battery is empty.</li>
         <li>Pipe loss is ${W.pipe.w_m_at_60k} W/m at a 60 °C difference, from <a href="https://brandportal.uponor.com/m/6e3a97d3e7aae8f6/original/PI-Ecoflex-VIP-Thermo-Twin-MLCP-EN-1143462-v3.pdf">one maker's data sheet</a>, scaled to ${W.pipe.water_c} °C water in ${W.pipe.ground_c} °C ground for ${W.pipe.heating_days} days.</li>
         <li>Everything else comes from the <a href="../heat-pumps/">heat-pump study</a>.</li>
       </ul>

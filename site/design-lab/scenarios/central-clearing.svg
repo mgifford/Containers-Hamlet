@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="scenario-central-clearing-t scenario-central-clearing-d" data-scenario-diagram="central-clearing">
-<title id="scenario-central-clearing-t">B — Shared central clearing schematic arrangement</title>
-<desc id="scenario-central-clearing-d">Conceptual diagram of six homes, the common lodge and a central common clearing. This is not a site plan, survey or construction layout; shapes are schematic and not to scale.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="t d" data-scenario-diagram="central-clearing">
+<title id="t">B — Shared central clearing schematic arrangement</title>
+<desc id="d">Conceptual diagram of six homes, the common lodge and a central common clearing. This is not a site plan, survey or construction layout; shapes are schematic and not to scale.</desc>
 <rect width="640" height="400" fill="#faf8f2"/>
 <text x="24" y="30" font-family="system-ui, sans-serif" font-size="18" font-weight="800" fill="#1d392c">B · Shared central clearing</text>
 <text x="24" y="48" font-family="system-ui, sans-serif" font-size="10" fill="#3f5a4c">Schematic concept · not to scale · no site coordinates · not a construction layout</text>

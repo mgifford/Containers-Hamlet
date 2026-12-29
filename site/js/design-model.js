@@ -101,6 +101,13 @@
     });
     return out;
   }
+  /* The battery cupboard and the heat pump on the outside walls: outline, heights above ground and the clear space in front. */
+  function serviceBoxes(d) {
+    return ((d.services && d.services.items) || []).map(function (s) {
+      var m = moduleById(d, s.module);
+      return Object.assign({}, s, { corners: outdoorRect(m, s.face, s.start_m, s.length_m, s.depth_m, 0), front: outdoorRect(m, s.face, s.start_m, s.length_m, s.type === 'battery-cupboard' ? 1 : 0.6, s.depth_m), z0: s.bottom_m, z1: s.bottom_m + s.height_m });
+    });
+  }
   function trellisCorners(m, t) { return outdoorRect(m, t.face, t.start_m, t.length_m, 0.12, t.offset_m); }
   function vegetationDepth(v) { return v.type === 'edible-wall' ? 0.4 : v.type === 'privacy-screen' ? 0.28 : 0.18; }
   function vegetationCorners(m, v) { return outdoorRect(m, v.face, v.start_m, v.length_m, vegetationDepth(v), v.offset_m); }
@@ -1213,6 +1220,12 @@
       planLabels.push(text(c[0] - 34, c[1] - 2, (p.screened ? 'screened porch' : 'covered porch'), 10, ' fill="#31573f" stroke="#faf8f2" stroke-width="2.4" paint-order="stroke"'));
       planLabels.push(text(c[0] - 34, c[1] + 12, n(p.length_m) + ' × ' + n(p.depth_m) + ' m', 10, ' fill="#31573f" stroke="#faf8f2" stroke-width="2.4" paint-order="stroke"'));
     });
+    serviceBoxes(d).forEach(function (s) {
+      var c = P([(s.corners[0][0] + s.corners[2][0]) / 2, (s.corners[0][1] + s.corners[2][1]) / 2]), f = P([(s.front[0][0] + s.front[2][0]) / 2, (s.front[0][1] + s.front[2][1]) / 2]);
+      var dx = f[0] - c[0], dy = f[1] - c[1], k = 20 / (Math.hypot(dx, dy) || 1), at = [c[0] + dx * k, c[1] + dy * k + 3];
+      out.push('<path d="' + path(s.corners) + '" fill="' + (s.type === 'battery-cupboard' ? '#245a73' : '#c9d0cd') + '" stroke="#17392e" stroke-width="1.2"/>');
+      planLabels.push(text(at[0], at[1], s.type === 'battery-cupboard' ? 'battery' : 'heat pump', 8.5, ' text-anchor="' + (Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'start' : 'end') : 'middle') + '" fill="#1d392c" font-weight="700" stroke="#faf8f2" stroke-width="2.2" paint-order="stroke"'));
+    });
     // independent solar canopies: shown on the floor plan as an overhead outline
     canopyList(d).forEach(function (c) {
       var cp = canopyCorners(c);
@@ -1726,6 +1739,13 @@
         objects.push({ kind: 'landing', depth: (lp[0][0] + lp[2][0] + lp[0][1] + lp[2][1]) / 2, draw: function () { return '<path d="M' + polyScreen(lp.map(function (q) { return [q[0], q[1], 0.24]; }), S) + 'Z" fill="#c3a276" stroke="#8a6a44" stroke-width="1"/>'; } });
       });
     });
+    serviceBoxes(d).forEach(function (s) {
+      var cx = (s.corners[0][0] + s.corners[2][0]) / 2, cy = (s.corners[0][1] + s.corners[2][1]) / 2, xs = s.corners.map(function (p) { return p[0]; }), ys = s.corners.map(function (p) { return p[1]; }), battery = s.type === 'battery-cupboard';
+      var host = moduleById(d, s.module), wf = worldFaceOf(host, s.face);
+      objects.push({ kind: 'service', depth: wf === 'south' || wf === 'east' ? 900 : -900, draw: function () {
+        return boxFaces(cx, cy, Math.max.apply(null, xs) - Math.min.apply(null, xs), Math.max.apply(null, ys) - Math.min.apply(null, ys), s.z0, s.z1, 0).filter(visible).map(function (f) { return '<path d="M' + polyScreen(f.pts, S) + 'Z" fill="' + shade(battery ? '#245a73' : '#c9d0cd', f.name === 'top' ? 1.1 : 0.95) + '" stroke="#17392e" stroke-width="1"/>'; }).join('');
+      } });
+    });
     externalStairParts(d).forEach(function (s) {
       var p3 = s.poly.map(function (q, i) { return [q[0], q[1], s.z[i]]; });
       objects.push({ kind: 'stair', depth: (p3[0][0] + p3[2][0] + p3[0][1] + p3[2][1]) / 2, draw: function () {
@@ -2041,6 +2061,11 @@
       out.push('<rect x="' + n(X(u0)) + '" y="' + n(Y(z0)) + '" width="' + n(Math.max(2, (u1 - u0) * scale)) + '" height="' + n(0.12 * scale) + '" fill="#c3a276" stroke="#8a6a44" stroke-width="1"/>');
     });
 
+    serviceBoxes(d).filter(function (s) { return worldFaceOf(moduleById(d, s.module), s.face) === side; }).forEach(function (s) {
+      var us = s.corners.map(uOf), a = Math.min.apply(null, us), b = Math.max.apply(null, us), battery = s.type === 'battery-cupboard';
+      out.push('<rect x="' + n(X(a)) + '" y="' + n(Y(s.z1)) + '" width="' + n((b - a) * scale) + '" height="' + n((s.z1 - s.z0) * scale) + '" fill="' + (battery ? '#245a73' : '#c9d0cd') + '" stroke="#17392e" stroke-width="1.4"/>');
+      out.push('<text x="' + n(X((a + b) / 2)) + '" y="' + n(Y(s.z0) + 10) + '" text-anchor="middle" font-size="8" font-weight="700" fill="#1d392c" stroke="#faf8f2" stroke-width="2" paint-order="stroke">' + (battery ? 'battery' : 'heat pump') + '</text>');
+    });
     stairs.filter(function (s) { return !stairBehind(s); }).forEach(drawStair);
     // roof profile
     var axis = (side === 'south' || side === 'north') ? 'x' : 'y';
@@ -2639,7 +2664,7 @@
   }
 
   return {
-    moduleById: moduleById, porchById: porchById, moduleCorners: moduleCorners, connectionCorners: connectionCorners, hallWalls: hallWalls, landingCorners: landingCorners, externalStairParts: externalStairParts, porchCorners: porchCorners, deckCorners: deckCorners,
+    moduleById: moduleById, porchById: porchById, moduleCorners: moduleCorners, connectionCorners: connectionCorners, hallWalls: hallWalls, landingCorners: landingCorners, serviceBoxes: serviceBoxes, externalStairParts: externalStairParts, porchCorners: porchCorners, deckCorners: deckCorners,
     openingSegment: openingSegment, faceNormalWorld: faceNormalWorld, faceLength: faceLength,
     polygonsOverlap: polygonsOverlap, overlapArea: overlapArea, bounds: bounds,
     moduleBase: moduleBase, moduleTop: moduleTop, moduleBox3D: moduleBox3D, boxOverlap3D: boxOverlap3D, verticalGap: verticalGap, transformModulePoint: transform,

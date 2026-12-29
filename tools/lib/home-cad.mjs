@@ -49,7 +49,7 @@ function bar(a, b, w, colour) {
 const COLOUR = { glass: '#a9d3dc', frame: '#2b3632', door: '#c8923f', deck: '#c79f6b', floor: '#dcd2bb', partition: '#e4dcc9', steel: '#5d6f6a', post: '#7a5f41', rail: '#39433f', solar: '#1d4a60', stair: '#a98a5f', dark: '#3b3a35' };
 const FITTING = {
   bed: ['IfcFurniture', 0.5, 'BED', '#8d9fb0'], sofa: ['IfcFurniture', 0.45, 'SOFA', '#8d9fb0'], table: ['IfcFurniture', 0.72, 'TABLE', '#b98d5c'], desk: ['IfcFurniture', 0.74, 'DESK', '#b98d5c'],
-  wardrobe: ['IfcFurniture', 2, 'FILECABINET', '#b98d5c'], counter: ['IfcFurniture', 0.9, 'NOTDEFINED', '#b98d5c'], heater: ['IfcSpaceHeater', 0.6, 'CONVECTOR', '#e2703a'],
+  wardrobe: ['IfcFurniture', 2, 'FILECABINET', '#b98d5c'], counter: ['IfcFurniture', 0.9, 'NOTDEFINED', '#b98d5c'], heater: ['IfcSpaceHeater', 0.6, 'CONVECTOR', '#e2703a'], 'electric-heater': ['IfcSpaceHeater', 0.65, 'RADIATOR', '#f0b48a', 0.15], 'electrical-panel': ['IfcElectricDistributionBoard', 1.5, 'DISTRIBUTIONBOARD', '#2f6a86', 0.6],
   wc: ['IfcSanitaryTerminal', 0.42, 'TOILETPAN', '#f4f6f4'], sink: ['IfcSanitaryTerminal', 0.8, 'WASHHANDBASIN', '#f4f6f4'], shower: ['IfcSanitaryTerminal', 0.06, 'SHOWER', '#f4f6f4']
 };
 const sentence = (s) => { const t = s.replace(/-/g, ' '); return t[0].toUpperCase() + t.slice(1); };
@@ -160,9 +160,9 @@ export function homeElements(design) {
 
     /* Fittings */
     interior.fixtures.filter((f) => room[f.room].module === m.id && FITTING[f.type]).forEach((f) => {
-      const [cls, h, predefined, colour] = FITTING[f.type], [w, dp] = f.size_m;
+      const [cls, h, predefined, colour, low = 0] = FITTING[f.type], [w, dp] = f.size_m;
       const q = box(-w / 2, w / 2, -dp / 2, dp / 2);
-      add({ cls, id: `fitting-${f.id}`, name: `${sentence(f.type)}, ${room[f.room].name.toLowerCase()}`, storey: st, frame: place(f.position_m[0], -f.position_m[1], -(f.rotation_deg || 0) * RAD), items: [up(q, 0, h, colour)], attrs: { predefined }, plan: [{ layer: 'A-FURN', poly: q, text: f.type }] });
+      add({ cls, id: `fitting-${f.id}`, name: `${sentence(f.type)}, ${room[f.room].name.toLowerCase()}`, storey: st, frame: place(f.position_m[0], -f.position_m[1], -(f.rotation_deg || 0) * RAD), items: [up(q, low, h, colour)], attrs: { predefined }, note: f.watts ? `Electric heater, ${f.watts} W` : undefined, plan: [{ layer: /^electric/.test(f.type) ? 'A-POWR' : 'A-FURN', poly: q, text: f.type }] });
     });
   });
 
@@ -343,6 +343,14 @@ export function homeElements(design) {
     };
     edge([x0, y0], [x1, y0], [0, -1]); edge([x1, y0], [x1, y1], [1, 0]); edge([x1, y1], [x0, y1], [0, 1]); edge([x0, y1], [x0, y0], [-1, 0]);
     add({ cls: 'IfcRailing', id: `terrace-guard-${i + 1}`, name: 'Terrace guard', storey: 1, items: lines.flatMap(([a, b]) => rail([...flip(a), g.top_m], [...flip(b), g.top_m], GUARD)), attrs: { predefined: 'GUARDRAIL' }, material: 'guard (not designed)', plan: [...lines.map(([a, b]) => ({ layer: 'A-FLOR-RAIL', line: [flip(a), flip(b)] })), { layer: 'A-DECK', poly: box(g.minX, g.maxX, -g.maxY, -g.minY), text: 'ROOF TERRACE' }] });
+  });
+
+  /* Battery cupboard and heat pump on the outside walls */
+  Model.serviceBoxes(d).forEach((s) => {
+    const q = s.corners.map(flip), battery = s.type === 'battery-cupboard', split = s.z0 + 1, plan = [{ layer: 'A-POWR', poly: q, text: battery ? 'BATTERY' : 'HEAT PUMP' }];
+    if (!battery) { add({ cls: 'IfcUnitaryEquipment', id: s.id, name: 'Heat pump, outdoor unit', items: [up(q, s.z0, s.z1, '#d5dad7')], external: true, note: 'Generic size. Wall brackets and pipes are not designed.', attrs: { predefined: 'SPLITSYSTEM' }, plan }); return; }
+    add({ cls: 'IfcElectricFlowStorageDevice', id: s.id, name: `${s.name}, ${s.battery_kwh} kWh`, items: [up(q, s.z0, s.inverter ? split : s.z1, '#2f6a86')], external: true, note: 'Insulated outside cupboard. Generic size. Legs, fire board and heating are not designed.', attrs: { predefined: 'BATTERY' }, plan });
+    if (s.inverter) add({ cls: 'IfcTransformer', id: `${s.id}-inverter`, name: `Inverter and main switches, ${d.energy.battery.inverter_kw} kW`, items: [up(q, split, s.z1, '#244f64')], external: true, note: 'In the top of the battery cupboard. Generic size.', attrs: { predefined: 'INVERTER' } });
   });
 
   /* Solar panels */

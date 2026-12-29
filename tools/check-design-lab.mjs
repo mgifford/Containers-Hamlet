@@ -646,6 +646,43 @@ for (const page of ['compare', 'heat-pumps', 'editor']) {
   const energyAt = html.indexOf('js/design-energy.js'), modelAt = html.indexOf('js/design-model.js');
   ok(energyAt > 0 && energyAt < modelAt, `${page}: the page loads the energy module before the model that needs it`);
 }
+section('Battery, heat pump and electrical panel');
+{
+  const box = (pts) => [Math.min(...pts.map((p) => p[0])), Math.max(...pts.map((p) => p[0])), Math.min(...pts.map((p) => p[1])), Math.max(...pts.map((p) => p[1]))];
+  const gap = (a, b) => Math.hypot(Math.max(0, a[0] - b[1], b[0] - a[1]), Math.max(0, a[2] - b[3], b[2] - a[3]));
+  /* The outlines are square to the axes in all six homes, so boxes are exact. */
+  const apart = (a, b) => gap(a, b) > 0 || Math.min(a[1], b[1]) - Math.max(a[0], b[0]) < 0.01 || Math.min(a[3], b[3]) - Math.max(a[2], b[2]) < 0.01;
+  for (const c of data.concepts.filter((x) => x.role === 'hamlet-selected')) {
+    const items = Model.serviceBoxes(c), batteries = items.filter((x) => x.type === 'battery-cupboard'), pump = items.filter((x) => x.type === 'heat-pump-unit');
+    ok(pump.length === 1 && batteries.length >= 1 && batteries.filter((x) => x.inverter).length === 1, `${c.id}: one heat pump, one inverter and at least one battery are placed`);
+    ok(near(batteries.reduce((t, x) => t + x.battery_kwh, 0), c.energy.battery.nominal_kwh, 0.01), `${c.id}: the cupboards hold the battery in the energy model`);
+    ok(batteries.every((x) => x.battery_kwh <= 20), `${c.id}: no battery is over 20 kWh`);
+    ok(batteries.every((x, i) => batteries.slice(i + 1).every((y) => gap(box(x.corners), box(y.corners)) >= 1)), `${c.id}: batteries are at least 1 m apart`);
+    /* Every ground-floor door and window, measured from the cupboard along and across the walls. */
+    const holes = c.modules.filter((m) => !m.storey).flatMap((m) => m.openings.map((o) => { const a = o.position_m - o.width_m / 2; return { id: `${m.id}-${o.id}`, at: box(Model.deckCorners(m, { face: o.face, start_m: a, length_m: o.width_m, depth_m: 0 }, { projection_m: 0.05 })) }; }))
+      .concat(c.connections.flatMap((k) => Model.hallWalls(k).flatMap((w) => w.openings.map((o) => ({ id: `${k.id}-${o.id}`, at: box(w.strip(o.position_m - o.width_m / 2, o.position_m + o.width_m / 2)) })))));
+    const close = batteries.flatMap((b) => holes.filter((h) => gap(box(b.corners), h.at) < 0.995).map((h) => h.id));
+    ok(!close.length, `${c.id}: each battery is at least 1 m from doors and windows${close.length ? ' (too close: ' + close.join(', ') + ')' : ''}`);
+    const outside = [...c.porches.map((p) => box(Model.porchCorners(Model.moduleById(c, p.module), p))), ...c.decks.map((k) => { const p = c.porches.find((x) => x.id === k.porch); return box(Model.deckCorners(Model.moduleById(c, p.module), p, k)); }), ...Model.externalStairParts(c).map((x) => box(x.poly)), ...c.connections.map((k) => box(Model.connectionCorners(k)))];
+    ok(items.every((x) => outside.every((o) => apart(box(x.corners), o) && apart(box(x.front), o))), `${c.id}: the equipment and the space in front are clear of porches, decks, stairs and joins`);
+    ok(items.every((x, i) => items.slice(i + 1).every((y) => apart(box(x.corners), box(y.corners)) && apart(box(x.front), box(y.corners)))), `${c.id}: no unit blocks another`);
+    ok(pump[0].bottom_m >= 0.75, `${c.id}: the heat pump is held above the snow`);
+
+    const room = Object.fromEntries(c.interior.rooms.map((r) => [r.id, r])), panels = c.interior.fixtures.filter((f) => f.type === 'electrical-panel');
+    ok(panels.length === 1 && !/bathroom|sleeping/.test(room[panels[0].room].type), `${c.id}: one electrical panel, not in a bathroom or bedroom`);
+    const f = panels[0], here = room[f.room], poly = box(here.polygon), long = f.size_m[0] > f.size_m[1] ? 0 : 1, across = 1 - long, mid = (poly[across * 2] + poly[across * 2 + 1]) / 2, dir = f.position_m[across] < mid ? 1 : -1;
+    const from = f.position_m[across] + dir * f.size_m[across] / 2, reach = [from, from + dir].sort((a, b) => a - b), wide = [f.position_m[long] - 0.38, f.position_m[long] + 0.38];
+    const space = long ? [...reach, ...wide] : [...wide, ...reach];
+    const inWay = c.interior.fixtures.filter((x) => x !== f && room[x.room].module === here.module && !apart(space, [x.position_m[0] - x.size_m[0] / 2, x.position_m[0] + x.size_m[0] / 2, x.position_m[1] - x.size_m[1] / 2, x.position_m[1] + x.size_m[1] / 2])).map((x) => x.id)
+      .concat(c.interior.partitions.filter((p) => p.module === here.module && !apart(space, [Math.min(p.from[0], p.to[0]) - 0.05, Math.max(p.from[0], p.to[0]) + 0.05, Math.min(p.from[1], p.to[1]) - 0.05, Math.max(p.from[1], p.to[1]) + 0.05])).map((p) => p.id));
+    ok(!inWay.length, `${c.id}: 1 m of clear floor in front of the electrical panel${inWay.length ? ' (in the way: ' + inWay.join(', ') + ')' : ''}`);
+    /* Wall equipment must hang on wall, not across a window or door. */
+    const m = (id) => c.modules.find((x) => x.id === room[id].module), half = (id) => [m(id).nominal.length_m / 2, m(id).nominal.width_m / 2];
+    const over = c.interior.fixtures.filter((x) => /^electric/.test(x.type)).filter((x) => { const k = x.size_m[0] > x.size_m[1] ? 0 : 1, h = half(x.room), wall = k ? (x.position_m[0] > 0 ? 'east' : 'west') : (x.position_m[1] > 0 ? 'south' : 'north'); return h[1 - k] - Math.abs(x.position_m[1 - k]) < 0.25 && m(x.room).openings.some((o) => o.face === wall && Math.abs(o.position_m - h[k] - x.position_m[k]) < (o.width_m + x.size_m[k]) / 2 && !(o.type === 'window' && o.sill_m >= 0.7 && x.type === 'electric-heater')); }).map((x) => x.id);
+    ok(!over.length, `${c.id}: panels and electric heaters hang on solid wall${over.length ? ' (over an opening: ' + over.join(', ') + ')' : ''}`);
+  }
+}
+
 section('CAD files for the six homes');
 const { homeCadFiles } = await import('./lib/home-cad-files.mjs');
 const { homeElements } = await import('./lib/home-cad.mjs');
@@ -676,6 +713,9 @@ for (const c of selectedHomes) {
   ok(home.elements.every((e) => e.openings.every((o) => e.length == null || (o.x - o.width / 2 > -0.001 && o.x + o.width / 2 < e.length + 0.001 && o.sill + o.height <= e.height))), `${slug}: every opening fits inside its wall`);
   const rise = home.elements.filter((e) => e.cls === 'IfcStairFlight' && !e.external);
   if (rise.length) ok(near(Math.max(...rise.flatMap((e) => e.items[0].profile.map((p) => p[1]))) + (home.stairRise.fixed ? rise[0].attrs.riser : 0), c.modules[1].elevation_m - c.modules[0].elevation_m, 0.002), `${slug}: the modelled inside stair reaches the upper floor`);
+  const cupboards = c.services.items.filter((x) => x.type === 'battery-cupboard').length;
+  ok(count('IFCELECTRICFLOWSTORAGEDEVICE') === cupboards && count('IFCTRANSFORMER') === 1 && count('IFCUNITARYEQUIPMENT') === 1 && count('IFCELECTRICDISTRIBUTIONBOARD') === 1, `${slug}: battery, inverter, heat pump and electrical panel are in the IFC model`);
+  ok(/A-POWR/.test(loose[Object.keys(loose).find((k) => k.endsWith('.dxf'))].toString()), `${slug}: the power equipment is in the floor plan file`);
   const plans = Object.keys(loose).filter((k) => k.endsWith('.dxf'));
   ok(plans.length === c.levels.length, `${slug}: one DXF plan per floor`);
   for (const p of plans) {

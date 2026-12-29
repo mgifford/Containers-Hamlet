@@ -209,7 +209,7 @@
           {
             "kind": "battery-plant",
             "label": "a construction-ready battery room, inverter or off-grid plant",
-            "reason": "The energy model includes a conceptual battery and inverter, but no plant-room design, clearances, fire separation or electrical installation. Do not show a finished plant as designed.",
+            "reason": "A position for an outside battery cupboard is drawn, but the cupboard, its fire separation and the electrical installation are not designed. Do not show a finished plant as designed.",
             "check": "custom"
           },
           {
@@ -332,8 +332,8 @@
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "c3319d8a",
-            "sceneHash": "af71d0ed",
+            "designHash": "9ec9207d",
+            "sceneHash": "a6001864",
             "reference": "site-facing.svg"
           },
           "generation": {
@@ -444,8 +444,8 @@
             "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "c3319d8a",
-            "sceneHash": "af71d0ed",
+            "designHash": "9ec9207d",
+            "sceneHash": "a6001864",
             "reference": "interior-plan.svg"
           },
           "patterns": [
@@ -576,8 +576,8 @@
             "The deck and undercroft storage remain unresolved fire risks."
           ],
           "source": {
-            "designHash": "c3319d8a",
-            "sceneHash": "af71d0ed",
+            "designHash": "9ec9207d",
+            "sceneHash": "a6001864",
             "reference": "elevation-south.svg"
           },
           "generation": {
@@ -699,8 +699,8 @@
             "Fire-service water access and the separate fire reserve are unverified."
           ],
           "source": {
-            "designHash": "c3319d8a",
-            "sceneHash": "af71d0ed",
+            "designHash": "9ec9207d",
+            "sceneHash": "a6001864",
             "reference": "elevation-south.svg"
           },
           "generation": {
@@ -796,7 +796,7 @@
             },
             {
               "item": "a construction-ready battery room, inverter or off-grid plant",
-              "reason": "The energy model includes a conceptual battery and inverter, but no plant-room design, clearances, fire separation or electrical installation. Do not show a finished plant as designed.",
+              "reason": "A position for an outside battery cupboard is drawn, but the cupboard, its fire separation and the electrical installation are not designed. Do not show a finished plant as designed.",
               "check": "custom"
             },
             {
@@ -839,8 +839,8 @@
             "Clearances around panels are a design target, not a verified measurement."
           ],
           "source": {
-            "designHash": "c3319d8a",
-            "sceneHash": "af71d0ed",
+            "designHash": "9ec9207d",
+            "sceneHash": "a6001864",
             "reference": "interior-plan.svg"
           },
           "generation": {
@@ -950,8 +950,8 @@
             "Grab bars, transfer space and fixture clearances are not modeled beyond the bathroom turning circle."
           ],
           "source": {
-            "designHash": "c3319d8a",
-            "sceneHash": "af71d0ed",
+            "designHash": "9ec9207d",
+            "sceneHash": "a6001864",
             "reference": "elevation-south.svg"
           },
           "generation": {
@@ -1076,8 +1076,8 @@
             "referencePath": "site/design-lab/systems/wall-mineral-wool.svg"
           },
           "source": {
-            "designHash": "c3319d8a",
-            "sceneHash": "af71d0ed",
+            "designHash": "9ec9207d",
+            "sceneHash": "a6001864",
             "reference": "section.svg"
           },
           "patterns": [
@@ -1242,7 +1242,7 @@
           {
             "kind": "battery-plant",
             "label": "a construction-ready battery room, inverter or off-grid plant",
-            "reason": "The energy model includes a conceptual battery and inverter, but no plant-room design, clearances, fire separation or electrical installation. Do not show a finished plant as designed.",
+            "reason": "A position for an outside battery cupboard is drawn, but the cupboard, its fire separation and the electrical installation are not designed. Do not show a finished plant as designed.",
             "check": "custom"
           },
           {
@@ -1352,8 +1352,8 @@
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "e857d7af",
-            "sceneHash": "3ac99f21",
+            "designHash": "a4b2a60d",
+            "sceneHash": "4d509b84",
             "reference": "site-facing.svg"
           },
           "generation": {
@@ -1462,8 +1462,8 @@
             "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "e857d7af",
-            "sceneHash": "3ac99f21",
+            "designHash": "a4b2a60d",
+            "sceneHash": "4d509b84",
             "reference": "interior-plan.svg"
           },
           "generation": {
@@ -1638,7 +1638,7 @@
           {
             "kind": "battery-plant",
             "label": "a construction-ready battery room, inverter or off-grid plant",
-            "reason": "The energy model includes a conceptual battery and inverter, but no plant-room design, clearances, fire separation or electrical installation. Do not show a finished plant as designed.",
+            "reason": "A position for an outside battery cupboard is drawn, but the cupboard, its fire separation and the electrical installation are not designed. Do not show a finished plant as designed.",
             "check": "custom"
           },
           {
@@ -1746,8 +1746,8 @@
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "8a72b5cc",
-            "sceneHash": "df0e9015",
+            "designHash": "d91dea05",
+            "sceneHash": "eb4b6408",
             "reference": "site-facing.svg"
           },
           "generation": {
@@ -1857,8 +1857,8 @@
             "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "8a72b5cc",
-            "sceneHash": "df0e9015",
+            "designHash": "d91dea05",
+            "sceneHash": "eb4b6408",
             "reference": "interior-plan.svg"
           },
           "generation": {
@@ -2039,7 +2039,7 @@
           {
             "kind": "battery-plant",
             "label": "a construction-ready battery room, inverter or off-grid plant",
-            "reason": "The energy model includes a conceptual battery and inverter, but no plant-room design, clearances, fire separation or electrical installation. Do not show a finished plant as designed.",
+            "reason": "A position for an outside battery cupboard is drawn, but the cupboard, its fire separation and the electrical installation are not designed. Do not show a finished plant as designed.",
             "check": "custom"
           },
           {
@@ -2150,8 +2150,8 @@
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "01471532",
-            "sceneHash": "0a2e9151",
+            "designHash": "58c3a18b",
+            "sceneHash": "88444a9f",
             "reference": "site-facing.svg"
           },
           "generation": {
@@ -2262,8 +2262,8 @@
             "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "01471532",
-            "sceneHash": "0a2e9151",
+            "designHash": "58c3a18b",
+            "sceneHash": "88444a9f",
             "reference": "interior-plan-upper.svg"
           },
           "generation": {
@@ -2446,7 +2446,7 @@
           {
             "kind": "battery-plant",
             "label": "a construction-ready battery room, inverter or off-grid plant",
-            "reason": "The energy model includes a conceptual battery and inverter, but no plant-room design, clearances, fire separation or electrical installation. Do not show a finished plant as designed.",
+            "reason": "A position for an outside battery cupboard is drawn, but the cupboard, its fire separation and the electrical installation are not designed. Do not show a finished plant as designed.",
             "check": "custom"
           },
           {
@@ -2557,8 +2557,8 @@
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "19141536",
-            "sceneHash": "9c15d8b6",
+            "designHash": "230cbb3b",
+            "sceneHash": "15154c90",
             "reference": "site-facing.svg"
           },
           "generation": {
@@ -2668,8 +2668,8 @@
             "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "19141536",
-            "sceneHash": "9c15d8b6",
+            "designHash": "230cbb3b",
+            "sceneHash": "15154c90",
             "reference": "interior-plan.svg"
           },
           "patterns": [
@@ -2850,7 +2850,7 @@
           {
             "kind": "battery-plant",
             "label": "a construction-ready battery room, inverter or off-grid plant",
-            "reason": "The energy model includes a conceptual battery and inverter, but no plant-room design, clearances, fire separation or electrical installation. Do not show a finished plant as designed.",
+            "reason": "A position for an outside battery cupboard is drawn, but the cupboard, its fire separation and the electrical installation are not designed. Do not show a finished plant as designed.",
             "check": "custom"
           },
           {
@@ -2966,8 +2966,8 @@
             "No fire rating, fire water or noncombustible deck is designed."
           ],
           "source": {
-            "designHash": "991e0216",
-            "sceneHash": "77bbe614",
+            "designHash": "ee3c7b95",
+            "sceneHash": "50089d3f",
             "reference": "site-facing.svg"
           },
           "generation": {
@@ -3075,8 +3075,8 @@
             "Clearances and services are not professionally verified."
           ],
           "source": {
-            "designHash": "991e0216",
-            "sceneHash": "77bbe614",
+            "designHash": "ee3c7b95",
+            "sceneHash": "50089d3f",
             "reference": "interior-plan-upper.svg"
           },
           "generation": {

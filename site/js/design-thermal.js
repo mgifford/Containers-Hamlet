@@ -457,7 +457,7 @@
     if (!t || !hp) return null;
     var table = temperatureTable(d, { type: hp.type });
     var worst = table.reduce(function (a, b) { return b.electrical_peak_kw > a.electrical_peak_kw ? b : a; }, table[0]);
-    var baselinePeak = Math.max(2, num(d.energy.battery.inverter_kw, 3) * 0.7);
+    var baselinePeak = Math.max(2, num(d.energy.battery.household_peak_kw, num(d.energy.battery.inverter_kw, 3) * 0.7));
     var required = round(worst.electrical_peak_kw + baselinePeak, 1);
     return {
       heat_pump_peak_kw: worst.electrical_peak_kw,
@@ -682,6 +682,27 @@
     return d;
   }
 
+  /* ---------------- cold snaps and power cuts ---------------- */
+  /* Small electric heaters drawn in the rooms, compared with the gap the heat pump leaves on the coldest day. */
+  function electricBackup(input) {
+    var d = normalized(input), rooms = {};
+    (d.interior.rooms || []).forEach(function (r) { rooms[r.id] = r.name; });
+    var list = (d.interior.fixtures || []).filter(function (f) { return f.type === 'electric-heater'; });
+    var need = demandAt(d, { outdoor_c: -30, monthIndex: 0, includeSolar: false }).peak_heating_w / 1000, pump = heatPumpPerformance(d, -30).capacity_kw, kw = sum(list, function (f) { return f.watts; }) / 1000;
+    return { rooms: list.map(function (f) { return { room: rooms[f.room], id: f.room, watts: f.watts }; }), backup_kw: round(kw, 2), need_kw: round(need, 2), pump_kw: pump, together: pump + kw >= need, alone: kw >= need };
+  }
+  /* Heat held by a light interior, 80 kJ/K for each square metre of floor. The steel and wood fibre may add more. */
+  var HEAT_HELD_KJ_K_M2 = 80;
+  /* What happens when the power fails on a cold day: first the battery runs the heat, then the home cools. */
+  function powerCut(input, outdoorC) {
+    var d = normalized(input), out = num(outdoorC, -25), env = envelope(d), warm = d.__thermal.setpoints.occupied_c, ua = env.total_ua_w_k;
+    var day = demandAt(d, { outdoor_c: out, monthIndex: 0, includeSolar: false }).heating_kwh_day, electric = electricalForThermal(d, day, out).electrical_kwh;
+    var people = d.energy.occupancy.household_size * d.__thermal.internal_gains.occupants_w, end = out + people / ua, tau = HEAT_HELD_KJ_K_M2 * 1000 * env.conditioned_area_m2 / ua / 3600;
+    var fall = function (c) { return tau * Math.log((warm - end) / (c - end)); };
+    var battery = d.energy.battery, supplyKw = electric / 24 + 0.1; /* 0.1 kW for lights, ventilator and phones */
+    return { outdoor_c: out, electric_kwh_day: electric, battery_h: round(battery.usable_kwh * battery.discharge_efficiency / supplyKw, 1), to_12c_h: round(fall(12), 1), to_5c_h: round(fall(5), 1) };
+  }
+
   /* ---------------- summary ---------------- */
   function summary(input, opts) {
     opts = opts || {};
@@ -757,6 +778,7 @@
     inverterRequirement: inverterRequirement,
     strategies: strategies,
     passiveMeasures: passiveMeasures,
+    electricBackup: electricBackup, powerCut: powerCut, HEAT_HELD_KJ_K_M2: HEAT_HELD_KJ_K_M2,
     applyPassive: applyPassive, firstVersion: firstVersion,
     resilience: resilience,
     summary: summary,

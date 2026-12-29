@@ -1,6 +1,6 @@
 # Courtyard Residence — illustration reference
 
-Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash 8a72b5cc
+Design revision: 2.0.0 · schema containers-hamlet-design/v2.0 · design hash d91dea05
 
 This description is generated from the canonical design model. The reference SVG is the authoritative geometric reference. The illustration prompt is an interpretation.
 
@@ -62,15 +62,15 @@ This description is generated from the canonical design model. The reference SVG
 ## Interior schedule
 - Living (living) — 8.57 m², m1, authored, fixtures: sofa, heater.
 - Dining and entry (dining) — 5.06 m², m1, authored, fixtures: table.
-- Bathroom (bathroom) — 3.08 m², m1, authored, fixtures: shower, wc, sink.
+- Bathroom (bathroom) — 3.08 m², m1, authored, fixtures: shower, wc, sink, electric-heater.
 - Passage (circulation) — 1.98 m², m1, authored.
-- Bedroom (sleeping) — 9.01 m², m1, authored, fixtures: bed, wardrobe.
-- Kitchen (kitchen) — 7.65 m², m2, authored, fixtures: counter.
-- Workspace (work) — 8.73 m², m2, authored, fixtures: desk.
+- Bedroom (sleeping) — 9.01 m², m1, authored, fixtures: bed, wardrobe, electric-heater.
+- Kitchen (kitchen) — 7.65 m², m2, authored, fixtures: counter, electric-heater.
+- Workspace (work) — 8.73 m², m2, authored, fixtures: desk, electrical-panel, electric-heater.
 - Storage (storage) — 1.96 m², m2, authored, fixtures: counter.
 - Courtyard passage (circulation) — 1.26 m², m2, authored.
 - View room (living) — 8.09 m², m2, authored, fixtures: sofa, heater.
-- Partitions: 7 · doors: 5 · fixtures: 13.
+- Partitions: 7 · doors: 5 · fixtures: 18.
 - Validation: 0 invalid, 0 unresolved, 10 review.
 
 ## Fire and water services

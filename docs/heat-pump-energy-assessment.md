@@ -221,7 +221,7 @@ Key results:
 
 - With a heat pump on, a single cloudy day can exhaust the existing battery in the larger homes.
 - Five cloudy days produce household shortfalls, not only heating shortfalls, unless the array and battery are greatly enlarged or shared supply is available.
-- Heat-pump failure is survivable only if wood backup is available and the resident can operate it.
+- If the heat pump fails while there is power, the electric heaters drawn in each home can hold it at −30 °C. If the power fails too, a home cools to about 12 °C within about six hours once its battery is empty. See the winter heating plan (`tools/lib/winter-plan.mjs`).
 - Snow-covered arrays produce zero generation; the battery and the non-electric heat source do the work.
 
 ## 10. Operating strategies

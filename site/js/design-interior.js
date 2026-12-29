@@ -15,7 +15,7 @@
 
   var SCHEMA = 'containers-hamlet-interior/v1';
   var ROOM_TYPES = ['sleeping', 'bathroom', 'kitchen', 'living', 'dining', 'work', 'storage', 'circulation', 'entry', 'utility'];
-  var FIXTURE_TYPES = ['wc', 'sink', 'shower', 'bath', 'vanity', 'counter', 'fridge', 'stove', 'bed', 'wardrobe', 'table', 'sofa', 'washer', 'water-heater', 'electrical-panel', 'wood-stove', 'desk', 'stair', 'stair-void', 'heater'];
+  var FIXTURE_TYPES = ['wc', 'sink', 'shower', 'bath', 'vanity', 'counter', 'fridge', 'stove', 'bed', 'wardrobe', 'table', 'sofa', 'washer', 'water-heater', 'electrical-panel', 'wood-stove', 'desk', 'stair', 'stair-void', 'heater', 'electric-heater'];
   /* ways between rooms that have no door: open plan, a wide opening or link between modules, or a stair */
   var LINK_TYPES = ['open', 'connection', 'stair'];
   var CLEARANCE_TYPES = ['turning-circle', 'work-zone', 'door-clearance', 'circulation'];
@@ -434,7 +434,7 @@
       var corners = rectCorners(f).map(function (p) { return P(Model.transformModulePoint(m, p)); });
       out.push('<path d="M' + corners.map(function (p) { return n(p[0]) + ' ' + n(p[1]); }).join('L') + 'Z" fill="#8a9a83" fill-opacity="0.55" stroke="#3f5a4c" stroke-width="1"/>');
       var c = P(Model.transformModulePoint(m, f.position_m));
-      out.push('<text x="' + n(c[0]) + '" y="' + n(c[1] + 3) + '" text-anchor="middle" font-size="7" fill="#1d392c">' + esc(f.type.replace('-void', ' below')) + '</text>');
+      out.push('<text x="' + n(c[0]) + '" y="' + n(c[1] + 3) + '" text-anchor="middle" font-size="7" fill="#1d392c">' + esc({ 'electric-heater': 'electric', 'electrical-panel': 'panel' }[f.type] || f.type.replace('-void', ' below')) + '</text>');
     });
     names.forEach(function (item) {
       var r = item[0], c = item[1];
