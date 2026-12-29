@@ -17,7 +17,9 @@
   --header: #163a30;
   --header-text: #ffffff;
   --header-focus: #ffd28a;
+  /* --paper sits behind drawings and stays light. --panel sits behind text and follows the scheme. */
   --paper: #faf8f2;
+  --panel: #faf8f2;
   --notice: #fff4e0;
   --ok: #1f6b3a;
   --fail: #a3261b;
@@ -34,6 +36,7 @@
     --link: #9fd6bd;
     --eyebrow: #a8cdb6;
     --surface: #1b2621;
+    --panel: #1b2621;
     --border: #3a5144;
     --button: #2f7a5a;
     --button-hover: #3a8d69;
