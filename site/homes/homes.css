@@ -2,7 +2,7 @@
 .home-share { background: var(--notice); border-left: 4px solid var(--focus); padding: .5rem .75rem; max-width: 75ch; }
 .on-page { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1rem 0 1.5rem; }
 .on-page a { border: 1px solid var(--border); border-radius: 999px; padding: .35rem .7rem; background: var(--surface); text-decoration: none; }
-.on-page a:hover, .on-page a:focus-visible { background: var(--paper); }
+.on-page a:hover, .on-page a:focus-visible { background: var(--panel); }
 .home-detail-grid { display: grid; grid-template-columns: minmax(14rem, .8fr) minmax(0, 1.2fr); gap: 1.5rem; align-items: start; margin: 1rem 0 1.5rem; }
 .home-detail-grid .facts { margin: 0; }
 .home-page section { padding: 1.2rem 0; border-top: 1px solid var(--border); }
@@ -11,6 +11,6 @@
 .heading-link:hover, .heading-link:focus-visible { opacity: 1; }
 .check-list { padding-left: 1.2rem; columns: 2; column-gap: 2rem; }
 .check-list li { margin: .3rem 0; break-inside: avoid; }
-.check-list .ok { color: var(--ok-text, #246b4a); }
-.check-list .fail { color: var(--fail-text, #9b2c2c); }
+.check-list .ok { color: var(--ok); }
+.check-list .fail { color: var(--fail); }
 @media (max-width: 750px) { .home-detail-grid { grid-template-columns: 1fr; } .check-list { columns: 1; } }

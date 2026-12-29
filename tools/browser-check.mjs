@@ -353,6 +353,27 @@ try {
   await axe(page, 'dark scheme');
   await shot(page, 'dark-top');
   await context.close();
+  /* Every page, so that a light panel cannot end up behind light text unnoticed. */
+  const siteRoot = path.join(ROOT, 'site');
+  const pages = fs.readdirSync(siteRoot, { recursive: true }).map((f) => f.split(path.sep).join('/')).filter((f) => f.endsWith('.html') && !/http-equiv="refresh"/i.test(fs.readFileSync(path.join(siteRoot, f), 'utf8')));
+  const darkContext = await browser.newContext({ viewport: { width: 1280, height: 900 }, colorScheme: 'dark' });
+  const queue = [...pages], lowContrast = [];
+  await Promise.all([1, 2, 3].map(async () => {
+    const tab = await darkContext.newPage();
+    while (queue.length) {
+      const f = queue.pop();
+      await tab.goto(BASE + f, { waitUntil: 'load' });
+      await tab.addScriptTag({ content: AXE });
+      const n = await tab.evaluate(async () => {
+        document.querySelectorAll('details').forEach((d) => { d.open = true; });
+        const r = await window.axe.run(document, { runOnly: { type: 'rule', values: ['color-contrast'] }, resultTypes: ['violations'] });
+        return r.violations.reduce((sum, v) => sum + v.nodes.length, 0);
+      });
+      if (n) lowContrast.push(`${f} (${n})`);
+    }
+  }));
+  await darkContext.close();
+  ok(pages.length > 50 && lowContrast.length === 0, `dark scheme: axe-core finds no low-contrast text on any of ${pages.length} pages${lowContrast.length ? ' -> ' + lowContrast.join(', ') : ''}`);
   ({ context, page, errors } = await open('hamlet/', { forcedColors: 'active' }));
   await page.click('[data-choice="b"]');
   ok(await page.evaluate(() => parseFloat(getComputedStyle(document.querySelector('[data-choice="b"]')).borderTopWidth) >= 3), 'forced colours: pressed buttons keep a visible border');
