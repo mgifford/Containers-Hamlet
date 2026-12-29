@@ -19,7 +19,7 @@ const CUT = {
   partition: '#a3a89f', glass: '#cbe8ef', door: '#6f5136', timber: '#b88a57', membrane: '#4d545b',
   soffit: '#7d7f77', post: '#6e4f33', trellis: '#6e5a3d', screen: '#3e755d', decking: '#a97c52', gravel: '#9b9484',
   pile: '#4c4f51', floor: '#cdb791', roofing: '#5e4f42', pv: '#24364f', green: '#6f9d5b', vine: '#4f8a4a',
-  room: '#e8d8b8', joinery: '#d8b98f', soft: '#9fb6a6', appliance: '#f4f5f2', tile: '#c9dbe0', battery: '#b84a3a', fixture: '#f7f4ec',
+  room: '#e8d8b8', joinery: '#d8b98f', soft: '#9fb6a6', appliance: '#f4f5f2', tile: '#c9dbe0', battery: '#b84a3a', stove: '#4a4f52', fixture: '#f7f4ec',
 };
 
 const DEFS = '<defs>' +
@@ -71,7 +71,7 @@ export function planSVG(model) {
     o.push(rect(p, 'fill="#ecdcc0" stroke="#8a6a48" stroke-width="1" stroke-dasharray="6 3"'));
   });
   model.prims.filter((p) => p.cat === 'fixture').forEach((p) => {
-    o.push(rect(p, `fill="${p.mat === 'tile' ? '#e3eef1' : '#ffffff'}" stroke="#7a7a72" stroke-width="1.1"`));
+    o.push(rect(p, `fill="${{ tile: '#e3eef1', stove: '#4a4f52', battery: '#b84a3a' }[p.mat] || '#ffffff'}" stroke="#7a7a72" stroke-width="1.1"`));
     if (p.mat === 'tile') o.push(`<path d="M${fmt(X(p.min[0]))} ${fmt(Y(p.min[1]))}L${fmt(X(p.max[0]))} ${fmt(Y(p.max[1]))}M${fmt(X(p.max[0]))} ${fmt(Y(p.min[1]))}L${fmt(X(p.min[0]))} ${fmt(Y(p.max[1]))}" stroke="#9db6bd" stroke-width="0.8"/>`);
   });
   o.push('</g>');

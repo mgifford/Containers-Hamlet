@@ -8,13 +8,14 @@
   "provenance": {
     "authors": "Eco Hamlet contributors",
     "created": "2026",
-    "revision": "1.1.0",
+    "revision": "1.2.0",
     "source": "Original concept geometry. No third-party plans, models or drawings are used.",
     "method": "Parametric. All drawings, the OBJ model and the browser explorer are generated from this file by tools/build.mjs.",
     "licence": "CC BY 4.0 (geometry, drawings, text); MIT (code)",
     "verification": "None. Not reviewed by an architect, engineer, building official or accessibility consultant.",
     "changes": [
-      "1.1.0: First lodge concept."
+      "1.1.0: First lodge concept.",
+      "1.2.0: Winter refuge. Wood stove, larger battery in two cabinets, thicker insulation, bed layout."
     ]
   },
   "module": {
@@ -59,9 +60,9 @@
     "wall_layers": [
       {
         "id": "ext-insulation",
-        "name": "Continuous external insulation (type TBD)",
+        "name": "Wood-fibre board outside the steel",
         "material": "insulation",
-        "thickness_m": 0.15
+        "thickness_m": 0.3
       },
       {
         "id": "cavity",
@@ -79,9 +80,9 @@
     "roof_layers": [
       {
         "id": "roof-insulation",
-        "name": "Tapered external roof insulation (nominal)",
+        "name": "Wood-fibre roof insulation (nominal, laid to falls)",
         "material": "insulation",
-        "thickness_m": 0.2
+        "thickness_m": 0.4
       },
       {
         "id": "roof-membrane",
@@ -93,7 +94,7 @@
     "floor_layers": [
       {
         "id": "floor-insulation",
-        "name": "Insulation below the container floor",
+        "name": "Foam board below the container floor",
         "material": "insulation",
         "thickness_m": 0.15
       },
@@ -159,7 +160,7 @@
       "id": "hall",
       "name": "Gathering hall",
       "bay": "hall",
-      "use": "Shared meals, meetings, workshops and events. Clerestory windows on both sides; glazed doors to the screened porch on the west and the main entry on the east.",
+      "use": "Shared meals, meetings, workshops and events. A wood stove and folding beds make it the winter refuge. Clerestory windows on both sides; glazed doors to the screened porch on the west and the main entry on the east.",
       "accessibility": "Step-free from both ramps. Plan seating with wheelchair spaces dispersed, a hearing loop for meetings and good daylight without glare."
     },
     {
@@ -193,7 +194,7 @@
       "id": "boot",
       "name": "Boot room",
       "bay": "south",
-      "use": "Winter entry with bench, boot drying and a separate exterior door to the east.",
+      "use": "Winter entry with bench, boot drying and a separate exterior door to the east, and the firewood rack.",
       "accessibility": "Bench at 0.45 m with clear floor space beside it."
     }
   ],
@@ -264,7 +265,7 @@
     },
     {
       "id": "m-battery",
-      "name": "Battery cabinet (separated)",
+      "name": "Battery cabinet 1 with inverter",
       "room": "mechanical",
       "corner": "sw",
       "at": [
@@ -272,8 +273,24 @@
         0.0
       ],
       "size": [
-        1.2,
-        0.6,
+        0.9,
+        0.45,
+        1.6
+      ],
+      "material": "battery"
+    },
+    {
+      "id": "m-battery-2",
+      "name": "Battery cabinet 2",
+      "room": "mechanical",
+      "corner": "ne",
+      "at": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        0.9,
+        0.45,
         1.6
       ],
       "material": "battery"
@@ -285,7 +302,7 @@
       "corner": "nw",
       "at": [
         1.2,
-        1.6
+        2.2
       ],
       "size": [
         2.4,
@@ -301,7 +318,7 @@
       "corner": "nw",
       "at": [
         4.2,
-        1.6
+        2.2
       ],
       "size": [
         2.4,
@@ -317,7 +334,7 @@
       "corner": "nw",
       "at": [
         1.2,
-        3.4
+        4.0
       ],
       "size": [
         2.4,
@@ -333,7 +350,7 @@
       "corner": "nw",
       "at": [
         4.2,
-        3.4
+        4.0
       ],
       "size": [
         2.4,
@@ -375,6 +392,56 @@
       "material": "soft"
     },
     {
+      "id": "h-flue",
+      "name": "Stove flue",
+      "room": "hall",
+      "corner": "nw",
+      "at": [
+        5.87,
+        0.53
+      ],
+      "size": [
+        0.18,
+        0.18,
+        2.92
+      ],
+      "elevation_m": 1.0,
+      "material": "stove"
+    },
+    {
+      "id": "h-hearth",
+      "name": "Fireproof floor pad",
+      "room": "hall",
+      "corner": "nw",
+      "at": [
+        5.36,
+        0.0
+      ],
+      "size": [
+        1.2,
+        1.4,
+        0.05
+      ],
+      "material": "tile"
+    },
+    {
+      "id": "h-stove",
+      "name": "Wood stove",
+      "room": "hall",
+      "corner": "nw",
+      "at": [
+        5.61,
+        0.3
+      ],
+      "size": [
+        0.7,
+        0.55,
+        0.95
+      ],
+      "elevation_m": 0.05,
+      "material": "stove"
+    },
+    {
       "id": "w-bench",
       "name": "Workbench",
       "room": "workshop",
@@ -387,6 +454,22 @@
         3.0,
         0.75,
         0.9
+      ],
+      "material": "joinery"
+    },
+    {
+      "id": "w-beds",
+      "name": "Cupboard for folding beds and blankets",
+      "room": "workshop",
+      "corner": "ne",
+      "at": [
+        0.0,
+        0.0
+      ],
+      "size": [
+        1.2,
+        0.6,
+        2.1
       ],
       "material": "joinery"
     },
@@ -485,6 +568,22 @@
         1.8,
         0.45,
         0.45
+      ],
+      "material": "joinery"
+    },
+    {
+      "id": "b-wood",
+      "name": "Firewood rack",
+      "room": "boot",
+      "corner": "nw",
+      "at": [
+        0.05,
+        0.0
+      ],
+      "size": [
+        0.95,
+        0.45,
+        1.3
       ],
       "material": "joinery"
     }
@@ -947,10 +1046,13 @@
       "watts": 420,
       "gap_m": 0.02
     },
-    "pv_edge_setback_m": 0.25,
+    "pv_edge_setback_m": 0.4,
     "green_edge_setback_m": 0.5,
     "green_roof_depth_m": 0.1,
-    "note": "No PV on the north module: the taller hall shades it in winter. Snow drifts against the clerestory walls must be engineered."
+    "note": "No PV on the north module: the taller hall shades it in winter. Snow drifts against the clerestory walls must be engineered.",
+    "pv_shift_m": {
+      "hall": 0.35
+    }
   },
   "section_x_m": 3.0,
   "design_targets": {
@@ -1037,11 +1139,152 @@
       "topic": "Water, wastewater and food handling for shared meals",
       "reviewer": "Public health unit and wastewater approvals authority",
       "status": "Not started"
+    },
+    {
+      "topic": "Winter refuge: sleeping in an assembly room, wood stove and chimney, carbon monoxide alarms, escape routes at night",
+      "reviewer": "Architect, fire department and a certified wood-heat installer",
+      "status": "Not started"
     }
   ],
   "access": {
     "strategy": "graded gravel trail with landings and the shortest practical threshold ramp",
     "note": "Prefer a graded gravel trail with landings to a long timber ramp. A hillside or uphill grade entry can shorten the route, but changes the foundation, drainage, tree protection and accessibility review.",
     "review": "Accessibility consultant, civil/geotechnical review and the building official; CSA B651 and the applicable code still apply."
+  },
+  "chimney": {
+    "fixture": "h-flue",
+    "bay": "hall",
+    "size_m": 0.24,
+    "height_above_roof_m": 1.0,
+    "note": "Over a solid stretch of the hall's north wall, between two clerestory windows. The hall panels sit 0.35 m further south to clear it."
+  },
+  "refuge": {
+    "status": "concept only",
+    "people": 12,
+    "outdoor_c": -25,
+    "indoor_c": 18,
+    "bed_m": [
+      0.8,
+      2.0
+    ],
+    "beds": [
+      {
+        "id": "1",
+        "x_m": 0.2,
+        "y_m": 2.45
+      },
+      {
+        "id": "2",
+        "x_m": 1.0,
+        "y_m": 2.45
+      },
+      {
+        "id": "3",
+        "x_m": 2.25,
+        "y_m": 2.45
+      },
+      {
+        "id": "4",
+        "x_m": 8.95,
+        "y_m": 2.45,
+        "step_free": true
+      },
+      {
+        "id": "5",
+        "x_m": 11.25,
+        "y_m": 2.45,
+        "step_free": true
+      },
+      {
+        "id": "6",
+        "x_m": 0.3,
+        "y_m": 6.43
+      },
+      {
+        "id": "7",
+        "x_m": 2.95,
+        "y_m": 6.43
+      },
+      {
+        "id": "8",
+        "x_m": 4.2,
+        "y_m": 6.43
+      },
+      {
+        "id": "9",
+        "x_m": 6.25,
+        "y_m": 6.43
+      },
+      {
+        "id": "10",
+        "x_m": 8.4,
+        "y_m": 6.43
+      },
+      {
+        "id": "11",
+        "x_m": 9.3,
+        "y_m": 6.43
+      },
+      {
+        "id": "12",
+        "x_m": 11.25,
+        "y_m": 6.43
+      }
+    ],
+    "battery": {
+      "nominal_kwh": 30,
+      "units": 2,
+      "usable": 0.9,
+      "discharge": 0.96,
+      "inverter_kw": 5
+    },
+    "stove": {
+      "heat_kw": 8,
+      "efficiency": 0.7,
+      "wood_kwh_kg": 4.1,
+      "rack_kg_m3": 400
+    },
+    "loads": [
+      {
+        "name": "Fridge and freezer",
+        "kwh_day": 1.6
+      },
+      {
+        "name": "Lights",
+        "kwh_day": 0.6
+      },
+      {
+        "name": "Ventilation and a fan by the stove",
+        "kwh_day": 1.2
+      },
+      {
+        "name": "Water pump and washrooms",
+        "kwh_day": 1.0
+      },
+      {
+        "name": "Phones, radio and internet",
+        "kwh_day": 0.6
+      },
+      {
+        "name": "Kettle and small cooker",
+        "kwh_day": 2.0
+      },
+      {
+        "name": "Medical and mobility equipment (allowance)",
+        "kwh_day": 3.0
+      }
+    ],
+    "u_values": {
+      "wall": 0.13,
+      "container_roof": 0.1,
+      "hall_roof": 0.13,
+      "floor": 0.17,
+      "glazing": 0.8,
+      "door": 0.9
+    },
+    "ach50": 1.0,
+    "ventilation_l_s_person": 7.5,
+    "hrv": 0.8,
+    "bridge": 0.1
   }
 }

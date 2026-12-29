@@ -176,6 +176,14 @@ Ks 0.05 0.05 0.05
 d 1
 illum 1
 
+newmtl stove
+# Wood stove, flue and chimney
+Kd 0.290 0.310 0.322
+Ka 0 0 0
+Ks 0.05 0.05 0.05
+d 1
+illum 1
+
 newmtl tile
 # Shower floor
 Kd 0.788 0.859 0.878

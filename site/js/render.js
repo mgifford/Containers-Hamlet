@@ -42,7 +42,8 @@
     soft: { fill: '#9fb6a6', label: 'Bed and seating' },
     appliance: { fill: '#f4f5f2', label: 'Appliance or sanitary fixture' },
     tile: { fill: '#c9dbe0', label: 'Shower floor' },
-    battery: { fill: '#b84a3a', label: 'Battery cabinet' }
+    battery: { fill: '#b84a3a', label: 'Battery cabinet' },
+    stove: { fill: '#4a4f52', label: 'Wood stove, flue and chimney' }
   };
   var HIGHLIGHT = { fill: '#f6c945', stroke: '#6b4200' };
 
