@@ -116,7 +116,7 @@ const n1 = (v) => v.toFixed(1);
 const ten = (v) => (Math.round(v / 10) * 10).toLocaleString('en-CA');
 const hundred = (v) => (Math.round(v / 100) * 100).toLocaleString('en-CA');
 
-export function winterPlanPage(p, names) {
+export function winterPlanPage(p, names, refuge, water) {
   const pct = (a, b) => Math.round((1 - b / a) * 100), W = WINTER, D = p.drawn;
   const covered = p.homes.filter((h) => h.pump_kw >= h.after.load_kw).length;
   const fuel = Math.max(0, p.insulated.short_year) * W.generator.l_kwh, span = (f) => { const v = p.homes.map(f); return [Math.min(...v), Math.max(...v)].map((x) => Math.round(x)).join(' to '); };
@@ -202,7 +202,7 @@ ${designShellNav(2, 'winter-heat')}
       <li><strong>Solar only</strong> needs a large open area in a wooded hamlet, and most of those panels would have nothing to do in summer.</li>
       <li><strong>Pellet heaters</strong> work off-grid, but they do not fit. With safe space around the heater, and its flue ${W.heater_place.vent_m} m from doors and windows, a place exists in only ${p.pellet_homes.length} of the 6 homes${p.pellet_homes.length ? ` (${p.pellet_homes.map((id) => esc(names[id])).join(' and ')})` : ''}. Each home would also burn about ${ten(p.pellets.kg_home)} kg a winter, or ${p.pellets.bags_home} bags of ${W.pellet.bag_kg} kg. The bags are a barrier for many people, and burning pellets makes some smoke.</li>
       <li><strong>A generator</strong> needs the least building, but it burns fossil fuel every winter. It suits emergencies better than daily use.</li>
-      <li><strong>The grid</strong> is the simplest and needs no lifting. It can fail in an ice storm, so the lodge still needs its own heat and power. Nobody has asked the utility whether a line is possible or what it would cost.</li>
+      <li><strong>The grid</strong> is the simplest and needs no lifting. It can fail in an ice storm, so the lodge has its own heat and power. Nobody has asked the utility whether a line is possible or what it would cost.</li>
     </ul>
     <h3>Why not one shared boiler?</h3>
     <p>The homes are too far apart. Joining the lodge and six homes takes at least ${ten(p.pipe.run_m)} m of buried pipe. Even very well insulated pipe would lose about ${hundred(p.pipe.loss_kwh)} kWh of heat a year. The insulated homes only need about ${hundred(p.need)} kWh.</p>
@@ -213,7 +213,34 @@ ${designShellNav(2, 'winter-heat')}
     <p>${W.snap.outdoor_c.toString().replace('-', '−')} °C is the winter temperature the <a href="https://www.ontario.ca/document/2024-building-code-compendium/sb-1-climatic-and-seismic-data">Ontario Building Code data</a> lists for sizing heating in Ottawa. On a day that stays that cold, the six homes would use about ${ten(p.snap.day)} kWh, against about ${ten(p.insulated.january_day)} kWh on an average January day. Five such days would take about ${hundred(p.snap.day * p.snap.days)} kWh. That is why batteries alone cannot carry the hamlet through a cold snap.</p>
     ${table('Time without power in each home', `Power cut at ${W.snap.outdoor_c.toString().replace('-', '−')} °C, starting with a full battery`, ['Home', 'Battery runs the heat for', 'Then falls to 12 °C in', 'And to 5 °C in'],
     p.homes.map((h) => [esc(names[h.id]), `About ${Math.round(h.cut.battery_h)} hours`, `About ${Math.round(h.cut.to_12c_h)} hours`, `About ${Math.round(h.cut.to_5c_h)} hours`]))}
-    <p>So a power cut in deep cold becomes urgent within a day. The lodge must be a warm refuge for all ${p.people} residents, with heat that does not depend on the power line. Water pipes in the homes need a quick way to drain. Neither is designed yet.</p>
+    <p>So a power cut in deep cold becomes urgent within a day. The next two steps are to move to the lodge and to empty the water pipes.</p>
+  </section>
+
+  <section aria-labelledby="refuge-title">
+    <h2 id="refuge-title">The lodge as a warm refuge</h2>
+    <p>The lodge now has a wood stove, 30 kWh of batteries, thicker insulation and a plan for ${refuge.people} beds. At −25 °C it needs about ${n1(refuge.need_kw)} kW of heat, and the stove gives up to ${refuge.stove_kw} kW without electricity. That takes about ${ten(refuge.wood_day)} kg of dry wood a day.</p>
+    <p>The batteries alone run lights, fridges, water and medical equipment for about ${n1(refuge.hours_alone / 24)} days. <a href="../../lodge/#refuge">See the refuge plan</a>, including ways out, wheelchair space and what still needs approval.</p>
+  </section>
+
+  <section aria-labelledby="pipes-title">
+    <h2 id="pipes-title">Emptying the water pipes</h2>
+    <p>A home can be close to freezing about ${Math.floor(Math.min(...p.homes.map((h) => h.cut.to_5c_h)))} hours after its battery runs out. Pipes that freeze can burst. Each home should be built so one person can empty it in a few minutes:</p>
+    <ul>
+      <li>Keep all pipes inside the insulated walls and floor, sloping to one low point in each container.</li>
+      <li>Fit one shut-off lever and one drain lever for each container with water. Put them between 0.4 m and 1.2 m above the floor, to use from a seat and with one hand.</li>
+      <li>Label them in large raised letters, with a picture card beside them.</li>
+    </ul>
+    <h3>Before leaving a cold home</h3>
+    <ol>
+      <li>Leave when the home falls to 12 °C, or sooner if anyone is unwell, very young or older. Do not wait for 5 °C.</li>
+      <li>Turn off the water and the water heater.</li>
+      <li>Open every tap, then the drain levers. Flush the toilet.</li>
+      <li>Pour plumbing antifreeze, the non-toxic kind, into the drains and the toilet.</li>
+      <li>Tell the lodge you are coming. If you need help with this, a neighbour does it with you.</li>
+    </ol>
+    ${table('Where the water is in each home', 'Rooms with water, by container', ['Home', 'Drain levers needed', 'Rooms to empty'],
+    p.homes.map((h) => [esc(names[h.id]), String(water[h.id].length), esc(water[h.id].map((r) => r.join(', ')).join('; '))]))}
+    <p>The levers and pipes are not drawn yet. A plumber must design them.</p>
   </section>
 
   <section aria-labelledby="advice-title">
@@ -222,7 +249,7 @@ ${designShellNav(2, 'winter-heat')}
       <li>Keep the better insulation now drawn. It makes every option smaller.</li>
       <li>Heat the homes with electricity only: heat pumps first, electric heaters for the coldest days. Burn nothing in the homes.</li>
       <li>Ask the electricity utility for a price to connect the hamlet. The six homes could draw up to about ${Math.round(p.peak_kw)} kW together, before counting the electric heaters or the lodge.</li>
-      <li>Give the lodge its own backup heat and power, so it can be the refuge.</li>
+      <li>Build the lodge refuge before anyone spends a winter here. Practise the move to it each autumn.</li>
       <li>If a power line costs too much, plan a shared solar array and a generator for cold snaps, or close some homes in deep winter.</li>
     </ol>
   </section>
@@ -230,7 +257,7 @@ ${designShellNav(2, 'winter-heat')}
   <section aria-labelledby="limits-title">
     <h2 id="limits-title">What these numbers leave out</h2>
     <ul>
-      <li>Hot water, the lodge's own heating, and all costs.</li>
+      <li>Hot water, everyday heating of the lodge, and all costs.</li>
       <li>Cold snaps, in the table of options. It uses average months.</li>
       <li>Wasted sunshine. The yearly figures count all winter sun through the windows as useful heat, so the real saving may be smaller.</li>
       <li>Part-time use. Every home is counted as lived in all winter, although Cedar is meant for shorter winter visits.</li>

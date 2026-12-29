@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
+import { REFUGE, nightLayout, refugePlan, waterPoints } from './lib/refuge.mjs';
 import { winterPlan } from './lib/winter-plan.mjs';
 
 const require = createRequire(import.meta.url);
@@ -155,6 +156,34 @@ section('Winter heating plan');
   ok(plan.pellet_homes.length < 6 && plan.homes.find((h) => h.id === 'hamlet-accessible-garden-home').pellet_places.length === 0, 'the reason given against pellet heaters still holds: most homes have no place for one');
   const page = fs.readFileSync(path.join(ROOT, 'site/design-lab/winter-heat/index.html'), 'utf8');
   ok(!/NaN|undefined|Infinity/.test(page) && /A proposal, not a design/.test(page), 'the winter plan page has real numbers and states that it is a proposal');
+}
+
+section('The lodge as winter refuge');
+{
+  const Eco = require('../site/js/model.js');
+  const model = Eco.buildModel(JSON.parse(fs.readFileSync(path.join(ROOT, 'data/lodge.json'), 'utf8'))), spec = model.spec, plan = refugePlan(model), night = nightLayout(model);
+  const gap = (a, b) => Math.hypot(Math.max(0, a[0] - b[1], b[0] - a[1]), Math.max(0, a[2] - b[3], b[2] - a[3])), hits = (a, b) => a[0] < b[1] - 0.001 && a[1] > b[0] + 0.001 && a[2] < b[3] - 0.001 && a[3] > b[2] + 0.001;
+  const prim = (id) => { const p = model.prims.find((x) => x.fixture === id); return [p.min[0], p.max[0], p.min[1], p.max[1]]; };
+  ok(night.beds.length === plan.people && plan.people === homes.reduce((t, h) => t + h.energy.occupancy.household_size, 0), 'there is a bed for every resident');
+  ok(plan.need_kw > 0 && plan.need_kw <= plan.stove_kw * 0.8, 'the stove covers the cold-day heat need with room to spare');
+  ok(plan.m2_person >= REFUGE.floor_m2_person, 'floor space for each person meets the target');
+  ok(night.beds.every((b) => b.at[0] >= night.hall[0] && b.at[1] <= night.hall[1] && b.at[2] >= night.hall[2] && b.at[3] <= night.hall[3]) && night.beds.every((b, i) => night.beds.slice(i + 1).every((c) => !hits(b.at, c.at))), 'beds fit in the hall and do not overlap');
+  ok(night.beds.every((b) => gap(b.at, night.stove) >= REFUGE.stove_clear_m), 'every bed is clear of the stove');
+  ok(spec.fixtures.filter((f) => f.room === 'hall' && !/^h-(stove|hearth|flue)$/.test(f.id)).every((f) => gap(prim(f.id), night.stove) >= REFUGE.stove_clear_m), 'everyday furniture is clear of the stove');
+  const inner = night.doors.filter((d) => !d.exit && d.id !== 'NS1').map((d) => (d.face === 'north' ? [d.at[0], d.at[1], night.hall[2], night.hall[2] + 2] : [d.at[0], d.at[1], night.hall[3] - 2, night.hall[3]]));
+  ok(inner.length === 5 && inner.every((q) => night.beds.every((b) => !hits(b.at, q))), 'no bed is in front of a room door');
+  const aisle = [night.hall[0], night.hall[1], Math.max(...night.beds.filter((b) => b.at[2] < 4).map((b) => b.at[3])), Math.min(...night.beds.filter((b) => b.at[2] > 4).map((b) => b.at[2]))];
+  ok(aisle[3] - aisle[2] >= REFUGE.aisle_m && ['west', 'east'].every((f) => night.exits.some((d) => d.face === f && Math.min(d.at[1], aisle[3]) - Math.max(d.at[0], aisle[2]) >= 0.86)), 'a clear aisle reaches outside doors at both ends');
+  const free = night.beds.filter((b) => b.step_free);
+  ok(free.length >= 2 && gap(free[0].at, free[1].at) >= REFUGE.bedside_m - 0.001, 'two beds share a wheelchair turning space');
+  const chimney = model.prims.find((p) => p.group === 'chimney'), hallTop = model.bays.find((b) => b.id === 'hall').top, pv = Math.max(...model.prims.filter((p) => p.cat === 'pv').map((p) => p.max[2]));
+  ok(chimney.max[2] >= hallTop + 0.9 && chimney.max[2] >= pv + 0.6, 'the chimney rises 0.9 m above the roof and 0.6 m above the panels');
+  const cabinets = ['m-battery', 'm-battery-2'].map(prim), bat = spec.refuge.battery;
+  ok(cabinets.length === bat.units && bat.nominal_kwh / bat.units <= 20 && gap(cabinets[0], cabinets[1]) >= 1, 'the batteries are in two cabinets, each under 20 kWh and 1 m apart');
+  ok(Math.abs(plan.load - spec.refuge.loads.reduce((t, l) => t + l.kwh_day, 0)) < 1e-9 && plan.hours_alone >= 48, 'the batteries alone run the refuge loads for two days');
+  ok(homes.every((h) => waterPoints(h).length >= 1), 'every home lists the rooms to drain');
+  const lodgePage = fs.readFileSync(path.join(ROOT, 'site/lodge/index.html'), 'utf8'), svg = fs.readFileSync(path.join(ROOT, 'site/models/lodge/refuge-night.svg'), 'utf8');
+  ok(/id="refuge"/.test(lodgePage) && /Not approved for sleeping/.test(lodgePage) && !/NaN|undefined|Infinity/.test(lodgePage + svg), 'the lodge page shows the refuge plan and says it is not approved');
 }
 
 section('Data hygiene, schema and documentation');

@@ -17,7 +17,7 @@ function nav(prefix, current) {
 function figure(src, w, h, alt, cap, id, eager) {
   return `<figure class="model-page-figure" id="${id}"><img src="${src}" width="${w}" height="${h}" alt="${esc(alt)}"${eager ? '' : ' loading="lazy"'} decoding="async"><figcaption>${esc(cap)}</figcaption></figure>`;
 }
-export function modelPage(model, sizes, kind) {
+export function modelPage(model, sizes, kind, extra = '') {
   const isLodge = kind === 'lodge';
   const id = isLodge ? 'lodge' : 'cabin-a';
   const title = isLodge ? 'The common lodge' : 'One-container study · The Retreat';
@@ -53,7 +53,7 @@ ${nav(prefix, isLodge ? 'lodge' : 'cabin')}
     </section>
   </div>
 
-  <section aria-labelledby="drawings-title">
+  ${extra}<section aria-labelledby="drawings-title">
     <h2 id="drawings-title">Drawings</h2>
     ${figure('../models/' + id + '/floor-plan.svg', s['floor-plan.svg'].width, s['floor-plan.svg'].height, title + ' floor plan, north up, with rooms, doors, windows, porch and trail approach.', 'Floor plan cut 1.2 m above the floor. Dimensions and openings need professional review.', 'plan', true)}
     ${figure('../models/' + id + '/elevations.svg', s['elevations.svg'].width, s['elevations.svg'].height, title + ' south, north, east and west elevations with solar panels, porch and trail approach.', 'Four elevations at the same scale as the plan. Not engineered.', 'elevations')}

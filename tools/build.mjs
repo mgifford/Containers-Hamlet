@@ -48,6 +48,7 @@ import { residencesPage } from './lib/design-residences.mjs';
 import { energyPage } from './lib/design-energy-page.mjs';
 import { heatPumpPage } from './lib/design-heat-pump-page.mjs';
 import { winterPlan, winterPlanPage } from './lib/winter-plan.mjs';
+import { nightSVG, refugePlan, refugeSection, waterPoints } from './lib/refuge.mjs';
 import { illustrationPage } from './lib/design-illustration-page.mjs';
 import { visualisationsPage } from './lib/design-visualisations-page.mjs';
 import {
@@ -128,6 +129,8 @@ export function generate() {
       sizes[id][name] = { kb: kb(content), ...(name.endsWith('.svg') ? svgSize(content) : {}) };
     }
   }
+  const night = nightSVG(models.lodge), refuge = refugePlan(models.lodge);
+  put('site/models/lodge/refuge-night.svg', night);
   const sitePlan = renderSitePlan(site, models, analysis, layers, { legend: true, idPrefix: 'site-' });
   put('site/assets/site-plan.svg', sitePlan);
   const impression = renderImpression(site);
@@ -381,7 +384,7 @@ export function generate() {
   put('site/design-lab/residences/index.html', residencesPage(hamletProfiles, hamletSelected, alternatives, siteReconciliation, heatPumpByHome).replace(/[ \t]+$/gm, ''));
   put('site/design-lab/energy/index.html', energyPage(energyEntries, { heatPumpByHome: heatPumpByHome }).replace(/[ \t]+$/gm, ''));
   put('site/design-lab/heat-pumps/index.html', heatPumpPage(heatPumpEntries).replace(/[ \t]+$/gm, ''));
-  put('site/design-lab/winter-heat/index.html', winterPlanPage(winterPlan(hamletSelected, site.buildings), Object.fromEntries(homesPublic.buildings.filter((h) => h.design_lab_home).map((h) => [h.design_lab_home, `${h.name}, ${HOME_META[h.id].name}`]))).replace(/[ \t]+$/gm, ''));
+  put('site/design-lab/winter-heat/index.html', winterPlanPage(winterPlan(hamletSelected, site.buildings), Object.fromEntries(homesPublic.buildings.filter((h) => h.design_lab_home).map((h) => [h.design_lab_home, `${h.name}, ${HOME_META[h.id].name}`])), refuge, Object.fromEntries(hamletSelected.map((c) => [c.id, waterPoints(c)]))).replace(/[ \t]+$/gm, ''));
   put('site/design-lab/vegetation/index.html', vegetationPage(designLab.concepts));
   put('site/design-lab/ground/index.html', groundPage(designLab.concepts));
   put('site/design-lab/patterns/index.html', patternsPage());
@@ -584,7 +587,7 @@ export function generate() {
   hamlet.missing.forEach((n) => issues.push({ level: 'error', message: `site/hamlet/index.html is missing the <!-- gen:${n} --> marker` }));
   put('site/hamlet/index.html', hamlet.html);
   put('site/cabin-a/index.html', modelPage(models['cabin-a'], sizes['cabin-a'], 'cabin'));
-  put('site/lodge/index.html', modelPage(models.lodge, sizes.lodge, 'lodge'));
+  put('site/lodge/index.html', modelPage(models.lodge, sizes.lodge, 'lodge', refugeSection(refuge, svgSize(night))));
   const diagrams = {};
   site.buildings.forEach((b) => {
     const svg = renderViewDiagram(site, models, analysis, b);

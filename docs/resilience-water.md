@@ -58,3 +58,17 @@ not a sized system. See [`water-fire-services.md`](water-fire-services.md).
 - [Water cycle](screenshots/phase-1.3-envelope-vegetation/water-guide.jpg)
 
 **Do not merge automatically.**
+
+## The lodge as winter refuge
+
+`data/lodge.json` (`refuge`, `chimney`) and `tools/lib/refuge.mjs` describe the lodge as a warm place for all 12 residents when the power fails in deep cold. The plan is on the lodge page, and the steps for emptying the homes' water pipes are on the winter heating plan page.
+
+- **Heat:** a wood stove in the hall, sized for 18 °C inside at −25 °C outside. It needs no electricity. The lodge walls and roofs are drawn thicker so the stove can be small.
+- **Power:** 30 kWh of batteries in two cabinets of 15 kWh, the lodge's own panels, and an outside socket for a portable generator (not drawn).
+- **Beds:** 12 in the hall, about 6 m² of floor for each person. [UNHCR's cold-climate planning figure](https://emergency.unhcr.org/print/pdf/node/538) is 4.5 to 5.5 m². This is not a Canadian standard; none was found.
+- **Chimney:** at least 0.9 m above the roof and 0.6 m above anything within 3 m, as in the [chimney rule in the Vancouver building by-law](https://www.bcpublications.ca/civix/document/id/vbbl2014/vbbl2014/ep001029.21). Check the Ontario code and CSA B365.
+- **Stove clearance:** 1.2 m to beds and furniture is a project choice. The stove maker's figure and the code decide.
+
+`tools/check-heat-pump.mjs` checks bed count, spacing, room doors, the way out, stove clearance, chimney height, batteries and heat need.
+
+Not designed: approval for sleeping in the hall, fire alarm and separation, stove guard, wall shield and outside air, the wood store outside, generator storage, water supply without power, storage for tables, and the drain levers in the homes.

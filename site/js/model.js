@@ -536,7 +536,7 @@
         var best = opts[0];
         if (best.n > 0) {
           var x0 = ex0 + s + (ax - (best.cols * (best.pw + gap) - gap)) / 2;
-          var y0p = ey0 + s + (ay - (best.rows * (best.pl + gap) - gap)) / 2;
+          var y0p = ey0 + s + (ay - (best.rows * (best.pl + gap) - gap)) / 2 + ((spec.roof.pv_shift_m || {})[bay.id] || 0);
           var pz = isGreen ? bay.top + gt + 0.3 : bay.top + 0.08;
           for (var r = 0; r < best.rows; r++) {
             for (var c = 0; c < best.cols; c++) {
@@ -548,6 +548,12 @@
         }
       }
     });
+
+    /* chimney above the roof, directly over its flue */
+    if (spec.chimney) {
+      var flue = prims.filter(function (p) { return p.fixture === spec.chimney.fixture; })[0], cb = bayById[spec.chimney.bay], ch = spec.chimney.size_m / 2;
+      if (flue && cb) push({ x: [(flue.min[0] + flue.max[0]) / 2 - ch, (flue.min[0] + flue.max[0]) / 2 + ch], y: [(flue.min[1] + flue.max[1]) / 2 - ch, (flue.min[1] + flue.max[1]) / 2 + ch], z: [cb.top, cb.top + spec.chimney.height_above_roof_m], name: 'Chimney', group: 'chimney', cat: 'roof', mat: 'stove', bay: cb.id });
+    }
 
     /* --- summary --- */
     var bmin = [Infinity, Infinity, Infinity], bmax = [-Infinity, -Infinity, -Infinity];
